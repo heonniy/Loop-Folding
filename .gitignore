@@ -1,0 +1,9 @@
+# raw artifacts (benchmark text, generations, tensors, profiler traces) live outside the repo (LF_RAW)
+raw/
+*.safetensors
+*.pt
+*.nsys-rep
+*.sqlite
+*.jsonl
+__pycache__/
+*.pyc
