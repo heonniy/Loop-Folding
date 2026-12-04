@@ -8,6 +8,7 @@ python scripts/c1_collect.py --model ouro14t --source pilot --sets smallmath:dis
     --shard 0/2 --tag native_disc
 """
 import argparse
+import glob
 import hashlib
 import json
 import os
@@ -54,8 +55,8 @@ for part in args.sets.split(","):
     ds, split = f[0], f[1]
     lim = int(f[2]) if len(f) > 2 else None
     items = {x["uid"]: x for x in load(ds)}
-    src = f"{RAW}/e01/{args.source}/{args.model}/d{D}/{ds}_{split}.jsonl"
-    recs = [json.loads(l) for l in open(src)]
+    recs = list({r["uid"]: r for pth in sorted(glob.glob(f"{RAW}/e01/{args.source}/{args.model}/d{D}/{ds}_{split}*.jsonl"))
+                 for r in map(json.loads, open(pth))}.values())  # unsharded + sharded/reverse outputs
     recs.sort(key=lambda r: r["uid"])
     if lim:
         recs = recs[:lim]

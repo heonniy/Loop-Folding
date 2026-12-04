@@ -81,6 +81,10 @@ fig, axes = plt.subplots(1, 4, figsize=(16, 3.8))
 for ax, m in zip(axes, MODELS_ORDER):
     o = out[m]
     Ws = sorted({g["W"] for g in o["group"]})
+    ax.set_title(NAMES[m], fontsize=10)
+    if not Ws:
+        ax.text(.5, .5, "grouped diagnostic\nnot measured", ha="center", va="center", transform=ax.transAxes)
+        continue
     ax.plot(Ws, Ws, "k:", lw=1, label="ideal (=W)")
     for B in (1, 4, 16):
         for ctx, ls in ((512, "--"), (2048, "-")):

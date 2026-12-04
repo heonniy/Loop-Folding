@@ -24,7 +24,7 @@ def stop_ids(tok) -> list[int]:
 
 @torch.no_grad()
 def generate_greedy(eng: Engine, jobs, depth: int, max_new: int, stops, seed_fn=None, on_done=None, log_every=0,
-                    graphs: bool = False):
+                    graphs: bool = False, skip_fn=None):
     """jobs: iterable of (key, prompt_ids:list[int]). Returns {key: dict(tokens, reason, n_prompt, sec)}.
     Rows that finish are refilled from the queue (no padding tokens ever enter the model)."""
     B, dev = eng.B, eng.dev
@@ -59,6 +59,8 @@ def generate_greedy(eng: Engine, jobs, depth: int, max_new: int, stops, seed_fn=
     def refill(b):
         while queue:
             key, ids = queue.popleft()
+            if skip_fn is not None and skip_fn(key):  # finished elsewhere (another shard / reverse worker)
+                continue
             if len(ids) + 2 >= eng.T:
                 results[key] = {"tokens": [], "reason": "prompt_too_long", "n_prompt": len(ids), "sec": 0.0}
                 if on_done:

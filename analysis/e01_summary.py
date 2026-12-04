@@ -31,7 +31,10 @@ CHANCE = {"mmlupro": 0.1}
 recs = defaultdict(dict)  # (model, ds) -> {depth: {uid: rec}}
 for f in glob.glob(f"{args.raw}/e01/{args.tag}/*/d*/*.jsonl"):
     for l in open(f):
-        r = json.loads(l)
+        try:
+            r = json.loads(l)
+        except json.JSONDecodeError:  # partial last line of a stopped helper worker
+            continue
         r["lenient"] = bool(r["grade"]["correct"])
         r["grade"]["correct"] = bool(r["grade"]["correct"]) and r["finish"] == "stop"
         if args.split and r["split"] != args.split:

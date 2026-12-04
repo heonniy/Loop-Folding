@@ -32,6 +32,19 @@ import torch.nn.functional as Fnn
 from .registry import ModelSpec
 
 
+
+def set_sdpa(name):
+    """restrict torch SDPA backends globally (decode is q_len=1 with an explicit mask)"""
+    import torch as _t
+    if name == "default":
+        return
+    _t.backends.cuda.enable_flash_sdp(False)
+    _t.backends.cuda.enable_mem_efficient_sdp(name == "efficient")
+    _t.backends.cuda.enable_math_sdp(name == "math")
+    if hasattr(_t.backends.cuda, "enable_cudnn_sdp"):
+        _t.backends.cuda.enable_cudnn_sdp(name == "cudnn")
+
+
 # ----------------------------------------------------------------------------------------------- load
 def load_native(spec: ModelSpec, depth: Optional[int] = None, dtype=torch.bfloat16, device="cuda"):
     from transformers import AutoConfig, AutoModelForCausalLM, AutoTokenizer

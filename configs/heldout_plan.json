@@ -1,0 +1,116 @@
+{
+ "rule": [
+  "Eligibility (README E0-1): full-depth accuracy >= 15% (MCQ: above 10% chance), not floor/ceiling-saturated stratum,",
+  "half-depth loss ~>= 5 pp as a screening heuristic; plus depth-insensitive controls. Held-out data is not read here."
+ ],
+ "caps": {
+  "ouro14t": 8192,
+  "ouro26t": 8192,
+  "dory": 8192,
+  "huginn": 3584
+ },
+ "runs": [
+  {
+   "model": "ouro14t",
+   "depths": [
+    2,
+    4
+   ],
+   "sets": [
+    {
+     "ds": "math500",
+     "strata": null
+    },
+    {
+     "ds": "mmlupro",
+     "strata": null
+    },
+    {
+     "ds": "gsmp",
+     "strata": null
+    },
+    {
+     "ds": "gsmsym",
+     "strata": null
+    },
+    {
+     "ds": "smallmath",
+     "strata": [
+      "L2",
+      "L3"
+     ]
+    }
+   ],
+   "n_problems": 1333,
+   "uids_file": "configs/uids/heldout_ouro14t.txt",
+   "role": "target: D vs D/2 loss on MATH500 (+17.8pp), MMLU-Pro (+16.7pp), GSM-P (+6.0pp), SmallMath L2-L3; GSM-Sym = depth-insensitive control (+2.1pp, CI spans 0)"
+  },
+  {
+   "model": "huginn",
+   "depths": [
+    8,
+    16,
+    32
+   ],
+   "sets": [
+    {
+     "ds": "gsmp",
+     "strata": null
+    },
+    {
+     "ds": "gsmsym",
+     "strata": null
+    },
+    {
+     "ds": "math500",
+     "strata": [
+      "L1",
+      "L2",
+      "L3"
+     ]
+    },
+    {
+     "ds": "smallmath",
+     "strata": [
+      "L1"
+     ]
+    }
+   ],
+   "n_problems": 745,
+   "uids_file": "configs/uids/heldout_huginn.txt",
+   "role": "half depth (16) shows no loss; depth cliff is between 8 and 16. Confirm (i) d8 << d32 (ii) d16 ~= d32 and the discovery counterexample d16 > d32 on MATH500 (-5.9pp). d4 = 0% on every benchmark at discovery -> not rerun. MMLU-Pro and SmallMath L2+ are floor -> excluded"
+  },
+  {
+   "model": "dory",
+   "depths": [
+    1,
+    2,
+    4
+   ],
+   "sets": [
+    {
+     "ds": "gsmp",
+     "strata": null
+    },
+    {
+     "ds": "gsmsym",
+     "strata": null
+    }
+   ],
+   "n_problems": 480,
+   "uids_file": "configs/uids/heldout_dory.txt",
+   "role": "depth-insensitive control: no D/2 loss on any benchmark at discovery; only d1 showed ~4-5pp loss on GSM. MATH500/MMLU-Pro/SmallMath: no depth effect and heavy cap truncation -> descriptive only, not rerun"
+  }
+ ],
+ "capsens": {
+  "model": "ouro14t",
+  "depths": [
+   2,
+   4
+  ],
+  "cap": 16384,
+  "n_problems": 82,
+  "uids_file": "configs/uids/capsens_ouro14t.txt",
+  "selection": "discovery MATH500+MMLU-Pro items truncated at 8192 at d2 or d4"
+ }
+}

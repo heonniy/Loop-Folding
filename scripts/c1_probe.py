@@ -16,6 +16,7 @@ One JSONL row per (problem, position, anchor, kind, condition); neighbor states 
 python scripts/c1_probe.py --model ouro14t --source pilot --sets gsmp:discovery --limit 20 --tag probe_pilot
 """
 import argparse
+import glob
 import json
 import math
 import os
@@ -45,6 +46,9 @@ ap.add_argument("--shard", default="0/1")
 ap.add_argument("--tag", default="probe")
 ap.add_argument("--parts", default="pred,pert,cum,neigh")
 ap.add_argument("--mags", default="0.001,0.003,0.01,0.03,0.1,0.3")
+ap.add_argument("--massive", default="auto", choices=["auto", "off"],
+                help="auto: coordinates with mean state-energy share > 1% (massive activations) are excluded from "
+                     "sweep directions and the sweep magnitude reference norm; both full and non-massive norms logged")
 ap.add_argument("--stress_frac", type=float, default=0.25, help="fraction of positions that also get 100%")
 args = ap.parse_args()
 
@@ -80,7 +84,8 @@ work = []
 for part in args.sets.split(","):
     ds, split = part.split(":")[:2]
     items = {x["uid"]: x for x in load(ds)}
-    recs = [json.loads(l) for l in open(f"{RAW}/e01/{args.source}/{args.model}/d{D}/{ds}_{split}.jsonl")]
+    recs = list({r["uid"]: r for pth in sorted(glob.glob(f"{RAW}/e01/{args.source}/{args.model}/d{D}/{ds}_{split}*.jsonl"))
+                 for r in map(json.loads, open(pth))}.values())
     recs.sort(key=lambda r: stable_int("probe|" + r["uid"]))
     if args.limit:
         recs = recs[: args.limit]
@@ -158,6 +163,17 @@ def rand_dirs(n, H, seed):
 
 fh = open(out_path, "a")
 t_all = time.time()
+MASS, NM = None, None
+
+
+def nmn(x):  # norm over non-massive coordinates
+    return x.float()[..., NM].norm(dim=-1)
+
+
+def offm(v):  # project a direction off the massive coordinates and renormalize
+    v = v.clone()
+    v[..., ~NM] = 0
+    return v / v.norm(dim=-1, keepdim=True).clamp_min(1e-30)
 nb_store = {}
 for n_done, (item, r, p_ids, g_ids) in enumerate(prepared):
     t0 = time.time()
@@ -191,6 +207,12 @@ for n_done, (item, r, p_ids, g_ids) in enumerate(prepared):
     E = out.get("e")
     cidx = {t: j for j, t in enumerate(cap)}
     H = ST.shape[-1]
+    if MASS is None:
+        sh = (ST ** 2 / (ST ** 2).sum(-1, keepdim=True)).mean((0, 1))
+        MASS = torch.nonzero(sh > 0.01).flatten().tolist() if args.massive == "auto" else []
+        NM = torch.ones(H, dtype=torch.bool, device=eng.dev)
+        NM[MASS] = False
+        print("massive coords", MASS, [round(float(sh[c]), 4) for c in MASS], flush=True)
     if "neigh" in parts:
         nb_store[uid] = {"cap": torch.tensor(cap, dtype=torch.int32), "states": ST.to(torch.bfloat16).cpu().contiguous()}
     for (t, region, ttype) in sel:
@@ -208,7 +230,7 @@ for n_done, (item, r, p_ids, g_ids) in enumerate(prepared):
                 "ref_margin": float(ref_lp.topk(2).values[0] - ref_lp.topk(2).values[1])}
         # per-position row: truth readout agreement by depth + zero control F_i(h_i) vs stored h_{i+1}
         Z = torch.stack([F(i, Hs[i:i + 1], t, e_t)[0] for i in range(D)])
-        rows = [dict(base, kind="pos", truth_agree_by_depth=(LP.argmax(-1) == ref_lp.argmax()).tolist(),
+        rows = [dict(base, kind="pos", massive=MASS, truth_agree_by_depth=(LP.argmax(-1) == ref_lp.argmax()).tolist(),
                      truth_target_lp_by_depth=LP[:, target].tolist(),
                      truth_kl_ref_by_depth=(ref_lp.exp()[None] * (ref_lp[None] - LP)).sum(-1).tolist(),
                      zero_ctrl_rel=(nrm(Z - Hs[1:]) / nrm(Hs[1:])).tolist(),
@@ -275,10 +297,13 @@ for n_done, (item, r, p_ids, g_ids) in enumerate(prepared):
                         ("update+", u_dir), ("update-", -u_dir), ("update_orth", orth)]
                 if pe is not None:
                     dirs += [("prederr+", pe), ("prederr-", -pe)]
+                if MASS:  # directions off the massive coordinates; magnitude relative to the non-massive norm
+                    dirs = [(n_, offm(v)) for n_, v in dirs]
+                ref_norm = nmn(h)
                 mags = MAGS + ([1.0] if stress else [])
                 for mg in mags:
                     for dn_, v in dirs:
-                        conds.append((f"sweep_{dn_}", mg, 0)); Es.append(v * mg * nrm(h))
+                        conds.append((f"sweep_{dn_}", mg, 0)); Es.append(v * mg * ref_norm)
                 Ev = torch.stack(Es)
                 X = (h[None] + Ev).to(dt).float()  # post-cast injected state
                 Eact = X - h[None]
@@ -299,7 +324,10 @@ for n_done, (item, r, p_ids, g_ids) in enumerate(prepared):
                 TE = torch.stack(traj_err, 1)  # [R, D-a] errors at boundaries a+1..D
                 for q, (cn, mg, s) in enumerate(conds):
                     rows.append(dict(base, kind="pert", anchor=a, cond=cn, mag=mg, seed=s, stress=stress and mg >= 1.0,
-                                     rel_in=float(Ein[q] / nrm(h)), E_in=float(Ein[q]), E_out=float(nrm(Eout[q])),
+                                     rel_in=float(Ein[q] / nrm(h)), rel_in_nm=float(nmn(Eact[q]) / nmn(h)),
+                                     R_out_nm=float(nmn(Eout[q]) / nmn(Eact[q]).clamp_min(1e-30)),
+                                     R_drift_nm=float(nmn(Edrift[q]) / nmn(Eact[q]).clamp_min(1e-30)),
+                                     E_in=float(Ein[q]), E_out=float(nrm(Eout[q])),
                                      E_drift=float(nrm(Edrift[q])), R_out=float(nrm(Eout[q]) / Ein[q].clamp_min(1e-30)),
                                      R_drift=float(nrm(Edrift[q]) / Ein[q].clamp_min(1e-30)),
                                      upd_norm=float(nrm(g_true)), h_norm=float(nrm(h)),

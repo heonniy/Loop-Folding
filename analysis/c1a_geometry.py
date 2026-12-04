@@ -38,9 +38,11 @@ ap.add_argument("--out", default=None)
 ap.add_argument("--sample_per_file", type=int, default=24)
 ap.add_argument("--nboot", type=int, default=1000)
 ap.add_argument("--max_files", type=int, default=0)
+ap.add_argument("--mask_massive", action="store_true",
+                help="zero 'massive activation' coordinates (mean state-energy share > 1%) before all geometry")
 args = ap.parse_args()
 ROOT = os.path.join(os.path.dirname(__file__), "..")
-OUT = args.out or f"{ROOT}/results/category1/geometry/{args.model}.json"
+OUT = args.out or f"{ROOT}/results/category1/geometry/{args.model}{'_nomassive' if args.mask_massive else ''}.json"
 dev = "cuda" if torch.cuda.is_available() else "cpu"
 EPS_NEAR0 = 1e-3  # relative update below this is "near-zero"; cosines involving such updates are excluded
 MI = {m: i for i, m in enumerate(METRICS)}
@@ -70,6 +72,27 @@ rng = random.Random(0)
 # pooled-subspace fit/eval split: by problem (eval_tag held-out if given, else split-half of this collection)
 fit_set = set(u for u in uids if (rng.random() < 0.5)) if args.eval_tag is None else set(uids)
 
+MASSIVE = []
+if args.mask_massive:
+    acc = None
+    for u in uids[:30]:
+        S0 = load_file(f"{args.raw}/c1/{args.tag}/{args.model}/{meta[u]['file']}")["states"].float()
+        e = (S0 ** 2 / (S0 ** 2).sum(-1, keepdim=True)).mean((0, 1))
+        acc = e if acc is None else acc + e
+    share = acc / acc.sum()
+    MASSIVE = torch.nonzero(share > 0.01).flatten().tolist()
+    print("massive coords", MASSIVE, [round(float(share[c]), 4) for c in MASSIVE], flush=True)
+KEEP = None
+
+
+def load_states(u, tag=None):
+    S_ = load_file(f"{args.raw}/c1/{tag or args.tag}/{args.model}/{(meta if tag is None else emeta)[u]['file']}")["states"]
+    S_ = S_.to(dev).float().transpose(0, 1)
+    if MASSIVE:
+        S_[..., MASSIVE] = 0.0
+    return S_
+
+
 per_pos = defaultdict(list)
 sumD = None
 sumS = None
@@ -78,7 +101,7 @@ samp_fit, samp_eval_local = [], []
 for k, u in enumerate(uids):
     m = meta[u]
     t = load_file(f"{args.raw}/c1/{args.tag}/{args.model}/{m['file']}")
-    S = t["states"].to(dev).float().transpose(0, 1)  # [n, D+1, H]
+    S = load_states(u)  # [n, D+1, H]
     n, _, H = S.shape
     Dl = S[:, 1:] - S[:, :-1]  # [n, D, H]
     hn = S.norm(dim=-1)  # [n, D+1]
@@ -157,8 +180,7 @@ Csum_c = torch.zeros(D, D, device=dev); Ccnt_c = torch.zeros(D, D, device=dev)
 mean_share_num = torch.zeros(D, device=dev); mean_share_den = torch.zeros(D, device=dev)
 cos_c_lag1 = []
 for k, u in enumerate(uids):
-    t = load_file(f"{args.raw}/c1/{args.tag}/{args.model}/{meta[u]['file']}")
-    S = t["states"].to(dev).float().transpose(0, 1)
+    S = load_states(u)
     Dl = S[:, 1:] - S[:, :-1]
     rel = Dl.norm(dim=-1) / S[:, :-1].norm(dim=-1).clamp_min(1e-30)
     Dc = Dl - muD[None]
@@ -185,6 +207,8 @@ if args.eval_tag:
     for u in sorted(emeta)[:400]:
         tt = load_file(f"{args.raw}/c1/{args.eval_tag}/{args.model}/{emeta[u]['file']}")
         SS = tt["states"].float().transpose(0, 1)
+        if MASSIVE:
+            SS[..., MASSIVE] = 0.0
         pick = rng.sample(range(SS.shape[0]), min(args.sample_per_file, SS.shape[0]))
         ev.append(((SS[pick, 1:] - SS[pick, :-1]).half(), SS[pick].half()))
     evalD = stack(ev, 0)[:, 1:].reshape(-1, H).to(dev)
@@ -198,7 +222,8 @@ def pca_basis(X):
     mu = X.mean(0)
     Xc = X - mu
     cov = Xc.T @ Xc / max(1, Xc.shape[0] - 1)
-    w, V = torch.linalg.eigh(cov)
+    w, V = np.linalg.eigh(cov.double().cpu().numpy())  # numpy LAPACK (torch CPU eigh asserts at H=5280)
+    w, V = torch.from_numpy(w).float().to(X.device), torch.from_numpy(V).float().to(X.device)
     return mu, V.flip(-1), w.flip(0)
 
 
@@ -221,7 +246,7 @@ import pandas as pd  # noqa: E402
 
 df = pd.DataFrame(per_pos)
 os.makedirs(f"{args.raw}/c1/analysis", exist_ok=True)
-df.to_parquet(f"{args.raw}/c1/analysis/c1a_{args.model}_{args.tag}.parquet")
+df.to_parquet(f"{args.raw}/c1/analysis/c1a_{args.model}_{args.tag}{'_nomassive' if args.mask_massive else ''}.parquet")
 Q = [0.05, 0.1, 0.25, 0.5, 0.75, 0.9, 0.95, 0.99]
 
 
@@ -246,7 +271,7 @@ def boot_median_ci(col, stat=np.nanmedian):
     return [float(np.quantile(vals, 0.025)), float(np.quantile(vals, 0.975))]
 
 
-res = {"model": args.model, "tag": args.tag, "D": D, "n_problems": len(uids), "n_positions": len(df), "H": H,
+res = {"model": args.model, "tag": args.tag, "massive_coords_zeroed": MASSIVE, "D": D, "n_problems": len(uids), "n_positions": len(df), "H": H,
        "near_zero_rel_update_threshold": EPS_NEAR0,
        "E1_1": {"state_norm": [qs(df[f"hn{i}"]) for i in range(D + 1)],
                 "rel_update": [qs(df[f"rel{i}"]) for i in range(D)],

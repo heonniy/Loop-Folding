@@ -35,7 +35,10 @@ ap.add_argument("--reps", type=int, default=3)
 ap.add_argument("--mem_gb", type=float, default=125.0)
 ap.add_argument("--parts", default="decode,share,group")
 ap.add_argument("--nvtx", action="store_true")
+ap.add_argument("--sdpa", default="default", choices=["default", "math", "efficient", "cudnn"])
 args = ap.parse_args()
+from loopfold.engine import set_sdpa  # noqa: E402
+set_sdpa(args.sdpa)
 torch.backends.cuda.matmul.allow_tf32 = False
 spec = MODELS[args.model]
 model, tok = load_native(spec)

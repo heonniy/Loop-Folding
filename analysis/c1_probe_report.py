@@ -29,15 +29,15 @@ df = pd.DataFrame(rows)
 rng = np.random.default_rng(0)
 
 
-def cluster_ci(sub, fn, n=args.nboot):
-    """bootstrap over problems (uid clusters) of statistic fn(DataFrame)->float"""
-    groups = [g for _, g in sub.groupby("uid")]
+def cluster_ci(sub, col, n=args.nboot):
+    """problem-cluster (uid) bootstrap CI of the median of column `col`"""
+    groups = [np.asarray(g, float) for _, g in sub.groupby("uid")[col]]
     if len(groups) < 3:
         return None
     vals = []
     for _ in range(n):
         pick = rng.integers(0, len(groups), len(groups))
-        vals.append(fn(pd.concat([groups[i] for i in pick])))
+        vals.append(np.nanmedian(np.concatenate([groups[i] for i in pick])))
     return [float(np.nanquantile(vals, 0.025)), float(np.nanquantile(vals, 0.975))]
 
 
@@ -69,7 +69,7 @@ if len(P):
         tab.append({"anchor": int(a), "horizon": int(k), "predictor": p, "n": len(g), "n_prob": g.uid.nunique(),
                     "rel_err": q(g["rel_err"]), "err_over_true_update_med": float(g["err_over_true_update"].median()),
                     "median_log_gain_vs_const": float(g["log_gain"].median()),
-                    "ci_median_log_gain": cluster_ci(g, lambda x: x["log_gain"].median()) if p != "const" else None,
+                    "ci_median_log_gain": cluster_ci(g, "log_gain") if p != "const" else None,
                     "p_better_than_const": float((g["log_gain"] < 0).mean()),
                     "agree_same": float(g["agree_same"].mean()), "agree_ref": float(g["agree_ref"].mean()),
                     "kl_same": q(g["kl_same"]),
@@ -92,7 +92,7 @@ if len(T):
                      "R_out": q(g["R_out"]), "R_drift": q(g["R_drift"]),
                      "p_drift_lt_out": float((g["R_drift"] < g["R_out"]).mean()),
                      "median_log_drift_over_out": float(g["log_drift_over_out"].median()),
-                     "ci": cluster_ci(g, lambda x: x["log_drift_over_out"].median()),
+                     "ci": cluster_ci(g, "log_drift_over_out"),
                      "fin_agree_ref": float(g["fin_agree_ref"].mean()), "fin_kl_ref": q(g["fin_kl_ref"]),
                      "final_gain": q([gg[-1] for gg in g["gain_to_depth"]])})
     res["E1_9_realistic"] = real
@@ -150,7 +150,7 @@ if len(C):
     for (p, W), g in C.groupby(["predictor", "W"]):
         cum.append({"predictor": p, "W": int(W), "n": len(g), "n_terms_max": int(g["n_terms"].max()) if "n_terms" in g else None,
                     "coherence": q(g["coherence"]), "sum_over_randsign_med": float(g["sum_over_rand"].median()),
-                    "ci_sum_over_randsign": cluster_ci(g, lambda x: x["sum_over_rand"].median()),
+                    "ci_sum_over_randsign": cluster_ci(g, "sum_over_rand"),
                     "mean_pair_cos_med": float(g["mean_pair_cos"].median()) if g["mean_pair_cos"].notna().any() else None,
                     "err_cum": q(g["err_cum"]), "err_jacobi": q(g["err_jacobi"]), "err_pred": q(g["err_pred"]),
                     "p_cum_better_than_jacobi": float((g["cum_over_jac"] < 1).mean()),

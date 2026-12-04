@@ -31,8 +31,14 @@ ap.add_argument("--tag", default="pilot")
 ap.add_argument("--kv_budget_gb", type=float, default=100.0)
 ap.add_argument("--eager", action="store_true", help="disable CUDA-graph decode (validated identical)")
 ap.add_argument("--seed", type=int, default=0)
+ap.add_argument("--uids_file", default=None, help="restrict to these uids (one per line), e.g. cap-sensitivity subset")
+ap.add_argument("--reverse", action="store_true", help="process this shard's queue from the end; skip uids "
+                "finished by any other worker (checked at every refill)")
 ap.add_argument("--shard", default="0/1", help="k/n: this process handles uids with stable_int(uid) % n == k")
+ap.add_argument("--sdpa", default="default", choices=["default", "math", "efficient", "cudnn"])
 args = ap.parse_args()
+from loopfold.engine import set_sdpa  # noqa: E402
+set_sdpa(args.sdpa)
 
 RAW = os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw"))
 spec = MODELS[args.model]
@@ -57,10 +63,15 @@ for part in args.sets.split(","):
     items = {x["uid"]: x for x in load(ds)}
     itemsets[ds] = items
     uids = sel[ds][split]
+    if args.uids_file:
+        keep = {l.strip() for l in open(args.uids_file) if l.strip()}
+        uids = [u for u in uids if u in keep]
     if lim:  # deterministic stratified-by-order thinning
         uids = uids[::max(1, len(uids) // lim)][:lim]
     k_sh, n_sh = map(int, args.shard.split("/"))
     path = f"{out_dir}/{ds}_{split}.jsonl" if n_sh == 1 else f"{out_dir}/{ds}_{split}.s{k_sh}of{n_sh}.jsonl"
+    if args.reverse:
+        path = path.replace(".jsonl", ".rev.jsonl")
     done = set()
     for pth in glob.glob(f"{out_dir}/{ds}_{split}*.jsonl"):  # any earlier (sharded or not) output counts as done
         done |= {json.loads(l)["uid"] for l in open(pth)}
@@ -88,10 +99,26 @@ def on_done(key, r):
     fh.flush()
 
 
+_done_cache = {"t": 0.0, "set": set()}
+
+
+def skip_fn(key):
+    if not args.reverse:
+        return False
+    if time.time() - _done_cache["t"] > 30:
+        dd = set()
+        for pth in glob.glob(f"{out_dir}/*.jsonl"):
+            dd |= {json.loads(l)["uid"] for l in open(pth)}
+        _done_cache.update(t=time.time(), set=dd)
+    return key[2] in _done_cache["set"]
+
+
+if args.reverse:
+    jobs = jobs[::-1]
 if jobs:
     generate_greedy(eng, jobs, args.depth, args.max_new, stops,
                     seed_fn=(lambda k: args.seed + stable_int(k[2])) if spec.family == "huginn" else None,
-                    on_done=on_done, log_every=500, graphs=not args.eager)
+                    on_done=on_done, log_every=500, graphs=not args.eager, skip_fn=skip_fn)
 for fh in files.values():
     fh.close()
 print(f"[{args.model} d{args.depth}] finished {len(jobs)} jobs in {time.time() - t0:.0f}s "
