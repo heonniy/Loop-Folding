@@ -1,0 +1,70 @@
+{
+ "what": "check",
+ "exp": "c0_smoke",
+ "split": "fit",
+ "ref": "jac",
+ "boot": 2000,
+ "models": {
+  "ouro14t": {
+   "n_positions": 16,
+   "n_check_windows": 64,
+   "group_vs_serial_rel": {
+    "max": 1.046670945470396e-06,
+    "med": 5.37889974339123e-07
+   },
+   "zero_ctrl_rel": {
+    "max": 2.8945460144313984e-06,
+    "med": 1.695601213214104e-06
+   },
+   "prefix_violation_windows": {},
+   "error_windows": {}
+  },
+  "ouro26t": {
+   "n_positions": 16,
+   "n_check_windows": 64,
+   "group_vs_serial_rel": {
+    "max": 9.63870775194664e-07,
+    "med": 5.026361407090008e-07
+   },
+   "zero_ctrl_rel": {
+    "max": 6.8347726482898e-06,
+    "med": 1.2567026601573161e-06
+   },
+   "prefix_violation_windows": {
+    "jac": 2,
+    "pic": 2
+   },
+   "error_windows": {}
+  },
+  "huginn": {
+   "n_positions": 16,
+   "n_check_windows": 144,
+   "group_vs_serial_rel": {
+    "max": 9.781822427612497e-07,
+    "med": 8.10262832828812e-07
+   },
+   "zero_ctrl_rel": {
+    "max": 3.088453013333492e-06,
+    "med": 1.458934377751575e-06
+   },
+   "prefix_violation_windows": {
+    "pic": 49
+   },
+   "error_windows": {}
+  },
+  "dory": {
+   "n_positions": 16,
+   "n_check_windows": 64,
+   "group_vs_serial_rel": {
+    "max": 6.002488817102858e-07,
+    "med": 1.557944315777604e-07
+   },
+   "zero_ctrl_rel": {
+    "max": 1.807912667572964e-06,
+    "med": 4.894207279448892e-07
+   },
+   "prefix_violation_windows": {},
+   "error_windows": {}
+  }
+ }
+}

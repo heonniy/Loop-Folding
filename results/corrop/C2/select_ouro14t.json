@@ -1,0 +1,126 @@
+{
+ "methods": [
+  "jac",
+  "s0.5",
+  "aa2",
+  "bro_msec_I_m4",
+  "subsec_I_m4",
+  "prof=geom",
+  "prof=magscalar",
+  "prof=lr64-l0.1",
+  "prof=lr256inpod-l0.01",
+  "prof=coarse32",
+  "prof=lr16pd-l0.01",
+  "prof=binned4_radtan",
+  "prof=lr256rand-l0.01",
+  "prof=diag",
+  "prof=scalar_depth",
+  "prof=radtan",
+  "gate0.05=geom",
+  "gate0.05=magscalar",
+  "gate0.3=geom",
+  "gate0.3=magscalar",
+  "bro_msec_prof=geom_m4",
+  "subsec_prof=geom_m4",
+  "bro_msec_prof=magscalar_m4",
+  "subsec_prof=magscalar_m4",
+  "prof=geom_b0.8",
+  "lag=lag4",
+  "osc_0_m4",
+  "osc_I_m4",
+  "lm_0_mu0.1"
+ ],
+ "selected": {
+  "scalar": {
+   "name": "scalar_depth",
+   "cal_energy_rel_d": 0.8009206652641296
+  },
+  "magscalar": {
+   "name": "magscalar",
+   "cal_energy_rel_d": 0.6919939517974854
+  },
+  "radtan": {
+   "name": "radtan",
+   "cal_energy_rel_d": 0.8013489246368408
+  },
+  "diag": {
+   "name": "diag",
+   "cal_energy_rel_d": 0.7924498915672302
+  },
+  "geom": {
+   "name": "geom",
+   "cal_energy_rel_d": 0.49223342537879944
+  },
+  "binned": {
+   "name": "binned4_radtan",
+   "cal_energy_rel_d": 0.717444658279419
+  },
+  "coarse": {
+   "name": "coarse32",
+   "cal_energy_rel_d": 0.697242796421051
+  },
+  "lowrank_shared": {
+   "name": "lr64-l0.1",
+   "cal_energy_rel_d": 0.6951537728309631
+  },
+  "lowrank_pd": {
+   "name": "lr16pd-l0.01",
+   "cal_energy_rel_d": 0.7168512344360352
+  },
+  "lowrank_inpod": {
+   "name": "lr256inpod-l0.01",
+   "cal_energy_rel_d": 0.6961058378219604
+  },
+  "lowrank_rand": {
+   "name": "lr256rand-l0.01",
+   "cal_energy_rel_d": 0.7217876315116882
+  }
+ },
+ "best_lag": [
+  0.24426980573543672,
+  "lag4"
+ ],
+ "excluded": [],
+ "ranking_top10": [
+  [
+   0.40604254603385925,
+   "binned4_geom"
+  ],
+  [
+   0.42301681637763977,
+   "binned2_geom"
+  ],
+  [
+   0.49223342537879944,
+   "geom"
+  ],
+  [
+   0.6919939517974854,
+   "magscalar"
+  ],
+  [
+   0.6951537728309631,
+   "lr64-l0.1"
+  ],
+  [
+   0.6961058378219604,
+   "lr256inpod-l0.01"
+  ],
+  [
+   0.697242796421051,
+   "coarse32"
+  ],
+  [
+   0.7027502655982971,
+   "lr256-l0.1"
+  ],
+  [
+   0.7036470174789429,
+   "lr16-l0.1"
+  ],
+  [
+   0.704806923866272,
+   "lr64inpod-l0.01"
+  ]
+ ]
+}

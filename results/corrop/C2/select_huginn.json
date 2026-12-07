@@ -1,0 +1,117 @@
+{
+ "methods": [
+  "jac",
+  "aa2",
+  "bro_msec_0_m4",
+  "bro_msec_I_m4",
+  "prof=binned4_geom",
+  "prof=lr256-l0.1",
+  "prof=lr256inpod-l0.01",
+  "prof=magscalar",
+  "prof=coarse32",
+  "prof=binned4_radtan",
+  "prof=lr32pd-l0.01",
+  "prof=lr128rand-l0.01",
+  "prof=radtan",
+  "prof=diag",
+  "prof=scalar_depth",
+  "bro_msec_prof=binned4_geom_m4",
+  "subsec_prof=binned4_geom_m4",
+  "bro_msec_prof=lr256-l0.1_m4",
+  "subsec_prof=lr256-l0.1_m4",
+  "lag=lag32"
+ ],
+ "selected": {
+  "scalar": {
+   "name": "scalar_depth",
+   "cal_energy_rel_d": 0.8695633411407471
+  },
+  "magscalar": {
+   "name": "magscalar",
+   "cal_energy_rel_d": 0.7641662955284119
+  },
+  "radtan": {
+   "name": "radtan",
+   "cal_energy_rel_d": 0.8572448492050171
+  },
+  "diag": {
+   "name": "diag",
+   "cal_energy_rel_d": 0.866780698299408
+  },
+  "geom": {
+   "name": "binned4_geom",
+   "cal_energy_rel_d": 0.28175124526023865
+  },
+  "binned": {
+   "name": "binned4_radtan",
+   "cal_energy_rel_d": 0.7958017587661743
+  },
+  "coarse": {
+   "name": "coarse32",
+   "cal_energy_rel_d": 0.7862340807914734
+  },
+  "lowrank_shared": {
+   "name": "lr256-l0.1",
+   "cal_energy_rel_d": 0.6827034950256348
+  },
+  "lowrank_pd": {
+   "name": "lr32pd-l0.01",
+   "cal_energy_rel_d": 0.8047159910202026
+  },
+  "lowrank_inpod": {
+   "name": "lr256inpod-l0.01",
+   "cal_energy_rel_d": 0.6880850195884705
+  },
+  "lowrank_rand": {
+   "name": "lr128rand-l0.01",
+   "cal_energy_rel_d": 0.8312464952468872
+  }
+ },
+ "best_lag": [
+  0.007835346374990153,
+  "lag32"
+ ],
+ "excluded": [],
+ "ranking_top10": [
+  [
+   0.28175124526023865,
+   "binned4_geom"
+  ],
+  [
+   0.3265185058116913,
+   "geom"
+  ],
+  [
+   0.3366016447544098,
+   "binned2_geom"
+  ],
+  [
+   0.6827034950256348,
+   "lr256-l0.1"
+  ],
+  [
+   0.6880850195884705,
+   "lr256inpod-l0.01"
+  ],
+  [
+   0.705685555934906,
+   "lr128-l0.1"
+  ],
+  [
+   0.7155752182006836,
+   "lr128inpod-l0.01"
+  ],
+  [
+   0.750992476940155,
+   "lr32-l0.1"
+  ],
+  [
+   0.7607879638671875,
+   "lr128-l0.01"
+  ],
+  [
+   0.76162189245224,
+   "lr32inpod-l0.01"
+  ]
+ ]
+}
