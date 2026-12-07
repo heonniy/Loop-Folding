@@ -6,7 +6,7 @@ T3 engine greedy generation vs native greedy generation (B=1)          token ide
 T4 batched continuous generation (B=4) vs B=1 engine                   batching invariance
 T5 candidate mode, zero perturbation: F_i(h_i) == h_{i+1}, readout == prefill-at-depth logits
 T6 deterministic replay (bitwise) of prefill
-Usage: python tests/validate_engine.py MODEL_KEY OUT_JSON
+Usage: python tests/validate_engine.py MODEL_KEY OUT_JSON [fp32]   (default bf16; fp32 added for C1F F0)
 """
 from __future__ import annotations
 
@@ -24,8 +24,9 @@ from loopfold.generate import generate_greedy, stop_ids  # noqa: E402
 
 torch.backends.cuda.matmul.allow_tf32 = False
 key, out_path = sys.argv[1], sys.argv[2]
+DTYPE = torch.float32 if len(sys.argv) > 3 and sys.argv[3] == "fp32" else torch.bfloat16
 spec = MODELS[key]
-model, tok = load_native(spec)
+model, tok = load_native(spec, dtype=DTYPE)
 dev = "cuda"
 
 QS = [
@@ -52,6 +53,7 @@ res = {"model": key, "hf_id": spec.hf_id, "revision": spec.revision, "torch": to
        "device": torch.cuda.get_device_name(), "prompt_lens": [len(p) for p in prompts], "stops": stops, "tests": {}}
 import transformers  # noqa: E402
 res["transformers"] = transformers.__version__
+res["dtype"] = str(DTYPE)
 SEED = 1234
 
 

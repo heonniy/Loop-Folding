@@ -1,0 +1,7 @@
+{"name": "gputest_ouro26t", "cmd": "$LF_PY_KVP tests/test_c1f_gpu.py --model ouro26t --out results/category1f/F0/gpu_validation_ouro26t.json"}
+{"name": "smoke_ouro26t", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro26t --split fit --tier smoke --tag smoke --mags 0.01,0.1,0.3 --krylov 8 --krylov_anchors 0,1,2,3"}
+{"name": "smoke_bf16_ouro26t", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro26t --split fit --tier smoke --n_problems 3 --tag smoke_bf16 --dtype bf16 --mags 0.01,0.1,0.3", "after": ["smoke_ouro26t"]}
+{"name": "gputest_huginn", "cmd": "$LF_PY_KVP tests/test_c1f_gpu.py --model huginn --out results/category1f/F0/gpu_validation_huginn.json"}
+{"name": "validate_huginn", "cmd": "$LF_PY_KVP tests/validate_engine.py huginn results/category1f/F0/validate_engine_huginn.json"}
+{"name": "smoke_huginn", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier smoke --tag smoke --mags 0.01,0.1,0.3 --krylov 8 --krylov_anchors 16"}
+{"name": "smoke_bf16_huginn", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier smoke --n_problems 3 --tag smoke_bf16 --dtype bf16 --mags 0.01,0.1,0.3", "after": ["smoke_huginn"]}

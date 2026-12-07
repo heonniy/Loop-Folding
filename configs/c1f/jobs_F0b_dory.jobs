@@ -1,0 +1,4 @@
+{"name": "gputest_dory", "cmd": "$LF_PY_LF tests/test_c1f_gpu.py --model dory --out results/category1f/F0/gpu_validation_dory.json"}
+{"name": "validate_dory", "cmd": "$LF_PY_LF tests/validate_engine.py dory results/category1f/F0/validate_engine_dory.json"}
+{"name": "smoke_dory", "cmd": "$LF_PY_LF scripts/c1f_probe.py --model dory --split fit --tier smoke --tag smoke --mags 0.01,0.1,0.3 --krylov 8 --krylov_anchors 2"}
+{"name": "smoke_bf16_dory", "cmd": "$LF_PY_LF scripts/c1f_probe.py --model dory --split fit --tier smoke --n_problems 3 --tag smoke_bf16 --dtype bf16 --mags 0.01,0.1,0.3", "after": ["smoke_dory"]}
