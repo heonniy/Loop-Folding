@@ -51,7 +51,12 @@ ap.add_argument("--krylov", type=int, default=0, help="F4 Krylov dim for high/lo
 ap.add_argument("--krylov_anchors", default="", help="anchors that get Krylov directions (default: all F4 anchors)")
 ap.add_argument("--vec_frac", type=float, default=1.0, help="fraction of positions whose F4/F7 vectors are saved")
 ap.add_argument("--dtype", default="fp32", choices=["fp32", "bf16"])
-ap.add_argument("--chunk", type=int, default=64, help="candidate rows per backbone call")
+ap.add_argument("--chunk", type=int, default=256, help="candidate rows per backbone call (batch shape; >= rows of one "
+                "F4/F7 batch keeps the zero control in the same call)")
+ap.add_argument("--mag_scale", default="auto", choices=["auto", "full", "nonmassive", "both"],
+                help="injection norm reference: ||h|| (full) or ||h restricted to non-massive coords||; auto = both for "
+                     "models with massive coordinates (Dory), full otherwise")
+ap.add_argument("--fp64_frac", type=float, default=0.25, help="fraction of positions with an extra fp64 log-softmax/KL")
 ap.add_argument("--shard", default="0/1")
 ap.add_argument("--tag", default="smoke")
 ap.add_argument("--dry-run", action="store_true")
@@ -70,6 +75,11 @@ MAGS = [float(x) for x in args.mags.split(",")] if args.mags else PLAN["magnitud
 KANCH = [int(x) for x in args.krylov_anchors.split(",")] if args.krylov_anchors else ANCH
 SEEDS = SPLIT["direction_seeds"]
 MASS = SPLIT["massive_coords"]["coords"]
+SCALES = (["full", "nonmassive"] if MASS else ["full"]) if args.mag_scale in ("auto", "both") else [args.mag_scale]
+assert MASS or SCALES == ["full"], "nonmassive scale needs massive coordinates"
+# sensitive fp32 analysis: no TF32 anywhere (recorded in the config)
+torch.backends.cuda.matmul.allow_tf32 = False
+torch.backends.cudnn.allow_tf32 = False
 tier = PLAN["tiers"][{"smoke": "smoke", "mechanism": "mechanism", "jacobian": "jacobian", "heldout": "heldout"}[args.tier]]
 n_prob = args.n_problems or tier.get("problems_per_model") or tier.get("profile_problems") or tier.get("problems")
 npos = args.npos or tier["positions"]
@@ -101,7 +111,9 @@ def pick_positions(u):
 cfg = {"protocol": PROTOCOL, "model": args.model, "revision": spec.revision, "split": args.split, "exp": EXPS,
        "tier": args.tier, "n_problems": n_prob, "npos": npos, "anchors": ANCH, "horizons": HOR, "mags": MAGS,
        "stress_frac": args.stress_frac, "krylov": args.krylov, "krylov_anchors": KANCH, "dtype": args.dtype,
-       "seeds": SEEDS, "massive": MASS, "split_sha": __import__("hashlib").sha256(
+       "seeds": SEEDS, "massive": MASS, "mag_scales": SCALES, "fp64_frac": args.fp64_frac, "chunk": args.chunk,
+       "tf32": {"matmul": torch.backends.cuda.matmul.allow_tf32, "cudnn": torch.backends.cudnn.allow_tf32},
+       "probe_version": 2, "split_sha": __import__("hashlib").sha256(
            json.dumps(SPLIT["roles"], sort_keys=True).encode()).hexdigest()[:16]}
 CH = config_hash(cfg)
 store = UidStore(f"{RAW}/c1f/{PROTOCOL}/{args.split}/{args.model}/{'-'.join(EXPS)}_{args.tag}", CH)
@@ -167,12 +179,48 @@ def F(i, X, t, e_t):
 
 
 @torch.no_grad()
-def readout_lp(X, t):
+def readout_logits(X, t):
     outs = []
     for c in range(0, X.shape[0], args.chunk):
-        outs.append(torch.log_softmax(eng.head(eng.cand_readout(0, t, X[c:c + args.chunk].to(dt))).float(), -1))
+        outs.append(eng.head(eng.cand_readout(0, t, X[c:c + args.chunk].to(dt))).float())
     return torch.cat(outs)
 
+
+@torch.no_grad()
+def readout_lp(X, t):
+    return torch.log_softmax(readout_logits(X, t), -1)
+
+
+@torch.no_grad()
+def kl64(logits, ref_logits):
+    """exact KL(p_ref || p) with log-softmax and sum in float64 (numerical-floor check of the fp32 KL)"""
+    rl = torch.log_softmax(ref_logits.double(), -1)
+    out = []
+    for c in range(0, logits.shape[0], 64):
+        l = torch.log_softmax(logits[c:c + 64].double(), -1)
+        out.append((rl.exp()[None] * (rl[None] - l)).sum(-1))
+    return torch.cat(out).tolist()
+
+
+def hscale(h, scale):
+    return float(nrm(h)) if scale == "full" else float(h[NM].norm())
+
+
+def mshare(V):
+    """energy share of the massive coordinates per row (None without massive coordinates)"""
+    if not MASS:
+        return [None] * V.shape[0]
+    return (V[:, ~NM].pow(2).sum(-1) / V.pow(2).sum(-1).clamp_min(1e-30)).tolist()
+
+
+@torch.no_grad()
+def matched_random_final(eD, hD, r, t, ref_lp):
+    """readout KL (vs ref_lp) of h_D + ||eD_q|| r for a fixed random unit r: the matched-norm random-direction
+    counterpart of each actual final error eD_q (F8 direction effect at the output)"""
+    n = nrm(eD)
+    X = hD[None] + n[:, None] * r[None]
+    lp = readout_lp(X, t)
+    return (ref_lp.exp()[None] * (ref_lp[None] - lp)).sum(-1).tolist(), (lp.argmax(-1) == ref_lp.argmax()).tolist()
 
 @torch.no_grad()
 def tail(X, b_start, t, e_t):
@@ -239,7 +287,7 @@ def krylov_dirs(i, h, t, e_t, k, seed):
 
 
 # ------------------------------------------------------------------------------------------------ experiments
-def run_f1(u, t, Hs, e_t, LPref, ref_top1, ref_runner, target, base):
+def run_f1(u, t, Hs, e_t, LPref, ref_top1, ref_runner, target, base, g, r, fp64, ref_logits):
     rows, X, meta = [], [], []
     hor = sorted(set([k for k in HOR] + [D - a for a in ANCH]))
     for a in ANCH:
@@ -290,13 +338,37 @@ def run_f1(u, t, Hs, e_t, LPref, ref_top1, ref_runner, target, base):
         for q, idx in enumerate(lt.tolist()):
             corr_err[idx] = ce[q]
     ZD = tail(X, b, t, e_t)
-    lp = readout_lp(ZD, t)
+    lg = readout_logits(ZD, t)
+    lp = torch.log_softmax(lg, -1)
     om = out_metrics(lp, LPref, target, ref_top1, ref_runner)
-    fin_err = (nrm(ZD - Hs[D][None]) / nrm(Hs[D])).tolist()
+    eD = ZD - Hs[D][None]
+    fin_err = (nrm(eD) / nrm(Hs[D])).tolist()
+    cg = torch.nn.functional.cosine_similarity(eD, g[None], dim=-1).tolist() if g is not None else [None] * len(rows)
+    rk, ra = matched_random_final(eD, Hs[D], r, t, LPref)
+    k64 = kl64(lg, ref_logits) if fp64 else [None] * len(rows)
+    ms_in = mshare(X - Hs[b])
+    ms_D = mshare(eD)
     for q, row in enumerate(rows):
         row.update(corr1_rel_err=corr_err[q], final_rel_err=fin_err[q], fin_kl=om["kl"][q], fin_agree=om["agree"][q],
-                   fin_ref_margin=om["ref_margin"][q], fin_target_lp=om["target_lp"][q])
+                   fin_ref_margin=om["ref_margin"][q], fin_target_lp=om["target_lp"][q], fin_kl64=k64[q],
+                   final_err_abs=float(nrm(eD[q])), cos_eD_margin_grad=cg[q], fin_kl_rand_matched=rk[q],
+                   fin_agree_rand_matched=ra[q], mass_share_err=ms_in[q], mass_share_eD=ms_D[q])
     return rows
+
+
+def massive_dirs(h, tagseed):
+    """Dory: directions supported only on the massive coordinates (matched-magnitude controls)"""
+    out = []
+    if not MASS:
+        return out
+    v = rand_unit(1, h.shape[0], stable_int(f"mass|{tagseed}"), device=dev)[0]
+    v[NM] = 0
+    out.append(("mass_rand", v / v.norm(), "random"))
+    hm = h.clone()
+    hm[NM] = 0
+    if float(hm.norm()) > 1e-30:
+        out += [("mass_h+", hm / hm.norm(), "observable"), ("mass_h-", -hm / hm.norm(), "observable")]
+    return out
 
 
 def f4_directions(u, t, i, Hs, Qpast, Qfull):
@@ -308,6 +380,7 @@ def f4_directions(u, t, i, Hs, Qpast, Qfull):
         v = rand_unit(1, H, stable_int(f"nm|{u}|{t}|{i}"), device=dev)[0]
         v[~NM] = 0
         dirs.append(("rand_offmassive", v / v.norm(), "random"))
+        dirs += massive_dirs(Hs[i], f"{u}|{t}|{i}|f4")
     un = Hs[i + 1] - Hs[i]
     if float(nrm(un)) > 1e-30:
         dirs += [("upd_next+", un / nrm(un), "oracle"), ("upd_next-", -un / nrm(un), "oracle")]
@@ -322,34 +395,40 @@ def f4_directions(u, t, i, Hs, Qpast, Qfull):
     return dirs
 
 
-def run_f4(u, t, i, Hs, e_t, LPref, ref_top1, ref_runner, target, base, stress, save_vec, prop_req):
+def run_f4(u, t, i, Hs, e_t, LPref, ref_top1, ref_runner, target, base, stress, save_vec, prop_req, g, r, fp64,
+           ref_logits):
     h = Hs[i]
     hn = float(nrm(h))
+    hn_next = float(nrm(Hs[i + 1]))
     Qpast = span_basis(Hs[1:i + 1] - Hs[:i]) if i >= 1 else None
     Qfull = span_basis(Hs[1:] - Hs[:-1])
     dirs = f4_directions(u, t, i, Hs, Qpast, Qfull)
-    conds = [("zero", "control", 0.0, torch.zeros_like(h))]
-    # actual predictor errors at this boundary (predict h_i from earlier exact anchors)
+    # conds: (name, kind, mag, intended vector, scale)
+    conds = [("zero", "control", 0.0, torch.zeros_like(h), "none")]
+    # actual predictor errors at this boundary (predict h_i from earlier exact anchors), real norm, unmasked
     for k in (1, 2):
         if i - k >= 0:
             for p, x in predictors(Hs, i - k, k).items():
                 if p in ("const", "linear", "geom"):
                     ev = x - h
                     if float(nrm(ev)) > 1e-30:
-                        conds.append((f"prederr_{p}_k{k}", "actual", float(nrm(ev)) / hn, ev))
+                        conds.append((f"prederr_{p}_k{k}", "actual", float(nrm(ev)) / hn, ev, "actual"))
                         dirs.append((f"prederr_{p}_k{k}", ev / nrm(ev), "actual_dir"))
     kry = None
     if args.krylov and i in KANCH:
         vhi, shi, vlo, slo, adj, kk = krylov_dirs(i, h, t, e_t, args.krylov, stable_int(f"kry|{u}|{t}|{i}"))
         dirs += [("kry_hi", vhi, "oracle_local"), ("kry_lo", vlo, "oracle_local")]
-        kry = {"sigma_hi": shi, "sigma_lo": slo, "adjoint_rel_err": adj, "k": kk}
+        kry = {"sigma_hi": shi, "sigma_lo": slo, "adjoint_rel_err": adj, "k": kk,
+               "mass_share_hi": mshare(vhi[None])[0], "mass_share_lo": mshare(vlo[None])[0]}
     mags = MAGS + ([PLAN["stress_magnitude"]] if stress else [])
-    for mg in mags:
-        for dn, v, kind in dirs:
-            conds.append((dn, kind, mg, v * mg * hn))
+    for sc in SCALES:
+        hs = hscale(h, sc)
+        for mg in mags:
+            for dn, v, kind in dirs:
+                conds.append((dn, kind, mg, v * mg * hs, sc))
     Ev = torch.stack([c[3] for c in conds])
     X = (h[None] + Ev).to(dt).float()
-    Eact = X - h[None]
+    Eact = X - h[None]  # actually injected (post-cast) error
     Y = F(i, X, t, e_t)
     T = Y - Y[0:1]
     errs = [nrm(T)]
@@ -358,44 +437,65 @@ def run_f4(u, t, i, Hs, e_t, LPref, ref_top1, ref_runner, target, base, stress, 
         Z = F(b, Z, t, e_t)
         errs.append(nrm(Z - Z[0:1]))
     eD = Z - Z[0:1]
-    lp = readout_lp(Z, t)
+    lg = readout_logits(Z, t)
+    lp = torch.log_softmax(lg, -1)
     om = out_metrics(lp, lp[0], target, int(lp[0].argmax()), None)
     om_ref = out_metrics(lp, LPref, target, ref_top1, ref_runner)
+    k64 = kl64(lg, lg[0]) if fp64 else [None] * len(conds)
+    rk, ra = matched_random_final(eD, Z[0], r, t, lp[0])
+    cg = torch.nn.functional.cosine_similarity(eD, g[None], dim=-1).tolist() if g is not None else [None] * len(conds)
     TE = torch.stack(errs, 1)
     Ein = nrm(Eact)
     cosET = torch.nn.functional.cosine_similarity(Eact, T, dim=-1)
+    cast_cos = torch.nn.functional.cosine_similarity(Eact, Ev, dim=-1)
+    cast_rel = nrm(Eact - Ev) / nrm(Ev).clamp_min(1e-30)
     drift = nrm(T - Eact)
     eP, tP = span_energy(Eact, Qpast), span_energy(T, Qpast)
     eF, tF, dF = span_energy(Eact, Qfull), span_energy(T, Qfull), span_energy(eD, Qfull)
-    # antisymmetry for +/- pairs at the same magnitude
-    idx = {(c[0], c[2]): q for q, c in enumerate(conds)}
+    ms_e, ms_T, ms_D = mshare(Eact), mshare(T), mshare(eD)
+    un = Hs[i + 1] - h
+    cos_un = torch.nn.functional.cosine_similarity(Eact, un[None], dim=-1)
+    if MASS:
+        Ein_nm, Tout_nm = Eact[:, NM].norm(dim=-1), T[:, NM].norm(dim=-1)
+        hnm = float(h[NM].norm())
+    # antisymmetry for +/- pairs at the same magnitude and scale
+    idx = {(c[0], c[2], c[4]): q for q, c in enumerate(conds)}
     rows = []
-    for q, (cn, kind, mg, _) in enumerate(conds):
+    for q, (cn, kind, mg, _, sc) in enumerate(conds):
         anti = None
-        if cn.endswith("+") and (cn[:-1] + "-", mg) in idx:
-            q2 = idx[(cn[:-1] + "-", mg)]
+        if cn.endswith("+") and (cn[:-1] + "-", mg, sc) in idx:
+            q2 = idx[(cn[:-1] + "-", mg, sc)]
             anti = float(nrm(T[q] + T[q2]) / nrm(T[q]).clamp_min(1e-30))
         ein = float(Ein[q])
-        rows.append(dict(base, exp="f4", anchor=i, cond=cn, kind=kind, mag=mg, stress=mg >= 1.0,
-                         rel_in=ein / hn, rel_in_nm=float(Eact[q][NM].norm() / h[NM].norm()) if MASS else None,
-                         E_in=ein, E_out=float(nrm(T[q])), gain=float(nrm(T[q])) / max(ein, 1e-30) if ein > 0 else None,
-                         cos_e_T=float(cosET[q]) if ein > 0 else None,
-                         drift_ratio=float(drift[q]) / max(ein, 1e-30) if ein > 0 else None,
+        live = ein > 0
+        rows.append(dict(base, exp="f4", anchor=i, cond=cn, kind=kind, mag=mg, mag_scale=sc, stress=mg >= 1.0,
+                         rel_in=ein / hn, rel_in_nm=float(Ein_nm[q]) / hnm if MASS else None,
+                         E_in=ein, E_out=float(nrm(T[q])), gain=float(nrm(T[q])) / max(ein, 1e-30) if live else None,
+                         gain_rel=(float(nrm(T[q])) / hn_next) / (ein / hn) if live else None,
+                         gain_nm=(float(Tout_nm[q]) / max(float(Ein_nm[q]), 1e-30) if MASS and float(Ein_nm[q]) > 0
+                                  else None),
+                         cos_e_T=float(cosET[q]) if live else None, cos_e_updnext=float(cos_un[q]) if live else None,
+                         cast_cos=float(cast_cos[q]) if live else None, cast_rel_err=float(cast_rel[q]) if live else None,
+                         drift_ratio=float(drift[q]) / max(ein, 1e-30) if live else None,
                          span_past_e=float(eP[q]), span_past_T=float(tP[q]), span_full_e=float(eF[q]),
                          span_full_T=float(tF[q]), span_full_eD=float(dF[q]), antisym=anti,
-                         gain_to_depth=[float(x) / max(ein, 1e-30) if ein > 0 else None for x in TE[q].tolist()],
+                         mass_share_e=ms_e[q], mass_share_T=ms_T[q], mass_share_eD=ms_D[q],
+                         gain_to_depth=[float(x) / max(ein, 1e-30) if live else None for x in TE[q].tolist()],
                          abs_err_to_depth=TE[q].tolist(), rel_err_D=float(nrm(eD[q]) / nrm(Hs[D])),
-                         fin_kl=om["kl"][q], fin_agree=om["agree"][q], fin_ref_margin=om["ref_margin"][q],
+                         final_err_abs=float(nrm(eD[q])),
+                         fin_kl=om["kl"][q], fin_kl64=k64[q], fin_agree=om["agree"][q], fin_ref_margin=om["ref_margin"][q],
                          fin_target_lp=om["target_lp"][q], fin_agree_native=om_ref["agree"][q],
-                         fin_kl_native=om_ref["kl"][q], krylov=kry if cn.startswith("kry") else None,
-                         h_norm=hn, upd_next_norm=float(nrm(Hs[i + 1] - h))))
+                         fin_kl_native=om_ref["kl"][q], fin_kl_rand_matched=rk[q], fin_agree_rand_matched=ra[q],
+                         cos_eD_margin_grad=cg[q] if live else None,
+                         krylov=kry if cn.startswith("kry") else None,
+                         h_norm=hn, h_norm_nm=hnm if MASS else None, upd_next_norm=float(nrm(un))))
     vec = None
     if save_vec:
         vec = {f"f4/{t}/{i}/E_in": Eact.cpu(), f"f4/{t}/{i}/T": T.cpu(), f"f4/{t}/{i}/e_D": eD.cpu()}
     # propagated final-error directions requested by F7 (same position)
-    for name, (cn, mg) in prop_req.items():
-        if (cn, mg) in idx and float(nrm(eD[idx[(cn, mg)]])) > 0:
-            prop_req[name] = eD[idx[(cn, mg)]] / nrm(eD[idx[(cn, mg)]])
+    for name, key in prop_req.items():
+        if key in idx and float(nrm(eD[idx[key]])) > 0:
+            prop_req[name] = eD[idx[key]] / nrm(eD[idx[key]])
         else:
             prop_req[name] = None
     return rows, vec
@@ -410,12 +510,17 @@ def margin_grad(hD, t, ref_top1, ref_runner):
     return g.float()
 
 
-def run_f7(u, t, Hs, e_t, LPref, ref_top1, ref_runner, target, base, stress, save_vec, prop):
+def run_f7(u, t, Hs, e_t, LPref, ref_top1, ref_runner, target, base, stress, save_vec, prop, g, fp64, ref_logits):
     hD = Hs[D]
     hn = float(nrm(hD))
     H = hD.shape[0]
     Qfull = span_basis(Hs[1:] - Hs[:-1])
     dirs = [(f"rand_s{s}", rand_unit(1, H, stable_int(f"{s}|{u}|{t}|f7"), device=dev)[0], "random") for s in SEEDS]
+    if MASS:
+        v = rand_unit(1, H, stable_int(f"nm7|{u}|{t}"), device=dev)[0]
+        v[~NM] = 0
+        dirs.append(("rand_offmassive", v / v.norm(), "random"))
+        dirs += massive_dirs(hD, f"{u}|{t}|f7")
     ul = Hs[D] - Hs[D - 1]
     if float(nrm(ul)) > 1e-30:
         dirs.append(("upd_last", ul / nrm(ul), "observable"))
@@ -423,7 +528,6 @@ def run_f7(u, t, Hs, e_t, LPref, ref_top1, ref_runner, target, base, stress, sav
         dirs.append(("span_in", rand_in_span(Qfull, stable_int(f"in7|{u}|{t}")).float(), "observable"))
     dirs.append(("span_orth", rand_orth_to(Qfull, H, stable_int(f"or7|{u}|{t}"), dev), "observable"))
     # predictor error at D-1 (const, k=1) propagated through F_{D-1}: actual final-error direction
-    ev = Hs[D - 1] - Hs[D - 1]
     if D - 2 >= 0:
         x = predictors(Hs, D - 2, 1)["const"]  # const estimate of h_{D-1}
         Y = F(D - 1, torch.stack([Hs[D - 1], x]), t, e_t)
@@ -433,31 +537,41 @@ def run_f7(u, t, Hs, e_t, LPref, ref_top1, ref_runner, target, base, stress, sav
     for name, v in prop.items():
         if v is not None:
             dirs.append((name, v, "propagated"))
-    g = margin_grad(hD, t, ref_top1, ref_runner)
-    if float(nrm(g)) > 0:
+    if g is not None and float(nrm(g)) > 0:
         dirs += [("margin_grad-", -g / nrm(g), "oracle_local"), ("margin_grad+", g / nrm(g), "oracle_local")]
-    conds = [("zero", "control", 0.0, torch.zeros_like(hD))]
+    conds = [("zero", "control", 0.0, torch.zeros_like(hD), "none")]
     mags = MAGS + ([PLAN["stress_magnitude"]] if stress else [])
-    for mg in mags:
-        for dn, v, kind in dirs:
-            conds.append((dn, kind, mg, v * mg * hn))
+    for sc in SCALES:
+        hs = hscale(hD, sc)
+        for mg in mags:
+            for dn, v, kind in dirs:
+                conds.append((dn, kind, mg, v * mg * hs, sc))
     Ev = torch.stack([c[3] for c in conds])
     X = (hD[None] + Ev).to(dt).float()
     Eact = X - hD[None]
-    lp = readout_lp(X, t)
+    lg = readout_logits(X, t)
+    lp = torch.log_softmax(lg, -1)
     om = out_metrics(lp, lp[0], target, int(lp[0].argmax()), None)
     om_ref = out_metrics(lp, LPref, target, ref_top1, ref_runner)
-    # logit RMS change (recompute logits only through log-softmax-invariant difference)
+    k64 = kl64(lg, lg[0]) if fp64 else [None] * len(conds)
     dl = (lp - lp[0:1])
     dl = dl - dl.mean(-1, keepdim=True)
     rms = dl.pow(2).mean(-1).sqrt()
+    cg = torch.nn.functional.cosine_similarity(Eact, g[None], dim=-1).tolist() if g is not None else [None] * len(conds)
+    cast_cos = torch.nn.functional.cosine_similarity(Eact, Ev, dim=-1)
+    ms = mshare(Eact)
     rows = []
-    for q, (cn, kind, mg, _) in enumerate(conds):
-        rows.append(dict(base, exp="f7", cond=cn, kind=kind, mag=mg, stress=mg >= 1.0,
-                         rel_in=float(nrm(Eact[q])) / hn, span_full_e=float(span_energy(Eact[q:q + 1], Qfull)[0]),
-                         kl=om["kl"][q], agree=om["agree"][q], ref_margin=om_ref["ref_margin"][q],
+    for q, (cn, kind, mg, _, sc) in enumerate(conds):
+        live = float(nrm(Eact[q])) > 0
+        rows.append(dict(base, exp="f7", cond=cn, kind=kind, mag=mg, mag_scale=sc, stress=mg >= 1.0,
+                         rel_in=float(nrm(Eact[q])) / hn, E_in=float(nrm(Eact[q])),
+                         rel_in_nm=float(Eact[q][NM].norm() / hD[NM].norm()) if MASS else None,
+                         span_full_e=float(span_energy(Eact[q:q + 1], Qfull)[0]), mass_share_e=ms[q],
+                         cos_margin_grad=cg[q] if live else None, cast_cos=float(cast_cos[q]) if live else None,
+                         kl=om["kl"][q], kl64=k64[q], agree=om["agree"][q], ref_margin=om_ref["ref_margin"][q],
                          target_lp=om["target_lp"][q], logit_rms=float(rms[q]), kl_native=om_ref["kl"][q],
-                         agree_native=om_ref["agree"][q], grad_norm=float(nrm(g)), h_norm=hn))
+                         agree_native=om_ref["agree"][q], grad_norm=float(nrm(g)) if g is not None else None,
+                         h_norm=hn, h_norm_nm=float(hD[NM].norm()) if MASS else None))
     vec = {f"f7/{t}/E": Eact.cpu()} if save_vec else None
     return rows, vec
 
@@ -495,35 +609,53 @@ for n_done, (u, r, p_ids, g_ids) in enumerate(prepared):
                 "ref_entropy": float(-(LPref.exp() * LPref).sum()), "target_is_ref_top1": target == top2[0]}
         stress = rng.random() < args.stress_frac
         save_vec = rng.random() < args.vec_frac
+        fp64 = rng.random() < args.fp64_frac
+        with torch.no_grad():
+            ref_logits = readout_logits(Hs[D:D + 1], t)[0]
+        g = margin_grad(Hs[D], t, top2[0], top2[1])
+        r_fin = rand_unit(1, Hs.shape[-1], stable_int(f"fin|{u}|{t}"), device=dev)[0]
         # zero control: F_i(h_i) vs stored h_{i+1} (same dtype path) and readout of h_D vs itself
         with torch.no_grad():
             Zc = torch.stack([F(i, Hs[i:i + 1], t, e_t)[0] for i in range(D)])
         rows.append(dict(base, exp="pos", zero_ctrl_rel=(nrm(Zc - Hs[1:]) / nrm(Hs[1:])).tolist(),
                          h_norm_by_depth=nrm(Hs).tolist(), upd_norm_by_depth=nrm(Hs[1:] - Hs[:-1]).tolist(),
+                         h_nm_norm_by_depth=Hs[:, NM].norm(dim=-1).tolist() if MASS else None,
+                         upd_nm_norm_by_depth=(Hs[1:] - Hs[:-1])[:, NM].norm(dim=-1).tolist() if MASS else None,
                          truth_agree_by_depth=(LP.argmax(-1) == LPref.argmax()).tolist(),
-                         truth_kl_by_depth=(LPref.exp()[None] * (LPref[None] - LP)).sum(-1).tolist(), stress=stress))
+                         truth_kl_by_depth=(LPref.exp()[None] * (LPref[None] - LP)).sum(-1).tolist(),
+                         truth_kl64_by_depth=kl64(readout_logits(Hs, t), ref_logits) if fp64 else None,
+                         margin_grad_norm=float(nrm(g)), stress=stress, fp64=fp64))
         prop = {}
+        PRIM = "nonmassive" if MASS else "full"
         if "f1" in EXPS:
             with torch.no_grad():
-                rows += run_f1(u, t, Hs, e_t, LPref, top2[0], top2[1], target, base)
+                rows += run_f1(u, t, Hs, e_t, LPref, top2[0], top2[1], target, base, g, r_fin, fp64, ref_logits)
         if "f4" in EXPS:
             mid = ANCH[len(ANCH) // 2]
             for i in ANCH:
                 req = {}
                 if "f7" in EXPS and i == mid:
-                    req = {"prop_rand": ("rand_s%d" % SEEDS[0], 0.1), "prop_upd_prev": ("upd_prev+", 0.1),
-                           "prop_prederr_const": ("prederr_const_k1", 0.1)}
+                    req = {"prop_rand": ("rand_s%d" % SEEDS[0], 0.1, PRIM), "prop_upd_prev": ("upd_prev+", 0.1, PRIM),
+                           "prop_prederr_const": ("prederr_const_k1", 0.1, PRIM),
+                           "prop_kry_hi": ("kry_hi", 0.1, PRIM), "prop_kry_lo": ("kry_lo", 0.1, PRIM)}
+                    if MASS:
+                        req["prop_mass_h"] = ("mass_h+", 0.1, PRIM)
                 with torch.no_grad():
-                    rr, vv = run_f4(u, t, i, Hs, e_t, LPref, top2[0], top2[1], target, base, stress, save_vec, req)
+                    rr, vv = run_f4(u, t, i, Hs, e_t, LPref, top2[0], top2[1], target, base, stress, save_vec, req,
+                                    g, r_fin, fp64, ref_logits)
                 rows += rr
                 if vv:
                     vecs.update(vv)
                 prop.update({f"{k}_a{i}": v for k, v in req.items()})
         if "f7" in EXPS:
-            rr, vv = run_f7(u, t, Hs, e_t, LPref, top2[0], top2[1], target, base, stress, save_vec, prop)
+            with torch.no_grad():
+                rr, vv = run_f7(u, t, Hs, e_t, LPref, top2[0], top2[1], target, base, stress, save_vec, prop, g, fp64,
+                                ref_logits)
             rows += rr
             if vv:
                 vecs.update(vv)
+            if save_vec:
+                vecs[f"pos/{t}/margin_grad"] = g.cpu()
     m = store.write(u, rows, expected_rows=len(rows), vectors=vecs or None,
                     extra={"positions": pos, "sec": round(time.time() - t0, 2),
                            "peak_alloc_gb": round(torch.cuda.max_memory_allocated() / 1e9, 2),

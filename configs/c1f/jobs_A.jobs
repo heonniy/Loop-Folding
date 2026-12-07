@@ -1,0 +1,27 @@
+{"name": "mech_ouro14t_s0", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro14t --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 0/2 --tag mech"}
+{"name": "mech_ouro14t_s1", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro14t --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 1/2 --tag mech"}
+{"name": "mech_ouro26t_s0", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro26t --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 0/3 --tag mech"}
+{"name": "mech_ouro26t_s1", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro26t --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 1/3 --tag mech"}
+{"name": "mech_ouro26t_s2", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro26t --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 2/3 --tag mech"}
+{"name": "mech_huginn_s0", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 0/4 --tag mech"}
+{"name": "mech_huginn_s1", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 1/4 --tag mech"}
+{"name": "mech_huginn_s2", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 2/4 --tag mech"}
+{"name": "mech_huginn_s3", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 3/4 --tag mech"}
+{"name": "mech_dory_s0", "cmd": "$LF_PY_LF scripts/c1f_probe.py --model dory --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 0/2 --tag mech"}
+{"name": "mech_dory_s1", "cmd": "$LF_PY_LF scripts/c1f_probe.py --model dory --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard 1/2 --tag mech"}
+{"name": "jac_ouro14t", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro14t --split fit --tier jacobian --exp f4,f7 --mags 0.01,0.1,0.3 --krylov 8 --krylov_anchors 0,1,2,3 --vec_frac 1.0 --tag jac"}
+{"name": "jac_ouro26t", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro26t --split fit --tier jacobian --exp f4,f7 --mags 0.01,0.1,0.3 --krylov 8 --krylov_anchors 0,1,2,3 --vec_frac 1.0 --tag jac"}
+{"name": "jac_huginn", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier jacobian --exp f4,f7 --mags 0.01,0.1,0.3 --krylov 8 --krylov_anchors 1,4,8,16,24 --vec_frac 1.0 --tag jac"}
+{"name": "jac_dory", "cmd": "$LF_PY_LF scripts/c1f_probe.py --model dory --split fit --tier jacobian --exp f4,f7 --mags 0.01,0.1,0.3 --krylov 8 --krylov_anchors 0,1,2,3 --vec_frac 1.0 --tag jac"}
+{"name": "prec_ouro14t", "cmd": "$LF_PY_KVP scripts/c1f_precision.py --model ouro14t --n_problems 40 --npos 4 --tag prec"}
+{"name": "prec_ouro26t", "cmd": "$LF_PY_KVP scripts/c1f_precision.py --model ouro26t --n_problems 40 --npos 4 --tag prec"}
+{"name": "prec_huginn", "cmd": "$LF_PY_KVP scripts/c1f_precision.py --model huginn --n_problems 40 --npos 4 --tag prec"}
+{"name": "prec_dory", "cmd": "$LF_PY_LF scripts/c1f_precision.py --model dory --n_problems 40 --npos 4 --tag prec"}
+{"name": "bf16_ouro14t", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro14t --split fit --tier mechanism --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype bf16 --chunk 512 --stress_frac 0 --vec_frac 0 --tag bf16conf"}
+{"name": "fp32m_ouro14t", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro14t --split fit --tier mechanism --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype fp32 --chunk 512 --stress_frac 0 --vec_frac 0 --tag fp32conf"}
+{"name": "bf16_ouro26t", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro26t --split fit --tier mechanism --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype bf16 --chunk 512 --stress_frac 0 --vec_frac 0 --tag bf16conf"}
+{"name": "fp32m_ouro26t", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model ouro26t --split fit --tier mechanism --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype fp32 --chunk 512 --stress_frac 0 --vec_frac 0 --tag fp32conf"}
+{"name": "bf16_huginn", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier mechanism --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype bf16 --chunk 512 --stress_frac 0 --vec_frac 0 --tag bf16conf"}
+{"name": "fp32m_huginn", "cmd": "$LF_PY_KVP scripts/c1f_probe.py --model huginn --split fit --tier mechanism --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype fp32 --chunk 512 --stress_frac 0 --vec_frac 0 --tag fp32conf"}
+{"name": "bf16_dory", "cmd": "$LF_PY_LF scripts/c1f_probe.py --model dory --split fit --tier mechanism --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype bf16 --chunk 512 --stress_frac 0 --vec_frac 0 --tag bf16conf"}
+{"name": "fp32m_dory", "cmd": "$LF_PY_LF scripts/c1f_probe.py --model dory --split fit --tier mechanism --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype fp32 --chunk 512 --stress_frac 0 --vec_frac 0 --tag fp32conf"}
