@@ -1,0 +1,5 @@
+{"name": "c4_goal_huginn_s0", "cmd": "$LF_PY_KVP scripts/corrop_goal.py --model huginn --split fit --n_problems 40 --npos 4 --tag c4 --shard 0/2"}
+{"name": "c4_goal_huginn_s1", "cmd": "$LF_PY_KVP scripts/corrop_goal.py --model huginn --split fit --n_problems 40 --npos 4 --tag c4 --shard 1/2"}
+{"name": "c4_goal_ouro14t_s0", "cmd": "$LF_PY_KVP scripts/corrop_goal.py --model ouro14t --split fit --n_problems 40 --npos 4 --tag c4 --shard 0/1"}
+{"name": "c4_goal_ouro26t_s0", "cmd": "$LF_PY_KVP scripts/corrop_goal.py --model ouro26t --split fit --n_problems 40 --npos 4 --tag c4 --shard 0/1"}
+{"name": "c4_goal_dory_s0", "cmd": "$LF_PY_LF scripts/corrop_goal.py --model dory --split fit --n_problems 40 --npos 4 --tag c4 --shard 0/1"}

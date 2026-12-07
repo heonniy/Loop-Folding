@@ -209,7 +209,10 @@ for u in todo:
     assert len(p_ids) == SPLIT["positions"][u]["P"] and len(g_ids) == SPLIT["positions"][u]["G"], f"P/G mismatch {u}"
     prepared.append((u, r, p_ids, g_ids))
     maxlen = max(maxlen, len(p_ids) + len(g_ids))
-eng = Engine(spec, model, B=1, T=maxlen + 8, D=D)
+T_eng = maxlen + 8  # slack, clipped to a native positional-table limit (Huginn 4096); maxlen itself must fit
+if getattr(model, "freqs_cis", None) is not None:
+    T_eng = max(maxlen, min(T_eng, model.freqs_cis.shape[1]))
+eng = Engine(spec, model, B=1, T=T_eng, D=D)
 dev = eng.dev
 CALLS = {"n": 0, "rows": 0}
 
@@ -357,9 +360,10 @@ for n_done, (u, r, p_ids, g_ids) in enumerate(prepared):
 
                 def rec_s(name, k, X, Y, Xn):
                     res_s.setdefault(name, []).append(float(rel(Y, X[1:]).max()))
+                seg_m = [make_method(m, PROFILE) for m in METHODS]
                 with torch.no_grad():
-                    traj = solve_window(F, anchor, W, [make_method(m, PROFILE) for m in METHODS], Kmax, a=a,
-                                        record=rec_s)
+                    traj = solve_window(F, anchor, W, seg_m, Kmax, a=a, record=rec_s)
+                xcalls = {m.name: getattr(m, "extra_calls", 0) for m in seg_m}
                 for n in names_s:
                     if tol is None:
                         kk = Kmax
@@ -367,7 +371,7 @@ for n_done, (u, r, p_ids, g_ids) in enumerate(prepared):
                         kk = next((k + 1 for k, rv in enumerate(res_s[n]) if rv <= tol), Kmax)
                     xc = traj[n][kk][W]
                     rounds[n] += kk
-                    evals[n] += kk * W
+                    evals[n] += kk * W + xcalls[n] * kk / max(Kmax, 1)  # extra (e.g. FD-Newton) calls pro rata
                     seg_k[n].append(kk)
                     seg_err[n].append(float(rel(xc, Hs[a + W])))
                     anchor[n] = xc

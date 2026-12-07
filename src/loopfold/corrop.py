@@ -15,6 +15,7 @@ Nothing here sees reference states: methods receive X, Y and a static info dict 
 Oracle diagnostics live in the runner (scripts/corrop_window.py) and are flagged there.
 """
 import math
+import re
 from typing import Optional
 
 import torch
@@ -48,6 +49,9 @@ class ZeroOp(Op):
     def apply(self, i, d, obs):
         return torch.zeros_like(d)
 
+    def apply_T(self, i, d, obs):
+        return torch.zeros_like(d)
+
 
 class ScalarOp(Op):
     """alpha[i] * d (alpha signed; per-depth table or a single shared value)"""
@@ -58,6 +62,8 @@ class ScalarOp(Op):
     def apply(self, i, d, obs):
         a = self.alpha if isinstance(self.alpha, (int, float)) else float(self.alpha[i])
         return a * d
+
+    apply_T = apply
 
 
 class MagScalarOp(Op):
@@ -87,6 +93,8 @@ class DiagOp(Op):
     def apply(self, i, d, obs):
         return self.diag[i].to(d) * d
 
+    apply_T = apply
+
 
 class LowRankOp(Op):
     """alpha_i d (+ diag_i * d) + U_i (V_i^T d); U,V [D or 1, H, r] (shared basis if first dim is 1)"""
@@ -104,6 +112,16 @@ class LowRankOp(Op):
             out = out + self.U[k].to(d) @ (self.V[k].to(d).T @ d)
         return out
 
+    def apply_T(self, i, d, obs):
+        a = float(self.alpha[i]) if self.alpha is not None else 0.0
+        out = a * d
+        if self.diag is not None:
+            out = out + self.diag[i].to(d) * d
+        if self.U is not None:
+            k = i if self.U.shape[0] > 1 else 0
+            out = out + self.V[k].to(d) @ (self.U[k].to(d).T @ d)
+        return out
+
 
 class BinnedOp(Op):
     """hard-gated mixture: expert chosen by log(||d||/||x||) bin edges (observable); each expert an Op"""
@@ -115,6 +133,20 @@ class BinnedOp(Op):
         g = math.log(float(nrm(d)) / (float(nrm(obs["x"])) + EPS) + 1e-12)
         b = sum(1 for e in self.edges[i] if g > e)
         return self.experts[b].apply(i, d, obs)
+
+
+class AnchorOp(Op):
+    """anchor-conditioned operator: expert chosen by the window anchor a = i - j (known at run time: the depth of the
+    committed state the window starts from); unseen anchors use the pooled fallback. Separates correction regimes that
+    share a depth index but differ in origin (e.g. Ouro depth 2 reached from the embedding vs from loop 1)."""
+
+    def __init__(self, anchors, experts, fallback, name="anchor"):
+        self.map = {int(a): e for a, e in zip(anchors, experts)}
+        self.fallback, self.name = fallback, name
+
+    def apply(self, i, d, obs):
+        a = int(obs["i"]) - int(obs["j"]) if "j" in obs and "i" in obs else None
+        return self.map.get(a, self.fallback).apply(i, d, obs)
 
 
 class RadTanOp(Op):
@@ -413,15 +445,89 @@ class Anderson(Method):
         return gam
 
 
+class OnlineScalarOp(Op):
+    """online per-token, per-depth signed scalar from the exact same-depth secants: alpha = sum z.s / sum s.s over the
+    last mem pairs (clipped to [lo,hi]); base operator until a secant is available (cold K1)"""
+    online = True
+
+    def __init__(self, base: Op, mem=4, lo=-1.0, hi=1.5, name="osc"):
+        self.base, self.mem, self.lo, self.hi, self.name = base, mem, lo, hi, name
+        self.reset()
+
+    def reset(self):
+        self.S, self.Z = {}, {}
+
+    def observe(self, i, s, z):
+        if float(nrm(s)) < 1e-12:
+            return
+        self.S.setdefault(i, []).append(s)
+        self.Z.setdefault(i, []).append(z)
+        self.S[i], self.Z[i] = self.S[i][-self.mem:], self.Z[i][-self.mem:]
+
+    def apply(self, i, d, obs):
+        if not self.S.get(i):
+            return self.base.apply(i, d, obs)
+        num = sum(float(z @ s) for s, z in zip(self.S[i], self.Z[i]))
+        den = sum(float(s @ s) for s in self.S[i])
+        return min(max(num / max(den, 1e-30), self.lo), self.hi) * d
+
+
+class LMForm(Method):
+    """Levenberg-Marquardt correction: minimize ||(I-L)d - r||^2 + mu ||d||^2 over the whole window, where L is the
+    strictly block-lower bidiagonal map with subdiagonal blocks A_{a+j} (linear op with apply_T, frozen at the current
+    iterate). Solved matrix-free by CG on the normal equations (no dense matrices). mu -> 0 recovers the A-form."""
+
+    def __init__(self, op: Op, mu=0.1, iters=20, name=None):
+        self.op, self.mu, self.iters = op, mu, iters
+        self.name = name or f"lm_{op.name}_mu{mu}"
+
+    def update(self, X, Y, info):
+        a, W = info["a"], X.shape[0] - 1
+        R = Y - X[1:]  # r_1..r_W  (row j = r_{j+1})
+        obs = lambda j: {"x": X[j], "y": Y[j], "r": R[j], "k": info["k"], "prev_step": None}  # noqa: E731
+
+        def M(dv):  # (I-L) d : e_{j+1} = d_{j+1} - A_{a+j}(d_j), d_0 = 0
+            e = dv.clone()
+            for j in range(1, W):
+                e[j] = e[j] - self.op.apply(a + j, dv[j - 1], obs(j))
+            return e
+
+        def MT(ev):  # (I-L)^T e : g_j = e_j - A_{a+j+1}^T e_{j+1}
+            g = ev.clone()
+            for j in range(W - 1):
+                g[j] = g[j] - self.op.apply_T(a + j + 1, ev[j + 1], obs(j + 1))
+            return g
+
+        b = MT(R)
+        dv = torch.zeros_like(R)
+        rr = b.clone()
+        pp = rr.clone()
+        rs = float((rr * rr).sum())
+        for _ in range(self.iters):
+            Ap = MT(M(pp)) + self.mu * pp
+            alpha = rs / max(float((pp * Ap).sum()), 1e-30)
+            dv = dv + alpha * pp
+            rr = rr - alpha * Ap
+            rs_new = float((rr * rr).sum())
+            if rs_new < 1e-20 * max(float((b * b).sum()), 1e-30):
+                break
+            pp = rr + (rs_new / max(rs, 1e-30)) * pp
+            rs = rs_new
+        Xn = X.clone()
+        Xn[1:] = X[1:] + dv
+        return Xn
+
+
 class NewtonFD(Method):
     """Newton / DEER-style A-form with the *actual* local Jacobian at the current iterate, J(x_j) d_j, by central
     finite differences (step rel*||x_j|| along d_j/||d_j||). Sequential within a round: one extra 2-row backbone call
     per depth per round (counted in self.extra_calls). Expensive diagnostic, not a deployable cheap operator."""
     kind = "sequential_diag"
 
-    def __init__(self, rel=1e-3, beta=1.0, name=None):
-        self.rel, self.beta = rel, beta
-        self.name = name or f"newton_fd{'' if beta == 1.0 else f'_b{beta}'}"
+    def __init__(self, rel=1e-3, beta=1.0, gate=None, name=None):
+        """gate: apply J only when ||d_j|| <= gate*||x_j|| (observable magnitude gate), else A=0 (Jacobi step)"""
+        self.rel, self.beta, self.gate = rel, beta, gate
+        self.name = name or f"newton_fd{'' if beta == 1.0 else f'_b{beta}'}{'' if gate is None else f'_g{gate}'}"
 
     def start(self, X0, info):
         super().start(X0, info)
@@ -434,7 +540,7 @@ class NewtonFD(Method):
         Dl = []
         for j in range(W):
             nd = float(nrm(d))
-            if j == 0 or nd == 0.0:
+            if j == 0 or nd == 0.0 or (self.gate is not None and nd > self.gate * float(nrm(X[j]))):
                 Ad = torch.zeros_like(d)
             else:
                 hs = self.rel * float(nrm(X[j]))
@@ -459,7 +565,18 @@ def _op_from_spec(spec):
         kw["experts"] = [_op_from_spec(e) for e in kw["experts"]]
     if "base" in kw:
         kw["base"] = _op_from_spec(kw["base"])
+    if "fallback" in kw:
+        kw["fallback"] = _op_from_spec(kw["fallback"])
     return globals()[spec["cls"]](**kw)
+
+
+def _split_prof(rest, profile):
+    """'<opname>[_suffix...]' -> (opname, [suffix tokens]); op names may contain '_' (longest profile match)"""
+    keys = sorted((profile or {}).get("ops", {}), key=len, reverse=True)
+    for k in keys:
+        if rest == k or rest.startswith(k + "_"):
+            return k, [t for t in rest[len(k):].split("_") if t]
+    raise KeyError(f"profile op not found for '{rest}'")
 
 
 def _base(tok, profile):
@@ -467,63 +584,83 @@ def _base(tok, profile):
         return ZeroOp()
     if tok == "I":
         return ScalarOp(1.0, name="I")
+    if tok.startswith("prof="):
+        k, _ = _split_prof(tok[5:], profile)
+        return _op_from_spec(profile["ops"][k])
     if tok.startswith("s"):
         return ScalarOp(float(tok[1:]), name=tok)
-    if tok.startswith("prof="):
-        return _op_from_spec(profile["ops"][tok[5:]])
     raise ValueError(tok)
+
+
+def _sfx(tokens):
+    beta = next((float(p[1:]) for p in tokens if re.fullmatch(r"b-?[\d.]+(e-?\d+)?", p)), 1.0)
+    rho = next((float(p[1:]) for p in tokens if re.fullmatch(r"r[\d.]+", p)), None)
+    return beta, rho
 
 
 def make_method(name, profile=None):
     """method name grammar (all deployable unless noted):
-      jac | pic | s<alpha> | jac_b<beta> | pic_b<beta> | s<alpha>_b<beta>
+      jac | pic | s<alpha> | jac_b<beta> | pic_b<beta> | s<alpha>_b<beta> | ..._r<rho> (trust clip ||Ad||<=rho||d||)
       aa<m>[p] | taa<m>[p]                       Anderson (p: Picard base map)
       bro_<msec|good>_<A0>_m<mem>[_l<lam>]       online Broyden, A0 in {0, I, s<a>, prof=<op>}
-      subsec_<A0>_m<mem>                         online subspace secant
-      prof=<op>[_b<beta>][_r<rho>]               offline operator from profile["ops"]
+      subsec_<A0>_m<mem>[_l<lam>]                online subspace secant
+      prof=<op>[_b<beta>][_r<rho>]               offline operator from profile["ops"] (op names may contain '_')
+      gate<tau>=<op>[_b<beta>]                   profile op gated by magnitude: op when ||d||<=tau*||x||, else 0
+      igate<tau>=<op>[_b<beta>]                  inverse gate: op only when ||d||>tau*||x|| (large-correction regime)
       lag=<name>                                 causal lag kernel from profile["lags"]
-      newton_fd[_b<beta>]                        sequential FD-Jacobian diagnostic (extra calls)"""
+      osc_<A0>_m<mem>                            online per-depth signed scalar from same-depth secants
+      lm_<A0>_mu<mu>                             Levenberg-Marquardt window solve with linear operator A0
+      newton_fd[_b<beta>][_g<gate>]              sequential FD-Jacobian diagnostic (extra calls); gate: J only when
+                                                 ||d||<=gate*||x|| (else Jacobi step)"""
     if name == "jac":
         return AForm(ZeroOp(), name=name)
     if name == "pic":
         return AForm(ScalarOp(1.0), name=name)
     if name.startswith("newton_fd"):
-        beta = float(name.split("_b")[1]) if "_b" in name else 1.0
-        return NewtonFD(beta=beta, name=name)
-    if name.startswith("aa") or name.startswith("taa"):
+        parts = name.split("_")[2:]
+        beta = next((float(p[1:]) for p in parts if p.startswith("b")), 1.0)
+        gate = next((float(p[1:]) for p in parts if p.startswith("g")), None)
+        return NewtonFD(beta=beta, gate=gate, name=name)
+    if re.fullmatch(r"t?aa\d+p?", name):
         tri = name.startswith("taa")
         body = name[3:] if tri else name[2:]
         pic = body.endswith("p")
         return Anderson(m=int(body.rstrip("p")), triangular=tri, base_picard=pic, name=name)
-    if name.startswith("bro_") or name.startswith("subsec_"):
-        parts = name.split("_")
-        if parts[0] == "bro":
-            mode, a0, rest = parts[1], parts[2], parts[3:]
-        else:
-            mode, a0, rest = None, parts[1], parts[2:]
-        mem = int([p for p in rest if p.startswith("m")][0][1:])
-        lam = float([p for p in rest if p.startswith("l")][0][1:]) if any(p.startswith("l") for p in rest) else 1e-3
+    mb = re.fullmatch(r"(?:bro_(msec|good)|subsec)_(.+)_m(\d+)(?:_l([\d.e-]+))?", name)
+    if mb:
+        mode, a0, mem, lam = mb.group(1), mb.group(2), int(mb.group(3)), float(mb.group(4) or 1e-3)
         base = _base(a0, profile)
         op = BroydenOp(base, mem=mem, lam=lam, mode=mode, name=name) if mode else \
             SubspaceSecantOp(base, mem=mem, lam=lam, name=name)
         return AForm(op, name=name)
+    mo = re.fullmatch(r"osc_(.+)_m(\d+)", name)
+    if mo:
+        return AForm(OnlineScalarOp(_base(mo.group(1), profile), mem=int(mo.group(2)), name=name), name=name)
+    ml = re.fullmatch(r"lm_(.+)_mu([\d.e-]+)", name)
+    if ml:
+        return LMForm(_base(ml.group(1), profile), mu=float(ml.group(2)), name=name)
+    if name.startswith("gate") or name.startswith("igate"):
+        inv = name.startswith("igate")
+        tau, rest = name[5 if inv else 4:].split("=", 1)
+        k, sfx = _split_prof(rest, profile)
+        experts = [_op_from_spec(profile["ops"][k]), ZeroOp()]
+        op = BinnedOp([[math.log(float(tau))]] * 4096, experts[::-1] if inv else experts, name=name)
+        beta, rho = _sfx(sfx)
+        return AForm(op, beta=beta, rho=rho, name=name)
     if name.startswith("lag="):
         L = profile["lags"][name[4:]]
         return LagKernel(L["kappa"], L["q"], L.get("UV"), name=name)
-    beta, rho, core = 1.0, None, name
-    for p in name.split("_")[1:]:
-        if p.startswith("b") and p[1:].replace(".", "").replace("-", "").isdigit():
-            beta = float(p[1:])
-        if p.startswith("r") and p[1:].replace(".", "").isdigit():
-            rho = float(p[1:])
-    core = name.split("_")[0]
+    if name.startswith("prof="):
+        k, sfx = _split_prof(name[5:], profile)
+        beta, rho = _sfx(sfx)
+        return AForm(_op_from_spec(profile["ops"][k]), beta=beta, rho=rho, name=name)
+    toks = name.split("_")
+    core, (beta, rho) = toks[0], _sfx(toks[1:])
     if core == "jac":
         op = ZeroOp()
     elif core == "pic":
         op = ScalarOp(1.0)
-    elif core.startswith("prof="):
-        op = _op_from_spec(profile["ops"][core[5:]])
-    elif core.startswith("s"):
+    elif re.fullmatch(r"s-?[\d.]+", core):
         op = ScalarOp(float(core[1:]))
     else:
         raise ValueError(name)
@@ -578,3 +715,121 @@ def exact_traj(F, x_anchor, W, a=0):
     for j in range(W):
         xs.append(F(a + j, xs[-1][None])[0])
     return torch.stack(xs)
+
+
+# ---------------------------------------------------------------------------------------------------- batched kernels
+class BatchedKernel:
+    """batched correction kernel for latency measurement: X [W+1,B,H], Y [W,B,H] -> X_new (same math as the
+    corresponding A-form / lag / Broyden-msec / Anderson methods; parameters are given or random of the right shape).
+    Static shapes and no host syncs (solve_ex) so a whole schedule can be captured in a CUDA graph."""
+
+    def __init__(self, kind, W, B, H, dtype, device, r=64, q=4, m=2, mem=4, params=None, seed=0):
+        self.kind, self.W, self.B, self.H, self.r, self.q, self.m, self.mem = kind, W, B, H, r, q, m, mem
+        g = torch.Generator(device="cpu").manual_seed(seed)
+        P = params or {}
+        mk = lambda *s: (torch.randn(*s, generator=g) / math.sqrt(s[-1])).to(device, dtype)  # noqa: E731
+        self.alpha = P.get("alpha", torch.full((W,), 0.5)).to(device, dtype)
+        if kind == "lowrank":
+            self.U, self.V = P.get("U", mk(H, r)).to(device, dtype), P.get("V", mk(H, r)).to(device, dtype)
+        if kind == "geom":
+            self.gamma = P.get("gamma", mk(W, 3)).to(device, dtype)
+        if kind == "lag":
+            self.kappa = P.get("kappa", mk(W, q)).to(device, dtype)
+        if kind == "bro":
+            self.S = P.get("S", mk(W, B, H, mem) * 10).to(device, dtype)
+            self.Z = P.get("Z", mk(W, B, H, mem) * 10).to(device, dtype)
+            self.lam = 1e-3
+        if kind == "aa":
+            self.Fh = torch.zeros(m + 1, B, W * H, device=device, dtype=dtype)
+            self.Gh = torch.zeros_like(self.Fh)
+        self.prevX = None
+
+    def reset(self, X):
+        if self.kind == "aa":
+            self.Fh.normal_()
+            self.Gh.normal_()
+        self.prevX = None
+
+    @staticmethod
+    def _bdot(a, b):
+        return (a * b).sum(-1, keepdim=True)
+
+    def _geom(self, j, d, x, y, r):
+        dh = d / d.norm(dim=-1, keepdim=True).clamp_min(1e-30)
+        out = self.alpha[j] * d
+        Q = []
+        for b_, v in enumerate((y - x, r, x)):
+            w = v - self._bdot(v, dh) * dh
+            for qq in Q:
+                w = w - self._bdot(w, qq) * qq
+            w = w / w.norm(dim=-1, keepdim=True).clamp_min(1e-30)
+            Q.append(w)
+            out = out + d.norm(dim=-1, keepdim=True) * self.gamma[j, b_] * w
+        return out
+
+    def _bro(self, j, d):
+        S, Z = self.S[j], self.Z[j]  # [B,H,m]
+        G = S.transpose(1, 2) @ S
+        G = G + self.lam * torch.diag_embed(torch.diagonal(G, dim1=1, dim2=2))
+        coef = torch.linalg.solve_ex(G.float(), (S.transpose(1, 2) @ d[..., None]).float())[0].to(d.dtype)
+        return d + ((Z - S) @ coef)[..., 0]  # A0 = I
+
+    def __call__(self, X, Y):
+        W = self.W
+        R = Y - X[1:]
+        if self.kind == "jac":
+            return torch.cat([X[:1], Y])
+        if self.kind == "lag":
+            D_ = R.clone()
+            for l in range(1, self.q + 1):
+                if l < W:
+                    D_[l:] = D_[l:] + self.kappa[l:, l - 1, None, None] * R[:-l]
+            return torch.cat([X[:1], X[1:] + D_])
+        if self.kind == "aa":
+            f = R.permute(1, 0, 2).reshape(self.B, -1)
+            gx = Y.permute(1, 0, 2).reshape(self.B, -1)
+            self.Fh = torch.cat([self.Fh[1:], f[None]])
+            self.Gh = torch.cat([self.Gh[1:], gx[None]])
+            dF = (self.Fh[1:] - self.Fh[:-1]).permute(1, 2, 0)  # [B,WH,m]
+            dG = (self.Gh[1:] - self.Gh[:-1]).permute(1, 2, 0)
+            G = dF.transpose(1, 2) @ dF
+            G = G + 1e-6 * torch.diagonal(G, dim1=1, dim2=2).mean(-1)[:, None, None] * torch.eye(
+                self.m, device=G.device, dtype=G.dtype)
+            gam = torch.linalg.solve_ex(G.float(), (dF.transpose(1, 2) @ f[..., None]).float())[0].to(f.dtype)
+            xn = gx - (dG @ gam)[..., 0]
+            return torch.cat([X[:1], xn.view(self.B, W, self.H).permute(1, 0, 2)])
+        if self.kind == "bro" and self.prevX is not None:  # observe secants (roll memory)
+            s = (X[:W] - self.prevX[:W])[..., None]
+            z = (Y - self.prevY)[..., None]
+            self.S = torch.cat([self.S[..., 1:], s], -1)
+            self.Z = torch.cat([self.Z[..., 1:], z], -1)
+        if self.kind == "bro":
+            self.prevX, self.prevY = X, Y
+        d = torch.zeros_like(X[0])
+        outs = []
+        for j in range(W):
+            if j == 0:
+                Ad = torch.zeros_like(d)
+            elif self.kind == "scalar":
+                Ad = self.alpha[j] * d
+            elif self.kind == "lowrank":
+                Ad = self.alpha[j] * d + (d @ self.V) @ self.U.T
+            elif self.kind == "geom":
+                Ad = self._geom(j, d, X[j], Y[j], R[j])
+            elif self.kind == "bro":
+                Ad = self._bro(j, d)
+            else:
+                raise ValueError(self.kind)
+            d = R[j] + Ad
+            outs.append(d)
+        return torch.cat([X[:1], X[1:] + torch.stack(outs)])
+
+
+def batched_kernel(name, W, B, H, dtype, device, params=None):
+    """name: jac | scalar | lowrank<r> | geom | lag<q> | aa<m> | bro<mem>"""
+    import re
+    m = re.match(r"([a-z]+)(\d*)$", name)
+    kind, n = m.group(1), int(m.group(2)) if m.group(2) else None
+    kw = {"lowrank": "r", "lag": "q", "aa": "m", "bro": "mem"}
+    extra = {kw[kind]: n} if kind in kw and n else {}
+    return BatchedKernel(kind, W, B, H, dtype, device, params=params, **extra)

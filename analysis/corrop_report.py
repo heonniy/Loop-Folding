@@ -4,6 +4,9 @@
           violation rates, end hidden error, observable residual, rounds-to-quality per position, cost
           (K rounds, C = K*W + extra calls); paired group-bootstrap of (method - reference) mean KL and mismatch.
   nonlin  nonlinearity / state-dependence diagnostics of the actual corrections T(x,c) by depth bin and round.
+  stride  sliding-commit schedules (C5): per (schedule, method) rounds (latency proxy), backbone evals (incl. extra
+          calls), KL / mismatch / violation rates, per-segment committed hidden error, adaptive rounds histogram;
+          paired group-bootstrap vs --ref method on the same schedule and vs --ref_sched schedule of the same method.
 
 python analysis/corrop_report.py win --exp c1_main --split cal --out results/corrop/C1/win_cal.json
 """
@@ -19,11 +22,12 @@ from collections import defaultdict
 import numpy as np
 
 ap = argparse.ArgumentParser()
-ap.add_argument("what", choices=["win", "nonlin"])
+ap.add_argument("what", choices=["win", "nonlin", "stride"])
 ap.add_argument("--exp", required=True, help="store name(s) <exp>_<tag> (comma) merged")
 ap.add_argument("--split", default="cal")
 ap.add_argument("--models", default="ouro14t,ouro26t,huginn,dory")
 ap.add_argument("--ref", default="jac", help="paired reference method")
+ap.add_argument("--ref_sched", default="", help="stride: paired reference schedule (same method)")
 ap.add_argument("--methods", default="", help="restrict methods")
 ap.add_argument("--boot", type=int, default=2000)
 ap.add_argument("--taus", default="1e-4,1e-3,1e-2")
@@ -65,7 +69,8 @@ def boot_mean_diff(groups, vals_m, vals_r, B, seed):
     for _ in range(B):
         idx = rng.integers(0, len(keys), len(keys))
         bs.append(sums[idx].sum() / cnts[idx].sum())
-    return {"mean": float(est), "ci95": [float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975))],
+    ci = [float(np.quantile(bs, 0.025)), float(np.quantile(bs, 0.975))] if bs else None
+    return {"mean": float(est), "ci95": ci,
             "n_groups": len(keys), "n": int(cnts.sum())}
 
 
@@ -156,9 +161,47 @@ def nonlin_report(model):
     return out
 
 
+def stride_report(model):
+    R = rows(model, "stride")
+    if not R:
+        return None
+    by = defaultdict(dict)  # (sched, method) -> {(uid,pos): row}
+    for r in R:
+        by[(r["schedule"], r["method"])][(r["uid"], r["pos"])] = r
+    out = {}
+    for (sc, m), rr in sorted(by.items()):
+        keys = sorted(rr)
+        kl = np.array([max(rr[k]["kl"], 0.0) for k in keys])
+        ag = np.array([rr[k]["agree"] for k in keys], dtype=float)
+        rd = np.array([rr[k]["rounds"] for k in keys], dtype=float)
+        ev = np.array([rr[k]["evals"] for k in keys], dtype=float)
+        se = np.array([rr[k]["seg_err"] for k in keys])
+        d = {"n": len(keys), "segs": rr[keys[0]]["segs"], "rounds_mean": float(rd.mean()), "rounds_p90": q(rd, .9),
+             "evals_mean": float(ev.mean()), "kl_mean": float(kl.mean()), "kl_med": q(kl, .5), "kl_p90": q(kl, .9),
+             "kl_p99": q(kl, .99), "mismatch": float(1 - ag.mean()),
+             "viol": {f"{t:g}": float((kl > t).mean()) for t in TAUS},
+             "seg_err_med": [q(se[:, j], .5) for j in range(se.shape[1])],
+             "seg_err_p90": [q(se[:, j], .9) for j in range(se.shape[1])],
+             "eD_med": q([rr[k]["eD"] for k in keys], .5)}
+        if any(sg[2] is not None for sg in rr[keys[0]]["segs"]):
+            sk = np.array([rr[k]["seg_k"] for k in keys])
+            d["seg_k_mean"] = sk.mean(0).tolist()
+        for lab, refkey in (("vs_ref_method", (sc, args.ref)), ("vs_ref_sched", (args.ref_sched, m))):
+            ref = by.get(refkey)
+            if ref and refkey != (sc, m):
+                common = [k for k in keys if k in ref]
+                grp = [rr[k]["group"] for k in common]
+                d[lab + "_kl"] = boot_mean_diff(grp, [max(rr[k]["kl"], 0) for k in common],
+                                                [max(ref[k]["kl"], 0) for k in common], args.boot, 3)
+                d[lab + "_mismatch"] = boot_mean_diff(grp, [1 - rr[k]["agree"] for k in common],
+                                                      [1 - ref[k]["agree"] for k in common], args.boot, 5)
+        out[f"{sc}|{m}"] = d
+    return out
+
+
 res = {"what": args.what, "exp": args.exp, "split": args.split, "ref": args.ref, "boot": args.boot, "models": {}}
 for m in args.models.split(","):
-    rep = win_report(m) if args.what == "win" else nonlin_report(m)
+    rep = {"win": win_report, "nonlin": nonlin_report, "stride": stride_report}[args.what](m)
     if rep is not None:
         res["models"][m] = rep
         print(m, "ok", len(rep))

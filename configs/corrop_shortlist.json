@@ -1,0 +1,100 @@
+{
+ "frozen_at": "2026-12-08T03:00+09:00",
+ "rule": "cal (C1-C3) and policy (C5) evidence only; no test data seen; frozen before any C6 test run",
+ "ouro14t": {
+  "profile": "ouro14t_c2anchor.pt",
+  "window_methods": [
+   "jac",
+   "subsec_I_m4",
+   "prof=binned4_geom",
+   "prof=anchor_binned4_geom",
+   "subsec_prof=binned4_geom_m4",
+   "prof=anchor_magscalar"
+  ],
+  "stride": {
+   "w4_K3": "4:3",
+   "s22_11": "2:1/2:1",
+   "s13_11": "1:1/3:1",
+   "s13_12": "1:1/3:2",
+   "s112": "1:1/1:1/2:1",
+   "s211": "2:1/1:1/1:1"
+  },
+  "stride_methods": [
+   "jac",
+   "prof=binned4_geom",
+   "prof=anchor_binned4_geom",
+   "gate0.3=binned4_geom"
+  ]
+ },
+ "ouro26t": {
+  "profile": "ouro26t_c2anchor.pt",
+  "window_methods": [
+   "jac",
+   "subsec_I_m4",
+   "prof=binned4_geom",
+   "prof=anchor_binned4_geom",
+   "subsec_prof=binned4_geom_m4",
+   "prof=anchor_magscalar"
+  ],
+  "stride": {
+   "w4_K3": "4:3",
+   "s22_11": "2:1/2:1",
+   "s13_11": "1:1/3:1",
+   "s13_12": "1:1/3:2",
+   "s112": "1:1/1:1/2:1",
+   "s211": "2:1/1:1/1:1"
+  },
+  "stride_methods": [
+   "jac",
+   "prof=binned4_geom",
+   "prof=anchor_binned4_geom",
+   "gate0.3=binned4_geom"
+  ]
+ },
+ "dory": {
+  "profile": null,
+  "window_methods": [
+   "jac",
+   "aa2",
+   "subsec_I_m4"
+  ],
+  "stride": {
+   "s31_11": "3:1/1:1",
+   "w4_K2": "4:2",
+   "s13_11": "1:1/3:1",
+   "s112": "1:1/1:1/2:1",
+   "A4_1e-2": "4:t0.01:4",
+   "w4_K1": "4:1"
+  },
+  "stride_methods": [
+   "jac"
+  ]
+ },
+ "huginn": {
+  "profile": "huginn_c2anchor.pt",
+  "windows": "0:32,16:16,24:8",
+  "window_methods": [
+   "jac",
+   "prof=magscalar",
+   "aa2",
+   "bro_msec_0_m4",
+   "prof=binned4_geom",
+   "newton_fd_g0.3"
+  ],
+  "stride": {
+   "full_K8": "32:8",
+   "E1": "16:1/8:2/4:2/4:3",
+   "E4": "24:2/4:2/4:3",
+   "R": "4:3/4:2/8:2/16:1",
+   "P28": "28:2/1:1/1:1/1:1/1:1",
+   "P24": "24:2/1:1/1:1/1:1/1:1/1:1/1:1/1:1/1:1",
+   "u8_K3": "8:3/8:3/8:3/8:3",
+   "u4_K2": "4:2/4:2/4:2/4:2/4:2/4:2/4:2/4:2"
+  },
+  "stride_methods": [
+   "jac",
+   "newton_fd_g0.2"
+  ],
+  "test_size": "100 problems x 4 positions (test tier minimum primary; Huginn cost)"
+ }
+}
