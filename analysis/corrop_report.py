@@ -7,6 +7,8 @@
   stride  sliding-commit schedules (C5): per (schedule, method) rounds (latency proxy), backbone evals (incl. extra
           calls), KL / mismatch / violation rates, per-segment committed hidden error, adaptive rounds histogram;
           paired group-bootstrap vs --ref method on the same schedule and vs --ref_sched schedule of the same method.
+  pair    C6 LODO: same method name, --exp (e.g. leave-dataset-out profile) vs --exp_ref (in-distribution profile) on the
+          identical positions; paired group-bootstrap of mean KL / mismatch differences (windows per K; stride final).
   check   C0 correctness: grouped-vs-serial relative error, same-batch zero control, finite-prefix violations and
           method errors per model (rows written by scripts/corrop_window.py --check).
 
@@ -24,13 +26,15 @@ from collections import defaultdict
 import numpy as np
 
 ap = argparse.ArgumentParser()
-ap.add_argument("what", choices=["win", "nonlin", "stride", "check"])
+ap.add_argument("what", choices=["win", "nonlin", "stride", "check", "pair"])
 ap.add_argument("--exp", required=True, help="store name(s) <exp>_<tag> (comma) merged")
 ap.add_argument("--split", default="cal")
 ap.add_argument("--models", default="ouro14t,ouro26t,huginn,dory")
 ap.add_argument("--ref", default="jac", help="paired reference method")
 ap.add_argument("--ref_sched", default="", help="stride: paired reference schedule (same method)")
 ap.add_argument("--methods", default="", help="restrict methods")
+ap.add_argument("--exp_ref", default="", help="pair: reference store(s) (e.g. in-distribution profile run) compared with --exp "
+                "on identical (uid,pos[,window|schedule],method)")
 ap.add_argument("--boot", type=int, default=2000)
 ap.add_argument("--taus", default="1e-4,1e-3,1e-2")
 ap.add_argument("--floor", type=float, default=1e-4, help="nonlin: drop samples with ||c||/||x|| below")
@@ -214,6 +218,45 @@ def stride_report(model):
     return out
 
 
+def pair_report(model):
+    def load(exps, kind):
+        out = {}
+        for e in exps.split(","):
+            root = f"{RAW}/corrop/v2/{args.split}/{model}/{e}"
+            for mf in glob.glob(f"{root}/done/*.json"):
+                for l in open(f"{root}/rows/{os.path.basename(mf)[:-5]}.jsonl"):
+                    r = json.loads(l)
+                    if r["exp"] == kind and (not args.methods or r["method"] in args.methods.split(",")):
+                        key = (f"a{r['a']}w{r['W']}" if kind == "win" else r["schedule"], r["method"], r["uid"], r["pos"])
+                        out[key] = r
+        return out
+    res = {}
+    for kind in ("win", "stride"):
+        A, B = load(args.exp, kind), load(args.exp_ref, kind)
+        cells = sorted({k[:2] for k in A if k in B})
+        for cell in cells:
+            ks = [k for k in A if k[:2] == cell and k in B]
+            grp = [A[k]["group"] for k in ks]
+            if kind == "win":
+                ent = {"n": len(ks), "K": {}}
+                for K in range(1, len(A[ks[0]]["kl"])):
+                    a = [max(A[k]["kl"][K], 0) for k in ks]
+                    b = [max(B[k]["kl"][K], 0) for k in ks]
+                    ent["K"][K] = {"kl_lodo": float(np.mean(a)), "kl_ref": float(np.mean(b)),
+                                   "d_kl": boot_mean_diff(grp, a, b, args.boot, K),
+                                   "d_mismatch": boot_mean_diff(grp, [1 - A[k]["agree"][K] for k in ks],
+                                                                [1 - B[k]["agree"][K] for k in ks], args.boot, K + 7)}
+            else:
+                a = [max(A[k]["kl"], 0) for k in ks]
+                b = [max(B[k]["kl"], 0) for k in ks]
+                ent = {"n": len(ks), "kl_lodo": float(np.mean(a)), "kl_ref": float(np.mean(b)),
+                       "d_kl": boot_mean_diff(grp, a, b, args.boot, 3),
+                       "d_mismatch": boot_mean_diff(grp, [1 - A[k]["agree"] for k in ks],
+                                                    [1 - B[k]["agree"] for k in ks], args.boot, 5)}
+            res[f"{kind}|{cell[0]}|{cell[1]}"] = ent
+    return res or None
+
+
 def check_report(model):
     P, C = rows(model, "pos"), rows(model, "check")
     if not P and not C:
@@ -233,9 +276,9 @@ def check_report(model):
             "prefix_violation_windows": dict(pv), "error_windows": dict(er)}
 
 
-res = {"what": args.what, "exp": args.exp, "split": args.split, "ref": args.ref, "boot": args.boot, "models": {}}
+res = {"what": args.what, "exp": args.exp, "exp_ref": args.exp_ref, "split": args.split, "ref": args.ref, "boot": args.boot, "models": {}}
 for m in args.models.split(","):
-    rep = {"win": win_report, "nonlin": nonlin_report, "stride": stride_report, "check": check_report}[args.what](m)
+    rep = {"win": win_report, "nonlin": nonlin_report, "stride": stride_report, "check": check_report, "pair": pair_report}[args.what](m)
     if rep is not None:
         res["models"][m] = rep
         print(m, "ok", len(rep))
