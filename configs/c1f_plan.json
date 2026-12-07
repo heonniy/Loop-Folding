@@ -1,0 +1,258 @@
+{
+  "protocol": "c1f-v1",
+  "date": "2026-12-07",
+  "base_commit": "e8336577e2936c30305e8887f2090873fd6d1cbb",
+  "status": "planned_not_run",
+  "models": {
+    "ouro14t": {
+      "D": 4,
+      "env": "kvp",
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "windows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "horizons": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "max_new": 8192
+    },
+    "ouro26t": {
+      "D": 4,
+      "env": "kvp",
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "windows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "horizons": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "max_new": 8192
+    },
+    "huginn": {
+      "D": 32,
+      "env": "kvp",
+      "anchors": [
+        0,
+        1,
+        4,
+        8,
+        16,
+        24,
+        31
+      ],
+      "windows": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "horizons": [
+        1,
+        2,
+        4,
+        8,
+        16
+      ],
+      "max_new": 3584
+    },
+    "dory": {
+      "D": 4,
+      "env": "lf",
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "windows": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "horizons": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "max_new": 8192
+    }
+  },
+  "datasets": [
+    "gsmp",
+    "gsmsym",
+    "math500",
+    "mmlupro",
+    "smallmath"
+  ],
+  "ood_tasks": [
+    "mmlupro",
+    "math500"
+  ],
+  "seeds": {
+    "selection": 20261207,
+    "random_directions": [
+      11,
+      23,
+      47
+    ],
+    "fit": [
+      17,
+      29,
+      53
+    ],
+    "bootstrap": 20261208
+  },
+  "splits": {
+    "profile_source": "existing_discovery",
+    "calibration_source": "disjoint_existing_discovery",
+    "test_source": "existing_heldout",
+    "group": "uid_and_template_or_near_duplicate_group",
+    "profile_target_per_model": 200,
+    "calibration_target_per_model": 100,
+    "test_target_per_model": 200,
+    "per_dataset_targets": [
+      40,
+      20,
+      40
+    ],
+    "cross_dataset_fit_excludes_target": true,
+    "freeze_before_test": true
+  },
+  "tiers": {
+    "smoke": {
+      "problems_per_model": 8,
+      "positions": 2
+    },
+    "mechanism": {
+      "profile_problems": 200,
+      "positions": 8
+    },
+    "jacobian": {
+      "profile_problems": 30,
+      "positions": 4
+    },
+    "heldout": {
+      "problems": 200,
+      "positions": 8
+    },
+    "window_pilot": {
+      "problems_per_split": 40,
+      "positions": 4
+    },
+    "window_expand": {
+      "problems_per_split": 200,
+      "positions": 8
+    },
+    "ar_pilot": {
+      "problems_per_model": 20
+    },
+    "ar_expand": {
+      "problems_per_model": 100
+    }
+  },
+  "magnitudes": [
+    0.001,
+    0.003,
+    0.01,
+    0.03,
+    0.1,
+    0.3
+  ],
+  "stress_magnitude": 1,
+  "stress_fraction": 0.1,
+  "profile_sizes": [
+    10,
+    25,
+    50,
+    100,
+    200,
+    500
+  ],
+  "rank_candidates": [
+    8,
+    32,
+    128,
+    256
+  ],
+  "rounds": [
+    0,
+    1,
+    2,
+    3,
+    5
+  ],
+  "target_mismatch_rates": [
+    0.001,
+    0.005,
+    0.01,
+    0.02
+  ],
+  "bootstrap_reps": 2000,
+  "execution": {
+    "gpus": 8,
+    "workers_initial_per_model": 2,
+    "one_gpu_per_worker": true,
+    "phase_order": [
+      "F0",
+      "A",
+      "B",
+      "C"
+    ],
+    "phase_A": [
+      "F1",
+      "F4",
+      "F7",
+      "F8"
+    ],
+    "phase_B": [
+      "F2",
+      "F3",
+      "F5",
+      "F6"
+    ],
+    "phase_C": [
+      "F10",
+      "F9",
+      "F11"
+    ],
+    "review_at": [
+      "F0",
+      "A",
+      "B",
+      "C"
+    ],
+    "ar_requires_separate_review": true
+  },
+  "notes": [
+    "Defaults and maxima; clip anchors/horizons/windows to native remaining depth and available observed history.",
+    "500-problem profile scaling is optional only if independent authorized discovery data exist; never borrow calibration/test.",
+    "No training or checkpoint changes. Small offline regression/basis fitting is allowed as calibration, label learned auxiliary models separately.",
+    "Test evaluation once per frozen protocol; no threshold/model selection on test.",
+    "C1F plan is not a results artifact."
+  ]
+}
