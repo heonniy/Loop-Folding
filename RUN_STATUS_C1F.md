@@ -6,8 +6,8 @@ Historical Cat0/1 status stays in `RUN_STATUS.md` (not modified here).
 | Gate | Experiments | Status | Evidence |
 |---|---|---|---|
 | F0 | environment, source reuse, split freeze, tests, smoke | **done — awaiting researcher review** (verdict: supported, conditional) | `findings/c1f_phase_F0.md`, `results/category1f/F0/` |
-| A | F1/F4/F7/F8 mechanism | blocked on F0 review | — |
-| B | F2/F3/F5/F6 profiling/generalization | blocked on A review | — |
+| A | F1/F4/F7/F8 mechanism + precision audit | **done (fit role) — awaiting researcher review** | `findings/c1f_phase_A.md`, `results/category1f/phaseA_<model>.json`, `results/category1f/F1/`, `figures/c1f_phaseA.png` |
+| B | F2/F3/F5/F6 profiling/generalization | not started (blocked on A review) | — |
 | C | F10/F9/F11 window/risk/exploitability | blocked on B review | — |
 | AR | actual approximate KV, free-running generation | separate approval required | — |
 
@@ -93,8 +93,37 @@ The Krylov mid anchors were 2 for ouro14t and dory, 0–3 for ouro26t (its C1 Ja
 | huginn | 4.5 | 37.2 | 2.0 | 2.05 | 34.6 |
 | dory | 2.9 | 33.9 | 1.3 | 0.52 | 8.5 |
 
+## Phase A (2026-12-07; approved by researcher with conditions on numerical precision, KL, split, Dory, execution)
+- Code: `1a33809` (probe v2 with fp64 KL / non-massive scale / paired F8 fields, `scripts/c1f_precision.py`, `analysis/c1f_f1_native.py`, `configs/c1f/jobs_A.jobs`); aggregation `analysis/c1f_phaseA.py`, figure `analysis/c1f_phaseA_figure.py` (`5958997`); results/docs: the commit after it.
+- Queue `configs/c1f/jobs_A.jobs` (27 jobs, 8 GPUs, state `$LF_RAW/c1f/queue/A`): 16:47–17:22, 3.96 GPU-h, **27/27 rc=0**, 0 retries.
+
+| Job group | Shards / GPU-min each | Command (see jobs file for exact flags) |
+|---|---|---|
+| mechanism F1/F4/F7 fp32 | ouro14t 2×8.8, ouro26t 3×8–10, huginn 4×18–26, dory 2×23 | `$PY scripts/c1f_probe.py --model <m> --split fit --tier mechanism --exp f1,f4,f7 --vec_frac 0.25 --shard k/n --tag mech` |
+| jacobian + Krylov 8 | 1 per model, 6–9 | `... --tier jacobian --exp f4,f7 --mags 0.01,0.1,0.3 --krylov 8 --krylov_anchors <anchors> --vec_frac 1.0 --tag jac` |
+| precision audit | 1 per model, 2–4 | `$PY scripts/c1f_precision.py --model <m> --n_problems 40 --npos 4 --tag prec` |
+| bf16 / fp32 confirmation | 1+1 per model, 1–4 | `... --n_problems 20 --npos 4 --exp f4,f7 --mags 0.003,0.01,0.03,0.1,0.3 --dtype {bf16,fp32} --chunk 512 --stress_frac 0 --vec_frac 0 --tag {bf16conf,fp32conf}` |
+
+CPU analysis (no GPU):
+```
+$PY analysis/c1f_f1_native.py --model <m> --out results/category1f/F1/f1_native_<m>.json   # existing C1 native_disc states (bf16)
+$PY analysis/c1f_phaseA.py --model <m> --outdir results/category1f                         # F1/F4/F7/F8, Krylov, precision, bf16 confirmation
+$PY analysis/c1f_phaseA_figure.py                                                          # needs matplotlib
+```
+
+| Completed / expected (problems · rows) | ouro14t | ouro26t | huginn | dory |
+|---|---|---|---|---|
+| mechanism (8 pos) | 200/200 · 682,584 | 200/200 · 682,584 | 200/200 · 2,153,237 (1595 pos) | 200/200 · 1,598,332 |
+| jacobian (4 pos) | 30/30 · 24,802 | 30/30 · 24,802 | 30/30 · 46,723 | 30/30 · 63,386 |
+| precision (4 pos) | 40/40 · 160 | 40/40 · 160 | 40/40 · 160 | 40/40 · 160 |
+| bf16↔fp32 matched rows | 17,200 | 17,200 | 28,240 | 50,800 |
+| F1 native (positions) | 25,499 | 25,600 | 23,663 | 25,600 |
+| corrupt / missing | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
+
+Raw storage (outside Git): ouro14t 4.3 GB, ouro26t 4.3 GB, dory 14 GB, huginn 22 GB. Config hashes: `configs/c1f_actual_manifest.json`.
+
 ## Failures and fixes
-See `findings/c1f_phase_F0.md` §6. No job failed in the queue (`not done: []`). All the problems were in the split/metric code and were fixed before results were collected.
+See `findings/c1f_phase_F0.md` §6. No job failed in the F0 or Phase A queues (`not done: []`). All the problems were in the split/metric/analysis code and were fixed before results were collected (Phase A: `findings/c1f_phase_A.md` §8).
 
 ## Resume instructions
 - The probe is per-UID atomic: rows first, then vectors, then the completion marker last. Rerunning the identical command skips UIDs whose marker matches the config hash, row count and sha256. Use `--no-verify` to skip the checksum. `--shard k/n` splits the work disjointly.
@@ -103,3 +132,4 @@ See `findings/c1f_phase_F0.md` §6. No job failed in the queue (`not done: []`).
 
 ## Researcher gate decisions
 - F0: **pending review** (see `findings/c1f_phase_F0.md` §4).
+- Phase A: approved 2026-12-07 with conditions (fp32 dynamics, fp64 KL check, family-level split, Dory non-massive + full reporting, F4/F7 first). Results **pending review** (see `findings/c1f_phase_A.md` §7). Phase B not started.

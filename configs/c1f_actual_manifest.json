@@ -1,11 +1,14 @@
 {
  "protocol": "c1f-v1",
  "date": "2026-12-07",
- "status": "F0 done; awaiting researcher review; Phase A not started",
+ "status": "F0 done (review pending); Phase A done (fit role), awaiting researcher review; Phase B not started",
  "commits": {
   "plan": "8bd228a",
   "f0_code": "55fe909",
-  "f0_results": "(this commit)"
+  "f0_results": "811a647",
+  "phaseA_code": "1a33809",
+  "phaseA_analysis_code": "5958997",
+  "phaseA_results": "(this commit)"
  },
  "hardware": {
   "gpus": "8x NVIDIA H200",
@@ -111,6 +114,126 @@
   "ouro26t/f1-f4-f7_smoke_bf16": {
    "config_hash": "435cab2df1fc10e2",
    "complete": 3
+  },
+  "dory/f1-f4-f7_mech": {
+   "config_hash": "29da6512f899f95a",
+   "complete": 200,
+   "split": "fit",
+   "phase": "A"
+  },
+  "huginn/f1-f4-f7_mech": {
+   "config_hash": "347908e8f4fa7966",
+   "complete": 200,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro14t/f1-f4-f7_mech": {
+   "config_hash": "e196382bdce9ba71",
+   "complete": 200,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro26t/f1-f4-f7_mech": {
+   "config_hash": "585c8751adb1ceec",
+   "complete": 200,
+   "split": "fit",
+   "phase": "A"
+  },
+  "dory/f4-f7_jac": {
+   "config_hash": "556f7edf83466005",
+   "complete": 30,
+   "split": "fit",
+   "phase": "A"
+  },
+  "huginn/f4-f7_jac": {
+   "config_hash": "4ecb97eb228fa35d",
+   "complete": 30,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro14t/f4-f7_jac": {
+   "config_hash": "1a4b8200cd18dff8",
+   "complete": 30,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro26t/f4-f7_jac": {
+   "config_hash": "b9a893f3b393604d",
+   "complete": 30,
+   "split": "fit",
+   "phase": "A"
+  },
+  "dory/precision_prec": {
+   "config_hash": "c64fb85b8c99b89c",
+   "complete": 40,
+   "split": "fit",
+   "phase": "A"
+  },
+  "huginn/precision_prec": {
+   "config_hash": "a8651bf8f19b387f",
+   "complete": 40,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro14t/precision_prec": {
+   "config_hash": "82d510c46eeb4510",
+   "complete": 40,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro26t/precision_prec": {
+   "config_hash": "dc4da4743a62701c",
+   "complete": 40,
+   "split": "fit",
+   "phase": "A"
+  },
+  "dory/f4-f7_bf16conf": {
+   "config_hash": "94ff1967d7f89d92",
+   "complete": 20,
+   "split": "fit",
+   "phase": "A"
+  },
+  "huginn/f4-f7_bf16conf": {
+   "config_hash": "bc5b919e8fb1ac44",
+   "complete": 20,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro14t/f4-f7_bf16conf": {
+   "config_hash": "1c7fb99c67e9ccde",
+   "complete": 20,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro26t/f4-f7_bf16conf": {
+   "config_hash": "5a2715bf488a8d38",
+   "complete": 20,
+   "split": "fit",
+   "phase": "A"
+  },
+  "dory/f4-f7_fp32conf": {
+   "config_hash": "a4b80ca02e88015d",
+   "complete": 20,
+   "split": "fit",
+   "phase": "A"
+  },
+  "huginn/f4-f7_fp32conf": {
+   "config_hash": "1b2e8d16e602cba1",
+   "complete": 20,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro14t/f4-f7_fp32conf": {
+   "config_hash": "f4ced6d33ac87487",
+   "complete": 20,
+   "split": "fit",
+   "phase": "A"
+  },
+  "ouro26t/f4-f7_fp32conf": {
+   "config_hash": "d32d6f42e9b71d65",
+   "complete": 20,
+   "split": "fit",
+   "phase": "A"
   }
  },
  "jobs": [
@@ -144,5 +267,28 @@
   "Phase B",
   "Phase C",
   "AR"
- ]
+ ],
+ "phaseA": {
+  "queue": "configs/c1f/jobs_A.jobs",
+  "jobs": 27,
+  "failed": 0,
+  "wall": "2026-12-07 16:47-17:22",
+  "gpu_hours": 3.96,
+  "dtype": "fp32 (TF32 off) for dynamics; bf16 only in *_bf16conf and precision audit",
+  "tiers": {
+   "mechanism": "200 problems x 8 positions (fit)",
+   "jacobian": "30 x 4, krylov 8",
+   "precision": "40 x 4",
+   "bf16_confirmation": "20 x 4"
+  },
+  "raw_storage_gb": {
+   "ouro14t": 4.3,
+   "ouro26t": 4.3,
+   "dory": 14,
+   "huginn": 22
+  },
+  "aggregates": "results/category1f/phaseA_<model>.json, results/category1f/F1/f1_native_<model>.json",
+  "figure": "figures/c1f_phaseA.png",
+  "findings": "findings/c1f_phase_A.md"
+ }
 }
