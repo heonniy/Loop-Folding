@@ -1,0 +1,36 @@
+{
+ "model": "ouro26t",
+ "uid": "math500/test/geometry/106.json",
+ "checks": {
+  "fp32": {
+   "zero_ctrl_max_rel": 1.0345617056373158e-06,
+   "batch_vs_single_max_rel": 5.461205319079454e-07,
+   "readout_max_abs_logit_diff": 4.38690185546875e-05,
+   "adjoint_rel_err_max": 0.004004048537966166,
+   "determinism_bitwise": true,
+   "prefix_cache_unchanged": true
+  },
+  "bf16": {
+   "zero_ctrl_max_rel": 0.014078089967370033,
+   "batch_vs_single_max_rel": 0.013632494956254959,
+   "readout_max_abs_logit_diff": 0.0,
+   "adjoint_rel_err_max": 0.836084984188572,
+   "determinism_bitwise": true,
+   "prefix_cache_unchanged": true
+  }
+ },
+ "bf16_vs_fp32_state_rel_by_depth": [
+  0.0,
+  0.012158284895122051,
+  0.01570395939052105,
+  0.018224269151687622,
+  0.018499242141842842
+ ],
+ "pass": true,
+ "tolerances_fp32": {
+  "zero_ctrl_max_rel": 1e-05,
+  "batch_vs_single_max_rel": 1e-05,
+  "readout_max_abs_logit_diff": 0.001,
+  "adjoint_rel_err_max": 0.05
+ }
+}

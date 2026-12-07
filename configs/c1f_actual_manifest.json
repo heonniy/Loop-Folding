@@ -1,0 +1,148 @@
+{
+ "protocol": "c1f-v1",
+ "date": "2026-12-07",
+ "status": "F0 done; awaiting researcher review; Phase A not started",
+ "commits": {
+  "plan": "8bd228a",
+  "f0_code": "55fe909",
+  "f0_results": "(this commit)"
+ },
+ "hardware": {
+  "gpus": "8x NVIDIA H200",
+  "driver": "580.126.16"
+ },
+ "environments": {
+  "kvp": {
+   "models": [
+    "ouro14t",
+    "ouro26t",
+    "huginn"
+   ],
+   "torch": "2.6.0+cu124",
+   "transformers": "4.54.1"
+  },
+  "lf": {
+   "models": [
+    "dory"
+   ],
+   "torch": "2.6.0+cu124",
+   "transformers": "5.25.1"
+  }
+ },
+ "model_revisions": {
+  "ouro14t": "3aaa2224253a92ca45cf2e3d427c360e1ef9c93d",
+  "ouro26t": "f1edd81e7ac41355db670500ceaf204e0f73af68",
+  "huginn": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "dory": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d"
+ },
+ "splits": {
+  "files": "configs/c1f/split_<model>.json",
+  "manifest": "configs/c1f/split_manifest.json",
+  "roles_sha256": {
+   "dory": "a6760a224286e6f97180b0524e97093931e37f484a43e621364c9d0611f40ef1",
+   "huginn": "83acc4363e1902bb6058bec8bc986ab26f7b37f00327cb3aa4650b57ae16697e",
+   "ouro14t": "de64ebced550f30e361af0469ed80f9213c93779bd6e058e16013b20ec192d13",
+   "ouro26t": "6af52bbd3dea25201cd3723d8cfbfc0fb7a55feaf19add98388891e74d46ea0b"
+  },
+  "roles": {
+   "fit": 200,
+   "cal": 100,
+   "test": 200,
+   "policy": 100
+  },
+  "positions_per_problem": 8,
+  "massive_coords": {
+   "dory": [
+    1239,
+    1939
+   ],
+   "ouro14t": [],
+   "ouro26t": [],
+   "huginn": []
+  }
+ },
+ "new_references": {
+  "tag": "c1fref",
+  "uid_lists": "configs/uids/c1fref_<model>.txt",
+  "counts": {
+   "ouro26t": {
+    "gsmp": 60
+   },
+   "huginn": {
+    "mmlupro": 60
+   },
+   "dory": {
+    "math500": 60,
+    "mmlupro": 60,
+    "smallmath": 60
+   }
+  }
+ },
+ "raw_store": "$LF_RAW/c1f/c1f-v1/<split>/<model>/<exps>_<tag>",
+ "raw_runs": {
+  "dory/f1-f4-f7_smoke": {
+   "config_hash": "3b41f02c6f077beb",
+   "complete": 8
+  },
+  "dory/f1-f4-f7_smoke_bf16": {
+   "config_hash": "d764043de6883443",
+   "complete": 3
+  },
+  "huginn/f1-f4-f7_smoke": {
+   "config_hash": "e93c0542cb259f7b",
+   "complete": 8
+  },
+  "huginn/f1-f4-f7_smoke_bf16": {
+   "config_hash": "ac1bd49095e4978c",
+   "complete": 3
+  },
+  "ouro14t/f1-f4-f7_smoke": {
+   "config_hash": "18d22efcc2431451",
+   "complete": 8
+  },
+  "ouro14t/f1-f4-f7_smoke_bf16": {
+   "config_hash": "8585c2050409218a",
+   "complete": 3
+  },
+  "ouro26t/f1-f4-f7_smoke": {
+   "config_hash": "110523096ba402dc",
+   "complete": 8
+  },
+  "ouro26t/f1-f4-f7_smoke_bf16": {
+   "config_hash": "435cab2df1fc10e2",
+   "complete": 3
+  }
+ },
+ "jobs": [
+  "configs/c1f/jobs_F0a.jobs",
+  "configs/c1f/jobs_F0b_dory.jobs"
+ ],
+ "results": "results/category1f/F0/",
+ "completed": {
+  "F0": [
+   "split freeze x4",
+   "test_c1f_unit",
+   "test_grading",
+   "test_c1f_split --refreeze x4",
+   "test_c1f_gpu x4",
+   "validate_engine bf16 x4",
+   "validate_engine fp32 x4",
+   "noise_floor x4",
+   "smoke fp32 x4 (8x2)",
+   "smoke bf16 x4 (3x2)",
+   "bf16 parity",
+   "smoke report"
+  ]
+ },
+ "not_implemented_yet": [
+  "exact-anchor Jacobi/Picard prefix test",
+  "W/S boundary test",
+  "approximate-anchor rollout test (Phase C, F10)"
+ ],
+ "not_started": [
+  "Phase A (F1/F4/F7/F8)",
+  "Phase B",
+  "Phase C",
+  "AR"
+ ]
+}

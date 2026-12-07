@@ -1,0 +1,36 @@
+{
+ "model": "ouro14t",
+ "uid": "math500/test/algebra/2257.json",
+ "checks": {
+  "fp32": {
+   "zero_ctrl_max_rel": 1.525465449958574e-06,
+   "batch_vs_single_max_rel": 6.758590984645707e-07,
+   "readout_max_abs_logit_diff": 4.9591064453125e-05,
+   "adjoint_rel_err_max": 0.0007131944809231146,
+   "determinism_bitwise": true,
+   "prefix_cache_unchanged": true
+  },
+  "bf16": {
+   "zero_ctrl_max_rel": 0.01616908796131611,
+   "batch_vs_single_max_rel": 0.015778273344039917,
+   "readout_max_abs_logit_diff": 0.0,
+   "adjoint_rel_err_max": 1.2642651386294623,
+   "determinism_bitwise": true,
+   "prefix_cache_unchanged": true
+  }
+ },
+ "bf16_vs_fp32_state_rel_by_depth": [
+  0.0,
+  0.014681770466268063,
+  0.01590355858206749,
+  0.01659293845295906,
+  0.016541579738259315
+ ],
+ "pass": true,
+ "tolerances_fp32": {
+  "zero_ctrl_max_rel": 1e-05,
+  "batch_vs_single_max_rel": 1e-05,
+  "readout_max_abs_logit_diff": 0.001,
+  "adjoint_rel_err_max": 0.05
+ }
+}

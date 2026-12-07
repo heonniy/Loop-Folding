@@ -1,0 +1,401 @@
+{
+ "models": {
+  "dory": {
+   "counts": {
+    "cal": 100,
+    "fit": 200,
+    "policy": 100,
+    "test": 200
+   },
+   "file": "split_dory.json",
+   "notes": [],
+   "per_dataset": {
+    "gsmp": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 100,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 167,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "gsmsym": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 8,
+      "groups_available": 8,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 3,
+      "groups_available": 25,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "math500": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 101,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 60,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "mmlupro": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 96,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 60,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "smallmath": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 149,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 60,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    }
+   },
+   "positions_sha256": "6678c62d401065811ff152dfb6bb52a769b6e1af31c9d41b98c5f7c245ac90e6",
+   "sha256": "a6760a224286e6f97180b0524e97093931e37f484a43e621364c9d0611f40ef1"
+  },
+  "huginn": {
+   "counts": {
+    "cal": 100,
+    "fit": 200,
+    "policy": 100,
+    "test": 200
+   },
+   "file": "split_huginn.json",
+   "notes": [],
+   "per_dataset": {
+    "gsmp": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 100,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 167,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "gsmsym": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 8,
+      "groups_available": 8,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 3,
+      "groups_available": 25,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "math500": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 101,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 183,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "mmlupro": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 96,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 60,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "smallmath": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 149,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 75,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    }
+   },
+   "positions_sha256": "3b1a3ba950c0fc051b1a1f59db9e6fb6f8c00dc238e2a861704c15126f54eaa1",
+   "sha256": "83acc4363e1902bb6058bec8bc986ab26f7b37f00327cb3aa4650b57ae16697e"
+  },
+  "ouro14t": {
+   "counts": {
+    "cal": 100,
+    "fit": 200,
+    "policy": 100,
+    "test": 200
+   },
+   "file": "split_ouro14t.json",
+   "notes": [],
+   "per_dataset": {
+    "gsmp": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 100,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 167,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "gsmsym": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 8,
+      "groups_available": 8,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 3,
+      "groups_available": 25,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "math500": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 101,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 388,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "mmlupro": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 96,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 304,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "smallmath": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 149,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 150,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    }
+   },
+   "positions_sha256": "d02527557b2430c2ef3fc063b332a0010b7651984669b44be635829c9569ef26",
+   "sha256": "de64ebced550f30e361af0469ed80f9213c93779bd6e058e16013b20ec192d13"
+  },
+  "ouro26t": {
+   "counts": {
+    "cal": 100,
+    "fit": 200,
+    "policy": 100,
+    "test": 200
+   },
+   "file": "split_ouro26t.json",
+   "notes": [],
+   "per_dataset": {
+    "gsmp": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 100,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 60,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "gsmsym": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 8,
+      "groups_available": 8,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 3,
+      "groups_available": 25,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "math500": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 101,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 388,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "mmlupro": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 96,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 304,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    },
+    "smallmath": {
+     "cal": 20,
+     "fit": 40,
+     "fit_cal_assign": {
+      "cap_per_group": 1,
+      "groups_available": 149,
+      "shortfall": 0
+     },
+     "policy": 20,
+     "test": 40,
+     "test_policy_assign": {
+      "cap_per_group": 1,
+      "groups_available": 224,
+      "shortfall": 0
+     },
+     "test_source": "existing_heldout_refs"
+    }
+   },
+   "positions_sha256": "4b1072693f3a7b8d0f865ec7be9034bd235aa71f37bb41568c34a8140f0c4f7b",
+   "sha256": "6af52bbd3dea25201cd3723d8cfbfc0fb7a55feaf19add98388891e74d46ea0b"
+  }
+ },
+ "protocol": "c1f-v1"
+}

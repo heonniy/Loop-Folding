@@ -1,0 +1,36 @@
+{
+ "model": "dory",
+ "uid": "gsmp/259",
+ "checks": {
+  "fp32": {
+   "zero_ctrl_max_rel": 4.84326449168293e-07,
+   "batch_vs_single_max_rel": 2.691574536584085e-07,
+   "readout_max_abs_logit_diff": 7.43865966796875e-05,
+   "adjoint_rel_err_max": 0.006638096404420274,
+   "determinism_bitwise": true,
+   "prefix_cache_unchanged": true
+  },
+  "bf16": {
+   "zero_ctrl_max_rel": 0.008988375775516033,
+   "batch_vs_single_max_rel": 0.009072547778487206,
+   "readout_max_abs_logit_diff": 0.19289016723632812,
+   "adjoint_rel_err_max": 1.0202427779396022,
+   "determinism_bitwise": true,
+   "prefix_cache_unchanged": true
+  }
+ },
+ "bf16_vs_fp32_state_rel_by_depth": [
+  0.00745410704985261,
+  0.007480348460376263,
+  0.005734853912144899,
+  0.004044217988848686,
+  0.010314857587218285
+ ],
+ "pass": true,
+ "tolerances_fp32": {
+  "zero_ctrl_max_rel": 1e-05,
+  "batch_vs_single_max_rel": 1e-05,
+  "readout_max_abs_logit_diff": 0.001,
+  "adjoint_rel_err_max": 0.05
+ }
+}

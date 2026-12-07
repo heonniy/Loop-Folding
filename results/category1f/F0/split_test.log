@@ -1,0 +1,9 @@
+dory: roles [200, 100, 200, 100] groups 505 cross-dataset pairs 96 massive [1239, 1939]
+huginn: roles [200, 100, 200, 100] groups 505 cross-dataset pairs 96 massive []
+ouro14t: roles [200, 100, 200, 100] groups 505 cross-dataset pairs 96 massive []
+ouro26t: roles [200, 100, 200, 100] groups 505 cross-dataset pairs 96 massive []
+dory: re-freeze identical = True
+huginn: re-freeze identical = True
+ouro14t: re-freeze identical = True
+ouro26t: re-freeze identical = True
+ALL PASSED
