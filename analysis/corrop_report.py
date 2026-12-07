@@ -1,12 +1,14 @@
 """corrop-v2 aggregation of window-rollout rows (scripts/corrop_window.py stores) into compact public JSON.
 
   win     per (model, split, window a:W, method, K): KL mean/median/P90/P95/P99, top1 mismatch, threshold
-          violation rates, end hidden error, observable residual, rounds-to-quality per position, cost
+          violation rates, end hidden error, observable residual, rounds-to-quality per position, cost, context buckets
           (K rounds, C = K*W + extra calls); paired group-bootstrap of (method - reference) mean KL and mismatch.
   nonlin  nonlinearity / state-dependence diagnostics of the actual corrections T(x,c) by depth bin and round.
   stride  sliding-commit schedules (C5): per (schedule, method) rounds (latency proxy), backbone evals (incl. extra
           calls), KL / mismatch / violation rates, per-segment committed hidden error, adaptive rounds histogram;
           paired group-bootstrap vs --ref method on the same schedule and vs --ref_sched schedule of the same method.
+  check   C0 correctness: grouped-vs-serial relative error, same-batch zero control, finite-prefix violations and
+          method errors per model (rows written by scripts/corrop_window.py --check).
 
 python analysis/corrop_report.py win --exp c1_main --split cal --out results/corrop/C1/win_cal.json
 """
@@ -22,7 +24,7 @@ from collections import defaultdict
 import numpy as np
 
 ap = argparse.ArgumentParser()
-ap.add_argument("what", choices=["win", "nonlin", "stride"])
+ap.add_argument("what", choices=["win", "nonlin", "stride", "check"])
 ap.add_argument("--exp", required=True, help="store name(s) <exp>_<tag> (comma) merged")
 ap.add_argument("--split", default="cal")
 ap.add_argument("--models", default="ouro14t,ouro26t,huginn,dory")
@@ -127,6 +129,19 @@ def win_report(model):
                 ent[f"rounds_to_{t:g}"] = {"mean_capped": float(need.mean()), "med": float(np.median(need)),
                                            "reached_frac": float((need < K1).mean()),
                                            "hist": np.bincount(need, minlength=K1 + 1).tolist()}
+            # context buckets (plan: <512, 512-2047, >=2048): rounds-to-1e-3 and mean KL per round
+            bk = defaultdict(list)
+            for k in keys:
+                c = rr[k].get("ctx")
+                if c is not None:
+                    bk["<512" if c < 512 else ("512-2047" if c < 2048 else ">=2048")].append(k)
+            ent["by_ctx"] = {}
+            for b, kk in sorted(bk.items()):
+                need = [next((K for K in range(K1) if max(rr[k]["kl"][K], 0) <= 1e-3 and rr[k]["agree"][K]), K1)
+                        for k in kk]
+                ent["by_ctx"][b] = {"n": len(kk), "rounds_to_0.001": float(np.mean(need)),
+                                    "kl_mean": [float(np.mean([max(rr[k]["kl"][K], 0) for k in kk])) for K in range(K1)],
+                                    "mismatch": [float(1 - np.mean([rr[k]["agree"][K] for k in kk])) for K in range(K1)]}
             out[wk][m] = ent
     return out
 
@@ -199,9 +214,28 @@ def stride_report(model):
     return out
 
 
+def check_report(model):
+    P, C = rows(model, "pos"), rows(model, "check")
+    if not P and not C:
+        return None
+    gs = [v for r in P for v in r.get("group_vs_serial_rel", [])]
+    zc = [v for r in P for v in r.get("zero_ctrl_rel", [])]
+    pv = defaultdict(int)
+    er = defaultdict(int)
+    for r in C:
+        for m, v in (r.get("prefix_violations") or {}).items():
+            pv[m] += 1 if v else 0
+        for m, v in (r.get("errors") or {}).items():
+            er[m] += 1 if v else 0
+    return {"n_positions": len(P), "n_check_windows": len(C),
+            "group_vs_serial_rel": {"max": max(gs) if gs else None, "med": q(gs, .5)},
+            "zero_ctrl_rel": {"max": max(zc) if zc else None, "med": q(zc, .5)},
+            "prefix_violation_windows": dict(pv), "error_windows": dict(er)}
+
+
 res = {"what": args.what, "exp": args.exp, "split": args.split, "ref": args.ref, "boot": args.boot, "models": {}}
 for m in args.models.split(","):
-    rep = {"win": win_report, "nonlin": nonlin_report, "stride": stride_report}[args.what](m)
+    rep = {"win": win_report, "nonlin": nonlin_report, "stride": stride_report, "check": check_report}[args.what](m)
     if rep is not None:
         res["models"][m] = rep
         print(m, "ok", len(rep))
