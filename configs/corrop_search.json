@@ -1,0 +1,265 @@
+{
+  "protocol": "corrop-v2",
+  "base_commit": "e5d3f01920c738f27a2c4a4bc7e5e1cff77dc5e2",
+  "status": "planned_not_run",
+  "gpu_limit": {
+    "devices": 8,
+    "gpu_hours": 80,
+    "allocation_wall_hours": 10,
+    "reserve_gpu_hours": 8,
+    "stage_caps": {
+      "C0": 4,
+      "C1": 12,
+      "C2": 18,
+      "C3": 14,
+      "C4": 6,
+      "C5": 8,
+      "C6": 10
+    }
+  },
+  "models": {
+    "ouro14t": {
+      "D": 4,
+      "env": "kvp",
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "W": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "ouro26t": {
+      "D": 4,
+      "env": "kvp",
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "W": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "huginn": {
+      "D": 32,
+      "env": "kvp",
+      "anchors": [
+        0,
+        1,
+        4,
+        8,
+        16,
+        24,
+        31
+      ],
+      "W": [
+        1,
+        2,
+        4,
+        8,
+        16,
+        32
+      ]
+    },
+    "dory": {
+      "D": 4,
+      "env": "lf",
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "W": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "split_manifest": "configs/c1f/split_manifest.json",
+  "roles": {
+    "fit": 200,
+    "cal": 100,
+    "test": 200,
+    "policy": 100
+  },
+  "tiers": {
+    "smoke": {
+      "problems": 8,
+      "pos": 2
+    },
+    "breadth": {
+      "fit": 40,
+      "cal": 20,
+      "pos": 4
+    },
+    "halving": {
+      "fit": 100,
+      "cal": 50,
+      "pos": 4
+    },
+    "full": {
+      "fit": 200,
+      "cal": 100,
+      "pos": 8
+    },
+    "test": {
+      "problems": 200,
+      "pos": 8,
+      "min_primary_problems": 100,
+      "min_primary_pos": 4
+    },
+    "policy": {
+      "problems": 100,
+      "pos": 8
+    },
+    "bf16": {
+      "problems": [
+        20,
+        50
+      ],
+      "pos": 4
+    }
+  },
+  "predictors": [
+    "constant",
+    "geometric",
+    "linear"
+  ],
+  "K": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    8
+  ],
+  "ranks": [
+    4,
+    8,
+    16,
+    32,
+    64,
+    128,
+    256
+  ],
+  "ridge_scaled": [
+    0.000001,
+    0.0001,
+    0.01,
+    0.1,
+    1
+  ],
+  "history": [
+    1,
+    2,
+    3,
+    4,
+    6
+  ],
+  "damping": [
+    0.25,
+    0.5,
+    0.8,
+    1
+  ],
+  "lags": [
+    1,
+    2,
+    4,
+    8,
+    "W"
+  ],
+  "mixture_experts": [
+    2,
+    4,
+    8
+  ],
+  "protected_tail": [
+    0,
+    2,
+    4,
+    8,
+    16
+  ],
+  "quality": {
+    "mismatch_rates": [
+      0.001,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "kl_thresholds": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "bootstrap": 2000
+  },
+  "timing": {
+    "batch": [
+      1,
+      4,
+      16
+    ],
+    "context": [
+      512,
+      2048
+    ],
+    "repeats": 3,
+    "steps": 128
+  },
+  "required_families": [
+    "zero_identity",
+    "signed_scalar",
+    "diagonal_block",
+    "reduced_rank_DPLR",
+    "geometric_radial_tangent",
+    "state_conditioned",
+    "normalization_aware",
+    "causal_lag_kernel",
+    "standard_anderson",
+    "triangular_anderson",
+    "online_broyden_multisecant",
+    "offline_online_hybrid",
+    "damped_LM",
+    "parareal_coarse",
+    "goal_weighted"
+  ],
+  "optional_families": [
+    "MPE_RRE",
+    "reduced_GMRES",
+    "two_level_MGRIT",
+    "quadratic_OpInf",
+    "small_auxiliary_MLP",
+    "local_JVP_refresh"
+  ],
+  "seeds": {
+    "fit": [
+      17,
+      29,
+      53
+    ],
+    "bootstrap": 20261208
+  },
+  "notes": [
+    "Clip legal W/anchors/horizons/history; stages are budgeted staged search not Cartesian product.",
+    "Reserve C6 confirmation before optional expansions.",
+    "Primary constant predictor; no true correction or reference margin features online.",
+    "No free-running AR until separate approval.",
+    "All current outcomes unverified; report negative results."
+  ]
+}
