@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 670" width="912" height="670" font-family="system-ui, sans-serif"><rect width="912" height="670" fill="#ffffff"/><text x="16" y="22" font-size="15" font-weight="600" fill="#191919">corrop-v3: measured core latency vs fresh-test mean KL</text><circle cx="22" cy="44" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<text x="32" y="48" font-size="11" fill="#191919">selected-depth path</text>
+<circle cx="212" cy="44" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"/>
+<text x="222" y="48" font-size="11" fill="#191919">Jacobi schedule</text>
+<circle cx="402" cy="44" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"/>
+<text x="412" y="48" font-size="11" fill="#191919">correction operator</text>
+<circle cx="592" cy="44" r="4.5" fill="none" stroke="#00b894" stroke-width="2"/>
+<text x="602" y="48" font-size="11" fill="#191919">v2 operator (hollow)</text>
+<text x="72" y="76" font-size="13" font-weight="600" fill="#191919">Ouro-1.4B-T (D=4)</text>
+<line x1="72" x2="444" y1="320.0" y2="320.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="324.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="72" x2="444" y1="262.0" y2="262.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="266.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<line x1="72" x2="444" y1="204.0" y2="204.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="208.0" font-size="10" text-anchor="end" fill="#666666">1e-1</text>
+<line x1="72" x2="444" y1="146.0" y2="146.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="150.0" font-size="10" text-anchor="end" fill="#666666">1e0</text>
+<line x1="72" x2="444" y1="88.0" y2="88.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="92.0" font-size="10" text-anchor="end" fill="#666666">1e1</text>
+<text x="122.0" y="334" font-size="10" text-anchor="middle" fill="#666666">8</text>
+<text x="185.3" y="334" font-size="10" text-anchor="middle" fill="#666666">12</text>
+<text x="248.6" y="334" font-size="10" text-anchor="middle" fill="#666666">16</text>
+<text x="311.8" y="334" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="375.1" y="334" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<text x="438.4" y="334" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<line x1="72" x2="444" y1="320" y2="320" stroke="#666666" stroke-width="1"/>
+<text x="258.0" y="352" font-size="11" text-anchor="middle" fill="#666666">H200 bf16 core latency ms (B=1, ctx=2048; native 25.77 ms)</text>
+<text x="30" y="204.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 30 204.0)">mean KL vs native</text>
+<circle cx="301.3" cy="268.3" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 19.3, KL 7.80e-03</title></circle>
+<circle cx="301.3" cy="280.6" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p023 rounds/latency 19.3, KL 4.78e-03</title></circle>
+<text x="293.3" y="284.6" font-size="10" text-anchor="end" fill="#191919">p023</text>
+<circle cx="97.7" cy="164.1" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 6.46, KL 4.87e-01</title></circle>
+<circle cx="318.4" cy="280.8" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 20.4, KL 4.73e-03</title></circle>
+<circle cx="320.3" cy="285.2" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 20.5, KL 3.98e-03</title></circle>
+<circle cx="320.3" cy="282.5" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 20.5, KL 4.43e-03</title></circle>
+<circle cx="320.3" cy="273.9" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 20.5, KL 6.25e-03</title></circle>
+<circle cx="320.7" cy="285.2" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 20.6, KL 3.97e-03</title></circle>
+<circle cx="352.8" cy="280.6" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 22.6, KL 4.78e-03</title></circle>
+<circle cx="357.5" cy="297.5" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 22.9, KL 2.44e-03</title></circle>
+<circle cx="357.5" cy="290.0" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 22.9, KL 3.29e-03</title></circle>
+<circle cx="357.5" cy="282.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 22.9, KL 4.45e-03</title></circle>
+<circle cx="359.6" cy="298.8" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12|ret_a_lin_urxp rounds/latency 23, KL 2.32e-03</title></circle>
+<text x="367.6" y="302.8" font-size="10" fill="#191919">s13_12|ret_a_lin_urxp</text>
+<circle cx="402.9" cy="136.4" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 25.8, KL 1.46e+00</title></circle>
+<circle cx="414.7" cy="276.6" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 26.5, KL 5.61e-03</title></circle>
+<circle cx="414.7" cy="252.5" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 26.5, KL 1.46e-02</title></circle>
+<circle cx="414.7" cy="281.2" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 26.5, KL 4.67e-03</title></circle>
+<circle cx="418.3" cy="277.7" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 26.7, KL 5.37e-03</title></circle>
+<text x="512" y="76" font-size="13" font-weight="600" fill="#191919">Ouro-2.6B-T (D=4)</text>
+<line x1="512" x2="884" y1="320.0" y2="320.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="324.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="512" x2="884" y1="262.0" y2="262.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="266.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<line x1="512" x2="884" y1="204.0" y2="204.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="208.0" font-size="10" text-anchor="end" fill="#666666">1e-1</text>
+<line x1="512" x2="884" y1="146.0" y2="146.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="150.0" font-size="10" text-anchor="end" fill="#666666">1e0</text>
+<line x1="512" x2="884" y1="88.0" y2="88.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="92.0" font-size="10" text-anchor="end" fill="#666666">1e1</text>
+<text x="530.0" y="334" font-size="10" text-anchor="middle" fill="#666666">12</text>
+<text x="562.4" y="334" font-size="10" text-anchor="middle" fill="#666666">16</text>
+<text x="594.8" y="334" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="627.2" y="334" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<text x="659.6" y="334" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<text x="691.9" y="334" font-size="10" text-anchor="middle" fill="#666666">32</text>
+<text x="724.3" y="334" font-size="10" text-anchor="middle" fill="#666666">36</text>
+<text x="756.7" y="334" font-size="10" text-anchor="middle" fill="#666666">40</text>
+<text x="789.1" y="334" font-size="10" text-anchor="middle" fill="#666666">44</text>
+<text x="821.4" y="334" font-size="10" text-anchor="middle" fill="#666666">48</text>
+<text x="853.8" y="334" font-size="10" text-anchor="middle" fill="#666666">52</text>
+<line x1="512" x2="884" y1="320" y2="320" stroke="#666666" stroke-width="1"/>
+<text x="698.0" y="352" font-size="11" text-anchor="middle" fill="#666666">H200 bf16 core latency ms (B=1, ctx=2048; native 51.70 ms)</text>
+<text x="470" y="204.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 470 204.0)">mean KL vs native</text>
+<circle cx="746.4" cy="289.4" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 38.7, KL 3.37e-03</title></circle>
+<circle cx="746.2" cy="281.6" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 38.7, KL 4.59e-03</title></circle>
+<circle cx="537.7" cy="182.6" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 12.9, KL 2.34e-01</title></circle>
+<circle cx="763.5" cy="294.2" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 40.8, KL 2.78e-03</title></circle>
+<circle cx="764.7" cy="306.1" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 41, KL 1.73e-03</title></circle>
+<circle cx="764.7" cy="302.5" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 41, KL 2.00e-03</title></circle>
+<circle cx="764.7" cy="297.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 41, KL 2.45e-03</title></circle>
+<circle cx="764.9" cy="305.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 41, KL 1.79e-03</title></circle>
+<circle cx="799.2" cy="281.6" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 45.2, KL 4.59e-03</title></circle>
+<circle cx="801.2" cy="309.9" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 45.5, KL 1.49e-03</title></circle>
+<circle cx="801.2" cy="302.4" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 45.5, KL 2.01e-03</title></circle>
+<circle cx="801.2" cy="298.6" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 45.5, KL 2.34e-03</title></circle>
+<circle cx="802.5" cy="310.0" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12|ret_a_lin_urxp rounds/latency 45.7, KL 1.49e-03</title></circle>
+<text x="810.5" y="314.0" font-size="10" fill="#191919">s13_12|ret_a_lin_urxp</text>
+<circle cx="850.3" cy="129.3" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 51.6, KL 1.94e+00</title></circle>
+<circle cx="856.4" cy="210.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 52.3, KL 7.77e-02</title></circle>
+<circle cx="856.4" cy="262.1" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 52.3, KL 9.96e-03</title></circle>
+<circle cx="856.4" cy="293.1" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 52.3, KL 2.91e-03</title></circle>
+<circle cx="858.3" cy="291.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 52.6, KL 3.11e-03</title></circle>
+<text x="72" y="376" font-size="13" font-weight="600" fill="#191919">Huginn-3.5B (D=32)</text>
+<line x1="72" x2="444" y1="620.0" y2="620.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="624.0" font-size="10" text-anchor="end" fill="#666666">1e-4</text>
+<line x1="72" x2="444" y1="542.7" y2="542.7" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="546.7" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="72" x2="444" y1="465.3" y2="465.3" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="469.3" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<line x1="72" x2="444" y1="388.0" y2="388.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="392.0" font-size="10" text-anchor="end" fill="#666666">1e-1</text>
+<text x="130.0" y="634" font-size="10" text-anchor="middle" fill="#666666">16</text>
+<text x="188.9" y="634" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="247.7" y="634" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<text x="306.5" y="634" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<text x="365.4" y="634" font-size="10" text-anchor="middle" fill="#666666">32</text>
+<text x="424.2" y="634" font-size="10" text-anchor="middle" fill="#666666">36</text>
+<line x1="72" x2="444" y1="620" y2="620" stroke="#666666" stroke-width="1"/>
+<text x="258.0" y="652" font-size="11" text-anchor="middle" fill="#666666">H200 bf16 core latency ms (B=1, ctx=2048; native 55.00 ms)</text>
+<text x="30" y="504.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 30 504.0)">mean KL vs native</text>
+<circle cx="339.9" cy="539.8" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 30.3, KL 1.09e-03</title></circle>
+<circle cx="418.3" cy="531.7" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 35.6, KL 1.38e-03</title></circle>
+<circle cx="165.1" cy="471.4" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 18.4, KL 8.34e-03</title></circle>
+<circle cx="222.7" cy="471.7" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 22.3, KL 8.27e-03</title></circle>
+<circle cx="115.4" cy="454.3" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 15, KL 1.39e-02</title></circle>
+<circle cx="152.5" cy="457.6" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 17.5, KL 1.26e-02</title></circle>
+<circle cx="199.3" cy="527.4" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf12 rounds/latency 20.7, KL 1.58e-03</title></circle>
+<text x="191.3" y="531.4" font-size="10" text-anchor="end" fill="#191919">suf12</text>
+<circle cx="300.8" cy="549.5" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf16 rounds/latency 27.6, KL 8.17e-04</title></circle>
+<text x="292.8" y="553.5" font-size="10" text-anchor="end" fill="#191919">suf16</text>
+<circle cx="97.7" cy="471.1" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf8 rounds/latency 13.8, KL 8.43e-03</title></circle>
+<text x="89.7" y="475.1" font-size="10" text-anchor="end" fill="#191919">suf8</text>
+<text x="512" y="376" font-size="13" font-weight="600" fill="#191919">Dory (D=4)</text>
+<line x1="512" x2="884" y1="620.0" y2="620.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="624.0" font-size="10" text-anchor="end" fill="#666666">1e-5</text>
+<line x1="512" x2="884" y1="504.0" y2="504.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="508.0" font-size="10" text-anchor="end" fill="#666666">1e-4</text>
+<line x1="512" x2="884" y1="388.0" y2="388.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="392.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<text x="533.8" y="634" font-size="10" text-anchor="middle" fill="#666666">16</text>
+<text x="693.3" y="634" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="852.9" y="634" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<line x1="512" x2="884" y1="620" y2="620" stroke="#666666" stroke-width="1"/>
+<text x="698.0" y="652" font-size="11" text-anchor="middle" fill="#666666">H200 bf16 core latency ms (B=1, ctx=2048; native 32.20 ms)</text>
+<text x="470" y="504.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 470 504.0)">mean KL vs native</text>
+<circle cx="858.3" cy="505.2" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p123 rounds/latency 24.1, KL 9.77e-05</title></circle>
+<text x="850.3" y="509.2" font-size="10" text-anchor="end" fill="#191919">p123</text>
+<circle cx="537.7" cy="444.7" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p23 rounds/latency 16.1, KL 3.24e-04</title></circle>
+<text x="529.7" y="448.7" font-size="10" text-anchor="end" fill="#191919">p23</text>
+<circle cx="554.6" cy="444.7" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 16.5, KL 3.24e-04</title></circle>
+<circle cx="561.3" cy="444.8" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 16.7, KL 3.24e-04</title></circle>
+<circle cx="575.0" cy="444.7" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 17, KL 3.24e-04</title></circle>
+<circle cx="596.4" cy="446.8" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 17.6, KL 3.11e-04</title></circle></svg>

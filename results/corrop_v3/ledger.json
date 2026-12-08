@@ -1,0 +1,984 @@
+{
+ "gpu_h_by_stage": {
+  "V0": 2.27,
+  "V1": 1.42,
+  "V2": 3.81,
+  "V3": 2.51,
+  "V4": 1.66,
+  "V5": 16.83
+ },
+ "caps": {
+  "V0": 4.0,
+  "V1": 14.0,
+  "V2": 32.0,
+  "V3": 10.0,
+  "V4": 8.0,
+  "V5": 8.0,
+  "reserve": 4.0
+ },
+ "gpu_h_total": 28.51,
+ "cap_total": 80.0,
+ "wall_h_first_to_last_job": 3.78,
+ "jobs": [
+  {
+   "queue": "v0_gen",
+   "stage": "V0",
+   "name": "v0_gen_dory_s0",
+   "script": "run_gen",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.195,
+   "started": "2026-12-08T14:42:12"
+  },
+  {
+   "queue": "v0_gen",
+   "stage": "V0",
+   "name": "v0_gen_dory_s1",
+   "script": "run_gen",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.239,
+   "started": "2026-12-08T14:42:18"
+  },
+  {
+   "queue": "v0_gen",
+   "stage": "V0",
+   "name": "v0_gen_huginn_s0",
+   "script": "run_gen",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.134,
+   "started": "2026-12-08T14:41:41"
+  },
+  {
+   "queue": "v0_gen",
+   "stage": "V0",
+   "name": "v0_gen_huginn_s1",
+   "script": "run_gen",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.128,
+   "started": "2026-12-08T14:41:47"
+  },
+  {
+   "queue": "v0_gen",
+   "stage": "V0",
+   "name": "v0_gen_huginn_s2",
+   "script": "run_gen",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.128,
+   "started": "2026-12-08T14:41:52"
+  },
+  {
+   "queue": "v0_gen",
+   "stage": "V0",
+   "name": "v0_gen_ouro14t_s0",
+   "script": "run_gen",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.72,
+   "started": "2026-12-08T14:42:07"
+  },
+  {
+   "queue": "v0_gen",
+   "stage": "V0",
+   "name": "v0_gen_ouro26t_s0",
+   "script": "run_gen",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.326,
+   "started": "2026-12-08T14:41:57"
+  },
+  {
+   "queue": "v0_gen",
+   "stage": "V0",
+   "name": "v0_gen_ouro26t_s1",
+   "script": "run_gen",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.4,
+   "started": "2026-12-08T14:42:02"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_dory_s0",
+   "script": "corrop_v3_window",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.124,
+   "started": "2026-12-08T14:55:30"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_huginn_s0",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.289,
+   "started": "2026-12-08T14:49:15"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_huginn_s1",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.103,
+   "started": "2026-12-08T14:49:20"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_huginn_s2",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.227,
+   "started": "2026-12-08T14:49:26"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_huginn_s3",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.215,
+   "started": "2026-12-08T14:49:31"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_ouro14t_s0",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.044,
+   "started": "2026-12-08T14:49:37"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_ouro14t_s1",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.037,
+   "started": "2026-12-08T14:49:42"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_ouro26t_s0",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.183,
+   "started": "2026-12-08T14:51:54"
+  },
+  {
+   "queue": "v1_main",
+   "stage": "V1",
+   "name": "v1_ouro26t_s1",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.196,
+   "started": "2026-12-08T14:52:15"
+  },
+  {
+   "queue": "v2_b",
+   "stage": "V2",
+   "name": "v2_dory_cal",
+   "script": "corrop_v3_window",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.284,
+   "started": "2026-12-08T15:15:40"
+  },
+  {
+   "queue": "v2_b",
+   "stage": "V2",
+   "name": "v2_ouro14t_paths",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.163,
+   "started": "2026-12-08T15:15:46"
+  },
+  {
+   "queue": "v2_b",
+   "stage": "V2",
+   "name": "v2_ouro26t_cal_s0",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.154,
+   "started": "2026-12-08T15:15:22"
+  },
+  {
+   "queue": "v2_b",
+   "stage": "V2",
+   "name": "v2_ouro26t_cal_s1",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.228,
+   "started": "2026-12-08T15:15:27"
+  },
+  {
+   "queue": "v2_b",
+   "stage": "V2",
+   "name": "v2_ouro26t_dag1",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.124,
+   "started": "2026-12-08T15:15:34"
+  },
+  {
+   "queue": "v2_huginn_a",
+   "stage": "V2",
+   "name": "v2_huginn_a_s0",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.203,
+   "started": "2026-12-08T14:56:58"
+  },
+  {
+   "queue": "v2_huginn_a",
+   "stage": "V2",
+   "name": "v2_huginn_a_s1",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.27,
+   "started": "2026-12-08T14:57:03"
+  },
+  {
+   "queue": "v2_huginn_a",
+   "stage": "V2",
+   "name": "v2_huginn_a_s2",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.162,
+   "started": "2026-12-08T15:01:27"
+  },
+  {
+   "queue": "v2_huginn_a",
+   "stage": "V2",
+   "name": "v2_huginn_a_s3",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.152,
+   "started": "2026-12-08T15:02:34"
+  },
+  {
+   "queue": "v2_huginn_b",
+   "stage": "V2",
+   "name": "v2_huginn_b_s0",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.222,
+   "started": "2026-12-08T15:15:20"
+  },
+  {
+   "queue": "v2_huginn_b",
+   "stage": "V2",
+   "name": "v2_huginn_b_s1",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.347,
+   "started": "2026-12-08T15:15:25"
+  },
+  {
+   "queue": "v2_huginn_b",
+   "stage": "V2",
+   "name": "v2_huginn_b_s2",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.233,
+   "started": "2026-12-08T15:15:30"
+  },
+  {
+   "queue": "v2_huginn_b",
+   "stage": "V2",
+   "name": "v2_huginn_b_s3",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.363,
+   "started": "2026-12-08T15:15:35"
+  },
+  {
+   "queue": "v2_huginn_b",
+   "stage": "V2",
+   "name": "v2_huginn_dag1_s0",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.205,
+   "started": "2026-12-08T15:15:41"
+  },
+  {
+   "queue": "v2_huginn_b",
+   "stage": "V2",
+   "name": "v2_huginn_dag1_s1",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.23,
+   "started": "2026-12-08T15:15:46"
+  },
+  {
+   "queue": "v2_ouro14t_a",
+   "stage": "V2",
+   "name": "v2_ouro14t_cal_s0",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.143,
+   "started": "2026-12-08T14:53:55"
+  },
+  {
+   "queue": "v2_ouro14t_a",
+   "stage": "V2",
+   "name": "v2_ouro14t_cal_s1",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.18,
+   "started": "2026-12-08T14:54:01"
+  },
+  {
+   "queue": "v2_ouro14t_a",
+   "stage": "V2",
+   "name": "v2_ouro14t_dag1",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.153,
+   "started": "2026-12-08T14:54:06"
+  },
+  {
+   "queue": "v3_grid",
+   "stage": "V3",
+   "name": "v3_grid_dory",
+   "script": "corrop_v3_window",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.187,
+   "started": "2026-12-08T15:13:45"
+  },
+  {
+   "queue": "v3_grid",
+   "stage": "V3",
+   "name": "v3_grid_huginn_s0",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.095,
+   "started": "2026-12-08T15:13:14"
+  },
+  {
+   "queue": "v3_grid",
+   "stage": "V3",
+   "name": "v3_grid_huginn_s1",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.162,
+   "started": "2026-12-08T15:13:19"
+  },
+  {
+   "queue": "v3_grid",
+   "stage": "V3",
+   "name": "v3_grid_huginn_s2",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.153,
+   "started": "2026-12-08T15:13:24"
+  },
+  {
+   "queue": "v3_grid",
+   "stage": "V3",
+   "name": "v3_grid_huginn_s3",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.134,
+   "started": "2026-12-08T15:13:29"
+  },
+  {
+   "queue": "v3_grid",
+   "stage": "V3",
+   "name": "v3_grid_ouro14t",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.162,
+   "started": "2026-12-08T15:13:34"
+  },
+  {
+   "queue": "v3_grid",
+   "stage": "V3",
+   "name": "v3_grid_ouro26t",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.249,
+   "started": "2026-12-08T15:13:40"
+  },
+  {
+   "queue": "v3_paths",
+   "stage": "V3",
+   "name": "v3_paths_dory_cal",
+   "script": "corrop_v3_paths",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.153,
+   "started": "2026-12-08T14:54:08"
+  },
+  {
+   "queue": "v3_paths",
+   "stage": "V3",
+   "name": "v3_paths_huginn_cal",
+   "script": "corrop_v3_paths",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 1.096,
+   "started": "2026-12-08T14:54:13"
+  },
+  {
+   "queue": "v3_paths",
+   "stage": "V3",
+   "name": "v3_paths_ouro14t_cal",
+   "script": "corrop_v3_paths",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.046,
+   "started": "2026-12-08T14:53:57"
+  },
+  {
+   "queue": "v3_paths",
+   "stage": "V3",
+   "name": "v3_paths_ouro26t_cal",
+   "script": "corrop_v3_paths",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.075,
+   "started": "2026-12-08T14:54:03"
+  },
+  {
+   "queue": "v4_conf",
+   "stage": "V4",
+   "name": "v4b_dory",
+   "script": "corrop_v3_window",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.049,
+   "started": "2026-12-08T16:04:32"
+  },
+  {
+   "queue": "v4_conf",
+   "stage": "V4",
+   "name": "v4b_huginn_s0",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.031,
+   "started": "2026-12-08T16:04:21"
+  },
+  {
+   "queue": "v4_conf",
+   "stage": "V4",
+   "name": "v4b_huginn_s1",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.039,
+   "started": "2026-12-08T16:04:27"
+  },
+  {
+   "queue": "v4_conf",
+   "stage": "V4",
+   "name": "v4b_ouro14t",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.042,
+   "started": "2026-12-08T16:04:11"
+  },
+  {
+   "queue": "v4_conf",
+   "stage": "V4",
+   "name": "v4b_ouro26t",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.068,
+   "started": "2026-12-08T16:04:16"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_dory",
+   "script": "corrop_v3_window",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.17,
+   "started": "2026-12-08T15:40:59"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_huginn_s0",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.352,
+   "started": "2026-12-08T15:41:04"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_huginn_s1",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.115,
+   "started": "2026-12-08T15:41:09"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_huginn_s2",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.083,
+   "started": "2026-12-08T15:41:15"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_huginn_s3",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.116,
+   "started": "2026-12-08T15:46:05"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_ouro14t_s0",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.091,
+   "started": "2026-12-08T15:40:38"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_ouro14t_s1",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.126,
+   "started": "2026-12-08T15:40:43"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_ouro26t_s0",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.156,
+   "started": "2026-12-08T15:40:48"
+  },
+  {
+   "queue": "v4_policy",
+   "stage": "V4",
+   "name": "v4_ouro26t_s1",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.221,
+   "started": "2026-12-08T15:40:54"
+  },
+  {
+   "queue": "v5_bench",
+   "stage": "V5",
+   "name": "v5bench_dory",
+   "script": "corrop_v3_benchmark",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.474,
+   "started": "2026-12-08T17:05:31"
+  },
+  {
+   "queue": "v5_bench",
+   "stage": "V5",
+   "name": "v5bench_huginn",
+   "script": "corrop_v3_benchmark",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.99,
+   "started": "2026-12-08T17:02:02"
+  },
+  {
+   "queue": "v5_bench",
+   "stage": "V5",
+   "name": "v5bench_ouro14t",
+   "script": "corrop_v3_benchmark",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.796,
+   "started": "2026-12-08T16:52:45"
+  },
+  {
+   "queue": "v5_bench",
+   "stage": "V5",
+   "name": "v5bench_ouro26t",
+   "script": "corrop_v3_benchmark",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 1.591,
+   "started": "2026-12-08T16:52:51"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_dory_s0",
+   "script": "corrop_v3_replay",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.67,
+   "started": "2026-12-08T16:28:50"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_huginn_s0",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.134,
+   "started": "2026-12-08T16:20:48"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_huginn_s1",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.686,
+   "started": "2026-12-08T16:20:53"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_huginn_s2",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.491,
+   "started": "2026-12-08T16:20:59"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_huginn_s3",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.364,
+   "started": "2026-12-08T16:21:04"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_ouro14t_s0",
+   "script": "corrop_v3_replay",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.693,
+   "started": "2026-12-08T16:20:27"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_ouro14t_s1",
+   "script": "corrop_v3_replay",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 1.036,
+   "started": "2026-12-08T16:20:32"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_ouro26t_s0",
+   "script": "corrop_v3_replay",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 1.093,
+   "started": "2026-12-08T16:20:37"
+  },
+  {
+   "queue": "v5_replay",
+   "stage": "V5",
+   "name": "v5rep_ouro26t_s1",
+   "script": "corrop_v3_replay",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 1.578,
+   "started": "2026-12-08T16:20:43"
+  },
+  {
+   "queue": "v5_replay2",
+   "stage": "V5",
+   "name": "v5rep2_huginn_s0",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.185,
+   "started": "2026-12-08T16:31:27"
+  },
+  {
+   "queue": "v5_replay2",
+   "stage": "V5",
+   "name": "v5rep2_huginn_s1",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.472,
+   "started": "2026-12-08T16:31:32"
+  },
+  {
+   "queue": "v5_replay2",
+   "stage": "V5",
+   "name": "v5rep2_huginn_s2",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.23,
+   "started": "2026-12-08T16:31:38"
+  },
+  {
+   "queue": "v5_replay2",
+   "stage": "V5",
+   "name": "v5rep2_huginn_s3",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.342,
+   "started": "2026-12-08T16:31:43"
+  },
+  {
+   "queue": "v5_replay2",
+   "stage": "V5",
+   "name": "v5rep2_huginn_s4",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.427,
+   "started": "2026-12-08T16:31:48"
+  },
+  {
+   "queue": "v5_replay2",
+   "stage": "V5",
+   "name": "v5rep2_huginn_s5",
+   "script": "corrop_v3_replay",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.294,
+   "started": "2026-12-08T16:31:53"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_dory_s0",
+   "script": "corrop_v3_window",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.522,
+   "started": "2026-12-08T16:18:05"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_huginn_s0",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.107,
+   "started": "2026-12-08T16:10:07"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_huginn_s1",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.131,
+   "started": "2026-12-08T16:10:12"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_huginn_s2",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.271,
+   "started": "2026-12-08T16:16:32"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_huginn_s3",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.45,
+   "started": "2026-12-08T16:17:18"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_huginn_s4",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.227,
+   "started": "2026-12-08T16:17:34"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_huginn_s5",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.301,
+   "started": "2026-12-08T16:17:39"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_ouro14t_s0",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.129,
+   "started": "2026-12-08T16:09:36"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_ouro14t_s1",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.131,
+   "started": "2026-12-08T16:09:41"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_ouro14t_s2",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.131,
+   "started": "2026-12-08T16:09:46"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_ouro26t_s0",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.27,
+   "started": "2026-12-08T16:09:51"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_ouro26t_s1",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.288,
+   "started": "2026-12-08T16:09:56"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5_ouro26t_s2",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.291,
+   "started": "2026-12-08T16:10:02"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5bf16_dory",
+   "script": "corrop_v3_window",
+   "model": "dory",
+   "status": "done",
+   "gpu_h": 0.088,
+   "started": "2026-12-08T16:31:11"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5bf16_huginn",
+   "script": "corrop_v3_window",
+   "model": "huginn",
+   "status": "done",
+   "gpu_h": 0.633,
+   "started": "2026-12-08T16:27:30"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5bf16_ouro14t",
+   "script": "corrop_v3_window",
+   "model": "ouro14t",
+   "status": "done",
+   "gpu_h": 0.089,
+   "started": "2026-12-08T16:26:04"
+  },
+  {
+   "queue": "v5_test",
+   "stage": "V5",
+   "name": "v5bf16_ouro26t",
+   "script": "corrop_v3_window",
+   "model": "ouro26t",
+   "status": "done",
+   "gpu_h": 0.229,
+   "started": "2026-12-08T16:27:14"
+  }
+ ]
+}

@@ -1,0 +1,262 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 912 670" width="912" height="670" font-family="system-ui, sans-serif"><rect width="912" height="670" fill="#ffffff"/><text x="16" y="22" font-size="15" font-weight="600" fill="#191919">corrop-v3: measured core latency vs fresh-test mean KL</text><circle cx="22" cy="44" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<text x="32" y="48" font-size="11" fill="#191919">selected-depth path</text>
+<circle cx="212" cy="44" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"/>
+<text x="222" y="48" font-size="11" fill="#191919">Jacobi schedule</text>
+<circle cx="402" cy="44" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"/>
+<text x="412" y="48" font-size="11" fill="#191919">correction operator</text>
+<circle cx="592" cy="44" r="4.5" fill="none" stroke="#00b894" stroke-width="2"/>
+<text x="602" y="48" font-size="11" fill="#191919">v2 operator (hollow)</text>
+<text x="72" y="76" font-size="13" font-weight="600" fill="#191919">Ouro-1.4B-T (D=4)</text>
+<line x1="72" x2="444" y1="320.0" y2="320.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="324.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="72" x2="444" y1="262.0" y2="262.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="266.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<line x1="72" x2="444" y1="204.0" y2="204.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="208.0" font-size="10" text-anchor="end" fill="#666666">1e-1</text>
+<line x1="72" x2="444" y1="146.0" y2="146.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="150.0" font-size="10" text-anchor="end" fill="#666666">1e0</text>
+<line x1="72" x2="444" y1="88.0" y2="88.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="92.0" font-size="10" text-anchor="end" fill="#666666">1e1</text>
+<text x="79.2" y="334" font-size="10" text-anchor="middle" fill="#666666">8</text>
+<text x="89.7" y="334" font-size="10" text-anchor="middle" fill="#666666">12</text>
+<text x="100.1" y="334" font-size="10" text-anchor="middle" fill="#666666">16</text>
+<text x="110.5" y="334" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="120.9" y="334" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<text x="131.4" y="334" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<text x="141.8" y="334" font-size="10" text-anchor="middle" fill="#666666">32</text>
+<text x="152.2" y="334" font-size="10" text-anchor="middle" fill="#666666">36</text>
+<text x="162.7" y="334" font-size="10" text-anchor="middle" fill="#666666">40</text>
+<text x="173.1" y="334" font-size="10" text-anchor="middle" fill="#666666">44</text>
+<text x="183.5" y="334" font-size="10" text-anchor="middle" fill="#666666">48</text>
+<text x="194.0" y="334" font-size="10" text-anchor="middle" fill="#666666">52</text>
+<text x="204.4" y="334" font-size="10" text-anchor="middle" fill="#666666">56</text>
+<text x="214.8" y="334" font-size="10" text-anchor="middle" fill="#666666">60</text>
+<text x="225.3" y="334" font-size="10" text-anchor="middle" fill="#666666">64</text>
+<text x="235.7" y="334" font-size="10" text-anchor="middle" fill="#666666">68</text>
+<text x="246.1" y="334" font-size="10" text-anchor="middle" fill="#666666">72</text>
+<text x="256.5" y="334" font-size="10" text-anchor="middle" fill="#666666">76</text>
+<text x="267.0" y="334" font-size="10" text-anchor="middle" fill="#666666">80</text>
+<text x="277.4" y="334" font-size="10" text-anchor="middle" fill="#666666">84</text>
+<text x="287.8" y="334" font-size="10" text-anchor="middle" fill="#666666">88</text>
+<text x="298.3" y="334" font-size="10" text-anchor="middle" fill="#666666">92</text>
+<text x="308.7" y="334" font-size="10" text-anchor="middle" fill="#666666">96</text>
+<text x="319.1" y="334" font-size="10" text-anchor="middle" fill="#666666">100</text>
+<text x="329.6" y="334" font-size="10" text-anchor="middle" fill="#666666">104</text>
+<text x="340.0" y="334" font-size="10" text-anchor="middle" fill="#666666">108</text>
+<text x="350.4" y="334" font-size="10" text-anchor="middle" fill="#666666">112</text>
+<text x="360.9" y="334" font-size="10" text-anchor="middle" fill="#666666">116</text>
+<text x="371.3" y="334" font-size="10" text-anchor="middle" fill="#666666">120</text>
+<text x="381.7" y="334" font-size="10" text-anchor="middle" fill="#666666">124</text>
+<text x="392.1" y="334" font-size="10" text-anchor="middle" fill="#666666">128</text>
+<text x="402.6" y="334" font-size="10" text-anchor="middle" fill="#666666">132</text>
+<text x="413.0" y="334" font-size="10" text-anchor="middle" fill="#666666">136</text>
+<text x="423.4" y="334" font-size="10" text-anchor="middle" fill="#666666">140</text>
+<text x="433.9" y="334" font-size="10" text-anchor="middle" fill="#666666">144</text>
+<line x1="72" x2="444" y1="320" y2="320" stroke="#666666" stroke-width="1"/>
+<text x="258.0" y="352" font-size="11" text-anchor="middle" fill="#666666">H200 bf16 core latency ms (B=16, ctx=2048; native 60.26 ms)</text>
+<text x="30" y="204.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 30 204.0)">mean KL vs native</text>
+<circle cx="176.2" cy="268.3" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 45.2, KL 7.80e-03</title></circle>
+<circle cx="176.2" cy="280.6" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p023 rounds/latency 45.2, KL 4.78e-03</title></circle>
+<text x="168.2" y="284.6" font-size="10" text-anchor="end" fill="#191919">p023</text>
+<circle cx="97.7" cy="164.1" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 15.1, KL 4.87e-01</title></circle>
+<circle cx="202.9" cy="280.8" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 55.4, KL 4.73e-03</title></circle>
+<circle cx="203.3" cy="285.2" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 55.6, KL 3.98e-03</title></circle>
+<circle cx="203.3" cy="282.5" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 55.6, KL 4.43e-03</title></circle>
+<circle cx="203.3" cy="273.9" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 55.6, KL 6.25e-03</title></circle>
+<circle cx="203.4" cy="285.2" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 55.6, KL 3.97e-03</title></circle>
+<circle cx="282.3" cy="280.6" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 85.9, KL 4.78e-03</title></circle>
+<circle cx="283.4" cy="297.5" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 86.3, KL 2.44e-03</title></circle>
+<circle cx="283.4" cy="290.0" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 86.3, KL 3.29e-03</title></circle>
+<circle cx="283.4" cy="282.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 86.3, KL 4.45e-03</title></circle>
+<circle cx="284.0" cy="298.8" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12|ret_a_lin_urxp rounds/latency 86.5, KL 2.32e-03</title></circle>
+<text x="292.0" y="302.8" font-size="10" fill="#191919">s13_12|ret_a_lin_urxp</text>
+<circle cx="414.6" cy="136.4" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 137, KL 1.46e+00</title></circle>
+<circle cx="417.5" cy="276.6" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 138, KL 5.61e-03</title></circle>
+<circle cx="417.5" cy="252.5" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 138, KL 1.46e-02</title></circle>
+<circle cx="417.5" cy="281.2" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 138, KL 4.67e-03</title></circle>
+<circle cx="418.3" cy="277.7" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 138, KL 5.37e-03</title></circle>
+<text x="512" y="76" font-size="13" font-weight="600" fill="#191919">Ouro-2.6B-T (D=4)</text>
+<line x1="512" x2="884" y1="320.0" y2="320.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="324.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="512" x2="884" y1="262.0" y2="262.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="266.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<line x1="512" x2="884" y1="204.0" y2="204.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="208.0" font-size="10" text-anchor="end" fill="#666666">1e-1</text>
+<line x1="512" x2="884" y1="146.0" y2="146.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="150.0" font-size="10" text-anchor="end" fill="#666666">1e0</text>
+<line x1="512" x2="884" y1="88.0" y2="88.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="92.0" font-size="10" text-anchor="end" fill="#666666">1e1</text>
+<text x="513.8" y="334" font-size="10" text-anchor="middle" fill="#666666">12</text>
+<text x="519.1" y="334" font-size="10" text-anchor="middle" fill="#666666">16</text>
+<text x="524.3" y="334" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="529.6" y="334" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<text x="534.8" y="334" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<text x="540.1" y="334" font-size="10" text-anchor="middle" fill="#666666">32</text>
+<text x="545.3" y="334" font-size="10" text-anchor="middle" fill="#666666">36</text>
+<text x="550.6" y="334" font-size="10" text-anchor="middle" fill="#666666">40</text>
+<text x="555.8" y="334" font-size="10" text-anchor="middle" fill="#666666">44</text>
+<text x="561.1" y="334" font-size="10" text-anchor="middle" fill="#666666">48</text>
+<text x="566.3" y="334" font-size="10" text-anchor="middle" fill="#666666">52</text>
+<text x="571.6" y="334" font-size="10" text-anchor="middle" fill="#666666">56</text>
+<text x="576.9" y="334" font-size="10" text-anchor="middle" fill="#666666">60</text>
+<text x="582.1" y="334" font-size="10" text-anchor="middle" fill="#666666">64</text>
+<text x="587.4" y="334" font-size="10" text-anchor="middle" fill="#666666">68</text>
+<text x="592.6" y="334" font-size="10" text-anchor="middle" fill="#666666">72</text>
+<text x="597.9" y="334" font-size="10" text-anchor="middle" fill="#666666">76</text>
+<text x="603.1" y="334" font-size="10" text-anchor="middle" fill="#666666">80</text>
+<text x="608.4" y="334" font-size="10" text-anchor="middle" fill="#666666">84</text>
+<text x="613.6" y="334" font-size="10" text-anchor="middle" fill="#666666">88</text>
+<text x="618.9" y="334" font-size="10" text-anchor="middle" fill="#666666">92</text>
+<text x="624.1" y="334" font-size="10" text-anchor="middle" fill="#666666">96</text>
+<text x="629.4" y="334" font-size="10" text-anchor="middle" fill="#666666">100</text>
+<text x="634.6" y="334" font-size="10" text-anchor="middle" fill="#666666">104</text>
+<text x="639.9" y="334" font-size="10" text-anchor="middle" fill="#666666">108</text>
+<text x="645.1" y="334" font-size="10" text-anchor="middle" fill="#666666">112</text>
+<text x="650.4" y="334" font-size="10" text-anchor="middle" fill="#666666">116</text>
+<text x="655.6" y="334" font-size="10" text-anchor="middle" fill="#666666">120</text>
+<text x="660.9" y="334" font-size="10" text-anchor="middle" fill="#666666">124</text>
+<text x="666.1" y="334" font-size="10" text-anchor="middle" fill="#666666">128</text>
+<text x="671.4" y="334" font-size="10" text-anchor="middle" fill="#666666">132</text>
+<text x="676.6" y="334" font-size="10" text-anchor="middle" fill="#666666">136</text>
+<text x="681.9" y="334" font-size="10" text-anchor="middle" fill="#666666">140</text>
+<text x="687.2" y="334" font-size="10" text-anchor="middle" fill="#666666">144</text>
+<text x="692.4" y="334" font-size="10" text-anchor="middle" fill="#666666">148</text>
+<text x="697.7" y="334" font-size="10" text-anchor="middle" fill="#666666">152</text>
+<text x="702.9" y="334" font-size="10" text-anchor="middle" fill="#666666">156</text>
+<text x="708.2" y="334" font-size="10" text-anchor="middle" fill="#666666">160</text>
+<text x="713.4" y="334" font-size="10" text-anchor="middle" fill="#666666">164</text>
+<text x="718.7" y="334" font-size="10" text-anchor="middle" fill="#666666">168</text>
+<text x="723.9" y="334" font-size="10" text-anchor="middle" fill="#666666">172</text>
+<text x="729.2" y="334" font-size="10" text-anchor="middle" fill="#666666">176</text>
+<text x="734.4" y="334" font-size="10" text-anchor="middle" fill="#666666">180</text>
+<text x="739.7" y="334" font-size="10" text-anchor="middle" fill="#666666">184</text>
+<text x="744.9" y="334" font-size="10" text-anchor="middle" fill="#666666">188</text>
+<text x="750.2" y="334" font-size="10" text-anchor="middle" fill="#666666">192</text>
+<text x="755.4" y="334" font-size="10" text-anchor="middle" fill="#666666">196</text>
+<text x="760.7" y="334" font-size="10" text-anchor="middle" fill="#666666">200</text>
+<text x="765.9" y="334" font-size="10" text-anchor="middle" fill="#666666">204</text>
+<text x="771.2" y="334" font-size="10" text-anchor="middle" fill="#666666">208</text>
+<text x="776.4" y="334" font-size="10" text-anchor="middle" fill="#666666">212</text>
+<text x="781.7" y="334" font-size="10" text-anchor="middle" fill="#666666">216</text>
+<text x="787.0" y="334" font-size="10" text-anchor="middle" fill="#666666">220</text>
+<text x="792.2" y="334" font-size="10" text-anchor="middle" fill="#666666">224</text>
+<text x="797.5" y="334" font-size="10" text-anchor="middle" fill="#666666">228</text>
+<text x="802.7" y="334" font-size="10" text-anchor="middle" fill="#666666">232</text>
+<text x="808.0" y="334" font-size="10" text-anchor="middle" fill="#666666">236</text>
+<text x="813.2" y="334" font-size="10" text-anchor="middle" fill="#666666">240</text>
+<text x="818.5" y="334" font-size="10" text-anchor="middle" fill="#666666">244</text>
+<text x="823.7" y="334" font-size="10" text-anchor="middle" fill="#666666">248</text>
+<text x="829.0" y="334" font-size="10" text-anchor="middle" fill="#666666">252</text>
+<text x="834.2" y="334" font-size="10" text-anchor="middle" fill="#666666">256</text>
+<text x="839.5" y="334" font-size="10" text-anchor="middle" fill="#666666">260</text>
+<text x="844.7" y="334" font-size="10" text-anchor="middle" fill="#666666">264</text>
+<text x="850.0" y="334" font-size="10" text-anchor="middle" fill="#666666">268</text>
+<text x="855.2" y="334" font-size="10" text-anchor="middle" fill="#666666">272</text>
+<text x="860.5" y="334" font-size="10" text-anchor="middle" fill="#666666">276</text>
+<text x="865.7" y="334" font-size="10" text-anchor="middle" fill="#666666">280</text>
+<text x="871.0" y="334" font-size="10" text-anchor="middle" fill="#666666">284</text>
+<text x="876.2" y="334" font-size="10" text-anchor="middle" fill="#666666">288</text>
+<text x="881.5" y="334" font-size="10" text-anchor="middle" fill="#666666">292</text>
+<line x1="512" x2="884" y1="320" y2="320" stroke="#666666" stroke-width="1"/>
+<text x="698.0" y="352" font-size="11" text-anchor="middle" fill="#666666">H200 bf16 core latency ms (B=16, ctx=2048; native 120.64 ms)</text>
+<text x="470" y="204.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 470 204.0)">mean KL vs native</text>
+<circle cx="616.8" cy="289.4" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 90.4, KL 3.37e-03</title></circle>
+<circle cx="616.7" cy="281.6" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 90.4, KL 4.59e-03</title></circle>
+<circle cx="537.7" cy="182.6" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title> rounds/latency 30.2, KL 2.34e-01</title></circle>
+<circle cx="643.6" cy="294.2" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 111, KL 2.78e-03</title></circle>
+<circle cx="643.8" cy="306.1" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 111, KL 1.73e-03</title></circle>
+<circle cx="643.8" cy="302.5" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 111, KL 2.00e-03</title></circle>
+<circle cx="643.8" cy="297.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 111, KL 2.45e-03</title></circle>
+<circle cx="643.8" cy="305.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 111, KL 1.79e-03</title></circle>
+<circle cx="723.2" cy="281.6" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 171, KL 4.59e-03</title></circle>
+<circle cx="723.9" cy="309.9" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 172, KL 1.49e-03</title></circle>
+<circle cx="723.9" cy="302.4" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 172, KL 2.01e-03</title></circle>
+<circle cx="723.9" cy="298.6" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 172, KL 2.34e-03</title></circle>
+<circle cx="724.1" cy="310.0" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12|ret_a_lin_urxp rounds/latency 172, KL 1.49e-03</title></circle>
+<text x="732.1" y="314.0" font-size="10" fill="#191919">s13_12|ret_a_lin_urxp</text>
+<circle cx="856.4" cy="129.3" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 273, KL 1.94e+00</title></circle>
+<circle cx="857.9" cy="210.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 274, KL 7.77e-02</title></circle>
+<circle cx="857.9" cy="262.1" r="4.5" fill="none" stroke="#00b894" stroke-width="2"><title> rounds/latency 274, KL 9.96e-03</title></circle>
+<circle cx="857.9" cy="293.1" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 274, KL 2.91e-03</title></circle>
+<circle cx="858.3" cy="291.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 274, KL 3.11e-03</title></circle>
+<text x="72" y="376" font-size="13" font-weight="600" fill="#191919">Huginn-3.5B (D=32)</text>
+<line x1="72" x2="444" y1="620.0" y2="620.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="624.0" font-size="10" text-anchor="end" fill="#666666">1e-4</text>
+<line x1="72" x2="444" y1="542.7" y2="542.7" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="546.7" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="72" x2="444" y1="465.3" y2="465.3" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="469.3" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<line x1="72" x2="444" y1="388.0" y2="388.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="392.0" font-size="10" text-anchor="end" fill="#666666">1e-1</text>
+<text x="80.0" y="634" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="90.3" y="634" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<text x="100.6" y="634" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<text x="110.9" y="634" font-size="10" text-anchor="middle" fill="#666666">32</text>
+<text x="121.2" y="634" font-size="10" text-anchor="middle" fill="#666666">36</text>
+<text x="131.5" y="634" font-size="10" text-anchor="middle" fill="#666666">40</text>
+<text x="141.8" y="634" font-size="10" text-anchor="middle" fill="#666666">44</text>
+<text x="152.1" y="634" font-size="10" text-anchor="middle" fill="#666666">48</text>
+<text x="162.4" y="634" font-size="10" text-anchor="middle" fill="#666666">52</text>
+<text x="172.8" y="634" font-size="10" text-anchor="middle" fill="#666666">56</text>
+<text x="183.1" y="634" font-size="10" text-anchor="middle" fill="#666666">60</text>
+<text x="193.4" y="634" font-size="10" text-anchor="middle" fill="#666666">64</text>
+<text x="203.7" y="634" font-size="10" text-anchor="middle" fill="#666666">68</text>
+<text x="214.0" y="634" font-size="10" text-anchor="middle" fill="#666666">72</text>
+<text x="224.3" y="634" font-size="10" text-anchor="middle" fill="#666666">76</text>
+<text x="234.6" y="634" font-size="10" text-anchor="middle" fill="#666666">80</text>
+<text x="244.9" y="634" font-size="10" text-anchor="middle" fill="#666666">84</text>
+<text x="255.2" y="634" font-size="10" text-anchor="middle" fill="#666666">88</text>
+<text x="265.5" y="634" font-size="10" text-anchor="middle" fill="#666666">92</text>
+<text x="275.8" y="634" font-size="10" text-anchor="middle" fill="#666666">96</text>
+<text x="286.1" y="634" font-size="10" text-anchor="middle" fill="#666666">100</text>
+<text x="296.4" y="634" font-size="10" text-anchor="middle" fill="#666666">104</text>
+<text x="306.7" y="634" font-size="10" text-anchor="middle" fill="#666666">108</text>
+<text x="317.0" y="634" font-size="10" text-anchor="middle" fill="#666666">112</text>
+<text x="327.3" y="634" font-size="10" text-anchor="middle" fill="#666666">116</text>
+<text x="337.6" y="634" font-size="10" text-anchor="middle" fill="#666666">120</text>
+<text x="347.9" y="634" font-size="10" text-anchor="middle" fill="#666666">124</text>
+<text x="358.2" y="634" font-size="10" text-anchor="middle" fill="#666666">128</text>
+<text x="368.5" y="634" font-size="10" text-anchor="middle" fill="#666666">132</text>
+<text x="378.8" y="634" font-size="10" text-anchor="middle" fill="#666666">136</text>
+<text x="389.1" y="634" font-size="10" text-anchor="middle" fill="#666666">140</text>
+<text x="399.4" y="634" font-size="10" text-anchor="middle" fill="#666666">144</text>
+<text x="409.7" y="634" font-size="10" text-anchor="middle" fill="#666666">148</text>
+<text x="420.0" y="634" font-size="10" text-anchor="middle" fill="#666666">152</text>
+<text x="430.3" y="634" font-size="10" text-anchor="middle" fill="#666666">156</text>
+<text x="440.6" y="634" font-size="10" text-anchor="middle" fill="#666666">160</text>
+<line x1="72" x2="444" y1="620" y2="620" stroke="#666666" stroke-width="1"/>
+<text x="258.0" y="652" font-size="11" text-anchor="middle" fill="#666666">H200 bf16 core latency ms (B=16, ctx=2048; native 107.48 ms)</text>
+<text x="30" y="504.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 30 504.0)">mean KL vs native</text>
+<circle cx="390.1" cy="539.8" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 140, KL 1.09e-03</title></circle>
+<circle cx="418.3" cy="531.7" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 151, KL 1.38e-03</title></circle>
+<circle cx="278.2" cy="471.4" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 97, KL 8.34e-03</title></circle>
+<circle cx="299.3" cy="471.7" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 105, KL 8.27e-03</title></circle>
+<circle cx="210.6" cy="454.3" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 70.7, KL 1.39e-02</title></circle>
+<circle cx="224.5" cy="457.6" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 76.1, KL 1.26e-02</title></circle>
+<circle cx="132.3" cy="527.4" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf12 rounds/latency 40.3, KL 1.58e-03</title></circle>
+<text x="124.3" y="531.4" font-size="10" text-anchor="end" fill="#191919">suf12</text>
+<circle cx="166.7" cy="549.5" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf16 rounds/latency 53.7, KL 8.17e-04</title></circle>
+<text x="158.7" y="553.5" font-size="10" text-anchor="end" fill="#191919">suf16</text>
+<circle cx="97.7" cy="471.1" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf8 rounds/latency 26.8, KL 8.43e-03</title></circle>
+<text x="89.7" y="475.1" font-size="10" text-anchor="end" fill="#191919">suf8</text>
+<text x="512" y="376" font-size="13" font-weight="600" fill="#191919">Dory (D=4)</text>
+<line x1="512" x2="884" y1="620.0" y2="620.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="624.0" font-size="10" text-anchor="end" fill="#666666">1e-5</text>
+<line x1="512" x2="884" y1="504.0" y2="504.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="508.0" font-size="10" text-anchor="end" fill="#666666">1e-4</text>
+<line x1="512" x2="884" y1="388.0" y2="388.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="506" y="392.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<text x="587.9" y="634" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="726.2" y="634" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<text x="864.6" y="634" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<line x1="512" x2="884" y1="620" y2="620" stroke="#666666" stroke-width="1"/>
+<text x="698.0" y="652" font-size="11" text-anchor="middle" fill="#666666">H200 bf16 core latency ms (B=16, ctx=2048; native 37.08 ms)</text>
+<text x="470" y="504.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 470 504.0)">mean KL vs native</text>
+<circle cx="858.3" cy="505.2" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p123 rounds/latency 27.8, KL 9.77e-05</title></circle>
+<text x="850.3" y="509.2" font-size="10" text-anchor="end" fill="#191919">p123</text>
+<circle cx="537.7" cy="444.7" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p23 rounds/latency 18.5, KL 3.24e-04</title></circle>
+<text x="529.7" y="448.7" font-size="10" text-anchor="end" fill="#191919">p23</text>
+<circle cx="567.0" cy="444.7" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 19.4, KL 3.24e-04</title></circle>
+<circle cx="575.7" cy="444.8" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 19.6, KL 3.24e-04</title></circle>
+<circle cx="619.1" cy="444.7" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title> rounds/latency 20.9, KL 3.24e-04</title></circle>
+<circle cx="647.1" cy="446.8" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title> rounds/latency 21.7, KL 3.11e-04</title></circle></svg>
