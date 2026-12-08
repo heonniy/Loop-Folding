@@ -28,7 +28,7 @@ ap.add_argument("--models", default="ouro14t,ouro26t,huginn,dory")
 ap.add_argument("--taus", default="1e-3,3e-3,1e-2")
 ap.add_argument("--viol", type=float, default=0.05)
 ap.add_argument("--boot", type=int, default=1000)
-ap.add_argument("--pairs", default="", help="model:itemA|itemB:refItem;... paired bootstrap rows")
+ap.add_argument("--pairs", default="", help="model=item=refItem;... paired bootstrap rows (items are schedule|method; '=' separator because methods contain ':')")
 ap.add_argument("--cascades", default="", help="model=A>B=mode[=theta];...  confidence cascade on A's OBSERVABLE own "
                 "top-1/top-2 log-prob margin (self_margin): keep A if self_margin >= theta else B. mode 'cont' = B continues "
                 "A's computation (fallback cost = B), 'restart' = fallback cost A + B. Without theta: curve over A's margin "
@@ -121,7 +121,7 @@ for model in args.models.split(","):
                                "best_adaptive_viol_le": ba, "best_adaptive_rounds": M["items"][ba]["rounds"] if ba else None}
     out["models"][model] = M
 for part in [p for p in args.pairs.split(";") if p.strip()]:
-    model, a, ref = part.split(":", 2)
+    model, a, ref = part.split("=", 2)
     R = load(model)
     by = defaultdict(dict)
     grp = {}

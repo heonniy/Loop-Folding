@@ -17,7 +17,7 @@ ap.add_argument("--caps", default="V0:4,V1:14,V2:32,V3:10,V4:8,V5:8,reserve:4")
 args = ap.parse_args()
 RAW = os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw"))
 STAGE = {"v0_gen": "V0", "v1_main": "V1", "v2_ouro14t_a": "V2", "v2_huginn_a": "V2", "v2_huginn_b": "V2", "v2_b": "V2",
-         "v3_paths": "V3", "v3_grid": "V3", "v4_policy": "V4", "v5_test": "V5", "v5_bench": "V5"}
+         "v3_paths": "V3", "v3_grid": "V3", "v4_policy": "V4", "v4_conf": "V4", "v5_test": "V5", "v5_bench": "V5", "v5_replay": "V5", "v5_replay2": "V5"}
 caps = {k: float(v) for k, v in (t.split(":") for t in args.caps.split(","))}
 now = time.time()
 jobs, tot = [], {}
