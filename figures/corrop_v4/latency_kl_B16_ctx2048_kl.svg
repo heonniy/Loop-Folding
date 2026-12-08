@@ -1,0 +1,128 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 710" width="952" height="710" font-family="system-ui, sans-serif"><rect width="952" height="710" fill="#ffffff"/><text x="16" y="22" font-size="15" font-weight="600" fill="#191919">corrop-v4: measured total decode latency vs test replay mean KL</text><circle cx="22" cy="44" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<text x="32" y="48" font-size="11" fill="#191919">selected-depth / suffix path</text>
+<circle cx="222" cy="44" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"/>
+<text x="232" y="48" font-size="11" fill="#191919">Jacobi schedule (+tail)</text>
+<circle cx="422" cy="44" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"/>
+<text x="432" y="48" font-size="11" fill="#191919">fitted operator</text>
+<text x="72" y="76" font-size="13" font-weight="600" fill="#191919">Ouro-1.4B-T (D=4)</text>
+<line x1="72" x2="464" y1="340.0" y2="340.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="344.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="72" x2="464" y1="214.0" y2="214.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="218.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<line x1="72" x2="464" y1="88.0" y2="88.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="92.0" font-size="10" text-anchor="end" fill="#666666">1e-1</text>
+<text x="127.5" y="354" font-size="10" text-anchor="middle" fill="#666666">50</text>
+<text x="187.4" y="354" font-size="10" text-anchor="middle" fill="#666666">60</text>
+<text x="247.3" y="354" font-size="10" text-anchor="middle" fill="#666666">70</text>
+<text x="307.2" y="354" font-size="10" text-anchor="middle" fill="#666666">80</text>
+<text x="367.0" y="354" font-size="10" text-anchor="middle" fill="#666666">90</text>
+<text x="426.9" y="354" font-size="10" text-anchor="middle" fill="#666666">100</text>
+<line x1="72" x2="464" y1="340" y2="340" stroke="#666666" stroke-width="1"/>
+<text x="268.0" y="372" font-size="11" text-anchor="middle" fill="#666666">H200 BF16 decode ms, B=16 ctx=2048 (native 60.34 ms)</text>
+<text x="30" y="214.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 30 214.0)">mean KL vs native</text>
+<circle cx="347.1" cy="240.9" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12r x=86.7 KL=6.12e-03</title></circle>
+<text x="354.1" y="235.9" font-size="10" fill="#191919">s13_12r</text>
+<circle cx="437.0" cy="266.1" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12Kr x=102 KL=3.86e-03</title></circle>
+<text x="444.0" y="261.1" font-size="10" fill="#191919">s13_12Kr</text>
+<circle cx="342.3" cy="218.8" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>s13_12j x=85.9 KL=9.16e-03</title></circle>
+<text x="349.3" y="213.8" font-size="10" fill="#191919">s13_12j</text>
+<circle cx="161.3" cy="208.2" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s112r x=55.6 KL=1.11e-02</title></circle>
+<text x="168.3" y="203.2" font-size="10" fill="#191919">s112r</text>
+<circle cx="99.0" cy="206.0" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p013 x=45.2 KL=1.16e-02</title></circle>
+<text x="106.0" y="201.0" font-size="10" fill="#191919">p013</text>
+<circle cx="99.1" cy="211.3" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p023 x=45.2 KL=1.05e-02</title></circle>
+<text x="106.1" y="206.3" font-size="10" fill="#191919">p023</text>
+<circle cx="99.2" cy="198.8" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>nat3 x=45.3 KL=1.32e-02</title></circle>
+<text x="106.2" y="193.8" font-size="10" fill="#191919">nat3</text>
+<circle cx="407.9" cy="266.1" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12Kf x=96.8 KL=3.86e-03</title></circle>
+<text x="414.9" y="261.1" font-size="10" fill="#191919">s13_12Kf</text>
+<circle cx="252.0" cy="237.6" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s112Kr x=70.8 KL=6.49e-03</title></circle>
+<text x="259.0" y="232.6" font-size="10" fill="#191919">s112Kr</text>
+<circle cx="222.7" cy="237.6" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s112Kf x=65.9 KL=6.49e-03</title></circle>
+<text x="229.7" y="232.6" font-size="10" fill="#191919">s112Kf</text>
+<text x="532" y="76" font-size="13" font-weight="600" fill="#191919">Ouro-2.6B-T (D=4)</text>
+<line x1="532" x2="924" y1="340.0" y2="340.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="526" y="344.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="532" x2="924" y1="88.0" y2="88.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="526" y="92.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<text x="588.0" y="354" font-size="10" text-anchor="middle" fill="#666666">100</text>
+<text x="648.2" y="354" font-size="10" text-anchor="middle" fill="#666666">120</text>
+<text x="708.4" y="354" font-size="10" text-anchor="middle" fill="#666666">140</text>
+<text x="768.6" y="354" font-size="10" text-anchor="middle" fill="#666666">160</text>
+<text x="828.8" y="354" font-size="10" text-anchor="middle" fill="#666666">180</text>
+<text x="889.0" y="354" font-size="10" text-anchor="middle" fill="#666666">200</text>
+<line x1="532" x2="924" y1="340" y2="340" stroke="#666666" stroke-width="1"/>
+<text x="728.0" y="372" font-size="11" text-anchor="middle" fill="#666666">H200 BF16 decode ms, B=16 ctx=2048 (native 120.50 ms)</text>
+<text x="490" y="214.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 490 214.0)">mean KL vs native</text>
+<circle cx="806.1" cy="204.8" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12r x=172 KL=3.44e-03</title></circle>
+<text x="813.1" y="199.8" font-size="10" fill="#191919">s13_12r</text>
+<circle cx="897.0" cy="256.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12Kr x=203 KL=2.15e-03</title></circle>
+<text x="904.0" y="251.4" font-size="10" fill="#191919">s13_12Kr</text>
+<circle cx="803.3" cy="121.4" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>s13_12j x=172 KL=7.37e-03</title></circle>
+<text x="810.3" y="116.4" font-size="10" fill="#191919">s13_12j</text>
+<circle cx="621.1" cy="170.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s112r x=111 KL=4.71e-03</title></circle>
+<text x="628.1" y="165.4" font-size="10" fill="#191919">s112r</text>
+<circle cx="559.0" cy="156.4" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p013 x=90.4 KL=5.35e-03</title></circle>
+<text x="566.0" y="151.4" font-size="10" fill="#191919">p013</text>
+<circle cx="559.2" cy="140.9" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p023 x=90.4 KL=6.17e-03</title></circle>
+<text x="566.2" y="135.9" font-size="10" fill="#191919">p023</text>
+<circle cx="559.2" cy="146.2" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>nat3 x=90.4 KL=5.87e-03</title></circle>
+<text x="566.2" y="141.2" font-size="10" fill="#191919">nat3</text>
+<circle cx="857.5" cy="256.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s13_12Kf x=190 KL=2.15e-03</title></circle>
+<text x="864.5" y="251.4" font-size="10" fill="#191919">s13_12Kf</text>
+<circle cx="711.8" cy="221.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s112Kr x=141 KL=2.95e-03</title></circle>
+<text x="718.8" y="216.4" font-size="10" fill="#191919">s112Kr</text>
+<circle cx="683.2" cy="221.4" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"><title>s112Kf x=132 KL=2.95e-03</title></circle>
+<text x="690.2" y="216.4" font-size="10" fill="#191919">s112Kf</text>
+<text x="72" y="396" font-size="13" font-weight="600" fill="#191919">Huginn-3.5B (D=32)</text>
+<line x1="72" x2="464" y1="660.0" y2="660.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="664.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="72" x2="464" y1="408.0" y2="408.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="412.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<text x="81.3" y="674" font-size="10" text-anchor="middle" fill="#666666">40</text>
+<text x="130.4" y="674" font-size="10" text-anchor="middle" fill="#666666">50</text>
+<text x="179.6" y="674" font-size="10" text-anchor="middle" fill="#666666">60</text>
+<text x="228.7" y="674" font-size="10" text-anchor="middle" fill="#666666">70</text>
+<text x="277.9" y="674" font-size="10" text-anchor="middle" fill="#666666">80</text>
+<text x="327.0" y="674" font-size="10" text-anchor="middle" fill="#666666">90</text>
+<text x="376.1" y="674" font-size="10" text-anchor="middle" fill="#666666">100</text>
+<text x="425.3" y="674" font-size="10" text-anchor="middle" fill="#666666">110</text>
+<line x1="72" x2="464" y1="660" y2="660" stroke="#666666" stroke-width="1"/>
+<text x="268.0" y="692" font-size="11" text-anchor="middle" fill="#666666">H200 BF16 decode ms, B=16 ctx=2048 (native 110.40 ms)</text>
+<text x="30" y="534.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 30 534.0)">mean KL vs native</text>
+<circle cx="99.0" cy="569.1" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf12 x=43.6 KL=2.30e-03</title></circle>
+<text x="106.0" y="564.1" font-size="10" fill="#191919">suf12</text>
+<circle cx="164.7" cy="611.9" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf16 x=57 KL=1.55e-03</title></circle>
+<text x="171.7" y="606.9" font-size="10" fill="#191919">suf16</text>
+<circle cx="230.3" cy="602.1" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf20 x=70.3 KL=1.70e-03</title></circle>
+<text x="237.3" y="597.1" font-size="10" fill="#191919">suf20</text>
+<circle cx="295.9" cy="602.2" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf24 x=83.7 KL=1.70e-03</title></circle>
+<text x="302.9" y="597.2" font-size="10" fill="#191919">suf24</text>
+<circle cx="435.8" cy="607.3" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>t16 x=112 KL=1.62e-03</title></circle>
+<text x="442.8" y="602.3" font-size="10" fill="#191919">t16</text>
+<circle cx="437.0" cy="604.1" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>t12b x=112 KL=1.67e-03</title></circle>
+<text x="444.0" y="599.1" font-size="10" fill="#191919">t12b</text>
+<circle cx="395.1" cy="418.5" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>E1R x=104 KL=9.09e-03</title></circle>
+<text x="402.1" y="413.5" font-size="10" fill="#191919">E1R</text>
+<text x="532" y="396" font-size="13" font-weight="600" fill="#191919">Dory (D=4)</text>
+<line x1="532" x2="924" y1="660.0" y2="660.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="526" y="664.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="532" x2="924" y1="408.0" y2="408.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="526" y="412.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<text x="547.9" y="674" font-size="10" text-anchor="middle" fill="#666666">26</text>
+<text x="621.1" y="674" font-size="10" text-anchor="middle" fill="#666666">26.5</text>
+<text x="694.3" y="674" font-size="10" text-anchor="middle" fill="#666666">27</text>
+<text x="767.5" y="674" font-size="10" text-anchor="middle" fill="#666666">27.5</text>
+<text x="840.6" y="674" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<text x="913.8" y="674" font-size="10" text-anchor="middle" fill="#666666">28.5</text>
+<line x1="532" x2="924" y1="660" y2="660" stroke="#666666" stroke-width="1"/>
+<text x="728.0" y="692" font-size="11" text-anchor="middle" fill="#666666">H200 BF16 decode ms, B=16 ctx=2048 (native 44.62 ms)</text>
+<text x="490" y="534.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 490 534.0)">mean KL vs native</text>
+<circle cx="566.4" cy="605.9" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>p23 x=26.1 KL=1.64e-03</title></circle>
+<text x="573.4" y="600.9" font-size="10" fill="#191919">p23</text>
+<circle cx="678.8" cy="605.9" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>s31 x=26.9 KL=1.64e-03</title></circle>
+<text x="685.8" y="600.9" font-size="10" fill="#191919">s31</text>
+<circle cx="897.0" cy="611.0" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>w4K2 x=28.4 KL=1.56e-03</title></circle>
+<text x="904.0" y="606.0" font-size="10" fill="#191919">w4K2</text>
+<circle cx="559.0" cy="550.8" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>nat2 x=26.1 KL=2.71e-03</title></circle>
+<text x="566.0" y="545.8" font-size="10" fill="#191919">nat2</text></svg>

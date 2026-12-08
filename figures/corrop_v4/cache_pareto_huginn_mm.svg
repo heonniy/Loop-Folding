@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 952 460" width="952" height="460" font-family="system-ui, sans-serif"><rect width="952" height="460" fill="#ffffff"/><text x="16" y="22" font-size="15" font-weight="600" fill="#191919">corrop-v4 own-cache replay: rounds vs top-1 mismatch (huginn)</text><circle cx="22" cy="44" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"/>
+<text x="32" y="48" font-size="11" fill="#191919">selected-depth / suffix path</text>
+<circle cx="222" cy="44" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"/>
+<text x="232" y="48" font-size="11" fill="#191919">Jacobi schedule (+tail)</text>
+<circle cx="422" cy="44" r="4.5" fill="#00b894" stroke="#00b894" stroke-width="2"/>
+<text x="432" y="48" font-size="11" fill="#191919">fitted operator</text>
+<circle cx="622" cy="44" r="4.5" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="2"/>
+<text x="632" y="48" font-size="11" fill="#191919">native depth</text>
+<circle cx="822" cy="44" r="4.5" fill="none" stroke="#666666" stroke-width="2"/>
+<text x="832" y="48" font-size="11" fill="#191919">full per-loop KV (hollow); filled = last-only KV</text>
+<text x="72" y="76" font-size="13" font-weight="600" fill="#191919">Huginn-3.5B (D=32)</text>
+<line x1="72" x2="924" y1="400.0" y2="400.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="404.0" font-size="10" text-anchor="end" fill="#666666">1e-3</text>
+<line x1="72" x2="924" y1="244.0" y2="244.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="248.0" font-size="10" text-anchor="end" fill="#666666">1e-2</text>
+<line x1="72" x2="924" y1="88.0" y2="88.0" stroke="#e5e5e5" stroke-width="1"/>
+<text x="66" y="92.0" font-size="10" text-anchor="end" fill="#666666">1e-1</text>
+<text x="98.8" y="414" font-size="10" text-anchor="middle" fill="#666666">8</text>
+<text x="226.6" y="414" font-size="10" text-anchor="middle" fill="#666666">12</text>
+<text x="354.3" y="414" font-size="10" text-anchor="middle" fill="#666666">16</text>
+<text x="482.0" y="414" font-size="10" text-anchor="middle" fill="#666666">20</text>
+<text x="609.8" y="414" font-size="10" text-anchor="middle" fill="#666666">24</text>
+<text x="737.5" y="414" font-size="10" text-anchor="middle" fill="#666666">28</text>
+<text x="865.2" y="414" font-size="10" text-anchor="middle" fill="#666666">32</text>
+<line x1="72" x2="924" y1="400" y2="400" stroke="#666666" stroke-width="1"/>
+<text x="498.0" y="432" font-size="11" text-anchor="middle" fill="#666666">sequential rounds</text>
+<text x="30" y="244.0" font-size="11" text-anchor="middle" fill="#666666" transform="rotate(-90 30 244.0)">top-1 mismatch vs native</text>
+<circle cx="130.8" cy="187.0" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>E1R x=9 KL=2.32e-02</title></circle>
+<text x="137.8" y="182.0" font-size="10" fill="#191919">E1R</text>
+<circle cx="609.8" cy="283.4" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>nat24 x=24 KL=5.59e-03</title></circle>
+<text x="616.8" y="278.4" font-size="10" fill="#191919">nat24</text>
+<circle cx="865.2" cy="334.8" r="4.5" fill="#7a7a7a" stroke="#7a7a7a" stroke-width="2"><title>nat x=32 KL=2.62e-03</title></circle>
+<text x="872.2" y="329.8" font-size="10" fill="#191919">nat</text>
+<circle cx="226.6" cy="236.4" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf12 x=12 KL=1.12e-02</title></circle>
+<text x="233.6" y="231.4" font-size="10" fill="#191919">suf12</text>
+<circle cx="290.4" cy="265.7" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf14 x=14 KL=7.26e-03</title></circle>
+<text x="297.4" y="260.7" font-size="10" fill="#191919">suf14</text>
+<circle cx="354.3" cy="217.6" r="4.5" fill="none" stroke="#257de0" stroke-width="2"><title>suf16 x=16 KL=1.48e-02</title></circle>
+<circle cx="354.3" cy="289.4" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf16 x=16 KL=5.12e-03</title></circle>
+<text x="361.3" y="284.4" font-size="10" fill="#191919">suf16</text>
+<circle cx="482.0" cy="270.3" r="4.5" fill="none" stroke="#257de0" stroke-width="2"><title>suf20 x=20 KL=6.78e-03</title></circle>
+<circle cx="482.0" cy="326.1" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf20 x=20 KL=2.98e-03</title></circle>
+<text x="489.0" y="321.1" font-size="10" fill="#191919">suf20</text>
+<circle cx="609.8" cy="334.8" r="4.5" fill="#257de0" stroke="#257de0" stroke-width="2"><title>suf24 x=24 KL=2.62e-03</title></circle>
+<text x="616.8" y="329.8" font-size="10" fill="#191919">suf24</text>
+<circle cx="290.4" cy="265.7" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>t12b x=14 KL=7.26e-03</title></circle>
+<text x="297.4" y="260.7" font-size="10" fill="#191919">t12b</text>
+<circle cx="418.2" cy="254.5" r="4.5" fill="none" stroke="#f47230" stroke-width="2"><title>t16 x=18 KL=8.57e-03</title></circle>
+<circle cx="418.2" cy="305.3" r="4.5" fill="#f47230" stroke="#f47230" stroke-width="2"><title>t16 x=18 KL=4.05e-03</title></circle>
+<text x="425.2" y="300.3" font-size="10" fill="#191919">t16</text></svg>
