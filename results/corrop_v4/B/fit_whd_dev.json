@@ -1,0 +1,84 @@
+{
+ "n_pairs": 25088,
+ "groups": 32,
+ "mcuts": [
+  0.1
+ ],
+ "pool": 2,
+ "ops": {
+  "whd": {
+   "feats": [
+    "d",
+    "Whd"
+   ],
+   "heldout_rel_err_all": 0.7980377875196617,
+   "heldout_rel_err_late_small_m": 0.7605531808348223,
+   "heldout_rel_err_large_m": 0.8193067389831873,
+   "coef_mean_by_mbin": [
+    [
+     0.006446321494877338,
+     1.5003328323364258
+    ],
+    [
+     -0.13337543606758118,
+     1.9335614442825317
+    ]
+   ]
+  },
+  "whdu": {
+   "feats": [
+    "d",
+    "Whd",
+    "Pu"
+   ],
+   "heldout_rel_err_all": 0.7956359155114242,
+   "heldout_rel_err_late_small_m": 0.7604102003960168,
+   "heldout_rel_err_large_m": 0.8156270582127478,
+   "coef_mean_by_mbin": [
+    [
+     0.011432748287916183,
+     1.437126636505127,
+     -0.0064802831038832664
+    ],
+    [
+     -0.010831796564161777,
+     1.917203664779663,
+     -0.14863860607147217
+    ]
+   ]
+  },
+  "scal": {
+   "feats": [
+    "d"
+   ],
+   "heldout_rel_err_all": 0.9836722038391313,
+   "heldout_rel_err_late_small_m": 0.9564071010452272,
+   "heldout_rel_err_large_m": 0.9991075157094701,
+   "coef_mean_by_mbin": [
+    [
+     0.1858271211385727
+    ],
+    [
+     -0.013315519317984581
+    ]
+   ]
+  },
+  "whd0": {
+   "feats": [
+    "Whd"
+   ],
+   "heldout_rel_err_all": 0.8082314403277696,
+   "heldout_rel_err_late_small_m": 0.7607021454942677,
+   "heldout_rel_err_large_m": 0.8351529964765816,
+   "coef_mean_by_mbin": [
+    [
+     1.7702414989471436
+    ],
+    [
+     1.7756166458129883
+    ]
+   ]
+  }
+ },
+ "profile_sha256": "4a05753125195f30eb95ed1c4886337f9fdca1cef52c4db8e76f9e942c337836"
+}
