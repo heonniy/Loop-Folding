@@ -1,0 +1,373 @@
+{
+  "protocol": "corrop-v3",
+  "base_commit": "a3d21cfdb02d5cc1e61253505cafbcb3f18464fa",
+  "status": "planned_not_run",
+  "budget": {
+    "proposed_devices": 8,
+    "allocation_gpu_hours": 80,
+    "allocation_wall_hours": 10,
+    "stage_caps": {
+      "V0": 4,
+      "V1": 14,
+      "V2": 32,
+      "V3": 10,
+      "V4": 8,
+      "V5": 8,
+      "reserve": 4
+    }
+  },
+  "models": {
+    "huginn": {
+      "D": 32,
+      "anchors": [
+        0,
+        1,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        30,
+        31
+      ],
+      "W": [
+        1,
+        2,
+        4,
+        8,
+        12,
+        16,
+        24,
+        32
+      ]
+    },
+    "ouro14t": {
+      "D": 4,
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "W": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "ouro26t": {
+      "D": 4,
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "W": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "dory": {
+      "D": 4,
+      "anchors": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "W": [
+        1,
+        2,
+        3,
+        4
+      ]
+    }
+  },
+  "data": {
+    "historical": "configs/c1f/split_manifest.json",
+    "historical_test_exposed": true,
+    "new_test_target": {
+      "problems": 200,
+      "positions": 8,
+      "min_problems": 100,
+      "min_positions": 4
+    },
+    "policy_target": {
+      "problems": 100,
+      "positions": 4
+    },
+    "fit_tiers": [
+      [
+        40,
+        4
+      ],
+      [
+        100,
+        4
+      ],
+      [
+        200,
+        8
+      ]
+    ],
+    "smoke": [
+      8,
+      2
+    ],
+    "fresh_family_split_required": true,
+    "freeze_before_test": true
+  },
+  "mechanism": {
+    "scale": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1,
+      2
+    ],
+    "signs": [
+      -1,
+      1
+    ],
+    "projection_bases": [
+      "d",
+      "d+u",
+      "d+r",
+      "d+x",
+      "prior_observed",
+      "block_updates",
+      "random_rank_matched"
+    ],
+    "layer_hooks": true
+  },
+  "operators": {
+    "baseline": [
+      "jac",
+      "picard",
+      "scalar",
+      "magscalar",
+      "binned4_geom",
+      "anchor_binned4_geom",
+      "bro_msec",
+      "subsec",
+      "aa",
+      "taa",
+      "shared_linear",
+      "newton_fd_diagnostic"
+    ],
+    "required": [
+      "linear_consistent",
+      "signed_rank1",
+      "normalization_aware",
+      "linear_nonlinear_hybrid",
+      "on_policy_refit",
+      "multi_step_objective",
+      "limited_propagation",
+      "late_newton_approx"
+    ],
+    "ranks": [
+      1,
+      2,
+      4,
+      8
+    ],
+    "gate": [
+      "smooth_m",
+      "signed_projection",
+      "hard_bin_control"
+    ],
+    "on_policy_iterations": [
+      1,
+      2
+    ],
+    "mixed_fractions": [
+      0.25,
+      0.5,
+      0.75
+    ],
+    "propagation_q": [
+      1,
+      2,
+      4,
+      8,
+      "W"
+    ],
+    "propagation_damping": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "init": [
+      "constant",
+      "linear",
+      "geometric",
+      "charged_seed"
+    ]
+  },
+  "scheduling": {
+    "K": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+    ],
+    "S_candidates": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      "W"
+    ],
+    "stride_ratios": [
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "true_overlap": true,
+    "warmstart_ablation": true,
+    "pruned_endpoint_baseline": true,
+    "selected_depth_baseline": true,
+    "reduced_depth": {
+      "huginn": [
+        1,
+        4,
+        8,
+        16,
+        24,
+        32
+      ],
+      "short": [
+        1,
+        2,
+        3,
+        4
+      ]
+    },
+    "legacy": {
+      "E1": [
+        [
+          16,
+          1
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "R": [
+        [
+          4,
+          3
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          16,
+          1
+        ]
+      ]
+    },
+    "illustrative_targets": {
+      "five_rounds": [
+        [
+          16,
+          1
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "four_rounds": [
+        [
+          16,
+          1
+        ],
+        [
+          12,
+          1
+        ],
+        [
+          4,
+          2
+        ]
+      ]
+    }
+  },
+  "risk": {
+    "mismatch": [
+      0.001,
+      0.005,
+      0.01,
+      0.02
+    ],
+    "KL": [
+      0.0001,
+      0.001,
+      0.01
+    ],
+    "bootstrap": 2000,
+    "reference_features_forbidden": true
+  },
+  "timing": {
+    "B": [
+      1,
+      4,
+      16
+    ],
+    "context": [
+      512,
+      2048
+    ],
+    "repeats": 3,
+    "steps": 128,
+    "actual_fitted_operator_required": true
+  },
+  "AR": {
+    "prepare_protocol": true,
+    "fixed_token_approx_cache_diagnostic": true,
+    "free_running_requires_separate_review": true
+  },
+  "notes": [
+    "Proposed budget reused from v2, not confirmation of allocation.",
+    "All stages planned; no new experiments yet.",
+    "Staged search, not full Cartesian product.",
+    "Keep all historical artifacts; new test must be genuinely unseen or label exploratory."
+  ]
+}
