@@ -33,7 +33,7 @@ def stage(q):
         return "B"
     if q.startswith("a2"):
         return "A2"
-    if q.startswith(("c3_", "c4_", "c5_")):
+    if q.startswith(("c3_", "c4_", "c5", "c7_")):  # c5f = fused-refresh bench, c7 = 1024-token long replay
         return "C4"
     if q.startswith("a1"):
         return "A1"

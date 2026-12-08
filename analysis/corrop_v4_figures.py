@@ -139,13 +139,18 @@ for m, cells in REP.items():
 # ---------------------------------------------------------------- 2. latency vs KL
 if args.bench:
     BEN = {}
-    for f in glob.glob(args.bench):
+    for f in sorted(glob.glob(args.bench)):  # several bench files per model are merged (first file wins per item)
         b = json.load(open(f))
         spec = dict(t.split("=", 1) for t in b.get("items", "").split(";") if "=" in t)  # name -> 'body|method'
         for row in b.get("rows", []):
             if row.get("B") == args.B and row.get("ctx") == args.ctx and "items" in row:
-                row = dict(row, _bodies={k: v.split("|")[0] for k, v in spec.items()})
-                BEN[b["model"]] = row
+                if b["model"] not in BEN:
+                    BEN[b["model"]] = dict(row, items={}, _bodies={})
+                tgt = BEN[b["model"]]
+                for k, v in row["items"].items():
+                    if k not in tgt["items"]:
+                        tgt["items"][k] = v
+                        tgt["_bodies"][k] = spec.get(k, "").split("|")[0]
     parts = [legend(16, 44, ["path", "jac", "op"], "")]
     for j, m in enumerate([m for m in ("ouro14t", "ouro26t", "huginn", "dory") if m in BEN and m in REP]):
         row, cells = BEN[m], REP[m]
@@ -158,7 +163,8 @@ if args.bench:
             for pol in (("last",) if m == "huginn" else ("full",)):
                 key = f"{nm}|{mk}|{pol}"
                 if key not in cells:
-                    key = next((k for k in cells if k.startswith(f"{nm.rstrip('jr')}|") and k.endswith(f"|{pol}")
+                    # bench name suffixes: r = v3 ret operator, j = Jacobi, f = fused deferred ^K refresh (cost proxy)
+                    key = next((k for k in cells if k.startswith(f"{nm.rstrip('jrf')}|") and k.endswith(f"|{pol}")
                                 and (k.split('|')[1] == mk)), None)
                 if key and cells[key].get(args.metric):
                     pts.append((e["total"]["graph"]["med"], cells[key][args.metric], kind(key), False, nm))

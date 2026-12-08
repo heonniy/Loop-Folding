@@ -42,6 +42,7 @@ ap.add_argument("--dtype", default="bf16", choices=["fp32", "bf16"])
 ap.add_argument("--exp", default="a1")
 ap.add_argument("--tag", default="ar")
 ap.add_argument("--shard", default="0/1")
+ap.add_argument("--uids", default="", help="comma list: restrict to these uids (diagnostic re-runs, e.g. truncation check)")
 args = ap.parse_args()
 RAW = os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw"))
 spec = MODELS[args.model]
@@ -79,6 +80,9 @@ while any(by_ds.values()):
         if by_ds.get(d_):
             order.append(by_ds[d_].pop(0))
 order = order[args.skip_problems:args.n_problems]
+if args.uids:
+    keep = set(args.uids.split(","))
+    order = [u for u in order if u in keep]
 k_sh, n_sh = map(int, args.shard.split("/"))
 mine = [u for u in order if stable_int(u) % n_sh == k_sh]
 cfg = {k: v for k, v in vars(args).items() if k != "shard"}
