@@ -23,6 +23,9 @@ ap.add_argument("--b1", default="")
 ap.add_argument("--B", type=int, default=1)
 ap.add_argument("--ctx", type=int, default=2048)
 ap.add_argument("--outdir", required=True)
+ap.add_argument("--metric", default="kl", choices=["kl", "mm", "kl_p95"],
+                help="y metric for the rounds / latency panels (mean KL is spike-dominated on Huginn test)")
+ap.add_argument("--suffix", default="", help="output filename suffix")
 args = ap.parse_args()
 os.makedirs(args.outdir, exist_ok=True)
 REP = {}
@@ -66,7 +69,11 @@ def legend(x, y, kinds, hollow_note):
     return "\n".join(o)
 
 
-def panel(x0, y0, w, h, pts, xlab, title, ylab="mean KL vs native"):
+YLAB = {"kl": "mean KL vs native", "mm": "top-1 mismatch vs native", "kl_p95": "p95 KL vs native"}
+
+
+def panel(x0, y0, w, h, pts, xlab, title, ylab=None):
+    ylab = ylab or YLAB[args.metric]
     """pts: [(x, y, kind, hollow, label)]; y log10"""
     o = []
     pts = [p for p in pts if p[1] and p[1] > 0 and p[0] and p[0] > 0]
@@ -114,28 +121,30 @@ for m, cells in REP.items():
     pts = []
     for c, e in cells.items():
         it, meth, pol = parse(c)
-        if it == "native" or pol not in ("full", "last") or e.get("kl") is None:
+        if it == "native" or pol not in ("full", "last") or not e.get(args.metric):
             continue
         if it == "nat" and pol == "full":
             continue
         k = kind(c)
-        pts.append((e["rounds"], e["kl"], k, pol == "full", ("nat" if it == "nat" else it) + ("" if pol == "last" else "")))
+        pts.append((e["rounds"], e[args.metric], k, pol == "full", ("nat" if it == "nat" else it) + ("" if pol == "last" else "")))
     if not pts:
         continue
     note = "full per-loop KV (hollow); filled = last-only KV" if m == "huginn" else "full per-loop KV (hollow)"
     parts = [legend(16, 44, ["path", "jac", "op", "nat"], note),
              panel(16, 60, 2 * PW, PH + 60, pts, "sequential rounds", TITLE.get(m, m))]
-    open(f"{args.outdir}/cache_pareto_{m}.svg", "w").write(svg(parts, 2 * PW + 32, PH + 140,
-                                                                f"corrop-v4 own-cache replay: rounds vs mean KL ({m})"))
-    print("wrote", f"{args.outdir}/cache_pareto_{m}.svg")
+    open(f"{args.outdir}/cache_pareto_{m}{args.suffix}.svg", "w").write(svg(parts, 2 * PW + 32, PH + 140,
+                                                                f"corrop-v4 own-cache replay: rounds vs {YLAB[args.metric].replace(' vs native', '')} ({m})"))
+    print("wrote", f"{args.outdir}/cache_pareto_{m}{args.suffix}.svg")
 
 # ---------------------------------------------------------------- 2. latency vs KL
 if args.bench:
     BEN = {}
     for f in glob.glob(args.bench):
         b = json.load(open(f))
+        spec = dict(t.split("=", 1) for t in b.get("items", "").split(";") if "=" in t)  # name -> 'body|method'
         for row in b.get("rows", []):
             if row.get("B") == args.B and row.get("ctx") == args.ctx and "items" in row:
+                row = dict(row, _bodies={k: v.split("|")[0] for k, v in spec.items()})
                 BEN[b["model"]] = row
     parts = [legend(16, 44, ["path", "jac", "op"], "")]
     for j, m in enumerate([m for m in ("ouro14t", "ouro26t", "huginn", "dory") if m in BEN and m in REP]):
@@ -145,20 +154,20 @@ if args.bench:
             if "total" not in e:
                 continue
             meth = e["method"]
-            mk = "path" if e["body"].startswith("@") else meth
+            mk = "path" if row["_bodies"].get(nm, "").startswith("@") else meth
             for pol in (("last",) if m == "huginn" else ("full",)):
                 key = f"{nm}|{mk}|{pol}"
                 if key not in cells:
                     key = next((k for k in cells if k.startswith(f"{nm.rstrip('jr')}|") and k.endswith(f"|{pol}")
                                 and (k.split('|')[1] == mk)), None)
-                if key and cells[key].get("kl"):
-                    pts.append((e["total"]["graph"]["med"], cells[key]["kl"], kind(key), False, nm))
+                if key and cells[key].get(args.metric):
+                    pts.append((e["total"]["graph"]["med"], cells[key][args.metric], kind(key), False, nm))
         nat = row["native_total"]["graph"]["med"]
         parts.append(panel(16 + (j % 2) * PW, 60 + (j // 2) * PH, PW, PH, pts,
                            f"H200 BF16 decode ms, B={args.B} ctx={args.ctx} (native {nat:.2f} ms)", TITLE[m]))
-    open(f"{args.outdir}/latency_kl_B{args.B}_ctx{args.ctx}.svg", "w").write(
-        svg(parts, 2 * PW + 32, 60 + 2 * PH + 10, "corrop-v4: measured total decode latency vs test replay KL"))
-    print("wrote", f"{args.outdir}/latency_kl_B{args.B}_ctx{args.ctx}.svg")
+    open(f"{args.outdir}/latency_kl_B{args.B}_ctx{args.ctx}{args.suffix}.svg", "w").write(
+        svg(parts, 2 * PW + 32, 60 + 2 * PH + 10, f"corrop-v4: measured total decode latency vs test replay {YLAB[args.metric].replace(' vs native', '')}"))
+    print("wrote", f"{args.outdir}/latency_kl_B{args.B}_ctx{args.ctx}{args.suffix}.svg")
 
 # ---------------------------------------------------------------- 3. Ouro KL by token interval
 BINS = ["0-16", "16-64", "64-128", "128-256", "256-512"]

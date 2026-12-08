@@ -27,7 +27,7 @@ RAW = os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw"))
 def stage(q):
     if q.startswith("v0"):
         return "V0"
-    if q.startswith(("c1_", "c2_")):
+    if q.startswith(("c1", "c2", "c6")):  # c2w = warm-seed pilot, c6 = Ouro conditional C3 follow-up (refresh)
         return "C"
     if q.startswith("b1"):
         return "B"

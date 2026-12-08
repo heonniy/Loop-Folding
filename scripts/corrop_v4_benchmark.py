@@ -10,6 +10,11 @@ coefficients) and the whole decode step (prelude / embedding + recurrent body + 
 * KV sharing policies change memory, not the per-token compute of this engine (every depth reads one bank per layer;
   a shared bank is a pointer, not a copy): latency is reported once per body; memory per policy is analytic
   (corrop_v4.kv_banks_stored x bytes per (layer, loop) bank) and the full-KV OOM points are recorded.
+* --fuse_refresh NAMES: for '^K' items whose first schedule segment is W=1,K=1, the KV-only refresh of depth D-1 is
+  deferred to the NEXT token and fused with that token's first call as a 2-lane grouped call (no extra serial call).
+  Values are identical to '^K' (the refreshed depth-(D-1) K/V of token t is first read by token t+1 at depth D-1,
+  after its first call). COST PROXY: the timed grouped call reads banks (a, a+1) instead of (a, D-1); same shapes and
+  bytes for weight-tied loops. A real implementation needs a bank-index list in the group context.
 
 python scripts/corrop_v4_benchmark.py --model huginn --out r.json \
    --items 'nat=nat|jac;t8=16:1/8:2^8|jac;t8w=16:1/8:2^8|v4:whd' --profile P.pt
@@ -41,6 +46,7 @@ ap.add_argument("--profile", default="")
 ap.add_argument("--n", type=int, default=128)
 ap.add_argument("--warm", type=int, default=16)
 ap.add_argument("--reps", type=int, default=3)
+ap.add_argument("--fuse_refresh", default="", help="item names whose ^K refresh is deferred+fused (cost proxy)")
 args = ap.parse_args()
 torch.backends.cuda.matmul.allow_tf32 = False
 spec = MODELS[args.model]
@@ -74,6 +80,12 @@ for part in args.items.split(";"):
         nm, rest = part.split("=", 1)
         body, meth = rest.split("|")
         ITEMS.append((nm, V4.parse_body(body, D), meth))
+FUSE = set(x for x in args.fuse_refresh.split(",") if x)
+for nm_, b_, _ in ITEMS:
+    if nm_ in FUSE:
+        assert b_.kind == "sched" and b_.refresh == "K" and not b_.first, nm_
+        a0, W0, K0, S0 = V.expand_sched(b_.sp, D - b_.tail)[0]
+        assert (W0, K0) == (1, 1), (nm_, "fused refresh needs a W=1,K=1 first segment")
 
 
 # --------------------------------------------------------------------------------------- batched operator replicas
@@ -302,7 +314,9 @@ for ctx in map(int, args.ctxs.split(",")):
         def finish(x):
             return eng.head(eng.post_hidden(x[:, None].to(torch.bfloat16), sposids, sctx, spe)[:, 0])
 
-        def run_body(b, meth, x, mobjs):
+        PREV = {"xm1": torch.zeros(B, H, device=eng.dev)}  # deferred refresh input from the previous token
+
+        def run_body(b, meth, x, mobjs, fuse=False):
             if b.kind == "path":
                 for i in b.path:
                     x = core1(i, x)
@@ -327,7 +341,11 @@ for ctx in map(int, args.ctxs.split(",")):
                     mo = mobjs[si]
                     mo.start()
                     for _ in range(K):
-                        X = mo.update(X, grouped(a_abs, W, X[:W]))
+                        if fuse and si == 0:  # lane 1 = previous token's deferred depth-(D-1) KV refresh (cost proxy)
+                            Y2 = grouped(a_abs, 2, torch.stack([X[0], PREV["xm1"]]))
+                            X = mo.update(X, Y2[:1])
+                        else:
+                            X = mo.update(X, grouped(a_abs, W, X[:W]))
                     for jj in range(1, S + 1):
                         commits[a_abs + jj] = X[jj]
                     x_in_prev = anchor
@@ -338,11 +356,15 @@ for ctx in map(int, args.ctxs.split(",")):
                     xm1 = commits.get(D - 1)
                     if xm1 is None:
                         xm1 = x_in_prev
-                    y = core1(D - 1, xm1)
-                    if b.refresh == "R":
-                        x = y
-                    else:
+                    if fuse:
+                        PREV["xm1"].copy_(xm1)
                         out_state = x
+                    else:
+                        y = core1(D - 1, xm1)
+                        if b.refresh == "R":
+                            x = y
+                        else:
+                            out_state = x
             if b.tail:
                 for i in range(hi, D):
                     x = core1(i, x)
@@ -365,7 +387,8 @@ for ctx in map(int, args.ctxs.split(",")):
                 if b.kind == "sched":
                     lo, hi = (1 if b.first else 0), D - b.tail
                     mobjs = [BMethod(meth, a + lo, W, eng.dev) for (a, W, K, S) in V.expand_sched(b.sp, hi - lo)]
-                rec = {"body": b.raw, "method": meth}
+                fz = nm in FUSE
+                rec = {"body": b.raw, "method": meth, "fused_deferred_refresh": fz}
                 if B == 1 and b.kind == "sched" and meth != "jac":  # kernel parity vs the reference Method on real windows
                     worst = 0.0
                     for mo, (a, W, K, S) in zip(mobjs, V.expand_sched(b.sp, (D - b.tail) - (1 if b.first else 0))):
@@ -388,7 +411,7 @@ for ctx in map(int, args.ctxs.split(",")):
                 if B == 1:  # end-to-end body parity vs corrop_v4.run_body (per-depth F calls, same engine state)
                     with torch.no_grad():
                         x0 = prelude()
-                        xb = run_body(b, meth, x0.clone(), mobjs)
+                        xb = run_body(b, meth, x0.clone(), mobjs, fz)
 
                         def F(i, X_):
                             return core1(i, X_)
@@ -398,12 +421,12 @@ for ctx in map(int, args.ctxs.split(",")):
 
                 @torch.no_grad()
                 def step():
-                    return finish(run_body(b, meth, prelude(), mobjs))
+                    return finish(run_body(b, meth, prelude(), mobjs, fz))
                 rec["total"] = {"eager": timed(step), "graph": graphed(step)}
 
                 @torch.no_grad()
                 def body_only():
-                    return run_body(b, meth, E["x0"], mobjs)
+                    return run_body(b, meth, E["x0"], mobjs, fz)
                 with torch.no_grad():
                     E["x0"] = prelude()
                 rec["body"] = {"graph": graphed(body_only)}

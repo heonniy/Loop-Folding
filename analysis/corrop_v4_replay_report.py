@@ -74,10 +74,23 @@ for k, rs in sorted(by.items()):
         if s:
             o["intervals"][f"{a}-{b}"] = {"kl": mean([r["kl"] for r in s]), "mm": 1 - mean([r["agree"] for r in s]),
                                           "n": len(s), "k_err_term": mean([r.get("k_err_term") for r in s])}
+            sx = [r["kl_exact"] for r in s if "kl_exact" in r]
+            if sx:  # same-body exact-prefix control in the same interval (separates cache drift from position)
+                o["intervals"][f"{a}-{b}"]["kl_exact_prefix"] = mean(sx)
     iv = o["intervals"]
     early = iv.get("0-16", {}).get("kl")
     lates = [iv[x]["kl"] for x in ("256-512", "128-256", "64-128", "16-64") if x in iv]
     o["late_over_early"] = (lates[0] / early) if (lates and early) else None
+    # alternative early = first 64 generated tokens (the C1/C2 pilot horizon), and late drift relative to the
+    # same body's exact-prefix control (>1 = approximate-cache drift beyond position difficulty)
+    e64 = [r["kl"] for r in rs if r["k"] < 64]
+    o["late_over_early64"] = (lates[0] / mean(e64)) if (lates and e64 and mean(e64)) else None
+    lk = next((x for x in ("256-512", "128-256", "64-128") if x in iv), None)
+    if lk and iv[lk].get("kl_exact_prefix"):
+        o["late_approx_over_exact"] = iv[lk]["kl"] / iv[lk]["kl_exact_prefix"]
+        e16 = iv.get("0-16", {})
+        if e16.get("kl_exact_prefix"):
+            o["early_approx_over_exact"] = e16["kl"] / e16["kl_exact_prefix"]
     out["cells"][k] = o
 
 
