@@ -1,0 +1,311 @@
+{
+  "protocol": "corrop-v4",
+  "base_commit": "a8a7cc918ee91690da68946fe6e3feb2a6ec94b6",
+  "status": "planned_not_run",
+  "budget": {
+    "devices": 8,
+    "max_allocation_gpu_hours": 80,
+    "max_allocation_wall_hours": 10,
+    "cutoff": "launch_agent_records_explicit_Asia_Seoul_noon",
+    "stage_caps": {
+      "V0": 4,
+      "C_screen": 16,
+      "B_observation": 18,
+      "B3_A2": 20,
+      "A3_C4": 14,
+      "A1": 6,
+      "reserve": 2
+    }
+  },
+  "models": {
+    "huginn": {
+      "D": 32,
+      "priority": "main",
+      "anchors": [
+        0,
+        1,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        31
+      ],
+      "protected_tail": [
+        1,
+        2,
+        4,
+        8,
+        12,
+        16
+      ]
+    },
+    "ouro14t": {
+      "D": 4,
+      "priority": "conditional_pass",
+      "protected_tail": [
+        1,
+        2
+      ]
+    },
+    "ouro26t": {
+      "D": 4,
+      "priority": "conditional_pass",
+      "protected_tail": [
+        1,
+        2
+      ]
+    },
+    "dory": {
+      "D": 4,
+      "priority": "sanity",
+      "protected_tail": [
+        1,
+        2
+      ]
+    }
+  },
+  "data": {
+    "old_test_exposed": true,
+    "fresh_family_split": true,
+    "freeze_before_test": true,
+    "pilot_problems": [
+      16,
+      40
+    ],
+    "fit_tiers": [
+      [
+        40,
+        4
+      ],
+      [
+        100,
+        4
+      ],
+      [
+        200,
+        8
+      ]
+    ],
+    "replay_tiers": [
+      [
+        8,
+        32
+      ],
+      [
+        16,
+        64
+      ],
+      [
+        24,
+        128
+      ],
+      [
+        48,
+        256
+      ],
+      [
+        48,
+        512
+      ],
+      [
+        100,
+        1024
+      ]
+    ],
+    "bootstrap": 2000
+  },
+  "cache": {
+    "policies": [
+      "full",
+      "last_only",
+      "first_last",
+      "first2_last",
+      "protected_L0R1"
+    ],
+    "prompt_modes": [
+      "full_prompt_decode_share",
+      "strict_secondary"
+    ],
+    "commit": [
+      "last_eval",
+      "protected_terminal",
+      "refresh_terminal",
+      "protected_tail"
+    ],
+    "reference": [
+      "native_full",
+      "native_policy_consistent",
+      "exact_prefix_diagnostic",
+      "own_committed"
+    ],
+    "current_own_kv": true,
+    "protect_first": [
+      false,
+      true
+    ],
+    "tail_sequential": true,
+    "cache_oracle_only_if_needed": true
+  },
+  "observation": {
+    "groups": [
+      "v3_basis",
+      "prelude_e",
+      "embedding_prelude_layers",
+      "adapter_W_h_d",
+      "adapter_condition",
+      "core_attn_mlp_norm_updates",
+      "history_secants",
+      "causal_previous_token",
+      "coda_readout_oracle",
+      "causal_coda_or_profile_basis",
+      "offline_paired_mapping",
+      "local_tangent_norm_mlp_attn"
+    ],
+    "ranks": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "profile_ranks": [
+      8,
+      16,
+      32,
+      64,
+      128,
+      256
+    ],
+    "projection_gain_target_pp": 10,
+    "relative_vector_error_gain_target": 0.2
+  },
+  "operator": {
+    "baseline": [
+      "jac",
+      "picard",
+      "scalar",
+      "v2_b4g",
+      "v3_lin_u",
+      "v3_rw_lin",
+      "v3_b4",
+      "v3_ret",
+      "online_secant"
+    ],
+    "q": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      "W"
+    ],
+    "lambda": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "unified_profile_gate": true,
+    "predictor_ablation": [
+      "constant",
+      "e_conditioned",
+      "adapter_conditioned",
+      "causal_previous_token"
+    ],
+    "K": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      8
+    ]
+  },
+  "schedule": {
+    "W": [
+      2,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "S": [
+      "W",
+      "W/2",
+      1,
+      2,
+      4,
+      8
+    ],
+    "tail_W": 1,
+    "tail_K": 1,
+    "pruned_and_reduced_controls": true
+  },
+  "gates": {
+    "ouro": {
+      "max_replay_ratio": 1.5,
+      "max_mean_KL": {
+        "ouro14t": 0.006,
+        "ouro26t": 0.0035
+      },
+      "max_mm": {
+        "ouro14t": 0.03,
+        "ouro26t": 0.025
+      },
+      "target_path_KL_reduction": 0.2,
+      "max_late_early_ratio": 2,
+      "pass_stops_broad_search": true
+    },
+    "huginn": {
+      "target_cache_KL_reduction": 0.3,
+      "operator_noninferiority_delta_KL_max": 0.001,
+      "operator_noninferiority_delta_MM": 0.005
+    },
+    "dory": {
+      "max_mean_KL": 0.002,
+      "max_mm": 0.01
+    }
+  },
+  "timing": {
+    "B": [
+      1,
+      4,
+      16
+    ],
+    "context": [
+      512,
+      2048,
+      4096
+    ],
+    "steps": 128,
+    "repeats": 3,
+    "actual_fitted_operator": true,
+    "include_pre_post_head": true
+  },
+  "AR": {
+    "bounded_pilot_planned": true,
+    "requires_explicit_launch_authorization": true,
+    "requires_cache_gate": true,
+    "problems": [
+      8,
+      20,
+      50,
+      100
+    ],
+    "full_scale_separate_review": true
+  },
+  "notes": [
+    "Budget proposed from previous authorization; actual allocation and noon cutoff must be recorded.",
+    "All core families get pilot or documented blocker; expand only evidence-backed.",
+    "Exact execution of terminal tail is on approximate input/cache, not exact native.",
+    "Ouro may keep full KV if sharing is worse; no need to force all models to beat Jacobi.",
+    "No experiments run by planning agent."
+  ]
+}
