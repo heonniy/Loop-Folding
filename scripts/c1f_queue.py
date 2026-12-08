@@ -25,6 +25,7 @@ ap.add_argument("--free_mb", type=int, default=1000)
 ap.add_argument("--retries", type=int, default=2)
 ap.add_argument("--poll", type=float, default=20)
 ap.add_argument("--settle", type=float, default=60, help="seconds after a launch before placing on more GPUs")
+ap.add_argument("--per_gpu", type=int, default=1, help="max concurrent jobs of this driver per GPU (corrop-v4)")
 ap.add_argument("--dry-run", action="store_true")
 args = ap.parse_args()
 os.makedirs(args.state, exist_ok=True)
@@ -83,7 +84,7 @@ for j in jobs:
 last_launch = 0.0
 while True:
     open(os.path.join(args.state, "driver.heartbeat"), "w").write(f"{time.time():.0f}\n")
-    busy = set()
+    busy = {}
     for j in jobs:
         n = j["name"]
         s = get(n)
@@ -92,7 +93,7 @@ while True:
         p = procs.get(n)
         rc = p.poll() if p is not None else (None if alive(s.get("pid")) else -999)
         if rc is None:
-            busy.add(s["gpu"])
+            busy[s["gpu"]] = busy.get(s["gpu"], 0) + 1
             continue
         s.update(status="done" if rc == 0 else "failed", rc=rc, ended=time.time())
         put(n, s)
@@ -109,7 +110,8 @@ while True:
         break
     if pending and time.time() - last_launch > args.settle:
         mem = gpu_mem()
-        free = [g for g in GPUS if g not in busy and mem.get(g, 1 << 30) < args.free_mb]
+        free = sorted([g for g in GPUS if busy.get(g, 0) < args.per_gpu and mem.get(g, 1 << 30) < args.free_mb],
+                      key=lambda g: (busy.get(g, 0), mem.get(g, 0)))
         if free:
             j, g = pending[0], free[0]
             n = j["name"]

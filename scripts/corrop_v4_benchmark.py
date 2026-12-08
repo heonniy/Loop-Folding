@@ -1,0 +1,426 @@
+"""corrop-v4 V5: actual H200 BF16 decode latency of v4 item bodies with the ACTUAL fitted operators (no proxy
+coefficients) and the whole decode step (prelude / embedding + recurrent body + coda / final norm + LM head).
+
+* Bodies use the corrop_v4 grammar ([f]<core>[^L][^R|^K], '@path', 'nat'); schedules follow
+  corrop_v4.run_schedule_off exactly (absolute anchor depth, sliding commit, warm start of retained lanes).
+* Operators are batched, CUDA-graph-capturable replicas of the profile ops actually used in the replays
+  (corrop_v3 AFormV3 with q=None/lam=1 over WhdOp / LinBasisOp / AnchorOp / RetractOp / ScaledOp / DepthMaskOp).
+  The replica is checked against the reference Method.update on real windows (two rounds, B=1): 'kernel_parity'.
+  The batched body is also checked end-to-end against corrop_v4.run_body on B=1 ('body_parity', bf16 noise level).
+* KV sharing policies change memory, not the per-token compute of this engine (every depth reads one bank per layer;
+  a shared bank is a pointer, not a copy): latency is reported once per body; memory per policy is analytic
+  (corrop_v4.kv_banks_stored x bytes per (layer, loop) bank) and the full-KV OOM points are recorded.
+
+python scripts/corrop_v4_benchmark.py --model huginn --out r.json \
+   --items 'nat=nat|jac;t8=16:1/8:2^8|jac;t8w=16:1/8:2^8|v4:whd' --profile P.pt
+"""
+import argparse
+import hashlib
+import json
+import os
+import statistics as st
+import sys
+
+import torch
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), "..", "src"))
+from loopfold.registry import MODELS  # noqa: E402
+from loopfold.engine import Engine, load_native  # noqa: E402
+from loopfold.data import load  # noqa: E402
+from loopfold import corrop as C  # noqa: E402
+from loopfold import corrop_v3 as V  # noqa: E402
+from loopfold import corrop_v4 as V4  # noqa: E402
+
+ap = argparse.ArgumentParser()
+ap.add_argument("--model", required=True)
+ap.add_argument("--out", required=True)
+ap.add_argument("--Bs", default="1,4,16")
+ap.add_argument("--ctxs", default="512,2048,4096")
+ap.add_argument("--items", required=True, help="'name=body|method;...'")
+ap.add_argument("--profile", default="")
+ap.add_argument("--n", type=int, default=128)
+ap.add_argument("--warm", type=int, default=16)
+ap.add_argument("--reps", type=int, default=3)
+args = ap.parse_args()
+torch.backends.cuda.matmul.allow_tf32 = False
+spec = MODELS[args.model]
+D, FAM = spec.d_ref, spec.family
+PROFILE, PROF_SHA = None, None
+if args.profile:
+    PROFILE, shas = {"ops": {}}, []
+    for pf in args.profile.split(","):
+        P_ = torch.load(pf, map_location="cpu")
+        for k_, v_ in P_.get("ops", {}).items():
+            PROFILE["ops"].setdefault(k_, v_)
+        shas.append(hashlib.sha256(open(pf, "rb").read()).hexdigest()[:16])
+    PROF_SHA = ",".join(shas)
+model, tok = load_native(spec, depth=D, dtype=torch.bfloat16)
+for p_ in model.parameters():
+    p_.requires_grad_(False)
+if FAM == "ouro":
+    V.set_norm(model.model.norm.weight.float())
+elif FAM == "huginn":
+    V.set_norm(model.transformer.core_block[-1].norm_4.weight.float())
+else:
+    V.set_norm(None)
+V4.set_adapter(model, FAM)
+txt = "\n\n".join(x["question"] for x in load("mmlupro")[:200])
+CTX_IDS = tok(txt, add_special_tokens=False).input_ids
+EPS = C.EPS
+
+ITEMS = []
+for part in args.items.split(";"):
+    if part.strip():
+        nm, rest = part.split("=", 1)
+        body, meth = rest.split("|")
+        ITEMS.append((nm, V4.parse_body(body, D), meth))
+
+
+# --------------------------------------------------------------------------------------- batched operator replicas
+def _n(v):
+    return v.norm(dim=-1, keepdim=True)
+
+
+def _dot(a, b):
+    return (a * b).sum(-1, keepdim=True)
+
+
+class BOp:
+    """batched A_i(d) for one window anchor a (AnchorOp / DepthMaskOp resolved statically). Tensors [B,H] fp32."""
+
+    def __init__(self, op, a, dev):
+        self.op, self.a, self.dev = op, a, dev
+        self.gain = None
+        if V.NORM["on"]:
+            self.gain = V._gain(V.NORM["g"].to(dev))
+        Wh = V4.ADAPTER["Wh"]
+        self.Wh = None if Wh is None else Wh.to(dev)
+        self.cache = {}
+
+    def _coef(self, op, attr):
+        k = (id(op), attr)
+        if k not in self.cache:
+            self.cache[k] = torch.as_tensor(getattr(op, attr), dtype=torch.float32).to(self.dev)
+        return self.cache[k]
+
+    def __call__(self, op, i, j, d, x, y, r, p):
+        if isinstance(op, C.ZeroOp):
+            return torch.zeros_like(d)
+        if isinstance(op, C.AnchorOp):
+            return self(op.map.get(self.a, op.fallback), i, j, d, x, y, r, p)
+        if isinstance(op, V.DepthMaskOp):
+            return self(op.inner, i, j, d, x, y, r, p) if op.lo <= i < op.hi else torch.zeros_like(d)
+        if isinstance(op, V.ScaledOp):
+            return op.lam * self(op.inner, i, j, d, x, y, r, p)
+        if isinstance(op, V.RetractOp):
+            lin = self(op.inner, i, j, d, x, y, r, p)
+            if self.gain is None:
+                return lin
+            z = y + lin
+            rms = lambda v: ((v / self.gain) ** 2).mean(-1, keepdim=True).sqrt()  # noqa: E731
+            return z * (rms(y) / rms(z).clamp_min(1e-30)) - y
+        if isinstance(op, V.LinBasisOp):
+            cand = {"u": y - x, "r": r, "x": x, "p": p}
+            Q = []
+            for s in op.slots:
+                v = cand[s]
+                if v is None:
+                    Q.append(torch.zeros_like(x))
+                    continue
+                w = v.clone()
+                for q in Q:
+                    w = w - _dot(w, q) * q
+                nw = _n(w)
+                ok = nw > 1e-6 * (_n(v) + EPS)
+                Q.append(torch.where(ok, w / nw.clamp_min(1e-30), torch.zeros_like(w)))
+            E = torch.stack(Q, 1)  # [B,m,H]
+            c = torch.einsum("bmh,bh->bm", E, d)
+            c2 = c @ self._coef(op, "M")[i].T
+            return self._coef(op, "alpha")[i] * d + torch.einsum("bm,bmh->bh", c2, E)
+        if isinstance(op, V4.WhdOp):
+            coef = self._coef(op, "coef")[min(i, op.coef.shape[0] - 1)]  # [nm,F]
+            m = _n(d) / _n(x).clamp_min(1e-30)
+            mb = torch.zeros_like(m, dtype=torch.long)
+            for c_ in op.mcuts:
+                mb = mb + (m >= c_).long()
+            cf = coef[mb[:, 0]]  # [B,F]
+            out = torch.zeros_like(d)
+            for fi, f in enumerate(op.feats):
+                if f == "d":
+                    out = out + cf[:, fi:fi + 1] * d
+                elif f == "Whd":
+                    out = out + cf[:, fi:fi + 1] * (d.to(self.Wh.dtype) @ self.Wh.T).float()
+                elif f == "Pu":
+                    u = y - x
+                    uu = _dot(u, u)
+                    out = out + cf[:, fi:fi + 1] * torch.where(uu > 0, u * _dot(u, d) / uu.clamp_min(1e-300),
+                                                                 torch.zeros_like(u))
+            return out
+        raise NotImplementedError(f"no batched replica for {type(op).__name__}")
+
+
+class BMethod:
+    """batched AFormV3 (q=None, lam=1, block=None) / corrop 'jac'. update(X [W+1,B,H], Y [W,B,H]) -> X_new"""
+
+    def __init__(self, name, a, W, dev):
+        m = V4.make_method(name, PROFILE)
+        self.ref = m
+        if isinstance(m, C.AForm) and isinstance(m.op, C.ZeroOp):
+            self.op = None
+        else:
+            assert isinstance(m, V.AFormV3), f"{name}: {type(m).__name__}"
+            assert m.q is None and m.lam == 1.0 and not m.block, f"{name}: q/lam/block not replicated"
+            self.op = m.op
+        self.a, self.W = a, W
+        self.B = None if self.op is None else BOp(self.op, a, dev)
+        self.prev = None
+
+    def start(self):
+        self.prev = None
+
+    def update(self, X, Y):
+        if self.op is None:
+            return torch.cat([X[:1], Y])
+        R = Y - X[1:]
+        d = torch.zeros_like(X[0])
+        outs = []
+        for j in range(self.W):
+            if j == 0:
+                Ad = torch.zeros_like(d)
+            else:
+                Ad = self.B(self.op, self.a + j, j, d, X[j], Y[j], R[j], None if self.prev is None else self.prev[j])
+                ok = (_n(d) > 0) & torch.isfinite(Ad).all(-1, keepdim=True)
+                Ad = torch.where(ok, Ad, torch.zeros_like(Ad))
+            d = R[j] + Ad
+            outs.append(d)
+        self.prev = Y - X[:-1]
+        return torch.cat([X[:1], X[1:] + torch.stack(outs)])
+
+
+# --------------------------------------------------------------------------------------- engine / timing
+def make_engine(B, ctx):
+    eng = Engine(spec, model, B=B, T=ctx + 64, D=D)
+    eng.set_s0(0, 1)
+    eng.prefill(0, torch.tensor(CTX_IDS[:ctx]), depth=D)
+    for b in range(1, B):
+        for t in ([eng.Kpre, eng.Vpre, eng.Kpost, eng.Vpost] if eng.n_pre or eng.n_post else []):
+            t[:, b].copy_(t[:, 0])
+        eng.Kcore[:, :, b].copy_(eng.Kcore[:, :, 0])
+        eng.Vcore[:, :, b].copy_(eng.Vcore[:, :, 0])
+        if eng.s0 is not None:
+            eng.s0[b].copy_(eng.s0[0])
+    eng.pos[:] = ctx
+    return eng
+
+
+def timed(fn):
+    for _ in range(args.warm):
+        fn()
+    ts = []
+    for _ in range(args.reps):
+        ev = [(torch.cuda.Event(enable_timing=True), torch.cuda.Event(enable_timing=True)) for _ in range(args.n)]
+        for a, b in ev:
+            a.record()
+            fn()
+            b.record()
+        torch.cuda.synchronize()
+        ts += [a.elapsed_time(b) for a, b in ev]
+    s = sorted(ts)
+    return {"med": st.median(ts), "p95": s[int(0.95 * (len(s) - 1))], "p05": s[int(0.05 * (len(s) - 1))]}
+
+
+@torch.no_grad()
+def graphed(fn):
+    s_ = torch.cuda.Stream()
+    s_.wait_stream(torch.cuda.current_stream())
+    with torch.cuda.stream(s_):
+        for _ in range(3):
+            fn()
+    torch.cuda.current_stream().wait_stream(s_)
+    g = torch.cuda.CUDAGraph()
+    with torch.cuda.graph(g):
+        fn()
+    r = timed(g.replay)
+    del g
+    return r
+
+
+def kv_bytes_per_token(eng):
+    """bytes of K+V stored per generated token per sequence, by policy (core banks by policy + prelude/coda banks)"""
+    L, Dd, _, nkv, _, hd = eng.Kcore.shape
+    bank = 2 * nkv * hd * eng.Kcore.element_size()
+    other = 0
+    for t in ([eng.Kpre, eng.Kpost] if (eng.n_pre or eng.n_post) else []):
+        other += 2 * t.shape[0] * t.shape[2] * t.shape[-1] * t.element_size()
+    return {p: V4.kv_banks_stored(p, Dd, L) * bank + other for p in V4.POLICIES}, {"L": L, "D": Dd, "bank_bytes": bank,
+                                                                                    "pre_post_bytes": other}
+
+
+res = {"model": args.model, "revision": spec.revision, "device": torch.cuda.get_device_name(), "torch": torch.__version__,
+       "dtype": "bf16", "D": D, "items": args.items, "profile_sha": PROF_SHA, "n": args.n, "reps": args.reps,
+       "rows": [], "note": "total = embedding/prelude + body + coda/final norm + LM head, one decode token, CUDA graph"}
+for ctx in map(int, args.ctxs.split(",")):
+    for B in map(int, args.Bs.split(",")):
+        try:
+            eng = make_engine(B, ctx)
+        except torch.OutOfMemoryError:
+            res["rows"].append({"B": B, "ctx": ctx, "skipped": "OOM (full per-loop KV engine)"})
+            torch.cuda.empty_cache()
+            print(json.dumps(res["rows"][-1]), flush=True)
+            continue
+        tok_in = torch.full((B,), 13, dtype=torch.long, device="cuda")
+        pos0 = eng.pos.clone()
+        with torch.no_grad():
+            _, traj = eng.decode(tok_in, D, capture=True)
+        eng.pos[:] = pos0
+        kmax = int(pos0.max()) + 1
+        sctx, sposids, spe = eng.step_ctx(pos0, kmax)
+        H = traj.shape[-1]
+        gctx = {}
+
+        def core1(i, h):  # h [B,H] fp32 -> [B,H] fp32
+            return eng.core(i, h[:, None].to(torch.bfloat16), E["e"], sposids, sctx, spe)[:, 0].float()
+
+        def grouped(a, W, X):  # X [W,B,H] fp32 -> [W,B,H] fp32
+            if W == 1:
+                return core1(a, X[0])[None]
+            if (a, W) not in gctx:
+                gctx[(a, W)] = eng.group_ctx(a, W, pos0, kmax)
+            c, p, pe = gctx[(a, W)]
+            eg = None if E["e"] is None else E["e"].repeat(W, 1, 1)
+            return eng.core(a, X.reshape(W * B, 1, H).to(torch.bfloat16), eg, p, c, pe).view(W, B, H).float()
+
+        E = {"e": None}
+
+        def prelude():
+            h, e = eng.pre(tok_in.view(B, 1), sposids, sctx, spe)
+            E["e"] = e
+            if FAM == "huginn":
+                return eng.s0[torch.arange(B, device=eng.dev), pos0].float()
+            return h[:, 0].float()
+
+        def finish(x):
+            return eng.head(eng.post_hidden(x[:, None].to(torch.bfloat16), sposids, sctx, spe)[:, 0])
+
+        def run_body(b, meth, x, mobjs):
+            if b.kind == "path":
+                for i in b.path:
+                    x = core1(i, x)
+                return x
+            lo, hi = (1 if b.first else 0), D - b.tail
+            if b.first:
+                x = core1(0, x)
+            out_state = None
+            if b.kind == "nat":
+                for i in range(lo, hi):
+                    x = core1(i, x)
+            else:
+                anchor, tail, commits = x, {}, {}
+                x_in_prev = x
+                for si, (a, W, K, S) in enumerate(V.expand_sched(b.sp, hi - lo)):
+                    a_abs = a + lo
+                    X = anchor[None].repeat(W + 1, 1, 1)
+                    for jj in range(1, W + 1):
+                        if a_abs + jj in tail:
+                            X[jj] = tail[a_abs + jj]
+                    X[0] = anchor
+                    mo = mobjs[si]
+                    mo.start()
+                    for _ in range(K):
+                        X = mo.update(X, grouped(a_abs, W, X[:W]))
+                    for jj in range(1, S + 1):
+                        commits[a_abs + jj] = X[jj]
+                    x_in_prev = anchor
+                    anchor = X[S]
+                    tail = {a_abs + jj: X[jj] for jj in range(S + 1, W + 1)}
+                x = anchor
+                if b.refresh:
+                    xm1 = commits.get(D - 1)
+                    if xm1 is None:
+                        xm1 = x_in_prev
+                    y = core1(D - 1, xm1)
+                    if b.refresh == "R":
+                        x = y
+                    else:
+                        out_state = x
+            if b.tail:
+                for i in range(hi, D):
+                    x = core1(i, x)
+            return x if out_state is None else out_state
+
+        kvb, kvmeta = kv_bytes_per_token(eng)
+        row = {"B": B, "ctx": ctx, "kv_bytes_per_token": kvb, "kv_meta": kvmeta,
+               "kv_total_GB_at_ctx": {p: v * B * ctx / 1e9 for p, v in kvb.items()}, "items": {}}
+
+        @torch.no_grad()
+        def native_decode():
+            x = prelude()
+            for i in range(D):
+                x = core1(i, x)
+            return finish(x)
+        row["native_total"] = {"eager": timed(native_decode), "graph": graphed(native_decode)}
+        for nm, b, meth in ITEMS:
+            try:
+                mobjs = []
+                if b.kind == "sched":
+                    lo, hi = (1 if b.first else 0), D - b.tail
+                    mobjs = [BMethod(meth, a + lo, W, eng.dev) for (a, W, K, S) in V.expand_sched(b.sp, hi - lo)]
+                rec = {"body": b.raw, "method": meth}
+                if B == 1 and b.kind == "sched" and meth != "jac":  # kernel parity vs the reference Method on real windows
+                    worst = 0.0
+                    for mo, (a, W, K, S) in zip(mobjs, V.expand_sched(b.sp, (D - b.tail) - (1 if b.first else 0))):
+                        a_abs = a + (1 if b.first else 0)
+                        with torch.no_grad():
+                            X = traj[a_abs:a_abs + W + 1].float().clone()
+                            X[1:] = X[0:1]  # constant predictor init
+                            ref_m = V4.make_method(meth, PROFILE)
+                            Xr = X[:, 0].clone()
+                            ref_m.start(Xr.clone(), {"a": a_abs, "W": W})
+                            mo.start()
+                            Xb = X.clone()
+                            for k in range(1, 3):
+                                Y = grouped(a_abs, W, Xb[:W])
+                                Xb_n = mo.update(Xb, Y)
+                                Xr_n = ref_m.update(Xr, Y[:, 0], {"a": a_abs, "k": k, "F": None})
+                                worst = max(worst, float((Xb_n[:, 0] - Xr_n).norm() / Xr_n.norm()))
+                                Xb, Xr = Xb_n, Xb_n[:, 0].clone()
+                    rec["kernel_parity_max_rel"] = worst
+                if B == 1:  # end-to-end body parity vs corrop_v4.run_body (per-depth F calls, same engine state)
+                    with torch.no_grad():
+                        x0 = prelude()
+                        xb = run_body(b, meth, x0.clone(), mobjs)
+
+                        def F(i, X_):
+                            return core1(i, X_)
+                        xr = V4.run_body(b, F, x0[0].clone(), D, method=meth,
+                                         factory=lambda n: V4.make_method(n, PROFILE))["readout"]
+                        rec["body_parity_rel"] = float((xb[0] - xr).norm() / xr.norm())
+
+                @torch.no_grad()
+                def step():
+                    return finish(run_body(b, meth, prelude(), mobjs))
+                rec["total"] = {"eager": timed(step), "graph": graphed(step)}
+
+                @torch.no_grad()
+                def body_only():
+                    return run_body(b, meth, E["x0"], mobjs)
+                with torch.no_grad():
+                    E["x0"] = prelude()
+                rec["body"] = {"graph": graphed(body_only)}
+                rec["speedup_total_vs_native"] = row["native_total"]["graph"]["med"] / rec["total"]["graph"]["med"]
+                row["items"][nm] = rec
+            except torch.OutOfMemoryError as ex:
+                row["items"][nm] = {"failed": f"OOM: {str(ex)[:120]}"}
+                torch.cuda.empty_cache()
+            except Exception as ex:  # noqa: BLE001
+                row["items"][nm] = {"failed": f"{type(ex).__name__}: {str(ex)[:200]}"}
+        res["rows"].append(row)
+        print(json.dumps({"B": B, "ctx": ctx, "native": round(row["native_total"]["graph"]["med"], 3),
+                          **{k: (round(v["total"]["graph"]["med"], 3) if "total" in v else v.get("failed", "?")[:60])
+                             for k, v in row["items"].items()}}), flush=True)
+        json.dump(res, open(args.out, "w"), indent=1)
+        del eng, traj
+        gctx.clear()
+        torch.cuda.empty_cache()
+json.dump(res, open(args.out, "w"), indent=1)
+print("ALLDONE")
