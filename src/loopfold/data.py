@@ -56,6 +56,13 @@ def load(ds: str) -> list[dict]:
             out.append({"uid": f"mmlupro/{r.question_id}", "ds": ds, "question": r.question, "options": list(r.options),
                         "answer": r.answer, "kind": "mcq", "stratum": r.category, "level": None,
                         "group": f"mmlupro/{r.question_id}", "meta": {"src": r.src}})
+    elif ds == "mmluprom":  # corrop-v3 fresh family: MMLU-Pro math category (never in Cat0/C1F/corrop-v2 selections)
+        d = pd.read_parquet(f"{DATA}/TIGER-Lab/MMLU-Pro/data/test-00000-of-00001.parquet")
+        d = d[d.category == "math"]
+        for r in d.itertuples():
+            out.append({"uid": f"mmluprom/{r.question_id}", "ds": ds, "question": r.question, "options": list(r.options),
+                        "answer": r.answer, "kind": "mcq", "stratum": r.category, "level": None,
+                        "group": f"mmlupro/{r.question_id}", "meta": {"src": r.src}})
     elif ds == "gsmsym":
         for var in ["main", "p1", "p2"]:
             for l in open(f"{DATA}/apple/GSM-Symbolic/{var}/test.jsonl"):

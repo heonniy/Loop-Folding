@@ -1,0 +1,13262 @@
+{
+ "D": 4,
+ "fresh_selection_sha256": "b2f693bf8a900487021c7790c1cc74f2cceb4e79f36fcf914cfbeaf0843f836a",
+ "frozen_before_test": true,
+ "group": {
+  "gsmsym/main/4/15": "gf6c9e1b84245",
+  "gsmsym/main/42/48": "gd7269a018af7",
+  "gsmsym/main/45/20": "g058f0c3dd872",
+  "gsmsym/main/50/19": "gc0097438eff3",
+  "gsmsym/main/52/8": "g5e92a10ba07b",
+  "gsmsym/main/54/47": "gb0e438b90ee0",
+  "gsmsym/main/66/37": "g0283d469838a",
+  "gsmsym/main/67/19": "g611199698771",
+  "gsmsym/main/69/45": "g5e5c3b1967ac",
+  "gsmsym/main/70/16": "ge1e98ff084c5",
+  "gsmsym/main/71/7": "g4d0cb48d486e",
+  "gsmsym/main/74/31": "gb084947083ca",
+  "gsmsym/main/75/7": "ga8b26897b8f5",
+  "gsmsym/main/76/31": "g2b8726b56fc1",
+  "gsmsym/main/77/0": "g5d4e04e2443d",
+  "gsmsym/main/81/29": "g0ec06ecfd7f2",
+  "gsmsym/main/82/3": "g76019fc43d88",
+  "gsmsym/main/83/1": "g4c7eff511e7c",
+  "gsmsym/main/84/23": "g2f7a1270f2dd",
+  "gsmsym/main/85/37": "ga86a22ee6f9b",
+  "gsmsym/main/86/37": "g39c45b3d82a1",
+  "gsmsym/main/89/33": "g5901ee3714f0",
+  "gsmsym/main/9/31": "gea8276cfae1c",
+  "gsmsym/main/95/18": "gbbe406d18288",
+  "gsmsym/main/96/34": "ge4d697975348",
+  "gsmsym/main/97/14": "gff718990498d",
+  "gsmsym/main/98/36": "gd0f0d38f3ff7",
+  "gsmsym/p1/0/30": "g6d6ad9026254",
+  "gsmsym/p1/15/19": "gfad5ca900574",
+  "gsmsym/p1/40/29": "g0e0781d82b2a",
+  "gsmsym/p1/47/4": "g0f36bc3a57df",
+  "gsmsym/p1/53/24": "g2521d18951a6",
+  "gsmsym/p1/55/8": "g8f2f17720165",
+  "gsmsym/p1/56/24": "g296d6188ba25",
+  "gsmsym/p1/57/25": "g3018faa36050",
+  "gsmsym/p1/58/48": "g0059f8ddfdda",
+  "gsmsym/p1/60/3": "gfaa3de8ea34c",
+  "gsmsym/p1/61/47": "g9fd6677a0d60",
+  "gsmsym/p1/62/18": "gc04e0f12cc6b",
+  "gsmsym/p1/63/45": "gdde2675914ab",
+  "gsmsym/p1/64/5": "g5773f6ba5dc3",
+  "gsmsym/p1/73/28": "g14dd46ec1df0",
+  "gsmsym/p1/78/26": "g5d1e7666e176",
+  "gsmsym/p1/79/33": "g5b2ac5659907",
+  "gsmsym/p1/80/18": "g8a06f0860235",
+  "gsmsym/p1/87/49": "g9a9eb78a91f8",
+  "gsmsym/p1/91/4": "g9bec645c9486",
+  "gsmsym/p1/92/28": "gcf1e5e5e931b",
+  "gsmsym/p1/93/13": "g0a18ee7096f3",
+  "gsmsym/p1/94/45": "g7b10b14b799f",
+  "gsmsym/p1/99/20": "gc7433829df65",
+  "gsmsym/p2/17/38": "g896f57f3c688",
+  "gsmsym/p2/33/37": "gd2858abadfcf",
+  "gsmsym/p2/48/4": "g99cd146176d7",
+  "mmlupro/10050": "g1067c7af0751",
+  "mmlupro/10088": "ga2b6212343df",
+  "mmlupro/10157": "g8c90e47a06b3",
+  "mmlupro/10213": "g19c52a67c351",
+  "mmlupro/10220": "g92a9bd459375",
+  "mmlupro/10222": "g39fd0beb69b0",
+  "mmlupro/1026": "g71a0390a32e3",
+  "mmlupro/10275": "g6d394bb35963",
+  "mmlupro/10312": "g627713eaeace",
+  "mmlupro/1049": "g0fb10103b469",
+  "mmlupro/1055": "ga0c840cb06fc",
+  "mmlupro/1109": "g4454ce17f464",
+  "mmlupro/11367": "g8cd344d82d24",
+  "mmlupro/11377": "g20cad99d89fc",
+  "mmlupro/11474": "g19b95228b453",
+  "mmlupro/1158": "g509d20647c63",
+  "mmlupro/11669": "ge32c0e21f9fe",
+  "mmlupro/11690": "g0ac98f50b812",
+  "mmlupro/1173": "g8b8b249b820a",
+  "mmlupro/11797": "gff328ffffc71",
+  "mmlupro/11868": "g2b8cc23cdbc0",
+  "mmlupro/11880": "gf57b9a379acd",
+  "mmlupro/11903": "gb050fcb4d7d6",
+  "mmlupro/11918": "g4878bf887448",
+  "mmlupro/11983": "g719c7647e08b",
+  "mmlupro/12035": "g170689e366f6",
+  "mmlupro/12092": "gac7b5169c24c",
+  "mmlupro/12133": "gbf2f78430e38",
+  "mmlupro/12137": "g0a7119750680",
+  "mmlupro/12193": "ge3fd092ffdbc",
+  "mmlupro/1241": "g15efb9b705ec",
+  "mmlupro/1258": "g66e54ce17287",
+  "mmlupro/1318": "gfe4804842696",
+  "mmlupro/1429": "gbba34e45e188",
+  "mmlupro/1459": "g14b58d49f57a",
+  "mmlupro/1463": "g4d4b8c1fec9a",
+  "mmlupro/1489": "g5eafe84f24e4",
+  "mmlupro/1667": "gc9fa8c47ef25",
+  "mmlupro/1716": "g6699753b6ac9",
+  "mmlupro/1717": "gb7bfd441d0a8",
+  "mmlupro/1849": "g9da4dee97072",
+  "mmlupro/1992": "g35ae4531bad8",
+  "mmlupro/2064": "gc39a6e0435c1",
+  "mmlupro/2089": "g0c3a0bff48d7",
+  "mmlupro/2130": "g64d4a938125b",
+  "mmlupro/2168": "gea132b21d93f",
+  "mmlupro/2223": "gd3efc5fb4048",
+  "mmlupro/2228": "g127ece5d32e1",
+  "mmlupro/2262": "gae3a1b5064ed",
+  "mmlupro/2274": "g6d32bd40f3cf",
+  "mmlupro/2353": "gd1fc7e4c4e42",
+  "mmlupro/2380": "gea90e5ffc63a",
+  "mmlupro/2386": "g41278cbb2fe0",
+  "mmlupro/2456": "g0a3e850a5996",
+  "mmlupro/2476": "gb27d650a0357",
+  "mmlupro/2489": "gef078c1553cf",
+  "mmlupro/2627": "ge4f39a38f7ea",
+  "mmlupro/2633": "g40a982088a95",
+  "mmlupro/2660": "gf45ecbd778a7",
+  "mmlupro/2754": "g2b8234da68c7",
+  "mmlupro/3566": "g1fc7c5be7630",
+  "mmlupro/3585": "g243f504fa322",
+  "mmlupro/3636": "g0325a5aee437",
+  "mmlupro/3655": "g82c2c10a500a",
+  "mmlupro/3742": "g00e67caf63da",
+  "mmlupro/3782": "g404e77b05816",
+  "mmlupro/3863": "g9cfa723b879b",
+  "mmlupro/3906": "g5c0453278861",
+  "mmlupro/3950": "gd3ede52a7160",
+  "mmlupro/4095": "gd0e1d4c395fc",
+  "mmlupro/4130": "gb92344758d47",
+  "mmlupro/4135": "g0935d3d00402",
+  "mmlupro/4152": "gb1d51fc1422f",
+  "mmlupro/4181": "gc46dd20a92e5",
+  "mmlupro/4262": "g7ad02ed925f7",
+  "mmlupro/4295": "g78df828b520a",
+  "mmlupro/4319": "gb4382df93e14",
+  "mmlupro/4328": "g743c0b974a59",
+  "mmlupro/4332": "g4501da13a8ef",
+  "mmlupro/4343": "g450616d923b8",
+  "mmlupro/4345": "g54661319040a",
+  "mmlupro/4434": "g93ffcc4e9eef",
+  "mmlupro/4445": "g8a6fc4274f4e",
+  "mmlupro/4460": "gc074c71173c0",
+  "mmlupro/4508": "g46928eb6fbcf",
+  "mmlupro/4537": "ga3e2e277ea42",
+  "mmlupro/4623": "ga3535677aa8e",
+  "mmlupro/4792": "g57ee2f3ef04c",
+  "mmlupro/4794": "g83420c76e2b1",
+  "mmlupro/4868": "g563ef232d5fd",
+  "mmlupro/4883": "g12cd18bb06f0",
+  "mmlupro/4996": "g71c88de95135",
+  "mmlupro/5003": "gfed5675cc5e2",
+  "mmlupro/5036": "g9d4d313de93d",
+  "mmlupro/9102": "g99f6a3da234a",
+  "mmlupro/9135": "g498d59f8546d",
+  "mmlupro/9145": "ge74274315137",
+  "mmlupro/9151": "g80d8417b32de",
+  "mmlupro/9168": "ga5b12c1bd1eb",
+  "mmlupro/9204": "ga99326f40121",
+  "mmlupro/9278": "gdba60ab7f112",
+  "mmlupro/9348": "g108e3bae5428",
+  "mmlupro/9430": "gf11b83d487b5",
+  "mmlupro/9439": "g8c280d0b888b",
+  "mmlupro/9489": "gcf25497bb1c4",
+  "mmlupro/9595": "g0528ff1602e3",
+  "mmlupro/9599": "g643550da3159",
+  "mmlupro/9606": "gf217e2309982",
+  "mmlupro/9614": "g2e8e4d2d74b5",
+  "mmlupro/9642": "g27dc6d9f0785",
+  "mmlupro/9707": "gddcd5c898248",
+  "mmlupro/9721": "g8a73b21373a7",
+  "mmlupro/976": "ga53e51aa1537",
+  "mmlupro/9785": "g4bee89c855f4",
+  "mmlupro/9791": "g63aa2d7d4a1b",
+  "mmlupro/9802": "gfaf0d8adcdc7",
+  "mmlupro/9830": "g892b39ceb7ba",
+  "mmlupro/9893": "g011b1291b789",
+  "mmlupro/9960": "gc531338a26d2",
+  "mmlupro/999": "gc08b2a7e03cd",
+  "mmluprom/7721": "g5b09517b60d8",
+  "mmluprom/7737": "gcec575bb10e4",
+  "mmluprom/7745": "gccf51f8ffd1f",
+  "mmluprom/7750": "g13fbc799c941",
+  "mmluprom/7755": "g4a400ffc3566",
+  "mmluprom/7780": "g0b9b5baaa7f8",
+  "mmluprom/7792": "g74a8193c840f",
+  "mmluprom/7811": "g1050bf8bd5d1",
+  "mmluprom/7821": "g55ea785104aa",
+  "mmluprom/7831": "gc0700dc4d146",
+  "mmluprom/7838": "ga6f6d719a8a9",
+  "mmluprom/7843": "gb995daea5a0d",
+  "mmluprom/7878": "g00578af577d8",
+  "mmluprom/7879": "gbeec70d01356",
+  "mmluprom/7894": "g4107b162ac19",
+  "mmluprom/7899": "g00a6c0f6f383",
+  "mmluprom/7915": "g05df52a593e2",
+  "mmluprom/7928": "gc9e26a2441c0",
+  "mmluprom/7946": "g126d658361f3",
+  "mmluprom/7949": "g69fa95d22253",
+  "mmluprom/7951": "g93fa7be0ae93",
+  "mmluprom/7954": "gdab296061c0d",
+  "mmluprom/7960": "gb1bf377b4a70",
+  "mmluprom/7963": "gbd9e3e9d1b37",
+  "mmluprom/7966": "g899b48fe77e7",
+  "mmluprom/7978": "g657d6b600a0e",
+  "mmluprom/7981": "g14e78411cbcf",
+  "mmluprom/8006": "ge7fc9aecc9ac",
+  "mmluprom/8019": "g4e6616612ede",
+  "mmluprom/8027": "g9976ae434054",
+  "mmluprom/8028": "ga820f068c3f7",
+  "mmluprom/8029": "g3f6dadf4e3b4",
+  "mmluprom/8042": "g1a40e14559f5",
+  "mmluprom/8047": "g2a7801486f5d",
+  "mmluprom/8049": "g619001252ec7",
+  "mmluprom/8057": "g1ee94464ec96",
+  "mmluprom/8070": "gfdefecf27464",
+  "mmluprom/8084": "g20bdca92d695",
+  "mmluprom/8105": "g88af22a41ef0",
+  "mmluprom/8131": "g2845753009ec",
+  "mmluprom/8134": "g84c0982216bf",
+  "mmluprom/8149": "gc555f44d43b6",
+  "mmluprom/8157": "gab5484d58161",
+  "mmluprom/8164": "g69beddb31fd0",
+  "mmluprom/8170": "gd0206ec2f9c6",
+  "mmluprom/8183": "g4580d2207dc2",
+  "mmluprom/8188": "gc47594ada8ee",
+  "mmluprom/8205": "gd371adc4b7ec",
+  "mmluprom/8213": "g75aaa5673eed",
+  "mmluprom/8232": "g17e00aa2f7cb",
+  "mmluprom/8234": "gc5b7ba745c7d",
+  "mmluprom/8261": "gb4aee8c86c90",
+  "mmluprom/8269": "g31213b69b1db",
+  "mmluprom/8272": "g5b151963c7af",
+  "mmluprom/8278": "g568f186fb6f2",
+  "mmluprom/8290": "g82f7801b9450",
+  "mmluprom/8295": "g33aa90d209f1",
+  "mmluprom/8318": "g0755735a34de",
+  "mmluprom/8319": "gbfa910460f97",
+  "mmluprom/8346": "gbfdd07e08641",
+  "mmluprom/8391": "g37aa73209ef1",
+  "mmluprom/8392": "gc3d6ce99e9e7",
+  "mmluprom/8406": "g233bc1e8dee6",
+  "mmluprom/8407": "g4cb308bbcbda",
+  "mmluprom/8427": "gf3ab0e5be07b",
+  "mmluprom/8442": "g9c648fdb920a",
+  "mmluprom/8453": "g6e8fdd9f77fa",
+  "mmluprom/8459": "g8b132f284111",
+  "mmluprom/8462": "gcba0b5c45a54",
+  "mmluprom/8474": "g6e701478261a",
+  "mmluprom/8486": "gde1dacdfe93a",
+  "mmluprom/8495": "gc6dee0fbd49e",
+  "mmluprom/8497": "gc3b71dc13424",
+  "mmluprom/8508": "gd6f4afcdea06",
+  "mmluprom/8512": "g1403da7fb56f",
+  "mmluprom/8523": "g94ca2ae1331d",
+  "mmluprom/8546": "ge9c549087f4a",
+  "mmluprom/8548": "g4cbd6cba6f9a",
+  "mmluprom/8549": "g9acbb4871cfd",
+  "mmluprom/8567": "g3669f5bef439",
+  "mmluprom/8576": "g63a5d722adfa",
+  "mmluprom/8581": "gf848de737fd1",
+  "mmluprom/8582": "gbc38bd5f4e88",
+  "mmluprom/8583": "ga2c438934aab",
+  "mmluprom/8593": "gb00bc1224974",
+  "mmluprom/8607": "g5652c1f06579",
+  "mmluprom/8620": "g7a9c8e22d583",
+  "mmluprom/8622": "gaca7d3cc3068",
+  "mmluprom/8626": "gba017dd4e78e",
+  "mmluprom/8659": "ga17fdc72fba1",
+  "mmluprom/8662": "g84db294daf15",
+  "mmluprom/8670": "g3dd2441fc5dd",
+  "mmluprom/8671": "gd565d8f6e841",
+  "mmluprom/8701": "g46e0ffa1eed5",
+  "mmluprom/8756": "gf3f077f57a29",
+  "mmluprom/8778": "gd2717611a010",
+  "mmluprom/8785": "gac0a5addf5e4",
+  "mmluprom/8791": "gbdbf0955e68b",
+  "mmluprom/8801": "g6ebd347db7de",
+  "mmluprom/8816": "ge6443c36da07",
+  "mmluprom/8825": "g153660c13f91",
+  "mmluprom/8833": "g46c52d095842",
+  "mmluprom/8840": "gaa1192bf5aba",
+  "mmluprom/8852": "ge1d25e6bfd77",
+  "mmluprom/8863": "g29431aaf3473",
+  "mmluprom/8872": "gac0c1efb98ff",
+  "mmluprom/8878": "gf137d27da4c2",
+  "mmluprom/8896": "g2705dbc48b78",
+  "mmluprom/8897": "g4ede444966a7",
+  "mmluprom/8941": "gf318e3a7c653",
+  "mmluprom/8945": "g15497bfbdc9d",
+  "mmluprom/8949": "geb84cf09c4e1",
+  "mmluprom/8956": "gd3c9b931e971",
+  "mmluprom/8960": "g43b1e48930a9",
+  "mmluprom/8974": "ga36fb06cd395",
+  "mmluprom/8976": "ga083b7024ed8",
+  "mmluprom/8988": "gc7c8084c2ea2",
+  "mmluprom/9017": "g8c52d940b076",
+  "mmluprom/9023": "g01015b586192",
+  "mmluprom/9039": "g717d2ad0bdcf"
+ },
+ "meta": {
+  "gsmsym/main/4/15": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/42/48": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/45/20": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/50/19": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/52/8": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/54/47": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/66/37": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/67/19": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/69/45": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/70/16": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/71/7": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/74/31": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/75/7": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/76/31": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/77/0": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/81/29": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/82/3": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/83/1": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/84/23": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/85/37": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/86/37": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/89/33": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/9/31": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/95/18": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/96/34": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/97/14": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/main/98/36": {
+   "ds": "gsmsym",
+   "stratum": "main"
+  },
+  "gsmsym/p1/0/30": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/15/19": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/40/29": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/47/4": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/53/24": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/55/8": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/56/24": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/57/25": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/58/48": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/60/3": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/61/47": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/62/18": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/63/45": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/64/5": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/73/28": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/78/26": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/79/33": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/80/18": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/87/49": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/91/4": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/92/28": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/93/13": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/94/45": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p1/99/20": {
+   "ds": "gsmsym",
+   "stratum": "p1"
+  },
+  "gsmsym/p2/17/38": {
+   "ds": "gsmsym",
+   "stratum": "p2"
+  },
+  "gsmsym/p2/33/37": {
+   "ds": "gsmsym",
+   "stratum": "p2"
+  },
+  "gsmsym/p2/48/4": {
+   "ds": "gsmsym",
+   "stratum": "p2"
+  },
+  "mmlupro/10050": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/10088": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/10157": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/10213": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/10220": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/10222": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/1026": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/10275": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/10312": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/1049": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1055": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1109": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/11367": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/11377": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/11474": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/1158": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/11669": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/11690": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/1173": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/11797": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/11868": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/11880": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/11903": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/11918": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/11983": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/12035": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/12092": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/12133": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/12137": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/12193": {
+   "ds": "mmlupro",
+   "stratum": "engineering"
+  },
+  "mmlupro/1241": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1258": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1318": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1429": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1459": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1463": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1489": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1667": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1716": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1717": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1849": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/1992": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2064": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2089": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2130": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2168": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2223": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2228": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2262": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2274": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2353": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2380": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2386": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2456": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2476": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2489": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2627": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2633": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2660": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/2754": {
+   "ds": "mmlupro",
+   "stratum": "psychology"
+  },
+  "mmlupro/3566": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/3585": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/3636": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/3655": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/3742": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/3782": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/3863": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/3906": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/3950": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4095": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4130": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4135": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4152": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4181": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4262": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4295": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4319": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4328": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4332": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4343": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4345": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4434": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4445": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4460": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4508": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4537": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4623": {
+   "ds": "mmlupro",
+   "stratum": "chemistry"
+  },
+  "mmlupro/4792": {
+   "ds": "mmlupro",
+   "stratum": "history"
+  },
+  "mmlupro/4794": {
+   "ds": "mmlupro",
+   "stratum": "history"
+  },
+  "mmlupro/4868": {
+   "ds": "mmlupro",
+   "stratum": "history"
+  },
+  "mmlupro/4883": {
+   "ds": "mmlupro",
+   "stratum": "history"
+  },
+  "mmlupro/4996": {
+   "ds": "mmlupro",
+   "stratum": "history"
+  },
+  "mmlupro/5003": {
+   "ds": "mmlupro",
+   "stratum": "history"
+  },
+  "mmlupro/5036": {
+   "ds": "mmlupro",
+   "stratum": "history"
+  },
+  "mmlupro/9102": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9135": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9145": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9151": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9168": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9204": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9278": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9348": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9430": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9439": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9489": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9595": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9599": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9606": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9614": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9642": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9707": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9721": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/976": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmlupro/9785": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9791": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9802": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9830": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9893": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/9960": {
+   "ds": "mmlupro",
+   "stratum": "physics"
+  },
+  "mmlupro/999": {
+   "ds": "mmlupro",
+   "stratum": "law"
+  },
+  "mmluprom/7721": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7737": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7745": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7750": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7755": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7780": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7792": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7811": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7821": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7831": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7838": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7843": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7878": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7879": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7894": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7899": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7915": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7928": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7946": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7949": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7951": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7954": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7960": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7963": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7966": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7978": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/7981": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8006": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8019": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8027": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8028": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8029": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8042": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8047": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8049": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8057": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8070": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8084": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8105": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8131": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8134": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8149": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8157": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8164": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8170": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8183": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8188": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8205": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8213": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8232": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8234": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8261": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8269": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8272": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8278": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8290": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8295": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8318": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8319": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8346": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8391": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8392": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8406": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8407": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8427": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8442": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8453": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8459": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8462": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8474": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8486": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8495": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8497": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8508": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8512": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8523": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8546": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8548": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8549": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8567": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8576": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8581": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8582": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8583": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8593": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8607": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8620": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8622": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8626": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8659": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8662": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8670": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8671": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8701": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8756": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8778": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8785": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8791": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8801": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8816": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8825": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8833": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8840": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8852": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8863": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8872": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8878": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8896": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8897": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8941": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8945": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8949": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8956": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8960": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8974": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8976": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/8988": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/9017": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/9023": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  },
+  "mmluprom/9039": {
+   "ds": "mmluprom",
+   "stratum": "math"
+  }
+ },
+ "model": "dory",
+ "notes": [],
+ "per_dataset_counts": {
+  "policy": {
+   "mmlupro": 50,
+   "mmluprom": 50
+  },
+  "test": {
+   "gsmsym": 54,
+   "mmlupro": 70,
+   "mmluprom": 70
+  }
+ },
+ "positions": {
+  "gsmsym/main/4/15": {
+   "G": 1536,
+   "P": 179,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    214,
+    226,
+    246,
+    416,
+    647,
+    954,
+    1112,
+    1149
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/main/42/48": {
+   "G": 1536,
+   "P": 122,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    193,
+    229,
+    493,
+    952,
+    1478,
+    1518,
+    1628,
+    1642
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/45/20": {
+   "G": 1536,
+   "P": 122,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    133,
+    173,
+    513,
+    558,
+    785,
+    1242,
+    1342,
+    1391
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/main/50/19": {
+   "G": 1536,
+   "P": 71,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    146,
+    337,
+    610,
+    1109,
+    1266,
+    1397,
+    1476,
+    1592
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/52/8": {
+   "G": 1536,
+   "P": 82,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    154,
+    374,
+    754,
+    1176,
+    1236,
+    1258,
+    1318,
+    1596
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/54/47": {
+   "G": 1536,
+   "P": 84,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    137,
+    747,
+    832,
+    1125,
+    1246,
+    1355,
+    1424,
+    1613
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/66/37": {
+   "G": 1536,
+   "P": 89,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    684,
+    793,
+    820,
+    956,
+    1194,
+    1471,
+    1508,
+    1623
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/67/19": {
+   "G": 1536,
+   "P": 106,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    279,
+    1050,
+    1187,
+    1361,
+    1439,
+    1445,
+    1581,
+    1639
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/main/69/45": {
+   "G": 1536,
+   "P": 90,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    167,
+    459,
+    520,
+    868,
+    1215,
+    1261,
+    1389,
+    1624
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/70/16": {
+   "G": 1536,
+   "P": 76,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    217,
+    280,
+    670,
+    1001,
+    1466,
+    1555,
+    1593,
+    1597
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/main/71/7": {
+   "G": 1536,
+   "P": 88,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    574,
+    805,
+    942,
+    996,
+    1153,
+    1303,
+    1499,
+    1622
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/74/31": {
+   "G": 1333,
+   "P": 85,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    119,
+    226,
+    275,
+    495,
+    576,
+    1017,
+    1176,
+    1415
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/75/7": {
+   "G": 1536,
+   "P": 94,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    327,
+    477,
+    648,
+    722,
+    869,
+    962,
+    1251,
+    1469
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/76/31": {
+   "G": 1536,
+   "P": 109,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    205,
+    214,
+    474,
+    497,
+    627,
+    860,
+    1438,
+    1447
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/77/0": {
+   "G": 1536,
+   "P": 69,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    430,
+    499,
+    998,
+    999,
+    1021,
+    1375,
+    1466,
+    1503
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/81/29": {
+   "G": 1536,
+   "P": 77,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    447,
+    616,
+    652,
+    848,
+    1385,
+    1517,
+    1546,
+    1600
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/82/3": {
+   "G": 1536,
+   "P": 83,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    166,
+    586,
+    838,
+    898,
+    965,
+    993,
+    1122,
+    1473
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/83/1": {
+   "G": 1536,
+   "P": 93,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    498,
+    607,
+    1127,
+    1237,
+    1288,
+    1367,
+    1404,
+    1525
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/main/84/23": {
+   "G": 1536,
+   "P": 87,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    628,
+    874,
+    981,
+    1311,
+    1317,
+    1475,
+    1522,
+    1557
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/85/37": {
+   "G": 1536,
+   "P": 79,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    219,
+    239,
+    313,
+    551,
+    682,
+    768,
+    777,
+    960
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/main/86/37": {
+   "G": 1536,
+   "P": 135,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    310,
+    333,
+    471,
+    668,
+    802,
+    1349,
+    1635,
+    1636
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/main/89/33": {
+   "G": 1536,
+   "P": 82,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    269,
+    711,
+    884,
+    886,
+    915,
+    1388,
+    1462,
+    1598
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/9/31": {
+   "G": 1536,
+   "P": 129,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    340,
+    400,
+    565,
+    825,
+    1440,
+    1452,
+    1488,
+    1533
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/95/18": {
+   "G": 1536,
+   "P": 80,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    217,
+    381,
+    413,
+    1116,
+    1151,
+    1301,
+    1312,
+    1546
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/96/34": {
+   "G": 1536,
+   "P": 118,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    344,
+    423,
+    688,
+    725,
+    934,
+    968,
+    1395,
+    1640
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/main/97/14": {
+   "G": 1536,
+   "P": 79,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    81,
+    274,
+    546,
+    673,
+    977,
+    1365,
+    1450,
+    1566
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/main/98/36": {
+   "G": 1536,
+   "P": 65,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    99,
+    232,
+    384,
+    464,
+    495,
+    1365,
+    1454,
+    1463
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/p1/0/30": {
+   "G": 1536,
+   "P": 86,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    264,
+    431,
+    552,
+    564,
+    666,
+    1027,
+    1388,
+    1519
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/15/19": {
+   "G": 1536,
+   "P": 100,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    160,
+    254,
+    428,
+    429,
+    1479,
+    1493,
+    1576,
+    1634
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/40/29": {
+   "G": 1536,
+   "P": 161,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    191,
+    318,
+    378,
+    432,
+    1041,
+    1172,
+    1321,
+    1695
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/47/4": {
+   "G": 1536,
+   "P": 107,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    394,
+    520,
+    755,
+    782,
+    795,
+    1326,
+    1434,
+    1639
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/53/24": {
+   "G": 1388,
+   "P": 73,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    321,
+    866,
+    909,
+    938,
+    1083,
+    1290,
+    1371,
+    1458
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/55/8": {
+   "G": 1536,
+   "P": 113,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    134,
+    191,
+    666,
+    682,
+    1016,
+    1051,
+    1139,
+    1460
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p1/56/24": {
+   "G": 1536,
+   "P": 93,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    183,
+    203,
+    226,
+    615,
+    1316,
+    1346,
+    1426,
+    1535
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/p1/57/25": {
+   "G": 1536,
+   "P": 144,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    231,
+    419,
+    585,
+    660,
+    866,
+    1003,
+    1281,
+    1663
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/58/48": {
+   "G": 1536,
+   "P": 134,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    583,
+    717,
+    739,
+    791,
+    799,
+    1246,
+    1371,
+    1388
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/60/3": {
+   "G": 1536,
+   "P": 110,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    259,
+    584,
+    764,
+    1289,
+    1460,
+    1546,
+    1554,
+    1644
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/61/47": {
+   "G": 1536,
+   "P": 142,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    192,
+    195,
+    326,
+    329,
+    336,
+    353,
+    1036,
+    1484
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p1/62/18": {
+   "G": 1536,
+   "P": 86,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    219,
+    436,
+    722,
+    805,
+    1154,
+    1225,
+    1528,
+    1591
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/p1/63/45": {
+   "G": 1536,
+   "P": 65,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    94,
+    612,
+    719,
+    860,
+    1042,
+    1106,
+    1274,
+    1520
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/64/5": {
+   "G": 1536,
+   "P": 115,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    229,
+    378,
+    600,
+    811,
+    1079,
+    1483,
+    1509,
+    1646
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/73/28": {
+   "G": 1536,
+   "P": 96,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    145,
+    178,
+    570,
+    868,
+    975,
+    1153,
+    1309,
+    1555
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p1/78/26": {
+   "G": 1536,
+   "P": 123,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    170,
+    301,
+    432,
+    585,
+    1139,
+    1493,
+    1555,
+    1634
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p1/79/33": {
+   "G": 1536,
+   "P": 76,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    423,
+    593,
+    703,
+    718,
+    1040,
+    1093,
+    1217,
+    1357
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p1/80/18": {
+   "G": 1536,
+   "P": 101,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    187,
+    293,
+    364,
+    426,
+    527,
+    813,
+    969,
+    1066
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "answer",
+    "middle",
+    "middle",
+    "middle"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p1/87/49": {
+   "G": 1536,
+   "P": 107,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    140,
+    459,
+    483,
+    488,
+    924,
+    1436,
+    1466,
+    1554
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/91/4": {
+   "G": 1536,
+   "P": 122,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    173,
+    357,
+    517,
+    901,
+    905,
+    1200,
+    1366,
+    1571
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p1/92/28": {
+   "G": 1536,
+   "P": 126,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    357,
+    367,
+    816,
+    861,
+    996,
+    1186,
+    1382,
+    1491
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/p1/93/13": {
+   "G": 1536,
+   "P": 98,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    186,
+    448,
+    606,
+    644,
+    764,
+    920,
+    1061,
+    1624
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "gsmsym/p1/94/45": {
+   "G": 1536,
+   "P": 116,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    196,
+    397,
+    1023,
+    1247,
+    1434,
+    1550,
+    1609,
+    1629
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p1/99/20": {
+   "G": 1536,
+   "P": 78,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    83,
+    224,
+    314,
+    337,
+    762,
+    1073,
+    1506,
+    1599
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "gsmsym/p2/17/38": {
+   "G": 1536,
+   "P": 146,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    176,
+    193,
+    353,
+    433,
+    679,
+    920,
+    1445,
+    1475
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p2/33/37": {
+   "G": 1536,
+   "P": 200,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    251,
+    445,
+    1074,
+    1095,
+    1151,
+    1354,
+    1407,
+    1449
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "gsmsym/p2/48/4": {
+   "G": 1536,
+   "P": 124,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    345,
+    689,
+    691,
+    879,
+    1124,
+    1335,
+    1467,
+    1614
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/10050": {
+   "G": 1536,
+   "P": 189,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    263,
+    264,
+    715,
+    847,
+    944,
+    1077,
+    1159,
+    1653
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/10088": {
+   "G": 1536,
+   "P": 275,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    290,
+    384,
+    685,
+    868,
+    928,
+    1019,
+    1193,
+    1373
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/10157": {
+   "G": 1536,
+   "P": 187,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    203,
+    383,
+    1048,
+    1054,
+    1114,
+    1513,
+    1553,
+    1633
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/10213": {
+   "G": 1536,
+   "P": 190,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    263,
+    383,
+    474,
+    735,
+    845,
+    867,
+    1017,
+    1071
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/10220": {
+   "G": 1536,
+   "P": 191,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    591,
+    648,
+    811,
+    987,
+    1164,
+    1219,
+    1452,
+    1592
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/10222": {
+   "G": 1536,
+   "P": 248,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    321,
+    337,
+    410,
+    715,
+    772,
+    810,
+    823,
+    1777
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1026": {
+   "G": 1536,
+   "P": 431,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    460,
+    504,
+    716,
+    731,
+    1123,
+    1192,
+    1348,
+    1777
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/10275": {
+   "G": 1536,
+   "P": 238,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    356,
+    487,
+    726,
+    735,
+    1367,
+    1431,
+    1454,
+    1515
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/10312": {
+   "G": 1536,
+   "P": 175,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    254,
+    499,
+    517,
+    1446,
+    1448,
+    1629,
+    1642,
+    1672
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "late",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1049": {
+   "G": 1536,
+   "P": 103,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    564,
+    618,
+    674,
+    847,
+    1097,
+    1120,
+    1344,
+    1593
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/1055": {
+   "G": 1536,
+   "P": 277,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    350,
+    362,
+    652,
+    656,
+    838,
+    1003,
+    1191,
+    1581
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1109": {
+   "G": 1536,
+   "P": 360,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    505,
+    691,
+    791,
+    955,
+    1087,
+    1326,
+    1672,
+    1773
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/11367": {
+   "G": 1536,
+   "P": 194,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    215,
+    337,
+    400,
+    581,
+    834,
+    869,
+    1600,
+    1712
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/11377": {
+   "G": 1536,
+   "P": 165,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    322,
+    499,
+    516,
+    1077,
+    1342,
+    1390,
+    1401,
+    1513
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "answer",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/11474": {
+   "G": 1536,
+   "P": 268,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    436,
+    546,
+    798,
+    863,
+    1351,
+    1507,
+    1526,
+    1731
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/1158": {
+   "G": 1536,
+   "P": 572,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    634,
+    745,
+    753,
+    846,
+    957,
+    1079,
+    1291,
+    1378
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/11669": {
+   "G": 1536,
+   "P": 185,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    205,
+    257,
+    437,
+    506,
+    954,
+    1050,
+    1269,
+    1695
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/11690": {
+   "G": 1536,
+   "P": 289,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    362,
+    599,
+    617,
+    767,
+    788,
+    934,
+    1358,
+    1659
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1173": {
+   "G": 1536,
+   "P": 291,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    490,
+    537,
+    665,
+    873,
+    896,
+    1404,
+    1656,
+    1794
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/11797": {
+   "G": 1536,
+   "P": 213,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    575,
+    596,
+    614,
+    658,
+    950,
+    1024,
+    1269,
+    1360
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/11868": {
+   "G": 1536,
+   "P": 740,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    1015,
+    1210,
+    1229,
+    1441,
+    1643,
+    1646,
+    1853,
+    2191
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/11880": {
+   "G": 1536,
+   "P": 459,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    672,
+    723,
+    1000,
+    1416,
+    1505,
+    1731,
+    1749,
+    1797
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/11903": {
+   "G": 1536,
+   "P": 165,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    831,
+    922,
+    963,
+    1283,
+    1316,
+    1404,
+    1507,
+    1548
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/11918": {
+   "G": 1536,
+   "P": 767,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    837,
+    1052,
+    1210,
+    1438,
+    1476,
+    1482,
+    1732,
+    2251
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/11983": {
+   "G": 1536,
+   "P": 696,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    766,
+    829,
+    865,
+    1187,
+    1300,
+    1477,
+    1803,
+    2011
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/12035": {
+   "G": 1536,
+   "P": 244,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    316,
+    598,
+    857,
+    1154,
+    1221,
+    1414,
+    1493,
+    1505
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/12092": {
+   "G": 1536,
+   "P": 214,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    286,
+    459,
+    487,
+    690,
+    787,
+    996,
+    1055,
+    1302
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/12133": {
+   "G": 1536,
+   "P": 259,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    429,
+    1006,
+    1009,
+    1067,
+    1269,
+    1307,
+    1648,
+    1750
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/12137": {
+   "G": 1536,
+   "P": 372,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    643,
+    780,
+    982,
+    1046,
+    1152,
+    1593,
+    1709,
+    1885
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "answer",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/12193": {
+   "G": 1536,
+   "P": 80,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    161,
+    980,
+    983,
+    1014,
+    1244,
+    1333,
+    1479,
+    1566
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/1241": {
+   "G": 1536,
+   "P": 375,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    598,
+    646,
+    833,
+    874,
+    948,
+    1116,
+    1299,
+    1730
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1258": {
+   "G": 1536,
+   "P": 214,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    287,
+    291,
+    352,
+    388,
+    1018,
+    1138,
+    1157,
+    1722
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1318": {
+   "G": 1536,
+   "P": 386,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    537,
+    727,
+    749,
+    914,
+    1451,
+    1605,
+    1860,
+    1891
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1429": {
+   "G": 1536,
+   "P": 389,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    480,
+    565,
+    582,
+    1262,
+    1525,
+    1839,
+    1878,
+    1907
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "answer",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1459": {
+   "G": 1536,
+   "P": 363,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    439,
+    782,
+    871,
+    936,
+    1285,
+    1552,
+    1780,
+    1805
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1463": {
+   "G": 1536,
+   "P": 343,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    432,
+    570,
+    837,
+    865,
+    956,
+    989,
+    1611,
+    1822
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1489": {
+   "G": 1536,
+   "P": 87,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    191,
+    401,
+    520,
+    848,
+    940,
+    972,
+    1300,
+    1542
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1667": {
+   "G": 1536,
+   "P": 192,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    341,
+    615,
+    776,
+    1191,
+    1233,
+    1351,
+    1369,
+    1700
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1716": {
+   "G": 1536,
+   "P": 504,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    532,
+    717,
+    728,
+    815,
+    914,
+    1336,
+    1635,
+    1937
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/1717": {
+   "G": 1536,
+   "P": 429,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    503,
+    587,
+    662,
+    991,
+    1002,
+    1533,
+    1691,
+    1718
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1849": {
+   "G": 1536,
+   "P": 204,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    971,
+    1052,
+    1195,
+    1256,
+    1422,
+    1542,
+    1649,
+    1733
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/1992": {
+   "G": 1536,
+   "P": 110,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    168,
+    390,
+    667,
+    739,
+    1398,
+    1457,
+    1585,
+    1630
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2064": {
+   "G": 1536,
+   "P": 150,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    212,
+    265,
+    749,
+    808,
+    967,
+    1075,
+    1219,
+    1661
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/2089": {
+   "G": 1536,
+   "P": 182,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    255,
+    391,
+    581,
+    689,
+    696,
+    701,
+    1051,
+    1216
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2130": {
+   "G": 1536,
+   "P": 196,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    528,
+    688,
+    1103,
+    1124,
+    1258,
+    1524,
+    1679,
+    1686
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "answer",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2168": {
+   "G": 1536,
+   "P": 123,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    220,
+    366,
+    410,
+    544,
+    932,
+    1144,
+    1381,
+    1428
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/2223": {
+   "G": 1536,
+   "P": 197,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    270,
+    436,
+    467,
+    632,
+    942,
+    1247,
+    1287,
+    1532
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2228": {
+   "G": 1536,
+   "P": 254,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    359,
+    604,
+    771,
+    1302,
+    1489,
+    1614,
+    1648,
+    1730
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2262": {
+   "G": 1536,
+   "P": 247,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    249,
+    252,
+    324,
+    1215,
+    1225,
+    1232,
+    1426,
+    1677
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "answer",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2274": {
+   "G": 1536,
+   "P": 252,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    552,
+    613,
+    702,
+    762,
+    1376,
+    1446,
+    1450,
+    1726
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "answer",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2353": {
+   "G": 1536,
+   "P": 117,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    177,
+    377,
+    662,
+    1081,
+    1129,
+    1182,
+    1560,
+    1566
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "answer",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2380": {
+   "G": 1536,
+   "P": 140,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    499,
+    538,
+    881,
+    984,
+    1039,
+    1108,
+    1612,
+    1674
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/2386": {
+   "G": 1536,
+   "P": 99,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    486,
+    722,
+    827,
+    1009,
+    1090,
+    1173,
+    1312,
+    1481
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2456": {
+   "G": 1536,
+   "P": 152,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    585,
+    889,
+    1062,
+    1302,
+    1341,
+    1465,
+    1491,
+    1609
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2476": {
+   "G": 1536,
+   "P": 305,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    361,
+    741,
+    776,
+    1216,
+    1414,
+    1536,
+    1623,
+    1778
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "answer",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2489": {
+   "G": 1536,
+   "P": 220,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    350,
+    378,
+    516,
+    753,
+    946,
+    1267,
+    1322,
+    1450
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/2627": {
+   "G": 1536,
+   "P": 189,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    302,
+    401,
+    530,
+    585,
+    914,
+    1386,
+    1481,
+    1560
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2633": {
+   "G": 1536,
+   "P": 121,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    286,
+    320,
+    321,
+    373,
+    645,
+    687,
+    1560,
+    1655
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/2660": {
+   "G": 1536,
+   "P": 190,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    219,
+    261,
+    351,
+    427,
+    549,
+    704,
+    1215,
+    1693
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/2754": {
+   "G": 1536,
+   "P": 336,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    395,
+    420,
+    459,
+    490,
+    824,
+    919,
+    983,
+    1312
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "answer",
+    "middle",
+    "middle"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/3566": {
+   "G": 1536,
+   "P": 205,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    281,
+    594,
+    596,
+    747,
+    944,
+    974,
+    1468,
+    1504
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/3585": {
+   "G": 1536,
+   "P": 329,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    449,
+    729,
+    800,
+    813,
+    855,
+    1187,
+    1277,
+    1621
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/3636": {
+   "G": 1536,
+   "P": 185,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    239,
+    302,
+    507,
+    542,
+    717,
+    959,
+    960,
+    1455
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/3655": {
+   "G": 1536,
+   "P": 323,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    437,
+    500,
+    527,
+    1093,
+    1305,
+    1414,
+    1456,
+    1683
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/3742": {
+   "G": 1536,
+   "P": 184,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    268,
+    296,
+    604,
+    1227,
+    1369,
+    1578,
+    1598,
+    1645
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "late",
+    "answer",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/3782": {
+   "G": 1536,
+   "P": 297,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    370,
+    478,
+    512,
+    626,
+    639,
+    1486,
+    1628,
+    1823
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/3863": {
+   "G": 1536,
+   "P": 514,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    612,
+    678,
+    812,
+    900,
+    973,
+    991,
+    1007,
+    1920
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/3906": {
+   "G": 1207,
+   "P": 152,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    195,
+    252,
+    728,
+    828,
+    854,
+    939,
+    1224,
+    1356
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/3950": {
+   "G": 1536,
+   "P": 225,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    530,
+    794,
+    1181,
+    1209,
+    1284,
+    1485,
+    1548,
+    1654
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4095": {
+   "G": 1536,
+   "P": 147,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    215,
+    306,
+    362,
+    804,
+    1064,
+    1139,
+    1532,
+    1628
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/4130": {
+   "G": 1536,
+   "P": 270,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    343,
+    487,
+    584,
+    684,
+    728,
+    766,
+    1382,
+    1486
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4135": {
+   "G": 1536,
+   "P": 204,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    741,
+    842,
+    1612,
+    1615,
+    1616,
+    1650,
+    1699,
+    1712
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/4152": {
+   "G": 1536,
+   "P": 201,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    268,
+    404,
+    614,
+    764,
+    1199,
+    1245,
+    1373,
+    1665
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4181": {
+   "G": 1536,
+   "P": 238,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    317,
+    1027,
+    1115,
+    1336,
+    1403,
+    1500,
+    1677,
+    1721
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4262": {
+   "G": 1536,
+   "P": 189,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    242,
+    420,
+    447,
+    537,
+    1204,
+    1271,
+    1427,
+    1610
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "answer",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4295": {
+   "G": 1536,
+   "P": 181,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    508,
+    699,
+    777,
+    1120,
+    1165,
+    1501,
+    1616,
+    1639
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/4319": {
+   "G": 1536,
+   "P": 332,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    336,
+    409,
+    1074,
+    1110,
+    1275,
+    1497,
+    1760,
+    1850
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4328": {
+   "G": 1536,
+   "P": 234,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    378,
+    786,
+    838,
+    1113,
+    1510,
+    1527,
+    1609,
+    1756
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/4332": {
+   "G": 1536,
+   "P": 468,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    576,
+    577,
+    581,
+    822,
+    1284,
+    1499,
+    1605,
+    1883
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4343": {
+   "G": 1536,
+   "P": 249,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    563,
+    861,
+    1117,
+    1256,
+    1497,
+    1538,
+    1645,
+    1650
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4345": {
+   "G": 1536,
+   "P": 86,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    622,
+    757,
+    842,
+    1084,
+    1157,
+    1222,
+    1368,
+    1608
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/4434": {
+   "G": 1536,
+   "P": 184,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    258,
+    436,
+    466,
+    477,
+    582,
+    823,
+    1451,
+    1499
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4445": {
+   "G": 1536,
+   "P": 397,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    430,
+    516,
+    520,
+    732,
+    836,
+    1293,
+    1450,
+    1613
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4460": {
+   "G": 1536,
+   "P": 397,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    591,
+    1155,
+    1403,
+    1439,
+    1609,
+    1729,
+    1776,
+    1851
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/4508": {
+   "G": 1536,
+   "P": 235,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    478,
+    894,
+    895,
+    947,
+    1611,
+    1694,
+    1707,
+    1725
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/4537": {
+   "G": 1536,
+   "P": 189,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    324,
+    376,
+    701,
+    770,
+    1021,
+    1175,
+    1219,
+    1510
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/4623": {
+   "G": 1536,
+   "P": 362,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    692,
+    795,
+    878,
+    920,
+    1434,
+    1444,
+    1531,
+    1608
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4792": {
+   "G": 1536,
+   "P": 524,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    568,
+    622,
+    693,
+    786,
+    1053,
+    1506,
+    1515,
+    1973
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/4794": {
+   "G": 1536,
+   "P": 413,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    529,
+    939,
+    1177,
+    1273,
+    1356,
+    1580,
+    1625,
+    1895
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/4868": {
+   "G": 1536,
+   "P": 171,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    341,
+    913,
+    999,
+    1260,
+    1495,
+    1501,
+    1664,
+    1702
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/4883": {
+   "G": 1536,
+   "P": 548,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    628,
+    699,
+    816,
+    1120,
+    1347,
+    1378,
+    1964,
+    2057
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/4996": {
+   "G": 1536,
+   "P": 99,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    143,
+    206,
+    569,
+    673,
+    685,
+    829,
+    1065,
+    1336
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/5003": {
+   "G": 1536,
+   "P": 165,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    236,
+    340,
+    383,
+    892,
+    1008,
+    1054,
+    1075,
+    1254
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/5036": {
+   "G": 1536,
+   "P": 115,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    344,
+    353,
+    522,
+    620,
+    1209,
+    1403,
+    1590,
+    1602
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/9102": {
+   "G": 1536,
+   "P": 265,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    329,
+    339,
+    563,
+    586,
+    639,
+    1210,
+    1545,
+    1701
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9135": {
+   "G": 1536,
+   "P": 360,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    376,
+    420,
+    794,
+    936,
+    963,
+    1019,
+    1439,
+    1687
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9145": {
+   "G": 1536,
+   "P": 372,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    399,
+    473,
+    532,
+    1230,
+    1268,
+    1283,
+    1660,
+    1853
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/9151": {
+   "G": 1536,
+   "P": 187,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    302,
+    328,
+    398,
+    704,
+    716,
+    1080,
+    1469,
+    1507
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9168": {
+   "G": 1536,
+   "P": 160,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    324,
+    392,
+    495,
+    674,
+    719,
+    797,
+    1404,
+    1579
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/9204": {
+   "G": 1536,
+   "P": 170,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    243,
+    371,
+    411,
+    531,
+    820,
+    854,
+    1077,
+    1576
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9278": {
+   "G": 1536,
+   "P": 251,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    619,
+    759,
+    793,
+    980,
+    1458,
+    1515,
+    1757,
+    1770
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/9348": {
+   "G": 1536,
+   "P": 191,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    395,
+    504,
+    726,
+    1221,
+    1521,
+    1607,
+    1634,
+    1689
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/9430": {
+   "G": 1536,
+   "P": 103,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    166,
+    311,
+    977,
+    1255,
+    1318,
+    1364,
+    1376,
+    1429
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9439": {
+   "G": 1536,
+   "P": 253,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    327,
+    407,
+    766,
+    1105,
+    1225,
+    1346,
+    1516,
+    1571
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/9489": {
+   "G": 1536,
+   "P": 306,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    455,
+    464,
+    598,
+    700,
+    1328,
+    1557,
+    1753,
+    1773
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/9595": {
+   "G": 1536,
+   "P": 208,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    413,
+    479,
+    512,
+    840,
+    1103,
+    1418,
+    1564,
+    1707
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/9599": {
+   "G": 1536,
+   "P": 247,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    320,
+    356,
+    385,
+    655,
+    944,
+    1426,
+    1515,
+    1553
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9606": {
+   "G": 1536,
+   "P": 275,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    367,
+    445,
+    641,
+    642,
+    648,
+    736,
+    1132,
+    1809
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/9614": {
+   "G": 1536,
+   "P": 241,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    314,
+    407,
+    517,
+    1381,
+    1529,
+    1575,
+    1613,
+    1731
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9642": {
+   "G": 1536,
+   "P": 336,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    484,
+    561,
+    659,
+    930,
+    939,
+    1471,
+    1477,
+    1707
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9707": {
+   "G": 1536,
+   "P": 283,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    293,
+    370,
+    458,
+    629,
+    831,
+    1091,
+    1498,
+    1740
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmlupro/9721": {
+   "G": 1536,
+   "P": 183,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    387,
+    691,
+    969,
+    1088,
+    1405,
+    1608,
+    1665,
+    1715
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/976": {
+   "G": 1536,
+   "P": 242,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    424,
+    567,
+    597,
+    806,
+    1034,
+    1271,
+    1668,
+    1733
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9785": {
+   "G": 1536,
+   "P": 208,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    288,
+    538,
+    956,
+    1168,
+    1239,
+    1357,
+    1465,
+    1583
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/9791": {
+   "G": 1536,
+   "P": 242,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    444,
+    480,
+    545,
+    557,
+    1035,
+    1188,
+    1379,
+    1591
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "answer",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9802": {
+   "G": 1536,
+   "P": 213,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    425,
+    1015,
+    1051,
+    1305,
+    1343,
+    1499,
+    1661,
+    1746
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/9830": {
+   "G": 1536,
+   "P": 114,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    489,
+    543,
+    652,
+    1083,
+    1127,
+    1314,
+    1439,
+    1456
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/9893": {
+   "G": 1536,
+   "P": 401,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    591,
+    751,
+    847,
+    1046,
+    1125,
+    1149,
+    1264,
+    1834
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmlupro/9960": {
+   "G": 1536,
+   "P": 223,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    530,
+    533,
+    592,
+    751,
+    917,
+    926,
+    936,
+    1671
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmlupro/999": {
+   "G": 1536,
+   "P": 453,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    524,
+    560,
+    837,
+    1030,
+    1141,
+    1150,
+    1841,
+    1969
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7721": {
+   "G": 1222,
+   "P": 208,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    419,
+    449,
+    544,
+    596,
+    711,
+    971,
+    1378,
+    1427
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7737": {
+   "G": 1536,
+   "P": 240,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    280,
+    419,
+    678,
+    744,
+    1146,
+    1242,
+    1255,
+    1375
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7745": {
+   "G": 1536,
+   "P": 190,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    523,
+    662,
+    767,
+    793,
+    852,
+    957,
+    1254,
+    1348
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7750": {
+   "G": 1536,
+   "P": 136,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    244,
+    803,
+    995,
+    1038,
+    1063,
+    1487,
+    1572,
+    1582
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7755": {
+   "G": 1536,
+   "P": 153,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    303,
+    325,
+    331,
+    509,
+    741,
+    1192,
+    1337,
+    1669
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7780": {
+   "G": 1208,
+   "P": 159,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    229,
+    262,
+    620,
+    650,
+    888,
+    941,
+    1271,
+    1364
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7792": {
+   "G": 1536,
+   "P": 276,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    567,
+    1004,
+    1072,
+    1150,
+    1161,
+    1245,
+    1334,
+    1413
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/7811": {
+   "G": 1440,
+   "P": 120,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    480,
+    487,
+    635,
+    981,
+    1163,
+    1193,
+    1546,
+    1557
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7821": {
+   "G": 1536,
+   "P": 187,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    339,
+    552,
+    1360,
+    1397,
+    1431,
+    1503,
+    1694,
+    1697
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/7831": {
+   "G": 1536,
+   "P": 203,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    261,
+    961,
+    1134,
+    1185,
+    1274,
+    1279,
+    1332,
+    1479
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7838": {
+   "G": 1536,
+   "P": 193,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    354,
+    449,
+    670,
+    677,
+    1170,
+    1204,
+    1564,
+    1616
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7843": {
+   "G": 1536,
+   "P": 157,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    290,
+    1062,
+    1275,
+    1459,
+    1591,
+    1600,
+    1644,
+    1655
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7878": {
+   "G": 1536,
+   "P": 259,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    331,
+    452,
+    795,
+    1316,
+    1441,
+    1688,
+    1706,
+    1740
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7879": {
+   "G": 1536,
+   "P": 275,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    498,
+    508,
+    544,
+    643,
+    672,
+    1102,
+    1418,
+    1567
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7894": {
+   "G": 1536,
+   "P": 154,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    225,
+    874,
+    928,
+    971,
+    1274,
+    1364,
+    1374,
+    1443
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7899": {
+   "G": 1536,
+   "P": 303,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    489,
+    700,
+    990,
+    1232,
+    1496,
+    1512,
+    1559,
+    1567
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7915": {
+   "G": 1536,
+   "P": 147,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    156,
+    424,
+    606,
+    736,
+    1318,
+    1347,
+    1400,
+    1454
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/7928": {
+   "G": 1536,
+   "P": 230,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    384,
+    506,
+    811,
+    827,
+    937,
+    1047,
+    1070,
+    1461
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7946": {
+   "G": 1444,
+   "P": 138,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    393,
+    509,
+    985,
+    1056,
+    1147,
+    1160,
+    1341,
+    1579
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7949": {
+   "G": 1536,
+   "P": 170,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    614,
+    623,
+    698,
+    719,
+    1380,
+    1489,
+    1566,
+    1667
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7951": {
+   "G": 1536,
+   "P": 204,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    266,
+    308,
+    973,
+    1088,
+    1296,
+    1483,
+    1566,
+    1701
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7954": {
+   "G": 1516,
+   "P": 165,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    241,
+    804,
+    1011,
+    1150,
+    1390,
+    1492,
+    1526,
+    1678
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7960": {
+   "G": 1536,
+   "P": 137,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    226,
+    396,
+    656,
+    777,
+    1144,
+    1534,
+    1579,
+    1664
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/7963": {
+   "G": 1536,
+   "P": 154,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    424,
+    456,
+    773,
+    868,
+    944,
+    1135,
+    1167,
+    1266
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7966": {
+   "G": 1536,
+   "P": 179,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    274,
+    313,
+    412,
+    702,
+    1026,
+    1098,
+    1415,
+    1652
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7978": {
+   "G": 1536,
+   "P": 214,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    227,
+    282,
+    525,
+    597,
+    1297,
+    1301,
+    1429,
+    1481
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/7981": {
+   "G": 1536,
+   "P": 157,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    484,
+    798,
+    1112,
+    1164,
+    1296,
+    1308,
+    1391,
+    1684
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8006": {
+   "G": 1536,
+   "P": 284,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    355,
+    425,
+    604,
+    843,
+    945,
+    1024,
+    1030,
+    1708
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8019": {
+   "G": 1536,
+   "P": 116,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    297,
+    603,
+    832,
+    979,
+    1400,
+    1531,
+    1600,
+    1609
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8027": {
+   "G": 1536,
+   "P": 218,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    436,
+    877,
+    891,
+    1297,
+    1490,
+    1537,
+    1594,
+    1641
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8028": {
+   "G": 1536,
+   "P": 237,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    275,
+    469,
+    635,
+    651,
+    1316,
+    1328,
+    1695,
+    1733
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "answer",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8029": {
+   "G": 1536,
+   "P": 173,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    274,
+    497,
+    627,
+    1014,
+    1176,
+    1617,
+    1642,
+    1700
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8042": {
+   "G": 1536,
+   "P": 164,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    180,
+    573,
+    678,
+    891,
+    1030,
+    1323,
+    1383,
+    1435
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8047": {
+   "G": 1536,
+   "P": 228,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    254,
+    508,
+    628,
+    657,
+    691,
+    897,
+    1184,
+    1733
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8049": {
+   "G": 1498,
+   "P": 124,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    701,
+    874,
+    915,
+    967,
+    973,
+    1247,
+    1462,
+    1619
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8057": {
+   "G": 1536,
+   "P": 103,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    174,
+    425,
+    742,
+    799,
+    961,
+    1154,
+    1413,
+    1592
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8070": {
+   "G": 1536,
+   "P": 207,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    278,
+    371,
+    435,
+    491,
+    564,
+    880,
+    1171,
+    1473
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8084": {
+   "G": 1470,
+   "P": 133,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    458,
+    588,
+    785,
+    936,
+    1066,
+    1186,
+    1383,
+    1600
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8105": {
+   "G": 1536,
+   "P": 291,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    317,
+    495,
+    577,
+    629,
+    1285,
+    1323,
+    1397,
+    1453
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8131": {
+   "G": 1536,
+   "P": 250,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    377,
+    573,
+    985,
+    1084,
+    1187,
+    1433,
+    1662,
+    1704
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8134": {
+   "G": 1536,
+   "P": 230,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    612,
+    678,
+    744,
+    806,
+    993,
+    1159,
+    1647,
+    1746
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8149": {
+   "G": 1314,
+   "P": 152,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    159,
+    501,
+    577,
+    706,
+    1051,
+    1378,
+    1441,
+    1463
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8157": {
+   "G": 1536,
+   "P": 186,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    227,
+    329,
+    769,
+    1100,
+    1147,
+    1230,
+    1321,
+    1664
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8164": {
+   "G": 1536,
+   "P": 127,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    412,
+    1064,
+    1082,
+    1123,
+    1237,
+    1395,
+    1429,
+    1455
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8170": {
+   "G": 1536,
+   "P": 224,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    447,
+    731,
+    841,
+    909,
+    1042,
+    1320,
+    1391,
+    1556
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8183": {
+   "G": 1536,
+   "P": 157,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    553,
+    771,
+    1218,
+    1292,
+    1313,
+    1452,
+    1528,
+    1642
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8188": {
+   "G": 1536,
+   "P": 175,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    241,
+    245,
+    259,
+    301,
+    316,
+    469,
+    714,
+    963
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8205": {
+   "G": 1536,
+   "P": 186,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    312,
+    493,
+    706,
+    908,
+    1192,
+    1333,
+    1414,
+    1651
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8213": {
+   "G": 1536,
+   "P": 135,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    261,
+    275,
+    470,
+    1378,
+    1475,
+    1497,
+    1619,
+    1646
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "answer",
+    "late",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8232": {
+   "G": 1536,
+   "P": 248,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    258,
+    437,
+    494,
+    638,
+    785,
+    1241,
+    1600,
+    1614
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8234": {
+   "G": 1536,
+   "P": 240,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    313,
+    610,
+    679,
+    938,
+    1066,
+    1090,
+    1547,
+    1683
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8261": {
+   "G": 1205,
+   "P": 170,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    201,
+    569,
+    660,
+    770,
+    897,
+    1173,
+    1294,
+    1372
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8269": {
+   "G": 1536,
+   "P": 249,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    264,
+    379,
+    430,
+    503,
+    775,
+    1254,
+    1508,
+    1575
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "answer",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8272": {
+   "G": 1536,
+   "P": 155,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    306,
+    1052,
+    1251,
+    1259,
+    1274,
+    1333,
+    1437,
+    1548
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8278": {
+   "G": 1407,
+   "P": 125,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    149,
+    448,
+    594,
+    650,
+    1182,
+    1189,
+    1429,
+    1529
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8290": {
+   "G": 1536,
+   "P": 163,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    313,
+    524,
+    569,
+    803,
+    891,
+    896,
+    1018,
+    1647
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8295": {
+   "G": 1536,
+   "P": 182,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    210,
+    471,
+    542,
+    662,
+    1087,
+    1191,
+    1235,
+    1610
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8318": {
+   "G": 1536,
+   "P": 267,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    295,
+    633,
+    846,
+    849,
+    1019,
+    1031,
+    1266,
+    1270
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8319": {
+   "G": 1536,
+   "P": 137,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    186,
+    267,
+    669,
+    852,
+    868,
+    1251,
+    1297,
+    1644
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8346": {
+   "G": 1536,
+   "P": 323,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    394,
+    844,
+    1041,
+    1193,
+    1335,
+    1469,
+    1553,
+    1605
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8391": {
+   "G": 1536,
+   "P": 159,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    506,
+    616,
+    710,
+    757,
+    1100,
+    1515,
+    1520,
+    1693
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8392": {
+   "G": 1536,
+   "P": 176,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    262,
+    274,
+    808,
+    832,
+    1335,
+    1379,
+    1649,
+    1694
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8406": {
+   "G": 1536,
+   "P": 166,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    404,
+    481,
+    542,
+    895,
+    1094,
+    1207,
+    1504,
+    1614
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8407": {
+   "G": 1536,
+   "P": 172,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    187,
+    229,
+    386,
+    769,
+    822,
+    934,
+    1527,
+    1531
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8427": {
+   "G": 1536,
+   "P": 204,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    274,
+    314,
+    687,
+    872,
+    881,
+    1444,
+    1502,
+    1638
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8442": {
+   "G": 1536,
+   "P": 343,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    787,
+    1169,
+    1239,
+    1259,
+    1293,
+    1531,
+    1825,
+    1864
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8453": {
+   "G": 1536,
+   "P": 142,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    148,
+    356,
+    1126,
+    1140,
+    1286,
+    1423,
+    1621,
+    1658
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8459": {
+   "G": 1391,
+   "P": 123,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    124,
+    179,
+    373,
+    380,
+    573,
+    833,
+    1256,
+    1511
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8462": {
+   "G": 1536,
+   "P": 244,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    501,
+    754,
+    887,
+    911,
+    1262,
+    1524,
+    1564,
+    1591
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8474": {
+   "G": 1536,
+   "P": 200,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    470,
+    518,
+    839,
+    852,
+    1058,
+    1116,
+    1141,
+    1558
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8486": {
+   "G": 1536,
+   "P": 134,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    236,
+    962,
+    1081,
+    1088,
+    1420,
+    1553,
+    1575,
+    1667
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8495": {
+   "G": 1536,
+   "P": 132,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    330,
+    429,
+    623,
+    680,
+    867,
+    1039,
+    1218,
+    1629
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8497": {
+   "G": 1536,
+   "P": 175,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    269,
+    277,
+    285,
+    407,
+    492,
+    823,
+    1355,
+    1363
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8508": {
+   "G": 1536,
+   "P": 162,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    234,
+    274,
+    778,
+    874,
+    1115,
+    1286,
+    1321,
+    1376
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8512": {
+   "G": 1444,
+   "P": 114,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    354,
+    474,
+    739,
+    902,
+    1055,
+    1367,
+    1459,
+    1555
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8523": {
+   "G": 1536,
+   "P": 262,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    289,
+    399,
+    413,
+    542,
+    590,
+    764,
+    1218,
+    1509
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8546": {
+   "G": 1536,
+   "P": 384,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    398,
+    777,
+    871,
+    941,
+    1357,
+    1554,
+    1844,
+    1912
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8548": {
+   "G": 1536,
+   "P": 430,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    460,
+    588,
+    677,
+    1083,
+    1259,
+    1498,
+    1762,
+    1856
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8549": {
+   "G": 1536,
+   "P": 183,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    255,
+    536,
+    791,
+    793,
+    1037,
+    1444,
+    1573,
+    1625
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8567": {
+   "G": 1536,
+   "P": 199,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    225,
+    307,
+    521,
+    662,
+    753,
+    853,
+    1512,
+    1595
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8576": {
+   "G": 1536,
+   "P": 155,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    164,
+    502,
+    962,
+    964,
+    983,
+    1129,
+    1443,
+    1674
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8581": {
+   "G": 1468,
+   "P": 127,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    162,
+    376,
+    564,
+    644,
+    1172,
+    1177,
+    1397,
+    1592
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8582": {
+   "G": 1536,
+   "P": 206,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    253,
+    390,
+    464,
+    494,
+    900,
+    914,
+    1512,
+    1535
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8583": {
+   "G": 1536,
+   "P": 164,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    274,
+    323,
+    425,
+    899,
+    1118,
+    1297,
+    1524,
+    1675
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8593": {
+   "G": 1512,
+   "P": 146,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    351,
+    634,
+    898,
+    903,
+    937,
+    1147,
+    1594,
+    1655
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8607": {
+   "G": 1536,
+   "P": 154,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    759,
+    799,
+    837,
+    878,
+    1316,
+    1324,
+    1442,
+    1687
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8620": {
+   "G": 1536,
+   "P": 274,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    517,
+    565,
+    802,
+    924,
+    986,
+    1201,
+    1286,
+    1404
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8622": {
+   "G": 1536,
+   "P": 162,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    244,
+    427,
+    816,
+    839,
+    1009,
+    1118,
+    1121,
+    1686
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8626": {
+   "G": 1536,
+   "P": 156,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    163,
+    415,
+    512,
+    910,
+    983,
+    1505,
+    1541,
+    1651
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8659": {
+   "G": 1536,
+   "P": 216,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    415,
+    428,
+    536,
+    852,
+    909,
+    1691,
+    1722,
+    1742
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "answer",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8662": {
+   "G": 1536,
+   "P": 253,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    326,
+    376,
+    773,
+    809,
+    974,
+    1375,
+    1569,
+    1733
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8670": {
+   "G": 1536,
+   "P": 220,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    255,
+    472,
+    558,
+    729,
+    1216,
+    1285,
+    1329,
+    1508
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8671": {
+   "G": 1536,
+   "P": 378,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    860,
+    1329,
+    1358,
+    1359,
+    1571,
+    1668,
+    1768,
+    1905
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8701": {
+   "G": 1043,
+   "P": 117,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    479,
+    480,
+    559,
+    719,
+    800,
+    1016,
+    1044,
+    1157
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8756": {
+   "G": 1536,
+   "P": 122,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    184,
+    542,
+    664,
+    1209,
+    1400,
+    1450,
+    1456,
+    1570
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8778": {
+   "G": 1536,
+   "P": 121,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    296,
+    314,
+    329,
+    600,
+    953,
+    1009,
+    1248,
+    1594
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8785": {
+   "G": 1536,
+   "P": 167,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    545,
+    646,
+    944,
+    1127,
+    1148,
+    1179,
+    1495,
+    1684
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8791": {
+   "G": 1133,
+   "P": 170,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    344,
+    393,
+    463,
+    601,
+    674,
+    762,
+    1027,
+    1300
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8801": {
+   "G": 964,
+   "P": 167,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    261,
+    341,
+    367,
+    485,
+    506,
+    576,
+    1054,
+    1128
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8816": {
+   "G": 1536,
+   "P": 142,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    210,
+    936,
+    1058,
+    1126,
+    1372,
+    1467,
+    1503,
+    1511
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8825": {
+   "G": 1536,
+   "P": 148,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    282,
+    379,
+    380,
+    999,
+    1426,
+    1466,
+    1470,
+    1599
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8833": {
+   "G": 1536,
+   "P": 156,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    223,
+    289,
+    320,
+    386,
+    609,
+    1211,
+    1418,
+    1676
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "early",
+    "early",
+    "late",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8840": {
+   "G": 1536,
+   "P": 147,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    491,
+    649,
+    895,
+    1131,
+    1369,
+    1397,
+    1572,
+    1631
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8852": {
+   "G": 1536,
+   "P": 213,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    440,
+    474,
+    578,
+    1065,
+    1159,
+    1243,
+    1311,
+    1745
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8863": {
+   "G": 1536,
+   "P": 207,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    270,
+    279,
+    490,
+    772,
+    1158,
+    1465,
+    1535,
+    1642
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8872": {
+   "G": 1536,
+   "P": 137,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    195,
+    408,
+    441,
+    547,
+    921,
+    1433,
+    1437,
+    1547
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "answer",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8878": {
+   "G": 1536,
+   "P": 132,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    136,
+    249,
+    464,
+    665,
+    1346,
+    1414,
+    1427,
+    1660
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8896": {
+   "G": 1401,
+   "P": 156,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    476,
+    532,
+    551,
+    624,
+    653,
+    1159,
+    1431,
+    1554
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8897": {
+   "G": 1536,
+   "P": 212,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    314,
+    794,
+    924,
+    959,
+    1178,
+    1507,
+    1597,
+    1629
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8941": {
+   "G": 1536,
+   "P": 209,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    360,
+    430,
+    859,
+    897,
+    1110,
+    1151,
+    1247,
+    1709
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8945": {
+   "G": 1536,
+   "P": 207,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    227,
+    274,
+    814,
+    885,
+    1163,
+    1190,
+    1271,
+    1668
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8949": {
+   "G": 1536,
+   "P": 151,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    277,
+    934,
+    939,
+    985,
+    1175,
+    1252,
+    1514,
+    1636
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "answer",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8956": {
+   "G": 1536,
+   "P": 266,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    508,
+    669,
+    849,
+    855,
+    1418,
+    1539,
+    1541,
+    1636
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "answer",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8960": {
+   "G": 1536,
+   "P": 219,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    236,
+    350,
+    607,
+    1047,
+    1183,
+    1190,
+    1484,
+    1536
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "answer",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0
+   ]
+  },
+  "mmluprom/8974": {
+   "G": 1536,
+   "P": 184,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    224,
+    412,
+    501,
+    1071,
+    1185,
+    1241,
+    1322,
+    1619
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/8976": {
+   "G": 1536,
+   "P": 205,
+   "correct": false,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    245,
+    673,
+    690,
+    901,
+    937,
+    1358,
+    1410,
+    1496
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/8988": {
+   "G": 1474,
+   "P": 137,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    576,
+    617,
+    724,
+    758,
+    843,
+    1453,
+    1466,
+    1608
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/9017": {
+   "G": 1230,
+   "P": 144,
+   "correct": true,
+   "finish": "stop",
+   "native_states": false,
+   "pos": [
+    313,
+    637,
+    693,
+    808,
+    877,
+    906,
+    984,
+    1371
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  },
+  "mmluprom/9023": {
+   "G": 1536,
+   "P": 233,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    381,
+    754,
+    826,
+    973,
+    1274,
+    1358,
+    1484,
+    1633
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "middle",
+    "middle",
+    "answer",
+    "late",
+    "late",
+    "late",
+    "late"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    null,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ]
+  },
+  "mmluprom/9039": {
+   "G": 1536,
+   "P": 219,
+   "correct": true,
+   "finish": "len",
+   "native_states": false,
+   "pos": [
+    367,
+    395,
+    762,
+    1048,
+    1229,
+    1492,
+    1691,
+    1738
+   ],
+   "ref_split": "v3fresh",
+   "ref_tag": "v3ref",
+   "region": [
+    "early",
+    "early",
+    "middle",
+    "middle",
+    "middle",
+    "late",
+    "late",
+    "answer"
+   ],
+   "w_uniform": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    null
+   ]
+  }
+ },
+ "protocol": "corrop-v3",
+ "revision": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d",
+ "roles": {
+  "policy": [
+   "mmlupro/10220",
+   "mmlupro/10222",
+   "mmlupro/10275",
+   "mmlupro/10312",
+   "mmlupro/1049",
+   "mmlupro/11377",
+   "mmlupro/1158",
+   "mmlupro/11669",
+   "mmlupro/11690",
+   "mmlupro/1173",
+   "mmlupro/11868",
+   "mmlupro/11880",
+   "mmlupro/12092",
+   "mmlupro/12137",
+   "mmlupro/1241",
+   "mmlupro/1258",
+   "mmlupro/1429",
+   "mmlupro/1463",
+   "mmlupro/1489",
+   "mmlupro/2223",
+   "mmlupro/2380",
+   "mmlupro/2386",
+   "mmlupro/2489",
+   "mmlupro/2627",
+   "mmlupro/2754",
+   "mmlupro/3636",
+   "mmlupro/3655",
+   "mmlupro/3782",
+   "mmlupro/3906",
+   "mmlupro/4130",
+   "mmlupro/4262",
+   "mmlupro/4328",
+   "mmlupro/4332",
+   "mmlupro/4460",
+   "mmlupro/4508",
+   "mmlupro/4623",
+   "mmlupro/4868",
+   "mmlupro/4883",
+   "mmlupro/9204",
+   "mmlupro/9348",
+   "mmlupro/9595",
+   "mmlupro/9599",
+   "mmlupro/9606",
+   "mmlupro/9614",
+   "mmlupro/9642",
+   "mmlupro/9785",
+   "mmlupro/9791",
+   "mmlupro/9802",
+   "mmlupro/9830",
+   "mmlupro/9893",
+   "mmluprom/7721",
+   "mmluprom/7750",
+   "mmluprom/7792",
+   "mmluprom/7915",
+   "mmluprom/7928",
+   "mmluprom/7951",
+   "mmluprom/7966",
+   "mmluprom/8006",
+   "mmluprom/8028",
+   "mmluprom/8049",
+   "mmluprom/8057",
+   "mmluprom/8084",
+   "mmluprom/8170",
+   "mmluprom/8188",
+   "mmluprom/8232",
+   "mmluprom/8234",
+   "mmluprom/8269",
+   "mmluprom/8272",
+   "mmluprom/8278",
+   "mmluprom/8290",
+   "mmluprom/8318",
+   "mmluprom/8346",
+   "mmluprom/8392",
+   "mmluprom/8442",
+   "mmluprom/8453",
+   "mmluprom/8495",
+   "mmluprom/8497",
+   "mmluprom/8508",
+   "mmluprom/8512",
+   "mmluprom/8523",
+   "mmluprom/8546",
+   "mmluprom/8549",
+   "mmluprom/8567",
+   "mmluprom/8576",
+   "mmluprom/8583",
+   "mmluprom/8593",
+   "mmluprom/8620",
+   "mmluprom/8622",
+   "mmluprom/8659",
+   "mmluprom/8662",
+   "mmluprom/8778",
+   "mmluprom/8785",
+   "mmluprom/8801",
+   "mmluprom/8816",
+   "mmluprom/8825",
+   "mmluprom/8833",
+   "mmluprom/8840",
+   "mmluprom/8852",
+   "mmluprom/8878",
+   "mmluprom/9017"
+  ],
+  "test": [
+   "gsmsym/main/4/15",
+   "gsmsym/main/42/48",
+   "gsmsym/main/45/20",
+   "gsmsym/main/50/19",
+   "gsmsym/main/52/8",
+   "gsmsym/main/54/47",
+   "gsmsym/main/66/37",
+   "gsmsym/main/67/19",
+   "gsmsym/main/69/45",
+   "gsmsym/main/70/16",
+   "gsmsym/main/71/7",
+   "gsmsym/main/74/31",
+   "gsmsym/main/75/7",
+   "gsmsym/main/76/31",
+   "gsmsym/main/77/0",
+   "gsmsym/main/81/29",
+   "gsmsym/main/82/3",
+   "gsmsym/main/83/1",
+   "gsmsym/main/84/23",
+   "gsmsym/main/85/37",
+   "gsmsym/main/86/37",
+   "gsmsym/main/89/33",
+   "gsmsym/main/9/31",
+   "gsmsym/main/95/18",
+   "gsmsym/main/96/34",
+   "gsmsym/main/97/14",
+   "gsmsym/main/98/36",
+   "gsmsym/p1/0/30",
+   "gsmsym/p1/15/19",
+   "gsmsym/p1/40/29",
+   "gsmsym/p1/47/4",
+   "gsmsym/p1/53/24",
+   "gsmsym/p1/55/8",
+   "gsmsym/p1/56/24",
+   "gsmsym/p1/57/25",
+   "gsmsym/p1/58/48",
+   "gsmsym/p1/60/3",
+   "gsmsym/p1/61/47",
+   "gsmsym/p1/62/18",
+   "gsmsym/p1/63/45",
+   "gsmsym/p1/64/5",
+   "gsmsym/p1/73/28",
+   "gsmsym/p1/78/26",
+   "gsmsym/p1/79/33",
+   "gsmsym/p1/80/18",
+   "gsmsym/p1/87/49",
+   "gsmsym/p1/91/4",
+   "gsmsym/p1/92/28",
+   "gsmsym/p1/93/13",
+   "gsmsym/p1/94/45",
+   "gsmsym/p1/99/20",
+   "gsmsym/p2/17/38",
+   "gsmsym/p2/33/37",
+   "gsmsym/p2/48/4",
+   "mmlupro/10050",
+   "mmlupro/10088",
+   "mmlupro/10157",
+   "mmlupro/10213",
+   "mmlupro/1026",
+   "mmlupro/1055",
+   "mmlupro/1109",
+   "mmlupro/11367",
+   "mmlupro/11474",
+   "mmlupro/11797",
+   "mmlupro/11903",
+   "mmlupro/11918",
+   "mmlupro/11983",
+   "mmlupro/12035",
+   "mmlupro/12133",
+   "mmlupro/12193",
+   "mmlupro/1318",
+   "mmlupro/1459",
+   "mmlupro/1667",
+   "mmlupro/1716",
+   "mmlupro/1717",
+   "mmlupro/1849",
+   "mmlupro/1992",
+   "mmlupro/2064",
+   "mmlupro/2089",
+   "mmlupro/2130",
+   "mmlupro/2168",
+   "mmlupro/2228",
+   "mmlupro/2262",
+   "mmlupro/2274",
+   "mmlupro/2353",
+   "mmlupro/2456",
+   "mmlupro/2476",
+   "mmlupro/2633",
+   "mmlupro/2660",
+   "mmlupro/3566",
+   "mmlupro/3585",
+   "mmlupro/3742",
+   "mmlupro/3863",
+   "mmlupro/3950",
+   "mmlupro/4095",
+   "mmlupro/4135",
+   "mmlupro/4152",
+   "mmlupro/4181",
+   "mmlupro/4295",
+   "mmlupro/4319",
+   "mmlupro/4343",
+   "mmlupro/4345",
+   "mmlupro/4434",
+   "mmlupro/4445",
+   "mmlupro/4537",
+   "mmlupro/4792",
+   "mmlupro/4794",
+   "mmlupro/4996",
+   "mmlupro/5003",
+   "mmlupro/5036",
+   "mmlupro/9102",
+   "mmlupro/9135",
+   "mmlupro/9145",
+   "mmlupro/9151",
+   "mmlupro/9168",
+   "mmlupro/9278",
+   "mmlupro/9430",
+   "mmlupro/9439",
+   "mmlupro/9489",
+   "mmlupro/9707",
+   "mmlupro/9721",
+   "mmlupro/976",
+   "mmlupro/9960",
+   "mmlupro/999",
+   "mmluprom/7737",
+   "mmluprom/7745",
+   "mmluprom/7755",
+   "mmluprom/7780",
+   "mmluprom/7811",
+   "mmluprom/7821",
+   "mmluprom/7831",
+   "mmluprom/7838",
+   "mmluprom/7843",
+   "mmluprom/7878",
+   "mmluprom/7879",
+   "mmluprom/7894",
+   "mmluprom/7899",
+   "mmluprom/7946",
+   "mmluprom/7949",
+   "mmluprom/7954",
+   "mmluprom/7960",
+   "mmluprom/7963",
+   "mmluprom/7978",
+   "mmluprom/7981",
+   "mmluprom/8019",
+   "mmluprom/8027",
+   "mmluprom/8029",
+   "mmluprom/8042",
+   "mmluprom/8047",
+   "mmluprom/8070",
+   "mmluprom/8105",
+   "mmluprom/8131",
+   "mmluprom/8134",
+   "mmluprom/8149",
+   "mmluprom/8157",
+   "mmluprom/8164",
+   "mmluprom/8183",
+   "mmluprom/8205",
+   "mmluprom/8213",
+   "mmluprom/8261",
+   "mmluprom/8295",
+   "mmluprom/8319",
+   "mmluprom/8391",
+   "mmluprom/8406",
+   "mmluprom/8407",
+   "mmluprom/8427",
+   "mmluprom/8459",
+   "mmluprom/8462",
+   "mmluprom/8474",
+   "mmluprom/8486",
+   "mmluprom/8548",
+   "mmluprom/8581",
+   "mmluprom/8582",
+   "mmluprom/8607",
+   "mmluprom/8626",
+   "mmluprom/8670",
+   "mmluprom/8671",
+   "mmluprom/8701",
+   "mmluprom/8756",
+   "mmluprom/8791",
+   "mmluprom/8863",
+   "mmluprom/8872",
+   "mmluprom/8896",
+   "mmluprom/8897",
+   "mmluprom/8941",
+   "mmluprom/8945",
+   "mmluprom/8949",
+   "mmluprom/8956",
+   "mmluprom/8960",
+   "mmluprom/8974",
+   "mmluprom/8976",
+   "mmluprom/8988",
+   "mmluprom/9023",
+   "mmluprom/9039"
+  ]
+ }
+}

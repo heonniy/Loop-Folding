@@ -36,6 +36,7 @@ ap.add_argument("--methods", default="", help="restrict methods")
 ap.add_argument("--exp_ref", default="", help="pair: reference store(s) (e.g. in-distribution profile run) compared with --exp "
                 "on identical (uid,pos[,window|schedule],method)")
 ap.add_argument("--boot", type=int, default=2000)
+ap.add_argument("--ns", default="v2", help="store namespace under $LF_RAW/corrop (v3: --split is <data>_<split>, e.g. old_cal)")
 ap.add_argument("--taus", default="1e-4,1e-3,1e-2")
 ap.add_argument("--floor", type=float, default=1e-4, help="nonlin: drop samples with ||c||/||x|| below")
 ap.add_argument("--out", required=True)
@@ -47,7 +48,7 @@ TAUS = [float(x) for x in args.taus.split(",")]
 def rows(model, kind):
     out = []
     for e in args.exp.split(","):
-        root = f"{RAW}/corrop/v2/{args.split}/{model}/{e}"
+        root = f"{RAW}/corrop/{args.ns}/{args.split}/{model}/{e}"
         for mf in glob.glob(f"{root}/done/*.json"):
             rp = f"{root}/rows/{os.path.basename(mf)[:-5]}.jsonl"
             for l in open(rp):
@@ -222,7 +223,7 @@ def pair_report(model):
     def load(exps, kind):
         out = {}
         for e in exps.split(","):
-            root = f"{RAW}/corrop/v2/{args.split}/{model}/{e}"
+            root = f"{RAW}/corrop/{args.ns}/{args.split}/{model}/{e}"
             for mf in glob.glob(f"{root}/done/*.json"):
                 for l in open(f"{root}/rows/{os.path.basename(mf)[:-5]}.jsonl"):
                     r = json.loads(l)

@@ -36,13 +36,15 @@ ap.add_argument("--reverse", action="store_true", help="process this shard's que
                 "finished by any other worker (checked at every refill)")
 ap.add_argument("--shard", default="0/1", help="k/n: this process handles uids with stable_int(uid) % n == k")
 ap.add_argument("--sdpa", default="default", choices=["default", "math", "efficient", "cudnn"])
+ap.add_argument("--selection", default="", help="selection JSON with a top-level 'selection' {ds: {split: [uid]}} "
+                "(default configs/selection.json; corrop-v3 fresh: configs/corrop_v3_splits/fresh_selection.json)")
 args = ap.parse_args()
 from loopfold.engine import set_sdpa  # noqa: E402
 set_sdpa(args.sdpa)
 
 RAW = os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw"))
 spec = MODELS[args.model]
-sel = json.load(open(os.path.join(os.path.dirname(__file__), "..", "configs", "selection.json")))["selection"]
+sel = json.load(open(args.selection or os.path.join(os.path.dirname(__file__), "..", "configs", "selection.json")))["selection"]
 model, tok = load_native(spec, depth=args.depth)
 stops = stop_ids(tok)
 out_dir = f"{RAW}/e01/{args.tag}/{args.model}/d{args.depth}"

@@ -1,0 +1,4 @@
+{"name": "v3_paths_ouro14t_cal", "cmd": "$LF_PY_KVP scripts/corrop_v3_paths.py --model ouro14t --data old --split cal --n_problems 40 --npos 4 --out results/corrop_v3/V3/paths_ouro14t_oldcal.json"}
+{"name": "v3_paths_ouro26t_cal", "cmd": "$LF_PY_KVP scripts/corrop_v3_paths.py --model ouro26t --data old --split cal --n_problems 40 --npos 4 --out results/corrop_v3/V3/paths_ouro26t_oldcal.json"}
+{"name": "v3_paths_dory_cal", "cmd": "$LF_PY_LF scripts/corrop_v3_paths.py --model dory --data old --split cal --n_problems 40 --npos 4 --out results/corrop_v3/V3/paths_dory_oldcal.json"}
+{"name": "v3_paths_huginn_cal", "cmd": "$LF_PY_KVP scripts/corrop_v3_paths.py --model huginn --data old --split cal --n_problems 40 --npos 4 --out results/corrop_v3/V3/paths_huginn_oldcal.json"}
