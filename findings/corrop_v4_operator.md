@@ -59,13 +59,41 @@ A_i(d) = c0[i, mbin] · d + c1[i, mbin] · W_h d   (+ Pu 변형)
 **결정.** Huginn operator = Jacobi (A = 0, overhead 0).
 Huginn의 실제 품질-비용 개선은 cache 정책 + suffix path / protected tail에서 나온다 (`findings/corrop_v4_cache.md`).
 
-## Ouro14t / Ouro26t (D=4) — v3 `ret_a_lin_urxp` 유지 (C3 gate로 판정)
+## Ouro14t / Ouro26t (D=4) — v3 `ret_a_lin_urxp` 유지, operator 이득은 유지되나 cache gate는 실패
 
-v3에서 선택된 retracted anchor-linear operator (`v3:ret_a_lin_urxp`, profile ouro14t_dagb / ouro26t_b)를 재적합 없이 그대로 쓴다.
-v4에서는 approximate own-cache replay, 새 v4 test split, 512 tokens에서 C3 gate를 판정한다 (`findings/corrop_v4_integration.md`).
-gate를 통과하면 계획에 따라 Ouro의 operator / KV 탐색은 종료한다.
+v3에서 선택된 retracted anchor-linear operator (`v3:ret_a_lin_urxp`, profile ouro14t_dagb / ouro26t_b)를 재적합 없이 그대로 썼다.
+
+**operator 이득은 approximate own-cache에서도 유지된다** (v4 test, 512 tokens, full KV; 같은 schedule에서 Jacobi 대비):
+
+- s13_12에서 0.67 [0.64, 0.70] (14t) / 0.47 [0.43, 0.50] (26t). ΔMM −0.55 pp (14t).
+- s112에서는 0.96 (14t)로 작다.
+
+따라서 계획의 "Ouro maintain old advantage"는 operator 측면에서 성립한다.
+
+**그러나 계획의 C3 cache gate는 통과하지 못했다** (`findings/corrop_v4_cache.md` §4.2):
+
+- 주원인: approximate / exact-prefix 비율 1.59 (> 1.5), 14t KL .00612 (> .006).
+- 계획에 따라 gate 실패 시 추가 탐색을 했다. 변경 대상은 operator가 아니라 cache 경로다:
+  - `^K` (마지막 loop KV를 확정된 x_{D−1}로 다시 계산)는 drift를 0으로 만든다.
+  - 품질 gate는 모두 통과한다 (cal 14t KL 3.3e-3, mm 1.5%).
+  - 그러나 현재 순차 실행기에서는 추가 F 호출 1회로 native보다 느리다 (B1 0.87×).
+- operator 재적합 (approximate-cache on-policy)은 하지 않았다.
+  - 이유: drift가 operator가 아니라 depth-3 KV bank에서 온다. `^K`로 KV를 exact로 바꾸면 같은 operator가 exact-prefix 품질을 그대로 낸다 (ratio 1.00).
 
 ## Dory (D=4) — zero operator
 
 v3에서 Dory는 ‖T‖/‖d‖ ≈ 0.01–0.1이었다. Jacobi가 이미 거의 정확하다.
-v4에서는 operator를 만들지 않고 2-round 경로의 sanity만 판정한다.
+v4에서는 operator를 만들지 않고 2-round 경로의 sanity만 판정했다.
+
+- 결과: test p23 KL 1.64e-3, mm 0.80%로 계획 기준 (≤ .002, ≤ 1%)을 통과했다.
+- s31 / t1 (Jacobi)은 p23과 token 단위로 같다. operator를 둘 자리 자체가 없다.
+
+## 공통 protocol 적용 결과 요약
+
+| model | 선택 | 근거 |
+|---|---|---|
+| Huginn | Jacobi (A = 0) | WhdOp 전 schedule 열위 (A2), on-policy 오차 0.84–0.97 |
+| Ouro14t / 26t | v3 ret_a_lin_urxp (유지) | own-cache test에서도 Jacobi 대비 0.67 / 0.47. cache gate는 실패 (cache 경로 문제) |
+| Dory | zero (A = 0) | 2-loop path로 기준 충족, Jacobi window = path |
+
+같은 선택 규칙 (실질 동등이면 Jacobi fallback)을 세 모델에 똑같이 적용했다. 모든 모델이 이기는 operator는 없다.
