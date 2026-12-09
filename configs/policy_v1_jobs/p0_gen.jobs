@@ -1,0 +1,5 @@
+{"name": "p0_gen_huginn_s0", "cmd": "$LF_PY_KVP scripts/run_gen.py --model huginn --depth 32 --sets gsm8ktr:pv1 --selection configs/policy_v1_splits/gen_selection.json --max_new 512 --B 16 --T 2048 --tag pv1ref --shard 0/2"}
+{"name": "p0_gen_huginn_s1", "cmd": "$LF_PY_KVP scripts/run_gen.py --model huginn --depth 32 --sets gsm8ktr:pv1 --selection configs/policy_v1_splits/gen_selection.json --max_new 512 --B 16 --T 2048 --tag pv1ref --shard 1/2"}
+{"name": "p0_gen_ouro14t_s0", "cmd": "$LF_PY_KVP scripts/run_gen.py --model ouro14t --depth 4 --sets gsm8ktr:pv1 --selection configs/policy_v1_splits/gen_selection.json --max_new 512 --B 16 --T 2048 --tag pv1ref --shard 0/1"}
+{"name": "p0_gen_ouro26t_s0", "cmd": "$LF_PY_KVP scripts/run_gen.py --model ouro26t --depth 4 --sets gsm8ktr:pv1 --selection configs/policy_v1_splits/gen_selection.json --max_new 512 --B 16 --T 2048 --tag pv1ref --shard 0/1"}
+{"name": "p0_gen_dory_s0", "cmd": "$LF_PY_LF scripts/run_gen.py --model dory --depth 4 --sets gsm8ktr:pv1 --selection configs/policy_v1_splits/gen_selection.json --max_new 512 --B 16 --T 2048 --tag pv1ref --shard 0/1"}
