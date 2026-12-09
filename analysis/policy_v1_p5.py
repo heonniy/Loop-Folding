@@ -99,18 +99,53 @@ def main():
                 c = f"{pick}|{m}|{kv}"
                 t = test_pooled.get(c)
                 row[role_name] = {"item": pick, "cal": {k: cal_pooled[c][k] for k in ("rel_ppl", "rel_ppl_ci", "rounds", "kl")},
-                                  "test": {k: t[k] for k in ("rel_ppl", "rel_ppl_ci", "rounds", "kl", "mm", "dnll_p99")} if t else None}
+                                  "test": {k: t[k] for k in ("rel_ppl", "rel_ppl_ci", "rounds", "kl", "mm", "dnll_p99", "dnll_pos")} if t else None}
         if row.get("best_policy") and row.get("best_static") and row["best_policy"]["test"] and row["best_static"]["test"]:
-            row["test_round_saving_policy_vs_static"] = 1 - row["best_policy"]["test"]["rounds"] / row["best_static"]["test"]["rounds"]
+            bp, bs = row["best_policy"]["test"], row["best_static"]["test"]
+            row["test_round_saving_policy_vs_static"] = 1 - bp["rounds"] / bs["rounds"]
+            # harmful-tail check (success gate): positive-part dNLL mean and token p99 relative to the static
+            row["tail_policy_vs_static"] = {"dnll_pos_ratio": bp["dnll_pos"] / max(bs["dnll_pos"], 1e-12),
+                                            "dnll_p99_ratio": bp["dnll_p99"] / max(bs["dnll_p99"], 1e-12),
+                                            "kl_ratio": bp["kl"] / max(bs["kl"], 1e-12)}
         head[key] = row
-    res = {"model": a.model, "rule": "pre-registered cal selection (see finalists manifest)", "selection_on_cal": sel,
-           "headline_test": head, "cal_pooled": cal_pooled, "test_pooled": test_pooled, "test_by_panel": test,
+    # POST-HOC secondary view (defined after partial test inspection; reported as sensitivity only):
+    # quality-matched on cal by KL -- cheapest policy whose cal KL <= the cal KL of the cal-selected best static.
+    kl_matched = {}
+    for key, s in sel.items():
+        m, kv, b = key.split("|")
+        if not s.get("best_static"):
+            continue
+        cs = cal_pooled[f"{s['best_static']}|{m}|{kv}"]
+        cands = {c: v for c, v in cal_pooled.items() if c.endswith(f"|{m}|{kv}") and not is_static(c.split("|")[0])
+                 and v["kl"] <= cs["kl"]}
+        if not cands:
+            kl_matched[key] = None
+            continue
+        pick = min(cands, key=lambda c: (cands[c]["rounds"], cands[c]["kl"]))
+        t, ts = test_pooled.get(pick), test_pooled.get(f"{s['best_static']}|{m}|{kv}")
+        kl_matched[key] = {"policy": pick.split("|")[0], "static": s["best_static"],
+                           "test_policy": {k: t[k] for k in ("rel_ppl", "rel_ppl_ci", "rounds", "kl", "dnll_pos", "dnll_p99")} if t else None,
+                           "test_static": {k: ts[k] for k in ("rel_ppl", "rel_ppl_ci", "rounds", "kl", "dnll_pos", "dnll_p99")} if ts else None,
+                           "round_saving": (1 - t["rounds"] / ts["rounds"]) if (t and ts) else None}
+    # H1: per test panel, rank agreement between exact-own-cache KL and true reference-text dNLL across all cells
+    from scipy.stats import spearmanr  # noqa: E402
+    rank = {}
+    for pn, b in test.items():
+        cs = [v for c, v in b["cells"].items() if len(c.split("|")) == 3]
+        if len(cs) >= 4:
+            kl = [v["kl"] for v in cs]
+            rank[pn] = {"n_cells": len(cs), "spearman_kl_dnll": float(spearmanr(kl, [v["dnll"] for v in cs])[0]),
+                        "spearman_kl_mm": float(spearmanr(kl, [v["mm"] for v in cs])[0]),
+                        "spearman_kl_dnll_pos": float(spearmanr(kl, [v["dnll_pos"] for v in cs])[0]),
+                        "frac_cells_rel_ppl_below_1": float(np.mean([v["rel_ppl"] < 1 for v in cs]))}
+    res = {"model": a.model, "rank_agreement_test": rank, "rule": "pre-registered cal selection (see finalists manifest)", "selection_on_cal": sel,
+           "headline_test": head, "posthoc_kl_matched_on_cal": kl_matched, "cal_pooled": cal_pooled, "test_pooled": test_pooled, "test_by_panel": test,
            "cal_by_panel": cal}
     os.makedirs(os.path.dirname(a.out), exist_ok=True)
     json.dump(res, open(a.out, "w"), indent=1, sort_keys=True, default=float)
     for k, v in head.items():
         print(k, json.dumps({kk: (vv["item"], vv["test"] and round(vv["test"]["rel_ppl"], 4), vv["test"] and round(vv["test"]["rounds"], 2))
-                             if isinstance(vv, dict) else round(vv, 3) for kk, vv in v.items()}))
+                             if isinstance(vv, dict) and "item" in vv else (round(vv, 3) if isinstance(vv, float) else vv) for kk, vv in v.items()}))
 
 
 if __name__ == "__main__":
