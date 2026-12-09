@@ -1,0 +1,440 @@
+{
+  "protocol": "policy-v1",
+  "working_name": "POLAR",
+  "base_commit": "50a3e9bf34c6345899590b8286a16b6200b523ce",
+  "status": "planned_not_run",
+  "budget": {
+    "devices": 8,
+    "max_allocation_gpu_hours": 80,
+    "max_allocation_wall_hours": 10,
+    "stage_caps": {
+      "P0": 5,
+      "P1": 14,
+      "P2": 14,
+      "P3": 14,
+      "P4": 16,
+      "P5": 13,
+      "reserve": 4
+    },
+    "actual_allocation_required": true
+  },
+  "hypotheses": [
+    "H1_metric_rank",
+    "H2_corrector_WKS_interaction",
+    "H3_convergence_vs_risk",
+    "H4_recovery_continuation",
+    "H5_reachable_oracle",
+    "H6_cache_shift",
+    "H7_hardware_cost",
+    "H8_transfer"
+  ],
+  "models": {
+    "huginn": {
+      "D": 32,
+      "cache": [
+        "last",
+        "full"
+      ],
+      "operator": [
+        "jac",
+        "bro_msec_0_m4",
+        "v4:w5it1_off_T_c0.75~l0.25",
+        "v4:w5it2_on_T_c0.5~l0.25",
+        "v4:whd~l0.5",
+        "v3:rw_lin_urxp",
+        "v2_profile",
+        "pic",
+        "scalar",
+        "aa2",
+        "aa4",
+        "taa2"
+      ],
+      "anchors": [
+        0,
+        1,
+        4,
+        8,
+        12,
+        16,
+        20,
+        24,
+        28,
+        30,
+        31
+      ],
+      "protected_tail": [
+        0,
+        1,
+        2,
+        4,
+        8
+      ]
+    },
+    "ouro14t": {
+      "D": 4,
+      "cache": [
+        "full",
+        "f2l",
+        "fl"
+      ],
+      "protect_first": true,
+      "nominal_terminal_required": true
+    },
+    "ouro26t": {
+      "D": 4,
+      "cache": [
+        "full",
+        "f2l",
+        "fl"
+      ],
+      "protect_first": true,
+      "nominal_terminal_required": true
+    },
+    "dory": {
+      "D": 4,
+      "cache": [
+        "full"
+      ],
+      "optional_cache_control": [
+        "last"
+      ]
+    }
+  },
+  "corrector": {
+    "frozen_profiles": true,
+    "resolve_names_from_factory": true,
+    "no_refit": true,
+    "common_families": [
+      "jac",
+      "pic",
+      "scalar_fixed",
+      "scalar_profile",
+      "aa2",
+      "aa4",
+      "taa2",
+      "bro_msec_0_m4",
+      "v2_geom",
+      "v2_binned_anchor",
+      "v3_linear",
+      "v3_retraction"
+    ],
+    "ouro_primary": "v3:ret_a_lin_urxp",
+    "portfolio_selection": true,
+    "depth_skipping_not_success_gate": true,
+    "bro_actual_timing_required_if_competitive": true
+  },
+  "data": {
+    "panels": [
+      "natural_reference_text",
+      "verified_reasoning_solution",
+      "native_continuation_imitation"
+    ],
+    "natural_candidates": [
+      "wikitext103",
+      "wikitext2_fallback",
+      "c4_validation_or_verified_public_prose"
+    ],
+    "reasoning_candidates": [
+      "gsm8k_verified_solution",
+      "math500_verified_solution",
+      "verified_independent_reasoning"
+    ],
+    "fresh_family_document_split": true,
+    "old_results_regression_only": true,
+    "roles": [
+      "fit",
+      "cal",
+      "policy_dev",
+      "test",
+      "ar"
+    ],
+    "pilot_docs": [
+      8,
+      16
+    ],
+    "pilot_scored_tokens": [
+      64,
+      128
+    ],
+    "core_docs": [
+      24,
+      48
+    ],
+    "core_scored_tokens": [
+      128,
+      256
+    ],
+    "final_target_docs": 48,
+    "final_target_scored_tokens": 8192,
+    "sparse_target": [
+      100,
+      4
+    ],
+    "sparse_stretch": [
+      200,
+      8
+    ],
+    "prefix_lengths": [
+      128,
+      512,
+      1024
+    ],
+    "long_replay": [
+      512,
+      1024,
+      2048
+    ],
+    "bootstrap": 2000,
+    "freeze_before_test": true
+  },
+  "metrics": {
+    "primary": [
+      "absolute_ppl",
+      "relative_ppl",
+      "delta_nll_token_micro",
+      "actual_latency"
+    ],
+    "secondary": [
+      "nll_doc_macro",
+      "positive_excess_nll",
+      "KL",
+      "MM",
+      "task_accuracy",
+      "generation_length",
+      "rounds",
+      "evals",
+      "accepted_stride",
+      "tail_risk"
+    ],
+    "ppl_increase_budgets": [
+      0.01,
+      0.03,
+      0.05
+    ],
+    "optional_ppl_budgets": [
+      0.005,
+      0.1
+    ],
+    "native_continuation_separate": true,
+    "rank_tests": [
+      "spearman",
+      "kendall"
+    ],
+    "audit_v5_json_report": true
+  },
+  "cache": {
+    "prompt_full": true,
+    "own_committed_primary": true,
+    "exact_prefix_diagnostic": true,
+    "policy_native_reference": true,
+    "no_full_refresh_primary": true,
+    "refresh_control_only": true,
+    "actual_bank_mapping": true,
+    "physical_vs_logical_memory": true,
+    "commit_only_accepted": true
+  },
+  "grid": {
+    "W": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      24,
+      32
+    ],
+    "K": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      5,
+      6,
+      8,
+      "min(W,12)",
+      "W"
+    ],
+    "K0_diagnostic_only": true,
+    "S": [
+      1,
+      2,
+      4,
+      8,
+      12,
+      16,
+      "W/4",
+      "W/2",
+      "3W/4",
+      "W"
+    ],
+    "S_legal_integer": true,
+    "overlap": [
+      "warm",
+      "cold"
+    ],
+    "anchor": [
+      "exact",
+      "inherited"
+    ],
+    "previous_token_warm_separate": true,
+    "small_D_exhaustive_legal": true,
+    "grid_strategy": "stratified_factorial_then_pareto_refinement",
+    "fixed_controls": [
+      "E1",
+      "P24",
+      "s13_11",
+      "s13_12",
+      "s112",
+      "t121",
+      "native",
+      "pruned_path",
+      "reduced_depth"
+    ],
+    "cost_match": true
+  },
+  "oracle": {
+    "levels": [
+      "menu_hindsight",
+      "reachable_action",
+      "short_own_cache_trajectory"
+    ],
+    "actions": [
+      "continue_K_plus_1",
+      "commit_S",
+      "select_next_W",
+      "select_frozen_corrector",
+      "legal_sequential_fallback"
+    ],
+    "beam": [
+      2,
+      4,
+      8
+    ],
+    "lookahead_depth": 2,
+    "continuations": [
+      "sequential_remaining",
+      "best_static_remaining",
+      "aggressive",
+      "conservative"
+    ],
+    "counterfactual_future_token_lengths": [
+      4,
+      16,
+      64
+    ],
+    "charge_offline": true,
+    "sunk_cost": true,
+    "never_online": true,
+    "headroom_target": 0.1
+  },
+  "tolerance": {
+    "families": [
+      "T0_best_static",
+      "T1_update_norm",
+      "T2_residual",
+      "T3_convergence",
+      "T4_depth_conditioned",
+      "T5_recovery",
+      "T6_output_risk",
+      "T7_cache_cost_combined",
+      "direct_action_value"
+    ],
+    "comparisons": [
+      "fixed_WKS",
+      "adaptive_K_only",
+      "adaptive_S_only",
+      "adaptive_KS",
+      "adaptive_WKS",
+      "operator_selection_only",
+      "joint_portfolio",
+      "random_static_mixture"
+    ],
+    "fit_models": [
+      "threshold",
+      "logistic",
+      "ridge",
+      "quantile",
+      "isotonic",
+      "shallow_tree"
+    ],
+    "optional_small_mlp": true,
+    "online_features": [
+      "pre_update_r",
+      "applied_d",
+      "m",
+      "cosines",
+      "trend",
+      "depth",
+      "remaining_depth",
+      "WKS",
+      "observed_cache_delta",
+      "observed_input_mismatch",
+      "B",
+      "context",
+      "previous_committed_actions",
+      "charged_confidence"
+    ],
+    "forbidden_online": [
+      "target_token",
+      "native_hidden",
+      "native_logits",
+      "true_KV",
+      "true_T",
+      "future_state",
+      "future_answer",
+      "oracle_action"
+    ],
+    "max_refit_policy_on_dev": 1,
+    "oracle_gap_recovery_target": 0.3,
+    "actual_cost_gain_target": 0.1
+  },
+  "timing": {
+    "B": [
+      1,
+      4,
+      16
+    ],
+    "optional_B": [
+      2,
+      8
+    ],
+    "context": [
+      512,
+      2048,
+      4096
+    ],
+    "huginn_context_limit": 4032,
+    "repeats": 3,
+    "target_steps": 128,
+    "actual_fitted_operator": true,
+    "whole_step": true,
+    "graph_and_eager": true,
+    "real_batch_divergence": true
+  },
+  "AR": {
+    "bounded_planned": true,
+    "explicit_launch_authorization_required": true,
+    "problems": [
+      20,
+      50,
+      100
+    ],
+    "max_new": [
+      2048,
+      4096
+    ],
+    "same_cap": true,
+    "actual_e2e": true,
+    "full_scale_separate_review": true
+  },
+  "notes": [
+    "Research plan only; actual allocation required.",
+    "Thresholds and budgets are proposed, not demonstrated.",
+    "No new corrector fitting; only policy calibration and frozen portfolio selection.",
+    "Actual reference-text PPL mandatory; native continuation NLL is separate.",
+    "Prior raw residual result and cache-invalid early-exit must be reproduced as controls.",
+    "No final method lock; stop for researcher review."
+  ]
+}
