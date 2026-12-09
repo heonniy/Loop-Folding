@@ -1,0 +1,40 @@
+{
+ "frozen_at": "2026-12-09T18:20+09:00",
+ "frozen_on": "cal (h2d_cal1, 32 problems x 4 positions; results/corrop_v5/H2/h2d_cal_tournament.json) and Ouro dev/test O1",
+ "huginn": {
+  "finalists": [
+   "jac",
+   "bro_msec_0_m4",
+   "v4:w5it1_off_T_c0.75~l0.25",
+   "v4:whd~l0.5",
+   "v4:w5it2_on_T_c0.5~l0.25"
+  ],
+  "fallback": "jac",
+  "notes": "bro_msec_0_m4 regime-conditional (cal wins w4K2/w8K4); w5it1_off_T_c0.75~l0.25 best adapter variant (cal geo 0.961); v4:whd~l0.5 v4 reference; w5it2_on_T_c0.5~l0.25 pre-specified DAgger round-2 variant (not separately screened on cal)",
+  "cache": "last (v4 decision)"
+ },
+ "ouro14t": {
+  "operator": "v3:ret_a_lin_urxp",
+  "cache": "full",
+  "terminal": "stale (no refresh)",
+  "controls": [
+   "s13_12K (^K refresh, charged)",
+   "fl",
+   "f2l"
+  ]
+ },
+ "ouro26t": {
+  "operator": "v3:ret_a_lin_urxp",
+  "cache": "full",
+  "terminal": "stale (no refresh)",
+  "controls": [
+   "s13_12K",
+   "fl",
+   "f2l"
+  ]
+ },
+ "dory": {
+  "operator": "jac",
+  "cache": "full"
+ }
+}

@@ -1,0 +1,3514 @@
+{
+ "counts": {
+  "ar": {
+   "gsm8ktr": 70,
+   "mmluprox": 30
+  },
+  "cal": {
+   "gsm8ktr": 40,
+   "mmluprox": 24
+  },
+  "dev": {
+   "gsm8ktr": 16,
+   "mmluprox": 8
+  },
+  "fit": {
+   "gsm8ktr": 64,
+   "mmluprox": 36
+  },
+  "test": {
+   "gsm8ktr": 120,
+   "mmluprox": 80
+  }
+ },
+ "frozen_at": "2026-12-09T13:59:22",
+ "group": {
+  "gsm8ktr/1002": "g020150d47051",
+  "gsm8ktr/1036": "g21b8bdb1cca5",
+  "gsm8ktr/1062": "g2fbe5c1e9c33",
+  "gsm8ktr/1088": "g00c3a69a8e74",
+  "gsm8ktr/1099": "g0e8ac80c82ed",
+  "gsm8ktr/1103": "gd2c2f3093f5b",
+  "gsm8ktr/112": "gabbcffb25ed8",
+  "gsm8ktr/1197": "gef5b0a8720f2",
+  "gsm8ktr/1209": "g477fd10d0282",
+  "gsm8ktr/1222": "g35bbe974dab7",
+  "gsm8ktr/1225": "gcd4653760f47",
+  "gsm8ktr/125": "gee9263fff774",
+  "gsm8ktr/1253": "g43328327422f",
+  "gsm8ktr/135": "gb3b30c017ddd",
+  "gsm8ktr/1372": "gb547d059f215",
+  "gsm8ktr/1399": "gee2d1d24a17c",
+  "gsm8ktr/1430": "g896e22694621",
+  "gsm8ktr/1436": "gb716d13dcec3",
+  "gsm8ktr/147": "g3ba94234bd1f",
+  "gsm8ktr/1472": "g5e6157ac814c",
+  "gsm8ktr/1473": "g21d63c809aca",
+  "gsm8ktr/1494": "g6e942a7b3932",
+  "gsm8ktr/1502": "g48d3113f61e4",
+  "gsm8ktr/1508": "gc13ff33d48b2",
+  "gsm8ktr/155": "g4a99bc039b0f",
+  "gsm8ktr/1568": "g20fda215f1cf",
+  "gsm8ktr/1581": "gc4c1b23c6729",
+  "gsm8ktr/1596": "gbb7fe5a61a3a",
+  "gsm8ktr/16": "gef571665b932",
+  "gsm8ktr/1624": "g77cbad664b76",
+  "gsm8ktr/1631": "g63befbac4c0c",
+  "gsm8ktr/1647": "g0d5799e10261",
+  "gsm8ktr/1657": "gfb4a3337e909",
+  "gsm8ktr/1689": "g7c64b55040ed",
+  "gsm8ktr/1691": "g96cfad7342ec",
+  "gsm8ktr/1734": "g2d8854068bbb",
+  "gsm8ktr/1743": "g51357b4ba281",
+  "gsm8ktr/1759": "g8b2a9ad7125a",
+  "gsm8ktr/1766": "g917af85f3f1c",
+  "gsm8ktr/1769": "g810a1b5d9917",
+  "gsm8ktr/1791": "g6ef9eea7cf80",
+  "gsm8ktr/1792": "gd511e414045f",
+  "gsm8ktr/1810": "gce34259950e7",
+  "gsm8ktr/1817": "gee019267069e",
+  "gsm8ktr/1823": "gdf98a6bbfb5d",
+  "gsm8ktr/1919": "gd63e7b4732de",
+  "gsm8ktr/1957": "g4675cf60e465",
+  "gsm8ktr/197": "g333e3569f8d0",
+  "gsm8ktr/2011": "g6d4bfbd7d3d9",
+  "gsm8ktr/2019": "g871e02c03abd",
+  "gsm8ktr/2029": "g30a8d495ed8f",
+  "gsm8ktr/2059": "g6779de7e5efe",
+  "gsm8ktr/2070": "g66cafea00a92",
+  "gsm8ktr/2101": "g689e4888fae2",
+  "gsm8ktr/2140": "gf252679fe435",
+  "gsm8ktr/2147": "gde3cb739a9e9",
+  "gsm8ktr/2198": "gb612712625aa",
+  "gsm8ktr/2215": "gdac8d2240ae1",
+  "gsm8ktr/222": "g8d49064805af",
+  "gsm8ktr/2285": "g8d1ca4fd8cae",
+  "gsm8ktr/2305": "ga3db420a9ed3",
+  "gsm8ktr/2314": "g1f0aeb62dea3",
+  "gsm8ktr/2316": "g4bf0d5d0fb6f",
+  "gsm8ktr/2335": "gdfb47a13ddb7",
+  "gsm8ktr/2350": "g4b7da3bd89ef",
+  "gsm8ktr/2429": "gc06004541262",
+  "gsm8ktr/2498": "g067a9abb54b6",
+  "gsm8ktr/2511": "g31dc8974f7b6",
+  "gsm8ktr/2518": "g9645ad3ae5bd",
+  "gsm8ktr/2550": "g6916f2a84b62",
+  "gsm8ktr/2551": "g582df7984dba",
+  "gsm8ktr/2563": "g641923b84539",
+  "gsm8ktr/2586": "g65622e05508c",
+  "gsm8ktr/2607": "ged5404192160",
+  "gsm8ktr/2610": "gd3662485d042",
+  "gsm8ktr/2619": "g64964e87c92f",
+  "gsm8ktr/2658": "g90dc23109401",
+  "gsm8ktr/2661": "g2472f08bc01a",
+  "gsm8ktr/2743": "gba20e85bba02",
+  "gsm8ktr/2748": "ga9536d8ec4e7",
+  "gsm8ktr/2766": "g81ce17784743",
+  "gsm8ktr/2800": "g73667cf66f7f",
+  "gsm8ktr/2805": "g51861644ff48",
+  "gsm8ktr/2820": "g9b98889288c5",
+  "gsm8ktr/2851": "g6956906a52f2",
+  "gsm8ktr/2853": "g4fe213f0c00c",
+  "gsm8ktr/2858": "g073b9f71d17f",
+  "gsm8ktr/2899": "gca99092c6b93",
+  "gsm8ktr/2942": "g61cec9a5cc65",
+  "gsm8ktr/2960": "gc1cba12cee6e",
+  "gsm8ktr/3002": "g4dbe064955d7",
+  "gsm8ktr/3009": "g5618c115abf4",
+  "gsm8ktr/3030": "g9ce0334cf140",
+  "gsm8ktr/3033": "g7f6add5e7157",
+  "gsm8ktr/3039": "g27531c995aaa",
+  "gsm8ktr/3048": "g09a688f0faaa",
+  "gsm8ktr/3065": "g9045b8ece6b4",
+  "gsm8ktr/3072": "gbff8098a8093",
+  "gsm8ktr/3085": "g6296a3b5c8f4",
+  "gsm8ktr/3128": "gebe5e613d68f",
+  "gsm8ktr/3173": "g4349b6d0ad04",
+  "gsm8ktr/3201": "g2c10eff82195",
+  "gsm8ktr/3251": "g703003f63aaf",
+  "gsm8ktr/328": "ga8bca83c3d17",
+  "gsm8ktr/329": "gd69521170eb1",
+  "gsm8ktr/3294": "gbc6b3096cde0",
+  "gsm8ktr/3309": "g891cfa225dda",
+  "gsm8ktr/3331": "g879d436ccb5e",
+  "gsm8ktr/3338": "g73800b2ddd86",
+  "gsm8ktr/3353": "g566d6d2d8da6",
+  "gsm8ktr/3410": "ge6d028918aa7",
+  "gsm8ktr/3431": "gc50f0e4c9657",
+  "gsm8ktr/3448": "g5ce4a095987c",
+  "gsm8ktr/3512": "g02875d49a92a",
+  "gsm8ktr/3558": "g9bf3778eb2d6",
+  "gsm8ktr/3569": "gdcef7b172344",
+  "gsm8ktr/3576": "g64f4bba9275e",
+  "gsm8ktr/3620": "g823ddecc4887",
+  "gsm8ktr/3657": "g21fb1f14e03c",
+  "gsm8ktr/3663": "ge1bec44193ba",
+  "gsm8ktr/3668": "g1156ce40e48f",
+  "gsm8ktr/3685": "g58cf16545a42",
+  "gsm8ktr/3709": "ge4ee9e547a5f",
+  "gsm8ktr/3755": "g6b4e9bc08585",
+  "gsm8ktr/3795": "g95b1603a73f2",
+  "gsm8ktr/3796": "g29c4401cc17c",
+  "gsm8ktr/3828": "g14d37f0550dc",
+  "gsm8ktr/3855": "ge34acf3ee1af",
+  "gsm8ktr/3867": "g00afcd7197de",
+  "gsm8ktr/3889": "g044b522a360b",
+  "gsm8ktr/389": "gcb9d95ee4b6a",
+  "gsm8ktr/3892": "gea158cf0936e",
+  "gsm8ktr/3906": "g9b9df6f27d5c",
+  "gsm8ktr/3984": "g92569ccf2670",
+  "gsm8ktr/4007": "g0b65150a3bb0",
+  "gsm8ktr/4008": "g54a6b913762b",
+  "gsm8ktr/4032": "g83217787cf49",
+  "gsm8ktr/4057": "g203ab7a03293",
+  "gsm8ktr/4067": "geefc49b1bef1",
+  "gsm8ktr/4074": "g650feceacfe7",
+  "gsm8ktr/4100": "g6c21e2e3112f",
+  "gsm8ktr/4107": "gafbf61e7bcdf",
+  "gsm8ktr/4121": "g25eb2e39350b",
+  "gsm8ktr/4124": "gf24323ba84ff",
+  "gsm8ktr/4132": "gc1a4550e9958",
+  "gsm8ktr/4207": "ga9c05d5a853c",
+  "gsm8ktr/4219": "g6b8a9ca2c5cf",
+  "gsm8ktr/4226": "g5fb37788cb8a",
+  "gsm8ktr/4239": "gdbd2281de36a",
+  "gsm8ktr/4254": "g56adb93a2f73",
+  "gsm8ktr/4257": "g17f509d06e1f",
+  "gsm8ktr/4369": "ga7c4e901f8aa",
+  "gsm8ktr/4397": "g6455a928ec93",
+  "gsm8ktr/4400": "gf7d5ddddedef",
+  "gsm8ktr/4409": "g89835907ebec",
+  "gsm8ktr/441": "g709aa2ab7184",
+  "gsm8ktr/4411": "g88593cb47bbe",
+  "gsm8ktr/4414": "g54b7b3979238",
+  "gsm8ktr/4421": "g0be33b06dd60",
+  "gsm8ktr/4422": "gd9880f9f215d",
+  "gsm8ktr/4444": "g6ede82a51768",
+  "gsm8ktr/4446": "gd54da0294b88",
+  "gsm8ktr/4470": "g55111b2a2853",
+  "gsm8ktr/4484": "g863b020d9153",
+  "gsm8ktr/4490": "ga85b12afc696",
+  "gsm8ktr/4504": "g848e4854407a",
+  "gsm8ktr/4546": "g3076b5beca7a",
+  "gsm8ktr/4562": "g92779cd02ff9",
+  "gsm8ktr/4654": "g07cb7c35a542",
+  "gsm8ktr/4672": "gb35644ff4cf0",
+  "gsm8ktr/4741": "g8d260fec69f4",
+  "gsm8ktr/4763": "g4198fa770b97",
+  "gsm8ktr/4770": "gfbdb0d211a74",
+  "gsm8ktr/4786": "g7400dc46ba04",
+  "gsm8ktr/4827": "gf70376096e65",
+  "gsm8ktr/4835": "gf22de4e45783",
+  "gsm8ktr/4847": "g8e07a0d5ac1a",
+  "gsm8ktr/4867": "gd0d5e83af46d",
+  "gsm8ktr/489": "g3c7d4342aa83",
+  "gsm8ktr/4919": "g6fa2b50524fd",
+  "gsm8ktr/4926": "g3d75772bd179",
+  "gsm8ktr/4934": "gaed807433bdc",
+  "gsm8ktr/4947": "gfab46bc5c348",
+  "gsm8ktr/4969": "gf2fdfaf879b6",
+  "gsm8ktr/4974": "gca678a26c1d1",
+  "gsm8ktr/4990": "g14d248da9adb",
+  "gsm8ktr/5008": "g3bb93d90a8fe",
+  "gsm8ktr/5023": "g415d019494e1",
+  "gsm8ktr/5039": "g05e270d57a50",
+  "gsm8ktr/5050": "gd16fa4a6a620",
+  "gsm8ktr/5073": "gcb5ad20724e9",
+  "gsm8ktr/5087": "gac2c8e270f36",
+  "gsm8ktr/5116": "gb76b7c2c322b",
+  "gsm8ktr/5121": "g775cc56ab1e0",
+  "gsm8ktr/5156": "g64d5c1194f51",
+  "gsm8ktr/5157": "g7399968023f6",
+  "gsm8ktr/5164": "g40ec05b55d58",
+  "gsm8ktr/5172": "g0b3f9e5be536",
+  "gsm8ktr/5179": "g9978f2959014",
+  "gsm8ktr/5185": "g102a692c9650",
+  "gsm8ktr/5232": "ga75632329283",
+  "gsm8ktr/5237": "g730edec4547e",
+  "gsm8ktr/5266": "g2cb676925dd4",
+  "gsm8ktr/5289": "gb8c72f74f5a8",
+  "gsm8ktr/5301": "gdc96532731ad",
+  "gsm8ktr/5304": "g19e1d716e4f3",
+  "gsm8ktr/5307": "ga369540500e3",
+  "gsm8ktr/5310": "g578d09f6a182",
+  "gsm8ktr/533": "gfa61f77618b3",
+  "gsm8ktr/5344": "gff1f15999ff5",
+  "gsm8ktr/5421": "g07b171f7d7d4",
+  "gsm8ktr/5444": "g5e98bc078061",
+  "gsm8ktr/5460": "gdd980a0dc9cf",
+  "gsm8ktr/5461": "gf4e3a12a1840",
+  "gsm8ktr/5520": "gedde41523fb8",
+  "gsm8ktr/5538": "g63ff8c65d0e5",
+  "gsm8ktr/5559": "gfe561d310a34",
+  "gsm8ktr/5562": "g115ae4ecfc55",
+  "gsm8ktr/5608": "gcd5cc8862f0a",
+  "gsm8ktr/5611": "g993f5886de56",
+  "gsm8ktr/566": "g54e36a38556c",
+  "gsm8ktr/5670": "gcf27168cfa45",
+  "gsm8ktr/5675": "g09ba8d8a5d5e",
+  "gsm8ktr/5704": "gc48941082a9b",
+  "gsm8ktr/5758": "gd7055b55323c",
+  "gsm8ktr/5789": "gf86ab338e6e8",
+  "gsm8ktr/5796": "g452512f5e763",
+  "gsm8ktr/5832": "g8d49877f6494",
+  "gsm8ktr/5841": "gde36e26f395e",
+  "gsm8ktr/585": "g5ffb956199a1",
+  "gsm8ktr/5893": "gb4a694955711",
+  "gsm8ktr/5897": "g2fc67f4a4d74",
+  "gsm8ktr/5899": "g6beea4e5c606",
+  "gsm8ktr/5926": "g02fa148d4c3c",
+  "gsm8ktr/6081": "g28b41419e249",
+  "gsm8ktr/613": "gefb0773af58d",
+  "gsm8ktr/6144": "ge53f15474399",
+  "gsm8ktr/6192": "g50293e46cb57",
+  "gsm8ktr/6222": "gd0a272eef9aa",
+  "gsm8ktr/6225": "g4e1aa3901e91",
+  "gsm8ktr/6288": "g54202ec5d71f",
+  "gsm8ktr/6297": "g614e3465236d",
+  "gsm8ktr/63": "g2e6a317bd9d4",
+  "gsm8ktr/632": "gbc66beb2d40a",
+  "gsm8ktr/634": "g27d54bf41d45",
+  "gsm8ktr/6358": "gc33ebc675e0b",
+  "gsm8ktr/6401": "gfabfd9463673",
+  "gsm8ktr/6435": "g11f48555487e",
+  "gsm8ktr/6466": "g176f64f6e2ba",
+  "gsm8ktr/6467": "g005007298d8e",
+  "gsm8ktr/6469": "g5c2040ce5c6a",
+  "gsm8ktr/650": "gee382407cffc",
+  "gsm8ktr/6500": "gcd1d4d442999",
+  "gsm8ktr/6515": "g16eceb662ba4",
+  "gsm8ktr/6579": "g7a84cdcee41c",
+  "gsm8ktr/6587": "gdac317c2aa6f",
+  "gsm8ktr/6588": "g88e38a1e8819",
+  "gsm8ktr/6624": "g456162df5d9e",
+  "gsm8ktr/6631": "g7b705f2a1b6e",
+  "gsm8ktr/6634": "gff9633e5c3f5",
+  "gsm8ktr/6646": "gd38767fd03d2",
+  "gsm8ktr/6659": "g2ea9295d4141",
+  "gsm8ktr/6676": "gff183f1dd243",
+  "gsm8ktr/67": "gf92b8d20b82b",
+  "gsm8ktr/6741": "g22a54bf696bf",
+  "gsm8ktr/6759": "gd8dd33a66c54",
+  "gsm8ktr/6817": "gf007801561b4",
+  "gsm8ktr/6831": "g8e4c8e2b339f",
+  "gsm8ktr/6896": "gb3ffa95a987d",
+  "gsm8ktr/691": "g0c2e5a0fba7b",
+  "gsm8ktr/6921": "gb6c03a788e21",
+  "gsm8ktr/6928": "gb5bb449b51d0",
+  "gsm8ktr/6936": "g0b4b1ac210b7",
+  "gsm8ktr/6939": "gbd5af9dba138",
+  "gsm8ktr/6941": "g3e2b2babb677",
+  "gsm8ktr/6945": "g52f6e06b7fbe",
+  "gsm8ktr/696": "gcf63febb0dd5",
+  "gsm8ktr/6968": "g9836078bc5ea",
+  "gsm8ktr/7023": "gc5e947b9bf44",
+  "gsm8ktr/7029": "gcd975aaceca3",
+  "gsm8ktr/703": "g6b589ef446e8",
+  "gsm8ktr/7101": "g674718bebdb9",
+  "gsm8ktr/7110": "gd770127a3c6c",
+  "gsm8ktr/7114": "g23824a4b9175",
+  "gsm8ktr/7154": "g7b0b2d3fb391",
+  "gsm8ktr/7187": "gfd147b033db9",
+  "gsm8ktr/7249": "ge8f4ff8ea8e4",
+  "gsm8ktr/7265": "gfb1b473511f9",
+  "gsm8ktr/727": "gdf008fb1a690",
+  "gsm8ktr/7281": "g6777949fd16a",
+  "gsm8ktr/7289": "g16eef68f21ef",
+  "gsm8ktr/7330": "g1493c0533bfb",
+  "gsm8ktr/7351": "g3fddc9d0e90b",
+  "gsm8ktr/7369": "ga109f95e6afd",
+  "gsm8ktr/7397": "gcc23bba2b221",
+  "gsm8ktr/741": "gff7dde4592a0",
+  "gsm8ktr/7423": "g46084340f39c",
+  "gsm8ktr/7444": "g1ab21f945976",
+  "gsm8ktr/7466": "g6cb12008656d",
+  "gsm8ktr/7471": "g7c8f1177b526",
+  "gsm8ktr/755": "g986d3242a489",
+  "gsm8ktr/768": "g91840ba15962",
+  "gsm8ktr/787": "g43c73f3bec9d",
+  "gsm8ktr/799": "gfc3f1a14eaf7",
+  "gsm8ktr/906": "g999d7edaaaa4",
+  "gsm8ktr/95": "g5fbc000bc088",
+  "gsm8ktr/952": "g9ec5c90d6833",
+  "gsm8ktr/960": "g031d7e408daa",
+  "gsm8ktr/970": "gec8221819abe",
+  "gsm8ktr/996": "g3ed0ba4fa518",
+  "mmluprox/100": "g2f5a09d74cf5",
+  "mmluprox/10372": "g69dd036cb589",
+  "mmluprox/10387": "g071ed576d4d8",
+  "mmluprox/10406": "gf48de04edac6",
+  "mmluprox/10425": "g4bdcc96b1e9c",
+  "mmluprox/10466": "ge33481804032",
+  "mmluprox/10467": "gbead03959f79",
+  "mmluprox/10475": "g5fa915fcf8f0",
+  "mmluprox/10481": "g6168d4ddb7bc",
+  "mmluprox/10490": "gaf59e7d06b96",
+  "mmluprox/10522": "g1c05b7e79d5d",
+  "mmluprox/10546": "g18db05cfec1e",
+  "mmluprox/10567": "gfd8c95e9fad8",
+  "mmluprox/10623": "g55c5d818e393",
+  "mmluprox/10648": "g55ae85c40ec0",
+  "mmluprox/10701": "g4fd78c8e6989",
+  "mmluprox/10725": "ge6234840838d",
+  "mmluprox/10741": "gba2c5b736a8b",
+  "mmluprox/10756": "gd74d61553242",
+  "mmluprox/10774": "g2dad73f75e4c",
+  "mmluprox/10829": "g79e1395412e6",
+  "mmluprox/10832": "gc24d2a816d56",
+  "mmluprox/10892": "g5b292cb8d8e9",
+  "mmluprox/10963": "g367b1ceac657",
+  "mmluprox/11023": "g860045f3cd63",
+  "mmluprox/11060": "g6c0384145ab9",
+  "mmluprox/11084": "gea701dbe1d32",
+  "mmluprox/11145": "g636f22d7f840",
+  "mmluprox/11181": "gb3029cd7539e",
+  "mmluprox/11208": "g2104ccedf157",
+  "mmluprox/149": "g0c8f0f5c91fb",
+  "mmluprox/182": "gc15e7e2bf930",
+  "mmluprox/235": "g54a3ea09fba7",
+  "mmluprox/2834": "g593398dbe84b",
+  "mmluprox/2869": "g548e66c4afb2",
+  "mmluprox/2887": "g59ddeae0308e",
+  "mmluprox/2930": "g9c4843409582",
+  "mmluprox/2936": "g40bbd8c79ca8",
+  "mmluprox/2973": "g1249452c0e9c",
+  "mmluprox/3079": "g78961fcd328f",
+  "mmluprox/3122": "g8aaa38ed5824",
+  "mmluprox/3123": "g960e20dece94",
+  "mmluprox/3128": "g85d809ae2028",
+  "mmluprox/3134": "g822ddfb9352c",
+  "mmluprox/3192": "gb22e5165f726",
+  "mmluprox/3200": "g73425ecaac9e",
+  "mmluprox/3205": "gf26438ef0f90",
+  "mmluprox/3236": "g20edeb99d0b0",
+  "mmluprox/324": "g4ae1c441fb63",
+  "mmluprox/3291": "gf67ff5b8f125",
+  "mmluprox/3296": "g359474c6cd24",
+  "mmluprox/3316": "gb558fe09d215",
+  "mmluprox/3326": "g928a02c54d08",
+  "mmluprox/3338": "gb2e6b2069772",
+  "mmluprox/3366": "ge578a1156284",
+  "mmluprox/3435": "g2568d33bed2a",
+  "mmluprox/345": "g070b2ffcf162",
+  "mmluprox/3458": "g54efadb2cba9",
+  "mmluprox/348": "ga640335e98ec",
+  "mmluprox/353": "gfa4f2e682b3e",
+  "mmluprox/388": "g79d846d97dd2",
+  "mmluprox/393": "g9aee78e8b2bc",
+  "mmluprox/414": "g52484845faeb",
+  "mmluprox/424": "gda50fdeba04c",
+  "mmluprox/498": "gb79b1357c5ab",
+  "mmluprox/5060": "gbcf72a7b3804",
+  "mmluprox/5088": "g197fbe90cd5f",
+  "mmluprox/5104": "g13866ae41887",
+  "mmluprox/512": "gdb5e987c63f3",
+  "mmluprox/5149": "g87858ff58340",
+  "mmluprox/5152": "gb708b34d7d3b",
+  "mmluprox/5170": "gb65809fc0722",
+  "mmluprox/5209": "g1ac864b958b8",
+  "mmluprox/5224": "g0471a700a270",
+  "mmluprox/5271": "g6a0210211ce7",
+  "mmluprox/5277": "g38963420e62f",
+  "mmluprox/5325": "gef293560994d",
+  "mmluprox/5347": "g55db9ee9632d",
+  "mmluprox/5358": "gf2152106d403",
+  "mmluprox/541": "g5babc48d0ab4",
+  "mmluprox/5423": "g2ed436b10eb5",
+  "mmluprox/5460": "gd5bcb0dab654",
+  "mmluprox/5590": "g90faeb828900",
+  "mmluprox/5622": "g1014f3b4eacd",
+  "mmluprox/5631": "ga9894ee77f60",
+  "mmluprox/5652": "gf8c99d70e65c",
+  "mmluprox/5702": "g8d1a6777688f",
+  "mmluprox/5777": "ga5124d1faa07",
+  "mmluprox/5803": "g23c8ef5adeae",
+  "mmluprox/5866": "g21f4e1e4cdc1",
+  "mmluprox/5871": "g41700f1b5e1e",
+  "mmluprox/5872": "g880896a508d0",
+  "mmluprox/5913": "gbbb70baf523f",
+  "mmluprox/5932": "g6474b9e2538e",
+  "mmluprox/5939": "ga304a6d66a87",
+  "mmluprox/600": "g8897cd1259f5",
+  "mmluprox/6005": "g1a275a94d852",
+  "mmluprox/6027": "g441a8155ac15",
+  "mmluprox/6031": "g858a20b68589",
+  "mmluprox/6040": "g136d3124c116",
+  "mmluprox/6059": "gd2eaaf9302a8",
+  "mmluprox/6061": "gaa954cb6f80d",
+  "mmluprox/6092": "g2d860a5a38d7",
+  "mmluprox/6148": "g6c76633eb54c",
+  "mmluprox/615": "gb2e0511af698",
+  "mmluprox/619": "g8a234a800e03",
+  "mmluprox/6208": "g8f1c80cf87e2",
+  "mmluprox/6254": "g5f20bc1c9523",
+  "mmluprox/6276": "g1f85a421b990",
+  "mmluprox/6288": "ge2e3cbe77e0d",
+  "mmluprox/6299": "g00b59281e071",
+  "mmluprox/6319": "ge47f6367f51d",
+  "mmluprox/633": "gda4ad6fdbe0d",
+  "mmluprox/6350": "ge224fad58cdc",
+  "mmluprox/6352": "g760d8496cb84",
+  "mmluprox/6359": "g03f55a8ffea9",
+  "mmluprox/6372": "g67c48975eaac",
+  "mmluprox/6379": "gb526d18edcc7",
+  "mmluprox/638": "gdc8b69dcb011",
+  "mmluprox/6395": "g73d20d892e72",
+  "mmluprox/6405": "g64f7291ce2e5",
+  "mmluprox/6414": "ga9f85578e248",
+  "mmluprox/6423": "g0d022bbb364e",
+  "mmluprox/6483": "ge760549fc53b",
+  "mmluprox/6533": "g0864327a4d1f",
+  "mmluprox/659": "g0813fd5da7c6",
+  "mmluprox/6598": "g9a591aee1cb3",
+  "mmluprox/6644": "g19a7ebc15450",
+  "mmluprox/6652": "g19a7d9513109",
+  "mmluprox/6660": "g57471629b25b",
+  "mmluprox/6715": "ge4140eeace85",
+  "mmluprox/6749": "ge455a76880bd",
+  "mmluprox/678": "g8ee5665d33bb",
+  "mmluprox/6782": "g476a77d11497",
+  "mmluprox/6788": "g28f9747a43ad",
+  "mmluprox/6795": "g88cfa7b2ff67",
+  "mmluprox/6805": "gdcf3765bf2e4",
+  "mmluprox/681": "g4c2d8fb8b633",
+  "mmluprox/6811": "g7d13daca3d58",
+  "mmluprox/6826": "g3d7f68f9a7e2",
+  "mmluprox/6873": "g21dd106f201d",
+  "mmluprox/6902": "g3948db677b03",
+  "mmluprox/6923": "gc8db489c54ba",
+  "mmluprox/70": "g8f26a03b0da5",
+  "mmluprox/7046": "gcff41195d8cd",
+  "mmluprox/7074": "gfb5536c369ab",
+  "mmluprox/7086": "g97db623415a8",
+  "mmluprox/7099": "g8a7a877e923e",
+  "mmluprox/7164": "gb084bdfa5bcd",
+  "mmluprox/7165": "ga853a2e7968b",
+  "mmluprox/7209": "gb5e9fd1e43d3",
+  "mmluprox/7240": "g45d79f93e6b6",
+  "mmluprox/7288": "g87305e6b6d74",
+  "mmluprox/7301": "g47f478357065",
+  "mmluprox/7308": "gc7c134a592bd",
+  "mmluprox/7309": "gd457a8dfb0da",
+  "mmluprox/733": "gc906b35a8aef",
+  "mmluprox/7363": "ga2fcde555312",
+  "mmluprox/7367": "gd2f2fc48e543",
+  "mmluprox/7385": "g8748d7998e10",
+  "mmluprox/7402": "g00361b30bff6",
+  "mmluprox/7426": "gda4e3877a2ac",
+  "mmluprox/7434": "g97264e3fb97b",
+  "mmluprox/7450": "g337d3e24362d",
+  "mmluprox/7454": "g5eba1461970e",
+  "mmluprox/7503": "g685835c996ea",
+  "mmluprox/7506": "g78247534aa54",
+  "mmluprox/7516": "gbbac5fbf9cd1",
+  "mmluprox/7550": "g1f2d1bff913a",
+  "mmluprox/7593": "gf0d59faa20da",
+  "mmluprox/7621": "g73b88b52ae1f",
+  "mmluprox/7625": "ga9b34f0348fe",
+  "mmluprox/7658": "g5c6a6293008c",
+  "mmluprox/7671": "gd7e4ef393faf",
+  "mmluprox/768": "ga70339d1a0e3",
+  "mmluprox/83": "g56a0c97a4046",
+  "mmluprox/854": "g8f0302d1ac89",
+  "mmluprox/93": "gbd4a79722fbf"
+ },
+ "licenses": {
+  "gsm8ktr": "MIT (openai/gsm8k)",
+  "mmluprox": "MIT (TIGER-Lab/MMLU-Pro)"
+ },
+ "meta": {
+  "gsm8ktr/1002": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1036": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1062": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1088": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1099": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1103": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/112": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1197": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1209": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1222": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1225": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/125": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1253": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/135": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1372": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1399": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1430": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1436": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/147": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1472": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1473": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1494": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1502": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1508": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/155": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1568": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1581": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1596": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/16": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1624": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1631": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1647": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1657": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1689": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1691": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1734": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1743": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1759": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1766": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1769": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1791": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1792": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1810": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1817": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1823": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1919": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/1957": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/197": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2011": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2019": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2029": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2059": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2070": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2101": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2140": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2147": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2198": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2215": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/222": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2285": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2305": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2314": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2316": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2335": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2350": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2429": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2498": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2511": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2518": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2550": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2551": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2563": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2586": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2607": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2610": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2619": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2658": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2661": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2743": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2748": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2766": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2800": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2805": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2820": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2851": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2853": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2858": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2899": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2942": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/2960": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3002": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3009": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3030": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3033": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3039": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3048": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3065": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3072": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3085": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3128": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3173": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3201": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3251": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/328": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/329": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3294": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3309": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3331": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3338": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3353": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3410": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3431": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3448": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3512": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3558": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3569": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3576": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3620": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3657": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3663": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3668": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3685": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3709": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3755": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3795": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3796": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3828": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3855": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3867": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3889": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/389": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3892": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3906": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/3984": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4007": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4008": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4032": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4057": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4067": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4074": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4100": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4107": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4121": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4124": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4132": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4207": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4219": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4226": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4239": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4254": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4257": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4369": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4397": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4400": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4409": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/441": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4411": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4414": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4421": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4422": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4444": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4446": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4470": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4484": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4490": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4504": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4546": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4562": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4654": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4672": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4741": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4763": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4770": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4786": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4827": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4835": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4847": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4867": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/489": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4919": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4926": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4934": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4947": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4969": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4974": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/4990": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5008": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5023": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5039": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5050": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5073": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5087": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5116": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5121": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5156": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5157": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5164": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5172": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5179": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5185": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5232": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5237": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5266": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5289": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5301": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5304": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5307": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5310": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/533": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5344": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5421": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5444": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5460": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5461": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5520": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5538": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5559": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5562": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5608": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5611": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/566": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5670": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5675": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5704": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5758": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5789": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5796": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5832": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5841": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/585": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5893": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5897": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5899": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/5926": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6081": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/613": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6144": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6192": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6222": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6225": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6288": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6297": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/63": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/632": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/634": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6358": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6401": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6435": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6466": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6467": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6469": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/650": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6500": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6515": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6579": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6587": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6588": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6624": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6631": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6634": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6646": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6659": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6676": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/67": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6741": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6759": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6817": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6831": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6896": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/691": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6921": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6928": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6936": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6939": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6941": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6945": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/696": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/6968": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7023": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7029": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/703": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7101": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7110": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7114": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7154": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7187": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7249": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7265": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/727": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7281": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7289": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7330": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7351": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7369": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7397": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/741": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7423": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7444": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7466": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/7471": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/755": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/768": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/787": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/799": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/906": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/95": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/952": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/960": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/970": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "gsm8ktr/996": {
+   "ds": "gsm8ktr",
+   "stratum": "train"
+  },
+  "mmluprox/100": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/10372": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10387": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10406": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10425": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10466": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10467": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10475": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10481": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10490": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10522": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10546": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10567": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10623": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10648": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10701": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10725": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10741": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10756": {
+   "ds": "mmluprox",
+   "stratum": "computer science"
+  },
+  "mmluprox/10774": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/10829": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/10832": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/10892": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/10963": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/11023": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/11060": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/11084": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/11145": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/11181": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/11208": {
+   "ds": "mmluprox",
+   "stratum": "philosophy"
+  },
+  "mmluprox/149": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/182": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/235": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/2834": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/2869": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/2887": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/2930": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/2936": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/2973": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3079": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3122": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3123": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3128": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3134": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3192": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3200": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3205": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3236": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/324": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/3291": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3296": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3316": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3326": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3338": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3366": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/3435": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/345": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/3458": {
+   "ds": "mmluprox",
+   "stratum": "biology"
+  },
+  "mmluprox/348": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/353": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/388": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/393": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/414": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/424": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/498": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/5060": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5088": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5104": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/512": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/5149": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5152": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5170": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5209": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5224": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5271": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5277": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5325": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5347": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5358": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/541": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/5423": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5460": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5590": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5622": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5631": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5652": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5702": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5777": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5803": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5866": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5871": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5872": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5913": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5932": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/5939": {
+   "ds": "mmluprox",
+   "stratum": "other"
+  },
+  "mmluprox/600": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/6005": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6027": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6031": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6040": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6059": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6061": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6092": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6148": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/615": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/619": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/6208": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6254": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6276": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6288": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6299": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6319": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/633": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/6350": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6352": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6359": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6372": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6379": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/638": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/6395": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6405": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6414": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6423": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6483": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6533": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/659": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/6598": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6644": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6652": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6660": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6715": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6749": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/678": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/6782": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6788": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6795": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6805": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/681": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/6811": {
+   "ds": "mmluprox",
+   "stratum": "health"
+  },
+  "mmluprox/6826": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/6873": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/6902": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/6923": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/70": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/7046": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7074": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7086": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7099": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7164": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7165": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7209": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7240": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7288": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7301": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7308": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7309": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/733": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/7363": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7367": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7385": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7402": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7426": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7434": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7450": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7454": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7503": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7506": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7516": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7550": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7593": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7621": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7625": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7658": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/7671": {
+   "ds": "mmluprox",
+   "stratum": "economics"
+  },
+  "mmluprox/768": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/83": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/854": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  },
+  "mmluprox/93": {
+   "ds": "mmluprox",
+   "stratum": "business"
+  }
+ },
+ "pool": {
+  "fresh_after_group_exclusion": 12452,
+  "fresh_candidates": 12474,
+  "fresh_groups": 12040,
+  "near_dup_pairs": 2995,
+  "no_unused_rows": [
+   "smallmath",
+   "gsmp",
+   "math500"
+  ],
+  "used_uids": 2860
+ },
+ "protocol": "corrop-v5",
+ "roles": {
+  "ar": [
+   "gsm8ktr/1002",
+   "gsm8ktr/1099",
+   "gsm8ktr/1197",
+   "gsm8ktr/1372",
+   "gsm8ktr/147",
+   "gsm8ktr/1508",
+   "gsm8ktr/1647",
+   "gsm8ktr/1734",
+   "gsm8ktr/1769",
+   "gsm8ktr/1791",
+   "gsm8ktr/2019",
+   "gsm8ktr/2147",
+   "gsm8ktr/2285",
+   "gsm8ktr/2305",
+   "gsm8ktr/2314",
+   "gsm8ktr/2335",
+   "gsm8ktr/2350",
+   "gsm8ktr/2498",
+   "gsm8ktr/2586",
+   "gsm8ktr/2619",
+   "gsm8ktr/2743",
+   "gsm8ktr/3002",
+   "gsm8ktr/3309",
+   "gsm8ktr/3431",
+   "gsm8ktr/3512",
+   "gsm8ktr/3663",
+   "gsm8ktr/3796",
+   "gsm8ktr/389",
+   "gsm8ktr/4057",
+   "gsm8ktr/4067",
+   "gsm8ktr/4124",
+   "gsm8ktr/4254",
+   "gsm8ktr/4400",
+   "gsm8ktr/4411",
+   "gsm8ktr/4414",
+   "gsm8ktr/4484",
+   "gsm8ktr/4546",
+   "gsm8ktr/4847",
+   "gsm8ktr/4867",
+   "gsm8ktr/4919",
+   "gsm8ktr/4926",
+   "gsm8ktr/5039",
+   "gsm8ktr/5156",
+   "gsm8ktr/5172",
+   "gsm8ktr/5289",
+   "gsm8ktr/5344",
+   "gsm8ktr/5421",
+   "gsm8ktr/5538",
+   "gsm8ktr/5611",
+   "gsm8ktr/566",
+   "gsm8ktr/5675",
+   "gsm8ktr/613",
+   "gsm8ktr/634",
+   "gsm8ktr/6515",
+   "gsm8ktr/6587",
+   "gsm8ktr/6624",
+   "gsm8ktr/6741",
+   "gsm8ktr/6831",
+   "gsm8ktr/6896",
+   "gsm8ktr/691",
+   "gsm8ktr/6968",
+   "gsm8ktr/703",
+   "gsm8ktr/7114",
+   "gsm8ktr/7154",
+   "gsm8ktr/7249",
+   "gsm8ktr/7330",
+   "gsm8ktr/7369",
+   "gsm8ktr/7397",
+   "gsm8ktr/799",
+   "gsm8ktr/996",
+   "mmluprox/10425",
+   "mmluprox/10829",
+   "mmluprox/10832",
+   "mmluprox/11023",
+   "mmluprox/11060",
+   "mmluprox/11181",
+   "mmluprox/149",
+   "mmluprox/2834",
+   "mmluprox/3192",
+   "mmluprox/3200",
+   "mmluprox/3326",
+   "mmluprox/3338",
+   "mmluprox/3435",
+   "mmluprox/5088",
+   "mmluprox/5460",
+   "mmluprox/5590",
+   "mmluprox/5622",
+   "mmluprox/5871",
+   "mmluprox/5913",
+   "mmluprox/6092",
+   "mmluprox/633",
+   "mmluprox/6350",
+   "mmluprox/6483",
+   "mmluprox/6811",
+   "mmluprox/7099",
+   "mmluprox/7209",
+   "mmluprox/7301",
+   "mmluprox/7309",
+   "mmluprox/733",
+   "mmluprox/7506"
+  ],
+  "cal": [
+   "gsm8ktr/1473",
+   "gsm8ktr/1568",
+   "gsm8ktr/16",
+   "gsm8ktr/1631",
+   "gsm8ktr/1792",
+   "gsm8ktr/2070",
+   "gsm8ktr/2101",
+   "gsm8ktr/2658",
+   "gsm8ktr/2800",
+   "gsm8ktr/3033",
+   "gsm8ktr/3085",
+   "gsm8ktr/3128",
+   "gsm8ktr/3294",
+   "gsm8ktr/3338",
+   "gsm8ktr/3620",
+   "gsm8ktr/3709",
+   "gsm8ktr/3855",
+   "gsm8ktr/3867",
+   "gsm8ktr/3906",
+   "gsm8ktr/441",
+   "gsm8ktr/4444",
+   "gsm8ktr/4827",
+   "gsm8ktr/489",
+   "gsm8ktr/5185",
+   "gsm8ktr/5237",
+   "gsm8ktr/5266",
+   "gsm8ktr/5562",
+   "gsm8ktr/6297",
+   "gsm8ktr/632",
+   "gsm8ktr/6500",
+   "gsm8ktr/6579",
+   "gsm8ktr/6631",
+   "gsm8ktr/6921",
+   "gsm8ktr/7289",
+   "gsm8ktr/7351",
+   "gsm8ktr/7444",
+   "gsm8ktr/7471",
+   "gsm8ktr/95",
+   "gsm8ktr/952",
+   "gsm8ktr/960",
+   "mmluprox/10387",
+   "mmluprox/10522",
+   "mmluprox/10892",
+   "mmluprox/11208",
+   "mmluprox/182",
+   "mmluprox/3079",
+   "mmluprox/3205",
+   "mmluprox/5104",
+   "mmluprox/5149",
+   "mmluprox/5277",
+   "mmluprox/5325",
+   "mmluprox/5423",
+   "mmluprox/5652",
+   "mmluprox/5777",
+   "mmluprox/600",
+   "mmluprox/6027",
+   "mmluprox/6148",
+   "mmluprox/619",
+   "mmluprox/6299",
+   "mmluprox/6352",
+   "mmluprox/7046",
+   "mmluprox/7308",
+   "mmluprox/7625",
+   "mmluprox/7658"
+  ],
+  "dev": [
+   "gsm8ktr/1494",
+   "gsm8ktr/2511",
+   "gsm8ktr/2748",
+   "gsm8ktr/2851",
+   "gsm8ktr/2853",
+   "gsm8ktr/3065",
+   "gsm8ktr/3668",
+   "gsm8ktr/3984",
+   "gsm8ktr/4121",
+   "gsm8ktr/4397",
+   "gsm8ktr/4835",
+   "gsm8ktr/5008",
+   "gsm8ktr/5704",
+   "gsm8ktr/5789",
+   "gsm8ktr/6192",
+   "gsm8ktr/696",
+   "mmluprox/100",
+   "mmluprox/10774",
+   "mmluprox/3291",
+   "mmluprox/5209",
+   "mmluprox/6319",
+   "mmluprox/6873",
+   "mmluprox/7503",
+   "mmluprox/854"
+  ],
+  "fit": [
+   "gsm8ktr/1088",
+   "gsm8ktr/1103",
+   "gsm8ktr/1225",
+   "gsm8ktr/1399",
+   "gsm8ktr/1436",
+   "gsm8ktr/1502",
+   "gsm8ktr/155",
+   "gsm8ktr/1689",
+   "gsm8ktr/1691",
+   "gsm8ktr/1766",
+   "gsm8ktr/1810",
+   "gsm8ktr/1823",
+   "gsm8ktr/2029",
+   "gsm8ktr/2059",
+   "gsm8ktr/2140",
+   "gsm8ktr/2550",
+   "gsm8ktr/2766",
+   "gsm8ktr/3030",
+   "gsm8ktr/3331",
+   "gsm8ktr/3558",
+   "gsm8ktr/3576",
+   "gsm8ktr/3657",
+   "gsm8ktr/3755",
+   "gsm8ktr/3795",
+   "gsm8ktr/3828",
+   "gsm8ktr/3892",
+   "gsm8ktr/4074",
+   "gsm8ktr/4100",
+   "gsm8ktr/4226",
+   "gsm8ktr/4239",
+   "gsm8ktr/4369",
+   "gsm8ktr/4446",
+   "gsm8ktr/4490",
+   "gsm8ktr/4562",
+   "gsm8ktr/4672",
+   "gsm8ktr/4763",
+   "gsm8ktr/4770",
+   "gsm8ktr/4934",
+   "gsm8ktr/5073",
+   "gsm8ktr/5087",
+   "gsm8ktr/5304",
+   "gsm8ktr/5307",
+   "gsm8ktr/5310",
+   "gsm8ktr/533",
+   "gsm8ktr/5460",
+   "gsm8ktr/5559",
+   "gsm8ktr/5608",
+   "gsm8ktr/585",
+   "gsm8ktr/5893",
+   "gsm8ktr/5897",
+   "gsm8ktr/5926",
+   "gsm8ktr/6081",
+   "gsm8ktr/6222",
+   "gsm8ktr/6225",
+   "gsm8ktr/6288",
+   "gsm8ktr/650",
+   "gsm8ktr/67",
+   "gsm8ktr/6817",
+   "gsm8ktr/6945",
+   "gsm8ktr/7110",
+   "gsm8ktr/7187",
+   "gsm8ktr/727",
+   "gsm8ktr/7423",
+   "gsm8ktr/7466",
+   "mmluprox/10406",
+   "mmluprox/10701",
+   "mmluprox/324",
+   "mmluprox/3316",
+   "mmluprox/3366",
+   "mmluprox/388",
+   "mmluprox/414",
+   "mmluprox/5060",
+   "mmluprox/5152",
+   "mmluprox/5170",
+   "mmluprox/5224",
+   "mmluprox/5358",
+   "mmluprox/541",
+   "mmluprox/6059",
+   "mmluprox/6061",
+   "mmluprox/615",
+   "mmluprox/6208",
+   "mmluprox/6254",
+   "mmluprox/6288",
+   "mmluprox/6359",
+   "mmluprox/6372",
+   "mmluprox/6395",
+   "mmluprox/6423",
+   "mmluprox/659",
+   "mmluprox/678",
+   "mmluprox/6782",
+   "mmluprox/6788",
+   "mmluprox/6826",
+   "mmluprox/7086",
+   "mmluprox/7363",
+   "mmluprox/7434",
+   "mmluprox/7450",
+   "mmluprox/7454",
+   "mmluprox/7516",
+   "mmluprox/7593",
+   "mmluprox/7621"
+  ],
+  "test": [
+   "gsm8ktr/1036",
+   "gsm8ktr/1062",
+   "gsm8ktr/112",
+   "gsm8ktr/1209",
+   "gsm8ktr/1222",
+   "gsm8ktr/125",
+   "gsm8ktr/1253",
+   "gsm8ktr/135",
+   "gsm8ktr/1430",
+   "gsm8ktr/1472",
+   "gsm8ktr/1581",
+   "gsm8ktr/1596",
+   "gsm8ktr/1624",
+   "gsm8ktr/1657",
+   "gsm8ktr/1743",
+   "gsm8ktr/1759",
+   "gsm8ktr/1817",
+   "gsm8ktr/1919",
+   "gsm8ktr/1957",
+   "gsm8ktr/197",
+   "gsm8ktr/2011",
+   "gsm8ktr/2198",
+   "gsm8ktr/2215",
+   "gsm8ktr/222",
+   "gsm8ktr/2316",
+   "gsm8ktr/2429",
+   "gsm8ktr/2518",
+   "gsm8ktr/2551",
+   "gsm8ktr/2563",
+   "gsm8ktr/2607",
+   "gsm8ktr/2610",
+   "gsm8ktr/2661",
+   "gsm8ktr/2805",
+   "gsm8ktr/2820",
+   "gsm8ktr/2858",
+   "gsm8ktr/2899",
+   "gsm8ktr/2942",
+   "gsm8ktr/2960",
+   "gsm8ktr/3009",
+   "gsm8ktr/3039",
+   "gsm8ktr/3048",
+   "gsm8ktr/3072",
+   "gsm8ktr/3173",
+   "gsm8ktr/3201",
+   "gsm8ktr/3251",
+   "gsm8ktr/328",
+   "gsm8ktr/329",
+   "gsm8ktr/3353",
+   "gsm8ktr/3410",
+   "gsm8ktr/3448",
+   "gsm8ktr/3569",
+   "gsm8ktr/3685",
+   "gsm8ktr/3889",
+   "gsm8ktr/4007",
+   "gsm8ktr/4008",
+   "gsm8ktr/4032",
+   "gsm8ktr/4107",
+   "gsm8ktr/4132",
+   "gsm8ktr/4207",
+   "gsm8ktr/4219",
+   "gsm8ktr/4257",
+   "gsm8ktr/4409",
+   "gsm8ktr/4421",
+   "gsm8ktr/4422",
+   "gsm8ktr/4470",
+   "gsm8ktr/4504",
+   "gsm8ktr/4654",
+   "gsm8ktr/4741",
+   "gsm8ktr/4786",
+   "gsm8ktr/4947",
+   "gsm8ktr/4969",
+   "gsm8ktr/4974",
+   "gsm8ktr/4990",
+   "gsm8ktr/5023",
+   "gsm8ktr/5050",
+   "gsm8ktr/5116",
+   "gsm8ktr/5121",
+   "gsm8ktr/5157",
+   "gsm8ktr/5164",
+   "gsm8ktr/5179",
+   "gsm8ktr/5232",
+   "gsm8ktr/5301",
+   "gsm8ktr/5444",
+   "gsm8ktr/5461",
+   "gsm8ktr/5520",
+   "gsm8ktr/5670",
+   "gsm8ktr/5758",
+   "gsm8ktr/5796",
+   "gsm8ktr/5832",
+   "gsm8ktr/5841",
+   "gsm8ktr/5899",
+   "gsm8ktr/6144",
+   "gsm8ktr/63",
+   "gsm8ktr/6358",
+   "gsm8ktr/6401",
+   "gsm8ktr/6435",
+   "gsm8ktr/6466",
+   "gsm8ktr/6467",
+   "gsm8ktr/6469",
+   "gsm8ktr/6588",
+   "gsm8ktr/6634",
+   "gsm8ktr/6646",
+   "gsm8ktr/6659",
+   "gsm8ktr/6676",
+   "gsm8ktr/6759",
+   "gsm8ktr/6928",
+   "gsm8ktr/6936",
+   "gsm8ktr/6939",
+   "gsm8ktr/6941",
+   "gsm8ktr/7023",
+   "gsm8ktr/7029",
+   "gsm8ktr/7101",
+   "gsm8ktr/7265",
+   "gsm8ktr/7281",
+   "gsm8ktr/741",
+   "gsm8ktr/755",
+   "gsm8ktr/768",
+   "gsm8ktr/787",
+   "gsm8ktr/906",
+   "gsm8ktr/970",
+   "mmluprox/10372",
+   "mmluprox/10466",
+   "mmluprox/10467",
+   "mmluprox/10475",
+   "mmluprox/10481",
+   "mmluprox/10490",
+   "mmluprox/10546",
+   "mmluprox/10567",
+   "mmluprox/10623",
+   "mmluprox/10648",
+   "mmluprox/10725",
+   "mmluprox/10741",
+   "mmluprox/10756",
+   "mmluprox/10963",
+   "mmluprox/11084",
+   "mmluprox/11145",
+   "mmluprox/235",
+   "mmluprox/2869",
+   "mmluprox/2887",
+   "mmluprox/2930",
+   "mmluprox/2936",
+   "mmluprox/2973",
+   "mmluprox/3122",
+   "mmluprox/3123",
+   "mmluprox/3128",
+   "mmluprox/3134",
+   "mmluprox/3236",
+   "mmluprox/3296",
+   "mmluprox/345",
+   "mmluprox/3458",
+   "mmluprox/348",
+   "mmluprox/353",
+   "mmluprox/393",
+   "mmluprox/424",
+   "mmluprox/498",
+   "mmluprox/512",
+   "mmluprox/5271",
+   "mmluprox/5347",
+   "mmluprox/5631",
+   "mmluprox/5702",
+   "mmluprox/5803",
+   "mmluprox/5866",
+   "mmluprox/5872",
+   "mmluprox/5932",
+   "mmluprox/5939",
+   "mmluprox/6005",
+   "mmluprox/6031",
+   "mmluprox/6040",
+   "mmluprox/6276",
+   "mmluprox/6379",
+   "mmluprox/638",
+   "mmluprox/6405",
+   "mmluprox/6414",
+   "mmluprox/6533",
+   "mmluprox/6598",
+   "mmluprox/6644",
+   "mmluprox/6652",
+   "mmluprox/6660",
+   "mmluprox/6715",
+   "mmluprox/6749",
+   "mmluprox/6795",
+   "mmluprox/6805",
+   "mmluprox/681",
+   "mmluprox/6902",
+   "mmluprox/6923",
+   "mmluprox/70",
+   "mmluprox/7074",
+   "mmluprox/7164",
+   "mmluprox/7165",
+   "mmluprox/7240",
+   "mmluprox/7288",
+   "mmluprox/7367",
+   "mmluprox/7385",
+   "mmluprox/7402",
+   "mmluprox/7426",
+   "mmluprox/7550",
+   "mmluprox/7671",
+   "mmluprox/768",
+   "mmluprox/83",
+   "mmluprox/93"
+  ]
+ },
+ "roles_sha256": "91e10282838b2d1f3f059393d73645d32e3e876dd6b819e049b28683690194ba",
+ "rule": "fresh = never in configs/selection.json, any old split role or corrop-v3/v4 fresh roles; groups touching a used row removed; Jaccard>=0.60 char-5gram near-dups (gsmsym by original GSM8K question); 1 instance per group",
+ "seed": 202612095,
+ "selection": {
+  "gsm8ktr": {
+   "v5ar": [
+    "gsm8ktr/1002",
+    "gsm8ktr/1099",
+    "gsm8ktr/1197",
+    "gsm8ktr/1372",
+    "gsm8ktr/147",
+    "gsm8ktr/1508",
+    "gsm8ktr/1647",
+    "gsm8ktr/1734",
+    "gsm8ktr/1769",
+    "gsm8ktr/1791",
+    "gsm8ktr/2019",
+    "gsm8ktr/2147",
+    "gsm8ktr/2285",
+    "gsm8ktr/2305",
+    "gsm8ktr/2314",
+    "gsm8ktr/2335",
+    "gsm8ktr/2350",
+    "gsm8ktr/2498",
+    "gsm8ktr/2586",
+    "gsm8ktr/2619",
+    "gsm8ktr/2743",
+    "gsm8ktr/3002",
+    "gsm8ktr/3309",
+    "gsm8ktr/3431",
+    "gsm8ktr/3512",
+    "gsm8ktr/3663",
+    "gsm8ktr/3796",
+    "gsm8ktr/389",
+    "gsm8ktr/4057",
+    "gsm8ktr/4067",
+    "gsm8ktr/4124",
+    "gsm8ktr/4254",
+    "gsm8ktr/4400",
+    "gsm8ktr/4411",
+    "gsm8ktr/4414",
+    "gsm8ktr/4484",
+    "gsm8ktr/4546",
+    "gsm8ktr/4847",
+    "gsm8ktr/4867",
+    "gsm8ktr/4919",
+    "gsm8ktr/4926",
+    "gsm8ktr/5039",
+    "gsm8ktr/5156",
+    "gsm8ktr/5172",
+    "gsm8ktr/5289",
+    "gsm8ktr/5344",
+    "gsm8ktr/5421",
+    "gsm8ktr/5538",
+    "gsm8ktr/5611",
+    "gsm8ktr/566",
+    "gsm8ktr/5675",
+    "gsm8ktr/613",
+    "gsm8ktr/634",
+    "gsm8ktr/6515",
+    "gsm8ktr/6587",
+    "gsm8ktr/6624",
+    "gsm8ktr/6741",
+    "gsm8ktr/6831",
+    "gsm8ktr/6896",
+    "gsm8ktr/691",
+    "gsm8ktr/6968",
+    "gsm8ktr/703",
+    "gsm8ktr/7114",
+    "gsm8ktr/7154",
+    "gsm8ktr/7249",
+    "gsm8ktr/7330",
+    "gsm8ktr/7369",
+    "gsm8ktr/7397",
+    "gsm8ktr/799",
+    "gsm8ktr/996"
+   ],
+   "v5fresh": [
+    "gsm8ktr/1036",
+    "gsm8ktr/1062",
+    "gsm8ktr/1088",
+    "gsm8ktr/1103",
+    "gsm8ktr/112",
+    "gsm8ktr/1209",
+    "gsm8ktr/1222",
+    "gsm8ktr/1225",
+    "gsm8ktr/125",
+    "gsm8ktr/1253",
+    "gsm8ktr/135",
+    "gsm8ktr/1399",
+    "gsm8ktr/1430",
+    "gsm8ktr/1436",
+    "gsm8ktr/1472",
+    "gsm8ktr/1473",
+    "gsm8ktr/1494",
+    "gsm8ktr/1502",
+    "gsm8ktr/155",
+    "gsm8ktr/1568",
+    "gsm8ktr/1581",
+    "gsm8ktr/1596",
+    "gsm8ktr/16",
+    "gsm8ktr/1624",
+    "gsm8ktr/1631",
+    "gsm8ktr/1657",
+    "gsm8ktr/1689",
+    "gsm8ktr/1691",
+    "gsm8ktr/1743",
+    "gsm8ktr/1759",
+    "gsm8ktr/1766",
+    "gsm8ktr/1792",
+    "gsm8ktr/1810",
+    "gsm8ktr/1817",
+    "gsm8ktr/1823",
+    "gsm8ktr/1919",
+    "gsm8ktr/1957",
+    "gsm8ktr/197",
+    "gsm8ktr/2011",
+    "gsm8ktr/2029",
+    "gsm8ktr/2059",
+    "gsm8ktr/2070",
+    "gsm8ktr/2101",
+    "gsm8ktr/2140",
+    "gsm8ktr/2198",
+    "gsm8ktr/2215",
+    "gsm8ktr/222",
+    "gsm8ktr/2316",
+    "gsm8ktr/2429",
+    "gsm8ktr/2511",
+    "gsm8ktr/2518",
+    "gsm8ktr/2550",
+    "gsm8ktr/2551",
+    "gsm8ktr/2563",
+    "gsm8ktr/2607",
+    "gsm8ktr/2610",
+    "gsm8ktr/2658",
+    "gsm8ktr/2661",
+    "gsm8ktr/2748",
+    "gsm8ktr/2766",
+    "gsm8ktr/2800",
+    "gsm8ktr/2805",
+    "gsm8ktr/2820",
+    "gsm8ktr/2851",
+    "gsm8ktr/2853",
+    "gsm8ktr/2858",
+    "gsm8ktr/2899",
+    "gsm8ktr/2942",
+    "gsm8ktr/2960",
+    "gsm8ktr/3009",
+    "gsm8ktr/3030",
+    "gsm8ktr/3033",
+    "gsm8ktr/3039",
+    "gsm8ktr/3048",
+    "gsm8ktr/3065",
+    "gsm8ktr/3072",
+    "gsm8ktr/3085",
+    "gsm8ktr/3128",
+    "gsm8ktr/3173",
+    "gsm8ktr/3201",
+    "gsm8ktr/3251",
+    "gsm8ktr/328",
+    "gsm8ktr/329",
+    "gsm8ktr/3294",
+    "gsm8ktr/3331",
+    "gsm8ktr/3338",
+    "gsm8ktr/3353",
+    "gsm8ktr/3410",
+    "gsm8ktr/3448",
+    "gsm8ktr/3558",
+    "gsm8ktr/3569",
+    "gsm8ktr/3576",
+    "gsm8ktr/3620",
+    "gsm8ktr/3657",
+    "gsm8ktr/3668",
+    "gsm8ktr/3685",
+    "gsm8ktr/3709",
+    "gsm8ktr/3755",
+    "gsm8ktr/3795",
+    "gsm8ktr/3828",
+    "gsm8ktr/3855",
+    "gsm8ktr/3867",
+    "gsm8ktr/3889",
+    "gsm8ktr/3892",
+    "gsm8ktr/3906",
+    "gsm8ktr/3984",
+    "gsm8ktr/4007",
+    "gsm8ktr/4008",
+    "gsm8ktr/4032",
+    "gsm8ktr/4074",
+    "gsm8ktr/4100",
+    "gsm8ktr/4107",
+    "gsm8ktr/4121",
+    "gsm8ktr/4132",
+    "gsm8ktr/4207",
+    "gsm8ktr/4219",
+    "gsm8ktr/4226",
+    "gsm8ktr/4239",
+    "gsm8ktr/4257",
+    "gsm8ktr/4369",
+    "gsm8ktr/4397",
+    "gsm8ktr/4409",
+    "gsm8ktr/441",
+    "gsm8ktr/4421",
+    "gsm8ktr/4422",
+    "gsm8ktr/4444",
+    "gsm8ktr/4446",
+    "gsm8ktr/4470",
+    "gsm8ktr/4490",
+    "gsm8ktr/4504",
+    "gsm8ktr/4562",
+    "gsm8ktr/4654",
+    "gsm8ktr/4672",
+    "gsm8ktr/4741",
+    "gsm8ktr/4763",
+    "gsm8ktr/4770",
+    "gsm8ktr/4786",
+    "gsm8ktr/4827",
+    "gsm8ktr/4835",
+    "gsm8ktr/489",
+    "gsm8ktr/4934",
+    "gsm8ktr/4947",
+    "gsm8ktr/4969",
+    "gsm8ktr/4974",
+    "gsm8ktr/4990",
+    "gsm8ktr/5008",
+    "gsm8ktr/5023",
+    "gsm8ktr/5050",
+    "gsm8ktr/5073",
+    "gsm8ktr/5087",
+    "gsm8ktr/5116",
+    "gsm8ktr/5121",
+    "gsm8ktr/5157",
+    "gsm8ktr/5164",
+    "gsm8ktr/5179",
+    "gsm8ktr/5185",
+    "gsm8ktr/5232",
+    "gsm8ktr/5237",
+    "gsm8ktr/5266",
+    "gsm8ktr/5301",
+    "gsm8ktr/5304",
+    "gsm8ktr/5307",
+    "gsm8ktr/5310",
+    "gsm8ktr/533",
+    "gsm8ktr/5444",
+    "gsm8ktr/5460",
+    "gsm8ktr/5461",
+    "gsm8ktr/5520",
+    "gsm8ktr/5559",
+    "gsm8ktr/5562",
+    "gsm8ktr/5608",
+    "gsm8ktr/5670",
+    "gsm8ktr/5704",
+    "gsm8ktr/5758",
+    "gsm8ktr/5789",
+    "gsm8ktr/5796",
+    "gsm8ktr/5832",
+    "gsm8ktr/5841",
+    "gsm8ktr/585",
+    "gsm8ktr/5893",
+    "gsm8ktr/5897",
+    "gsm8ktr/5899",
+    "gsm8ktr/5926",
+    "gsm8ktr/6081",
+    "gsm8ktr/6144",
+    "gsm8ktr/6192",
+    "gsm8ktr/6222",
+    "gsm8ktr/6225",
+    "gsm8ktr/6288",
+    "gsm8ktr/6297",
+    "gsm8ktr/63",
+    "gsm8ktr/632",
+    "gsm8ktr/6358",
+    "gsm8ktr/6401",
+    "gsm8ktr/6435",
+    "gsm8ktr/6466",
+    "gsm8ktr/6467",
+    "gsm8ktr/6469",
+    "gsm8ktr/650",
+    "gsm8ktr/6500",
+    "gsm8ktr/6579",
+    "gsm8ktr/6588",
+    "gsm8ktr/6631",
+    "gsm8ktr/6634",
+    "gsm8ktr/6646",
+    "gsm8ktr/6659",
+    "gsm8ktr/6676",
+    "gsm8ktr/67",
+    "gsm8ktr/6759",
+    "gsm8ktr/6817",
+    "gsm8ktr/6921",
+    "gsm8ktr/6928",
+    "gsm8ktr/6936",
+    "gsm8ktr/6939",
+    "gsm8ktr/6941",
+    "gsm8ktr/6945",
+    "gsm8ktr/696",
+    "gsm8ktr/7023",
+    "gsm8ktr/7029",
+    "gsm8ktr/7101",
+    "gsm8ktr/7110",
+    "gsm8ktr/7187",
+    "gsm8ktr/7265",
+    "gsm8ktr/727",
+    "gsm8ktr/7281",
+    "gsm8ktr/7289",
+    "gsm8ktr/7351",
+    "gsm8ktr/741",
+    "gsm8ktr/7423",
+    "gsm8ktr/7444",
+    "gsm8ktr/7466",
+    "gsm8ktr/7471",
+    "gsm8ktr/755",
+    "gsm8ktr/768",
+    "gsm8ktr/787",
+    "gsm8ktr/906",
+    "gsm8ktr/95",
+    "gsm8ktr/952",
+    "gsm8ktr/960",
+    "gsm8ktr/970"
+   ]
+  },
+  "mmluprox": {
+   "v5ar": [
+    "mmluprox/10425",
+    "mmluprox/10829",
+    "mmluprox/10832",
+    "mmluprox/11023",
+    "mmluprox/11060",
+    "mmluprox/11181",
+    "mmluprox/149",
+    "mmluprox/2834",
+    "mmluprox/3192",
+    "mmluprox/3200",
+    "mmluprox/3326",
+    "mmluprox/3338",
+    "mmluprox/3435",
+    "mmluprox/5088",
+    "mmluprox/5460",
+    "mmluprox/5590",
+    "mmluprox/5622",
+    "mmluprox/5871",
+    "mmluprox/5913",
+    "mmluprox/6092",
+    "mmluprox/633",
+    "mmluprox/6350",
+    "mmluprox/6483",
+    "mmluprox/6811",
+    "mmluprox/7099",
+    "mmluprox/7209",
+    "mmluprox/7301",
+    "mmluprox/7309",
+    "mmluprox/733",
+    "mmluprox/7506"
+   ],
+   "v5fresh": [
+    "mmluprox/100",
+    "mmluprox/10372",
+    "mmluprox/10387",
+    "mmluprox/10406",
+    "mmluprox/10466",
+    "mmluprox/10467",
+    "mmluprox/10475",
+    "mmluprox/10481",
+    "mmluprox/10490",
+    "mmluprox/10522",
+    "mmluprox/10546",
+    "mmluprox/10567",
+    "mmluprox/10623",
+    "mmluprox/10648",
+    "mmluprox/10701",
+    "mmluprox/10725",
+    "mmluprox/10741",
+    "mmluprox/10756",
+    "mmluprox/10774",
+    "mmluprox/10892",
+    "mmluprox/10963",
+    "mmluprox/11084",
+    "mmluprox/11145",
+    "mmluprox/11208",
+    "mmluprox/182",
+    "mmluprox/235",
+    "mmluprox/2869",
+    "mmluprox/2887",
+    "mmluprox/2930",
+    "mmluprox/2936",
+    "mmluprox/2973",
+    "mmluprox/3079",
+    "mmluprox/3122",
+    "mmluprox/3123",
+    "mmluprox/3128",
+    "mmluprox/3134",
+    "mmluprox/3205",
+    "mmluprox/3236",
+    "mmluprox/324",
+    "mmluprox/3291",
+    "mmluprox/3296",
+    "mmluprox/3316",
+    "mmluprox/3366",
+    "mmluprox/345",
+    "mmluprox/3458",
+    "mmluprox/348",
+    "mmluprox/353",
+    "mmluprox/388",
+    "mmluprox/393",
+    "mmluprox/414",
+    "mmluprox/424",
+    "mmluprox/498",
+    "mmluprox/5060",
+    "mmluprox/5104",
+    "mmluprox/512",
+    "mmluprox/5149",
+    "mmluprox/5152",
+    "mmluprox/5170",
+    "mmluprox/5209",
+    "mmluprox/5224",
+    "mmluprox/5271",
+    "mmluprox/5277",
+    "mmluprox/5325",
+    "mmluprox/5347",
+    "mmluprox/5358",
+    "mmluprox/541",
+    "mmluprox/5423",
+    "mmluprox/5631",
+    "mmluprox/5652",
+    "mmluprox/5702",
+    "mmluprox/5777",
+    "mmluprox/5803",
+    "mmluprox/5866",
+    "mmluprox/5872",
+    "mmluprox/5932",
+    "mmluprox/5939",
+    "mmluprox/600",
+    "mmluprox/6005",
+    "mmluprox/6027",
+    "mmluprox/6031",
+    "mmluprox/6040",
+    "mmluprox/6059",
+    "mmluprox/6061",
+    "mmluprox/6148",
+    "mmluprox/615",
+    "mmluprox/619",
+    "mmluprox/6208",
+    "mmluprox/6254",
+    "mmluprox/6276",
+    "mmluprox/6288",
+    "mmluprox/6299",
+    "mmluprox/6319",
+    "mmluprox/6352",
+    "mmluprox/6359",
+    "mmluprox/6372",
+    "mmluprox/6379",
+    "mmluprox/638",
+    "mmluprox/6395",
+    "mmluprox/6405",
+    "mmluprox/6414",
+    "mmluprox/6423",
+    "mmluprox/6533",
+    "mmluprox/659",
+    "mmluprox/6598",
+    "mmluprox/6644",
+    "mmluprox/6652",
+    "mmluprox/6660",
+    "mmluprox/6715",
+    "mmluprox/6749",
+    "mmluprox/678",
+    "mmluprox/6782",
+    "mmluprox/6788",
+    "mmluprox/6795",
+    "mmluprox/6805",
+    "mmluprox/681",
+    "mmluprox/6826",
+    "mmluprox/6873",
+    "mmluprox/6902",
+    "mmluprox/6923",
+    "mmluprox/70",
+    "mmluprox/7046",
+    "mmluprox/7074",
+    "mmluprox/7086",
+    "mmluprox/7164",
+    "mmluprox/7165",
+    "mmluprox/7240",
+    "mmluprox/7288",
+    "mmluprox/7308",
+    "mmluprox/7363",
+    "mmluprox/7367",
+    "mmluprox/7385",
+    "mmluprox/7402",
+    "mmluprox/7426",
+    "mmluprox/7434",
+    "mmluprox/7450",
+    "mmluprox/7454",
+    "mmluprox/7503",
+    "mmluprox/7516",
+    "mmluprox/7550",
+    "mmluprox/7593",
+    "mmluprox/7621",
+    "mmluprox/7625",
+    "mmluprox/7658",
+    "mmluprox/7671",
+    "mmluprox/768",
+    "mmluprox/83",
+    "mmluprox/854",
+    "mmluprox/93"
+   ]
+  }
+ },
+ "shortfall": {
+  "ar/gsm8ktr": 0,
+  "ar/mmluprox": 0,
+  "cal/gsm8ktr": 0,
+  "cal/mmluprox": 0,
+  "dev/gsm8ktr": 0,
+  "dev/mmluprox": 0,
+  "fit/gsm8ktr": 0,
+  "fit/mmluprox": 0,
+  "test/gsm8ktr": 0,
+  "test/mmluprox": 0
+ },
+ "shortfall_note": "no fresh MATH-style source offline (MATH-500 fully used); GSM8K train + fresh MMLU-Pro categories",
+ "sources": {
+  "gsm8ktr": [
+   "openai/gsm8k:main/train",
+   "740312add88f781978c0658806c59bc2815b9866"
+  ],
+  "mmluprox": [
+   "TIGER-Lab/MMLU-Pro",
+   "b189ec765aa7ed75c8acfea42df31fdae71f97be"
+  ]
+ }
+}
