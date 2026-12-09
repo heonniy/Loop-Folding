@@ -1,0 +1,60 @@
+{
+ "protocol": "policy-v1 finalists manifest (frozen BEFORE any cal/test replay of these arms)",
+ "frozen_at_server_time": "2026-12-10T03:45",
+ "evidence": "dev exact-prefix P4a/P4b (results/policy_v1/P4) + P3 fits on fit role; no cal/test data seen",
+ "selection_rule_preregistered": "For each model x method arm and each own-cache relative-PPL budget b in {+1%, +3%, +5%} (pooled over the cal panels, doc-cluster bootstrap): among the arm's items (statics and policies, incl. tau grid) choose the one with the fewest mean sequential rounds whose cal relative-PPL UPPER 95% CI <= 1+b; ties -> lower KL. The best static is chosen the same way among statics only. Test reports ALL frozen grid points, but headline comparisons use only the cal-selected items. cal and test replays run concurrently for time reasons; the rule above is fixed here, before either ran.",
+ "risk_fit_provenance": "configs/policy_v1_fitted/huginn_riskfits_frozen0150.json (partial fit-role data at 01:50) -> huginn_p4b_<m>_coef.json",
+ "models": {
+  "huginn": {
+   "kv": "last",
+   "nsh": 4,
+   "arms": {
+    "jac": {
+     "items": "w8K3=8:3+;w8K4=8:4+;w8K6=8:6+;w8K3S4=8:3:4+;E1=16:1/8:2/4:2/4:3",
+     "pols": "T6_3e-4=risk:tau=3e-4,W=8,kmax=8,v=d,fb=k;T6_1e-4=risk:tau=1e-4,W=8,kmax=8,v=d,fb=k;T6_3e-5=risk:tau=3e-5,W=8,kmax=8,v=d,fb=k;T7_1e-4=risk:tau=1e-4,W=8,kmax=8,v=d,fb=k,rule=cost;T7_3e-5=risk:tau=3e-5,W=8,kmax=8,v=d,fb=k,rule=cost;T1p_W8_0.1=tol:v=d,agg=prefix,tau=0.1,W=8,kmax=8,fb=k;T1p_W8_0.03=tol:v=d,agg=prefix,tau=0.03,W=8,kmax=8,fb=k;T4p_0.3=tol:v=d,agg=prefix,tau=0.3,W=8,kmax=8,fb=k",
+     "coef": "configs/policy_v1_fitted/huginn_p4b_jac_coef.json",
+     "dep": "configs/policy_v1_fitted/huginn_p4b_jac_dep.json"
+    },
+    "bro_msec_0_m4": {
+     "items": "w8K4=8:4+",
+     "pols": "T6_1e-4=risk:tau=1e-4,W=8,kmax=8,v=d,fb=k;T7_3e-5=risk:tau=3e-5,W=8,kmax=8,v=d,fb=k,rule=cost",
+     "coef": "configs/policy_v1_fitted/huginn_p4b_bro_msec_0_m4_coef.json"
+    }
+   },
+   "cal_panels": [
+    [
+     "nat",
+     "nat",
+     8
+    ],
+    [
+     "gsm",
+     "sol",
+     8
+    ]
+   ],
+   "test_panels": [
+    [
+     "nat",
+     "nat",
+     12
+    ],
+    [
+     "gsm",
+     "sol",
+     12
+    ],
+    [
+     "gsm",
+     "gen",
+     8
+    ],
+    [
+     "m500",
+     "sol",
+     8
+    ]
+   ]
+  }
+ }
+}
