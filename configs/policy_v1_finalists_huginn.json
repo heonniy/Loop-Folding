@@ -6,7 +6,7 @@
  "risk_fit_provenance": "configs/policy_v1_fitted/huginn_riskfits_frozen0150.json (partial fit-role data at 01:50) -> huginn_p4b_<m>_coef.json",
  "models": {
   "huginn": {
-   "kv": "last",
+   "kv": "full,last",
    "nsh": 4,
    "arms": {
     "jac": {
@@ -54,7 +54,9 @@
      "sol",
      8
     ]
-   ]
+   ],
+   "item_kv": "last"
   }
- }
+ },
+ "technical_fix_2026-12-10T04:03": "replay requires the 'full' bank map for the native reference row; Huginn arms now run with --policies full,last --item_policies last (items/policies/thresholds unchanged; first attempt failed before any doc)."
 }
