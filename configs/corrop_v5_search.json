@@ -1,0 +1,280 @@
+{
+  "protocol": "corrop-v5",
+  "base_commit": "6343913007669e5b877e0c32a2c0e170485cf20c",
+  "status": "planned_not_run",
+  "budget": {
+    "devices": 8,
+    "allocation_gpu_hours": 80,
+    "wall_hours": 10,
+    "stage_caps": {
+      "V0": 4,
+      "O1": 12,
+      "O2": 12,
+      "H1": 12,
+      "H2": 20,
+      "V5": 16,
+      "reserve": 4
+    }
+  },
+  "models": {
+    "ouro14t": {
+      "D": 4,
+      "focus": "refresh_free_first_last"
+    },
+    "ouro26t": {
+      "D": 4,
+      "focus": "refresh_free_first_last"
+    },
+    "huginn": {
+      "D": 32,
+      "focus": "final_on_policy_adapter"
+    },
+    "dory": {
+      "D": 4,
+      "focus": "zero_sanity"
+    }
+  },
+  "ouro": {
+    "schedules": [
+      "1:1/3:2",
+      "1:1/1:1/2:1",
+      "1:1/2:1/1:1",
+      "4:2",
+      "4:3"
+    ],
+    "operators": [
+      "jac",
+      "v3:ret_a_lin_urxp"
+    ],
+    "bank_maps": {
+      "full": [
+        0,
+        1,
+        2,
+        3
+      ],
+      "first_last": [
+        0,
+        3,
+        3,
+        3
+      ],
+      "first2_last": [
+        0,
+        1,
+        3,
+        3
+      ],
+      "first_penultimate_last": [
+        0,
+        2,
+        2,
+        3
+      ],
+      "penultimate_terminal_diagnostic": [
+        0,
+        1,
+        2,
+        2
+      ],
+      "last": [
+        3,
+        3,
+        3,
+        3
+      ]
+    },
+    "prompt_full": true,
+    "protect_first": true,
+    "require_nominal_terminal": true,
+    "terminal_candidates": [
+      "stale_last_eval",
+      "already_computed_bank_select",
+      "layer0_norm_kv_projection",
+      "observed_secant",
+      "profile_layerwise_kv_delta",
+      "terminal_input_predictor_ablation"
+    ],
+    "blend": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "kv_profile_ranks": [
+      8,
+      16,
+      32,
+      64
+    ],
+    "full_refresh_control_only": true,
+    "no_full_F_refresh_primary": true,
+    "old_KL_gate_not_AR_veto": true
+  },
+  "huginn": {
+    "anchors": [
+      0,
+      8,
+      16,
+      24,
+      28
+    ],
+    "W": [
+      2,
+      4,
+      8,
+      16,
+      32
+    ],
+    "K": [
+      0,
+      1,
+      2,
+      3,
+      4,
+      8
+    ],
+    "q": [
+      1,
+      2,
+      4,
+      8,
+      16,
+      "W"
+    ],
+    "lambda": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "spectral_caps": [
+      0.25,
+      0.5,
+      0.75,
+      0.9,
+      1,
+      1.2
+    ],
+    "mix_on_policy": [
+      0,
+      0.25,
+      0.5,
+      0.75,
+      1
+    ],
+    "refit_iterations": [
+      1,
+      2
+    ],
+    "sketch_ranks": [
+      16,
+      32,
+      64,
+      128
+    ],
+    "required": [
+      "actual_d_T_on_policy",
+      "constrained_refit",
+      "rollout_aware_calibration",
+      "limited_propagation",
+      "same_schedule_tournament"
+    ],
+    "cache": [
+      "last",
+      "full"
+    ],
+    "fixed_controls": [
+      "E1",
+      "P24"
+    ],
+    "protected_tail": [
+      4,
+      8
+    ]
+  },
+  "data": {
+    "old_test_exposed": true,
+    "fresh_family_split": true,
+    "freeze_before_test": true,
+    "fit_tiers": [
+      [
+        32,
+        4
+      ],
+      [
+        100,
+        4
+      ],
+      [
+        200,
+        8
+      ]
+    ],
+    "test_min": [
+      100,
+      4
+    ],
+    "test_target": [
+      200,
+      8
+    ],
+    "bootstrap": 2000,
+    "replay_lengths": [
+      64,
+      128,
+      512,
+      1024,
+      2048
+    ]
+  },
+  "decision": {
+    "same_WKS_primary": true,
+    "depth_skipping_not_corrector_gate": true,
+    "KL_gain_target": 0.1,
+    "MM_noninferiority_pp": 0.5,
+    "zero_fallback": true,
+    "policy_search_deferred": true
+  },
+  "AR": {
+    "bounded_planned": true,
+    "explicit_launch_authorization": true,
+    "no_refresh_eligible_despite_old_gate": true,
+    "sanity_required": true,
+    "problems": [
+      20,
+      50,
+      100
+    ],
+    "max_new": [
+      2048,
+      4096
+    ],
+    "full_scale_separate_review": true
+  },
+  "timing": {
+    "B": [
+      1,
+      4,
+      16
+    ],
+    "context": [
+      512,
+      2048,
+      4096
+    ],
+    "steps": 128,
+    "repeats": 3,
+    "actual_fitted_operator_and_cache": true
+  },
+  "notes": [
+    "80 GPU-h is proposed inherited allocation cap, not current allocation.",
+    "No experiments run by planning agent.",
+    "All required final correction pilots before fallback; no broad new architecture/policy search.",
+    "First protected KV not necessarily native-exact under approximate prefix.",
+    "Final recommendation subject to researcher review."
+  ]
+}
