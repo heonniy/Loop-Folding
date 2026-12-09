@@ -48,6 +48,8 @@ C1F = json.load(open(f"{ROOT}/configs/c1f_plan.json"))
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", required=True)
 ap.add_argument("--docset", default="gsm")
+ap.add_argument("--coef", default="", help="json {arm_name: {coef: {...}}} for risk-policy arms (fit-role fits)")
+ap.add_argument("--dep", default="", help="json {arm_name: [g_i]} depth multipliers for tolerance arms")
 ap.add_argument("--role", default="ar")
 ap.add_argument("--n_problems", type=int, required=True)
 ap.add_argument("--skip_problems", type=int, default=0)
@@ -77,6 +79,9 @@ if args.profile:
             PROFILE["ops"].setdefault(k_, v_)
         shas.append(hashlib.sha256(open(pf, "rb").read()).hexdigest()[:16])
     PROF_SHA = ",".join(shas)
+COEFJ = json.load(open(args.coef)) if args.coef else {}
+DEPJ = json.load(open(args.dep)) if args.dep else {}
+POLB = {}
 ARMS = [("native", V4.Body("nat", "nat"), "jac", "full", "stale")]
 for part in args.arms.split(";"):
     if part.strip():
@@ -90,7 +95,8 @@ for part in args.arms.split(";"):
             psp = body[4:]
             first_ = psp.endswith("#f")
             psp = psp[:-2] if first_ else psp
-            P.make_policy(psp)
+            POLB[nm] = (psp, DEPJ.get(nm), COEFJ.get(nm, {}).get("coef"))
+            P.make_policy(*POLB[nm])
             V4.make_method(meth, PROFILE)
             b = V4.Body(body, "pol", first_)
             b.sp = psp
@@ -109,6 +115,8 @@ if args.uids:
 k_sh, n_sh = map(int, args.shard.split("/"))
 mine = [u for u in order if stable_int(u) % n_sh == k_sh]
 cfg = {k: v for k, v in vars(args).items() if k != "shard"}
+cfg.update({"coef_sha": hashlib.sha256(open(args.coef, "rb").read()).hexdigest()[:16] if args.coef else None,
+            "dep_sha": hashlib.sha256(open(args.dep, "rb").read()).hexdigest()[:16] if args.dep else None})
 cfg.update({"protocol": "policy-v1-ar", "lkv_sha": hashlib.sha256(open(args.lkv_profile, "rb").read()).hexdigest()[:16] if args.lkv_profile else None, "revision": spec.revision, "profile_sha": PROF_SHA, "runner_version": 2,
             "split_sha": SPLIT["roles_sha256"][:16]})
 CH = config_hash(cfg)
@@ -177,7 +185,7 @@ def step(r, t, tok_id, body, meth, calls, seed=None, tc="stale"):
                          eng.Kcore[:, D - 1, r, :, t].clone(), eng.Vcore[:, D - 1, r, :, t].clone()))
         return y
     if body.kind == "pol":
-        res = P.run_policy_body(F, h0, D, P.make_policy(body.sp), meth, fac, first=body.first)
+        res = P.run_policy_body(F, h0, D, P.make_policy(*POLB[ARMS[r][0]]), meth, fac, first=body.first)
         ROUNDS[r] = ROUNDS.get(r, 0) + res["rounds"]
     elif tc == "stale" or body.kind != "sched" or body.refresh or body.tail:
         res = V4.run_body(body, F, h0, D, method=meth, factory=fac)

@@ -74,6 +74,8 @@ ap.add_argument("--n", type=int, default=128)
 ap.add_argument("--warm", type=int, default=16)
 ap.add_argument("--reps", type=int, default=3)
 ap.add_argument("--lkv_profile", default="")
+ap.add_argument("--coef", default="", help="json {item_name: {coef: {...}}} for risk-policy items")
+ap.add_argument("--dep", default="", help="json {item_name: [g_i]} for depth-aware tolerance items")
 ap.add_argument("--cost_Ws", default="", help="cost table: grouped-call and corrector-update latency per W")
 ap.add_argument("--cost_methods", default="jac")
 ap.add_argument("--fuse_refresh", default="", help="item names whose ^K refresh is deferred+fused (cost proxy)")
@@ -104,6 +106,9 @@ txt = "\n\n".join(x["question"] for x in load("mmlupro")[:200])
 CTX_IDS = tok(txt, add_special_tokens=False).input_ids
 EPS = C.EPS
 
+COEFJ = json.load(open(args.coef)) if args.coef else {}
+DEPJ = json.load(open(args.dep)) if args.dep else {}
+POLB = {}
 ITEMS = []
 for part in args.items.split(";"):
     if part.strip():
@@ -118,8 +123,9 @@ for part in args.items.split(";"):
             psp = body[4:]
             first = psp.endswith("#f")
             psp = psp[:-2] if first else psp
-            PV.make_policy(psp)
-            ITEMS.append((nm, ("pol", psp, first), meth, pol, tcv))
+            POLB[nm] = (psp, DEPJ.get(nm), COEFJ.get(nm, {}).get("coef"))
+            PV.make_policy(*POLB[nm])
+            ITEMS.append((nm, ("pol", nm, first), meth, pol, tcv))
         else:
             ITEMS.append((nm, V4.parse_body(body, D), meth, pol, tcv))
 LKV = torch.load(args.lkv_profile, map_location="cpu") if args.lkv_profile else None
@@ -526,7 +532,7 @@ for ctx in map(int, args.ctxs.split(",")):
 
         def run_policy_b(psp, first, meth, x):
             """ONLINE policy, batch-shared actions: observables = max over the batch (host sync once per round)."""
-            pol_ = PV.make_policy(psp)
+            pol_ = PV.make_policy(*POLB[psp])  # psp = item name -> (spec, dep, coef)
             lo = 1 if first else 0
             if first:
                 x = core1(0, x)
@@ -628,7 +634,7 @@ for ctx in map(int, args.ctxs.split(",")):
                         out = finish(run_policy_b(psp, first, meth, prelude()))
                         commit(pol, "stale")
                         return out
-                    rec = {"policy_spec": psp, "method": meth, "policy": pol, "actions": "batch-shared"}
+                    rec = {"policy_spec": POLB[psp][0], "method": meth, "policy": pol, "actions": "batch-shared"}
                     CORE["n"] = 0
                     with torch.no_grad():
                         pstep()
