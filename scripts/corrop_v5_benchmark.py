@@ -197,8 +197,9 @@ class BMethod:
             self.op = None
         else:
             assert isinstance(m, V.AFormV3), f"{name}: {type(m).__name__}"
-            assert m.q is None and m.lam == 1.0 and not m.block, f"{name}: q/lam/block not replicated"
+            assert m.q is None and not m.block, f"{name}: q/block not replicated"
             self.op = m.op
+        self.lam = 1.0 if self.op is None else float(m.lam)  # v5: damped propagation (A scaled by lam)
         self.a, self.W = a, W
         self.B = None if self.op is None else BOp(self.op, a, dev)
         self.prev = None
@@ -219,6 +220,8 @@ class BMethod:
                 Ad = self.B(self.op, self.a + j, j, d, X[j], Y[j], R[j], None if self.prev is None else self.prev[j])
                 ok = (_n(d) > 0) & torch.isfinite(Ad).all(-1, keepdim=True)
                 Ad = torch.where(ok, Ad, torch.zeros_like(Ad))
+                if self.lam != 1.0:
+                    Ad = self.lam * Ad
             d = R[j] + Ad
             outs.append(d)
         self.prev = Y - X[:-1]

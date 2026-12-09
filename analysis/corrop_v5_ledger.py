@@ -45,8 +45,11 @@ def stage(q):
 
 
 def stage_job(q, name):
-    if q.startswith("o12"):
-        return "O1" if name.startswith("o1") else "O2"
+    """stage by job-name prefix (queues may mix stages, e.g. the consolidated main* queues); fallback: queue name"""
+    for pre, st in (("v0_", "V0"), ("o1_", "O1"), ("o2_", "O2"), ("h1_", "H1"), ("h2", "H2"), ("ar_", "V5"),
+                    ("d1_", "V5"), ("bench", "V5"), ("v5_", "V5")):
+        if name.startswith(pre):
+            return st
     return stage(q)
 
 
