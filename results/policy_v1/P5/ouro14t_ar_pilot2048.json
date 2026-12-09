@@ -1,0 +1,67 @@
+{
+ "arms": {
+  "T1m_0.3": {
+   "acc": 0.75,
+   "acc_minus_native": -0.0625,
+   "acc_minus_native_ci": [
+    -0.1875,
+    0.0
+   ],
+   "first_div_median": 37.5,
+   "identical_to_native": 0.0,
+   "invalid": 0.125,
+   "n": 16,
+   "n_gen_mean": 768.8125,
+   "rounds_per_token": 3.196454101876994,
+   "same_pred_as_native": 0.9375,
+   "sec_mean": 161.62437500000001,
+   "truncated": 0.125
+  },
+  "T4m_0.3": {
+   "acc": 0.8125,
+   "acc_minus_native": 0.0,
+   "acc_minus_native_ci": [
+    0.0,
+    0.0
+   ],
+   "first_div_median": 41.0,
+   "identical_to_native": 0.0,
+   "invalid": 0.0625,
+   "n": 16,
+   "n_gen_mean": 694.75,
+   "rounds_per_token": 3.5180022211756947,
+   "same_pred_as_native": 0.9375,
+   "sec_mean": 161.28562499999998,
+   "truncated": 0.0625
+  },
+  "native": {
+   "acc": 0.8125,
+   "invalid": 0.0625,
+   "n": 16,
+   "n_gen_mean": 790.375,
+   "rounds_per_token": 4.0,
+   "sec_mean": 54.197500000000005,
+   "truncated": 0.0625
+  },
+  "s13_12": {
+   "acc": 0.75,
+   "acc_minus_native": -0.0625,
+   "acc_minus_native_ci": [
+    -0.1875,
+    0.0
+   ],
+   "first_div_median": 37.5,
+   "identical_to_native": 0.0,
+   "invalid": 0.125,
+   "n": 16,
+   "n_gen_mean": 791.25,
+   "rounds_per_token": 3.0,
+   "same_pred_as_native": 0.9375,
+   "sec_mean": 145.725,
+   "truncated": 0.125
+  }
+ },
+ "max_new": null,
+ "model": "ouro14t",
+ "n_problems_complete_all_arms": 16
+}

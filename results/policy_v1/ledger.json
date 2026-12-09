@@ -1,0 +1,39 @@
+{
+ "allocation_gpu_h": 66.58,
+ "job_wall_h_by_stage": {
+  "P0 gen": 0.3411555988258786,
+  "P1 exact screen": 7.1452242514159945,
+  "P1 own-cache": 65.80950738542609,
+  "P3 probes": 33.65568700399664,
+  "P4 dev A": 1.4098779742585288,
+  "P4 dev B": 2.3769102611144377,
+  "P5 AR": 3.6080295924345656,
+  "P5 cal": 5.806661572125222,
+  "P5 test": 8.607985239227613
+ },
+ "job_wall_h_sum": 128.76103887882496,
+ "n_cancelled": 34,
+ "n_failed_nonorphan": 0,
+ "n_jobs": 416,
+ "note": "jobs shared GPUs up to 4-way (per_gpu=4); job_wall_h_sum therefore exceeds occupied GPU-h. GPU 7 was drained from the queue at ~01:55 and used only for isolated timing from 02:19.",
+ "occupied_by_gpu_h": {
+  "0": 8.106268126765887,
+  "1": 8.021982683075798,
+  "2": 3.4341736892196866,
+  "3": 8.116693263517485,
+  "4": 8.08873266617457,
+  "5": 8.000308789544635,
+  "6": 3.5761978585190244,
+  "7": 4.2667812897761666
+ },
+ "occupied_gpu_h_queue": 51.61113836659325,
+ "timing_gpu": {
+  "first_stamp": "02:51:24",
+  "last_stamp": "04:42:33"
+ },
+ "window": {
+  "end": "2026-12-10T08:21:21",
+  "hours": 8.3225,
+  "start": "2026-12-10T00:02:00"
+ }
+}
