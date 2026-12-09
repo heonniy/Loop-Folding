@@ -44,6 +44,7 @@ python scripts/corrop_v4_benchmark.py --model huginn --out r.json \
    --items 'nat=nat|jac;t8=16:1/8:2^8|jac;t8w=16:1/8:2^8|v4:whd' --profile P.pt
 """
 import argparse
+import time
 import hashlib
 import json
 import os
@@ -379,6 +380,7 @@ def kv_bytes_per_token(eng):
 res = {"model": args.model, "revision": spec.revision, "device": torch.cuda.get_device_name(), "torch": torch.__version__,
        "dtype": "bf16", "D": D, "items": args.items, "profile_sha": PROF_SHA, "n": args.n, "reps": args.reps,
        "rows": [], "protocol": "policy-v1-benchmark", "note": "total = embedding/prelude + body + coda/final norm + LM head, one decode token; static items CUDA graph + eager, policy items eager (batch-shared actions)"}
+T0 = time.time()
 for ctx in map(int, args.ctxs.split(",")):
     for B in map(int, args.Bs.split(",")):
         try:
@@ -612,7 +614,9 @@ for ctx in map(int, args.ctxs.split(",")):
                 row["cost_table"][f"W{Wc}"] = {"failed": f"{type(ex).__name__}: {str(ex)[:120]}"}
         for part_, fn_ in (("prelude", prelude), ("finish", lambda: finish(x0c))):
             row["cost_table"][part_] = {"graph": graphed(fn_), "eager": timed(fn_)}
+        print(json.dumps({"B": B, "ctx": ctx, "stage": "native+cost", "t": round(time.time() - T0, 1)}), flush=True)
         for nm, b, meth, pol, tcv in ITEMS:
+            print(json.dumps({"B": B, "ctx": ctx, "item": nm, "t": round(time.time() - T0, 1)}), flush=True)
             if isinstance(b, tuple):  # online policy item (eager, batch-shared actions)
                 try:
                     _, psp, first = b

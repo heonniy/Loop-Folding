@@ -237,8 +237,9 @@ class Risk(Policy):
     """T5/T6/T7 risk policies: predicted log10 damage of 'commit S' = sum_c coef[c] * feature_c (fitted OFFLINE on
     dev labels; features are causal observables, risk_features). Rule 'largest': commit the largest S with predicted
     risk <= log10(tau) if S >= smin, else continue; rule 'cost': among safe S choose the one minimising the expected
-    remaining rounds per committed depth, est_cost(S) = (k_spent + kbar * (D - a - S) / Sbar) / S-normalised
-    (cost-aware T7, kbar/Sbar = average accepted K/S from the static reference). kmax cap + fallback as Tol."""
+    sequential rounds per committed depth: commit the largest safe S now iff k/S <= (k+1)/S_next, S_next = largest
+    safe S predicted after one more round from the observed contraction of the update norm (cost-aware T7, rho0
+    before two rounds exist). kmax cap + fallback as Tol."""
 
     def __init__(self, spec, coef, gain=None, name=None):
         p = _parse_kv(spec)
@@ -252,7 +253,7 @@ class Risk(Policy):
         self.v = p.get("v", "d")
         self.rule = p.get("rule", "largest")
         self.fb = p.get("fb", "W")
-        self.kbar, self.sbar = float(p.get("kbar", "2")), float(p.get("sbar", "8"))
+        self.rho0 = float(p.get("rho0", "0.3"))
         self.warm = bool(int(p.get("warm", "1")))
         self.ml = _parse_ml(p.get("ml"))
         self.name = name or f"risk:{spec}"
@@ -276,23 +277,34 @@ class Risk(Policy):
         x = risk_features(f, S, self.v, self.gain)
         return sum(self.coef.get(c, 0.0) * x[c] for c in RISK_FEATS)
 
+    def _safe(self, f):
+        lt = math.log10(self.tau)
+        safe = [S for S in range(1, f["W"] + 1) if self.predict(f, S) <= lt]
+        return [S for S in safe if S >= min(self.smin, f["W"])]
+
     def decide(self, f):
         if f["k"] < self.kmin:
             return 0
-        lt = math.log10(self.tau)
-        safe = [S for S in range(1, f["W"] + 1) if self.predict(f, S) <= lt]
-        safe = [S for S in safe if S >= min(self.smin, f["W"])]
+        safe = self._safe(f)
         if not safe:
             return 0
         if self.rule == "largest":
             return max(safe)
-        rem = f["D"] - f["a"]
-        best, bc = 0, float("inf")
-        for S in safe:  # expected total rounds per depth if we commit S now vs one more round (charged by caller)
-            c = (f["k"] + self.kbar * max(rem - S, 0) / self.sbar) / rem
-            if c < bc:
-                best, bc = S, c
-        return best
+        # rule 'cost' (T7): commit now iff rounds per committed depth now (k/S) is not worse than after one more round,
+        # where the next-round state is predicted causally by the observed per-round contraction rho of the update
+        # norm (last two rounds; rho0 before the second round) and the same fitted risk model.
+        S_now, k = max(safe), f["k"]
+        h = f.get("hist") or []
+        key = "vmax_" + ("d" if self.v == "d" else "r")
+        cur = f.get(key, max(f["d"] if self.v == "d" else f["r"]))
+        rho = self.rho0
+        if h and h[-1].get(key):
+            rho = min(1.0, max(1e-3, cur / max(h[-1][key], 1e-30)))
+        f2 = dict(f, k=k + 1, d=[x * rho for x in f["d"]], r=[x * rho for x in f["r"]])
+        nxt = self._safe(f2)
+        if k + 1 > self._kmax or not nxt:
+            return S_now
+        return S_now if k / S_now <= (k + 1) / max(nxt) else 0
 
     def fallback(self, f):
         if self.fb == "W":
@@ -384,6 +396,56 @@ def run_policy(F, h0, lo, hi, D, policy, method, factory, record=None, trace=Tru
         a += S
     return {"final": anchor, "rounds": rounds, "evals": ev, "extra": extra, "commits": commits, "segs": segs,
             "trace": tr, "errors": errs}
+
+
+def run_static_batch(F, H0, lo, D, policy, method, factory):
+    """lock-step execution of a STATIC (data-independent) policy from n start states H0 [n,H] committed at depth lo:
+    the K/S/W actions do not depend on the iterates, so all n candidates share every window and each lane evaluation
+    is one batched F(i, [n,H]) call; method objects stay per candidate (their state is per trajectory). Identical
+    to n separate run_policy calls up to batched-kernel rounding (tested). Returns (final [n,H], rounds)."""
+    assert isinstance(policy, Static), "lock-step batching is only exact for static policies"
+    n = H0.shape[0]
+    policy.reset(lo, D)
+    anchor, a, tail, rounds = H0, lo, None, 0
+    while a < D:
+        W = max(1, min(policy.window(a, D - a), D - a))
+        mname = policy.method(a, method)
+        ms = [factory(mname) for _ in range(n)]
+        X = anchor[None].repeat(W + 1, 1, 1)  # [W+1,n,H]
+        if policy.warm and tail is not None:
+            for jj, v in tail.items():
+                if jj <= W:
+                    X[jj] = v
+        X[0] = anchor
+        for c, m in enumerate(ms):
+            m.start(X[:, c], {"a": a, "W": W})
+            m.errors = []
+        kcap, k = max(1, policy.kmax(a, W)), 0
+        while True:
+            Y = torch.stack([F(a + j, X[j]) for j in range(W)])  # [W,n,H]
+            k += 1
+            Xn = torch.empty_like(X)
+            for c, m in enumerate(ms):
+                try:
+                    xc = m.update(X[:, c], Y[:, c], {"a": a, "k": k, "F": F})
+                    if not torch.isfinite(xc).all():
+                        raise FloatingPointError
+                except Exception:  # noqa: BLE001
+                    xc = X[:, c].clone()
+                    xc[1:] = Y[:, c]
+                Xn[:, c] = xc
+            X = Xn
+            S = policy.decide({"k": k})
+            if not S and k >= kcap:
+                S = policy.fallback({"k": k})
+            if S:
+                break
+        S = max(1, min(int(S), W))
+        rounds += k
+        anchor = X[S]
+        tail = {jj - S: X[jj] for jj in range(S + 1, W + 1)}
+        a += S
+    return anchor, rounds
 
 
 def run_policy_body(F, h0, D, policy, method, factory, first=False, tail=0, record=None):

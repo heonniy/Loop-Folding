@@ -102,7 +102,7 @@ def analyse_inject(model, D):
 
 
 def analyse_probe(model, D, budgets=(1e-5, 1e-4, 1e-3)):
-    rows = rows_of(model, "probeA") + rows_of(model, "probeB")
+    rows = rows_of(model, "probeA*") + rows_of(model, "probeB")
     pr = [r for r in rows if r.get("type") == "probe"]
     xw = [r for r in rows if r.get("type") == "xwin"]
     ends = [r for r in rows if r.get("type") == "probe_end"]
@@ -119,6 +119,24 @@ def analyse_probe(model, D, budgets=(1e-5, 1e-4, 1e-3)):
     cal["spearman_bnd_err_vs_final_kl"] = spearman([lg(r["bnd_err"]) for r in pr + xw], [lg(r["nat"]["kl"]) for r in pr + xw])
     dd = [((r["a"] + r["S"]) / D) for r in pr + xw]
     cal["spearman_depth_vs_final_kl"] = spearman(dd, [lg(r["nat"]["kl"]) for r in pr + xw])
+    # within committed-depth strata (the pooled numbers are dominated by depth)
+    strat = defaultdict(list)
+    for r in pr + xw:
+        strat[r["a"] + r["S"]].append(r)
+    wd = {}
+    for name, fx in (("bnd_err", lambda r: lg(r["bnd_err"])), ("ld_bnd", lambda r: r["ld"][r["S"] - 1]),
+                     ("lr_bnd", lambda r: r["lr"][r["S"] - 1]), ("ld_max", lambda r: max(r["ld"]))):
+        num = den = 0.0
+        per = {}
+        for b, rs in strat.items():
+            if len(rs) >= 30:
+                rho = spearman([fx(r) for r in rs], [lg(r["nat"]["kl"]) for r in rs])
+                if rho == rho:
+                    per[str(b)] = rho
+                    num += rho * len(rs)
+                    den += len(rs)
+        wd[name] = {"weighted_mean": num / den if den else None, "by_depth": per}
+    cal["within_depth_spearman_vs_final_kl"] = wd
     out["calibration"] = cal
     # (ii) current-error vs final-output: within boundary-error deciles, spread of final KL
     be = np.array([r["bnd_err"] for r in pr + xw])
@@ -192,7 +210,7 @@ def analyse_probe(model, D, budgets=(1e-5, 1e-4, 1e-3)):
             g.append(r["uid"])
     fits = {}
     for (m, lab), (X, y, g) in data.items():
-        if len(y) < 50:
+        if len(y) < 50 or len(set(g)) < 8:  # need >= 8 documents for 4-fold document-grouped CV
             continue
         X, y, g = np.array(X), np.array(y), np.array(g)
         docs = sorted(set(g))

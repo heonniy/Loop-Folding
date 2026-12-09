@@ -150,3 +150,40 @@ def test_method_portfolio_and_adaptive_W():
     Ws = [t["W"] for t in w["trace"]]
     assert Ws[0] == 8 and all(1 <= x <= 16 for x in Ws[:-1]) and len(set(Ws)) > 1
     assert torch.allclose(w["final"], exact(F, h0, 0, D), atol=1e-12, rtol=0)
+
+
+def test_risk_cost_rule_commits_when_contraction_is_weak():
+    coef = {"one": 0.0, "lv_bnd": 1.0}
+    pol = P.make_policy("risk:tau=1e-3,W=4,kmax=6,rule=cost", coef=coef)
+    pol.reset(0, 8)
+    # boundary update 1e-2 everywhere -> nothing safe yet
+    f = {"a": 0, "W": 4, "k": 1, "D": 8, "d": [1e-2] * 4, "r": [1e-2] * 4, "hist": [], "vmax_d": 1e-2}
+    assert pol.decide(f) == 0
+    # only lane 1 safe now; strong contraction (rho 1e-2) -> after one more round all 4 lanes safe -> 2/4 < 1/1: wait
+    f = {"a": 0, "W": 4, "k": 1, "D": 8, "d": [1e-4, 1e-2, 1e-2, 1e-2], "r": [1e-2] * 4, "vmax_d": 1e-2,
+         "hist": [{"k": 0, "vmax_d": 1.0}]}
+    assert pol.decide(f) == 0
+    # weak contraction (rho 0.9): next round still only lane 1 safe -> commit now
+    f["hist"] = [{"k": 0, "vmax_d": 1e-2 / 0.9}]
+    assert pol.decide(f) == 1
+
+
+def test_static_batch_matches_individual_runs():
+    torch.manual_seed(3)
+    D, H = 12, 6
+    Ws = [torch.randn(H, H) * 0.3 for _ in range(D)]
+
+    def F(i, X):
+        return torch.tanh(X @ Ws[i]) + 0.1 * i
+
+    starts = torch.randn(3, H)
+    for body, m in (("4:2+", "jac"), ("4:3:2+", "aa2"), ("8:2+", "v3:s0.5")):
+        pol = P.make_policy(f"static:{body}")
+        pol.warm = False
+        fin, rounds = P.run_static_batch(F, starts.clone(), 2, D, pol, m, fac)
+        for c in range(3):
+            p2 = P.make_policy(f"static:{body}")
+            p2.warm = False
+            r = P.run_policy(F, starts[c].clone(), 2, D, D, p2, m, fac, trace=False)
+            assert r["rounds"] == rounds
+            assert torch.allclose(r["final"], fin[c], atol=1e-5, rtol=1e-5), (body, m)

@@ -325,6 +325,12 @@ for n_done, (u, ids, P0, pos, seed, dinfo) in enumerate(prep):
                                 B_ = torch.stack([states[k_][S] for k_ in Ks])
                                 fin = nat_from(B_, a + S)
                                 scn = score(fin)
+                                dcb = None
+                                if args.drv_cont and a + S < D and isinstance(drv, P.Static):  # lock-step batch
+                                    c = build_policy(dn, dsp)
+                                    c.warm = False
+                                    fb_, rb_ = P.run_static_batch(F, B_, a + S, D, c, m, fac)
+                                    dcb = (score(fb_), rb_)
                                 for qi, k_ in enumerate(Ks):
                                     f = feats[k_ - 1]
                                     row = {**base, "type": "probe", "driver": dn, "method": m, "widx": widx, "a": a,
@@ -334,7 +340,10 @@ for n_done, (u, ids, P0, pos, seed, dinfo) in enumerate(prep):
                                            "bnd_err": float((states[k_][S] - hs[a + S]).norm() / hs[a + S].norm()),
                                            "anc_err": float((anchor - hs[a]).norm() / hs[a].norm().clamp_min(1e-30)),
                                            "nat": scn[qi]}
-                                    if args.drv_cont and a + S < D:
+                                    if dcb is not None:
+                                        row["drv"] = dict(dcb[0][qi])
+                                        row["drv"]["rounds"] = dcb[1]
+                                    elif args.drv_cont and a + S < D:
                                         c = build_policy(dn, dsp)
                                         c.warm = False
                                         rr = P.run_policy(F, states[k_][S], a + S, D, D, c, m, fac, trace=False)

@@ -31,6 +31,9 @@ def load_rows(model, role, pattern, panels=PANELS):
         for d in glob.glob(f"{RAW}/policy_v1/{ds}_{pn}_{role}/{model}/{pattern}"):
             for f in glob.glob(f"{d}/rows/*.jsonl"):
                 out[(ds, pn)] += [json.loads(l) for l in open(f)]
+            for f in glob.glob(f"{d}/done/*.json"):
+                m = json.load(open(f))
+                meta[(ds, pn, m.get("uid", os.path.basename(f)))] = m
     for key, rows in out.items():  # the native row is repeated in every store of a document: keep one copy
         seen, ded = set(), []
         for r in rows:
@@ -41,9 +44,6 @@ def load_rows(model, role, pattern, panels=PANELS):
                 seen.add(kk)
             ded.append(r)
         out[key] = ded
-            for f in glob.glob(f"{d}/done/*.json"):
-                m = json.load(open(f))
-                meta[(ds, pn, m.get("uid", os.path.basename(f)))] = m
     return out, meta
 
 
