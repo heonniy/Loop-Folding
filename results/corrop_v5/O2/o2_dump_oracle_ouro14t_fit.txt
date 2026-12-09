@@ -1,0 +1,5 @@
+cell                                                     n rounds  evals        KL     MM     KLpol   KLexact       p95 late/early  Kterm
+native|full                                           6144    4.0    4.0  0.00e+00  0.000  0.00e+00         -  0.00e+00         -      -
+s112|v3:ret_a_lin_urxp|full                           6144    3.0    4.0  1.01e-02  0.031  1.01e-02         -  4.90e-02      3.83  0.078
+s13_12|v3:ret_a_lin_urxp|full                         6144    3.0    7.0  6.02e-03  0.025  6.02e-03         -  2.83e-02      3.68  0.071
+w4K2|v3:ret_a_lin_urxp|full                           6144    2.0    8.0  8.05e-02  0.083  8.05e-02         -  3.99e-01      6.41  0.200

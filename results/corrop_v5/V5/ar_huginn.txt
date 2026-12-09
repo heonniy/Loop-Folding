@@ -1,0 +1,4 @@
+huginn|native            n= 20 acc=0.200 dacc=+0.000 flips -0/+0 ident=nan samepred=nan div_med=- len=106 cap=0.00 calls/tok=32.0
+huginn|w8K4b             n= 20 acc=0.200 dacc=+0.000 flips -0/+0 ident=0.60 samepred=0.85 div_med=36.0 len=106 cap=0.00 calls/tok=128.0
+huginn|w8K4j             n= 20 acc=0.150 dacc=-0.050 flips -1/+0 ident=0.45 samepred=0.80 div_med=32.5 len=107 cap=0.00 calls/tok=128.0
+huginn|w8K4o             n= 20 acc=0.150 dacc=-0.050 flips -1/+0 ident=0.55 samepred=0.80 div_med=32.5 len=98 cap=0.00 calls/tok=128.0

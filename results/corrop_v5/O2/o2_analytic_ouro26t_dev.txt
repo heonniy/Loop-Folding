@@ -1,0 +1,72 @@
+cell                                                     n rounds  evals        KL     MM     KLpol   KLexact       p95 late/early  Kterm
+native|full                                           1280    4.0    4.0  0.00e+00  0.000  0.00e+00         -  0.00e+00         -      -
+nat|fl                                                1280    4.0    4.0  3.89e-03  0.016  0.00e+00         -  1.86e-02      5.33  0.047
+s112|v3:ret_a_lin_urxp|fl                             1280    3.0    4.0  4.95e-03  0.021  4.55e-03         -  2.34e-02      4.95  0.061
+s112|v3:ret_a_lin_urxp|fl+l0                          1280    3.0    4.0  4.96e-03  0.021  4.56e-03         -  2.37e-02      4.96  0.061
+s112|v3:ret_a_lin_urxp|fl+rid                         1280    3.0    4.0  7.33e-01  0.227  7.22e-01         -  3.53e+00      7.34  0.470
+s112|v3:ret_a_lin_urxp|fl+sec                         1280    3.0    4.0  4.95e-03  0.021  4.55e-03         -  2.34e-02      4.95  0.061
+s112|v3:ret_a_lin_urxp|fl+sel                         1280    3.0    4.0  4.95e-03  0.021  4.55e-03         -  2.34e-02      4.95  0.061
+s112|v3:ret_a_lin_urxp|full                           1280    3.0    4.0  2.80e-03  0.011  2.80e-03         -  1.26e-02      1.79  0.053
+s112|v3:ret_a_lin_urxp|full+l0                        1280    3.0    4.0  2.80e-03  0.011  2.80e-03         -  1.26e-02      1.80  0.053
+s112|v3:ret_a_lin_urxp|full+rid                       1280    3.0    4.0  5.38e-01  0.195  5.38e-01         -  2.80e+00     18.66  0.445
+s112|v3:ret_a_lin_urxp|full+sec                       1280    3.0    4.0  2.80e-03  0.011  2.80e-03         -  1.26e-02      1.79  0.053
+s112|v3:ret_a_lin_urxp|full+sel                       1280    3.0    4.0  2.80e-03  0.011  2.80e-03         -  1.26e-02      1.79  0.053
+s13_12|v3:ret_a_lin_urxp|fl                           1280    3.0    7.0  5.99e-03  0.026  3.95e-03         -  2.91e-02      5.67  0.063
+s13_12|v3:ret_a_lin_urxp|fl+l0                        1280    3.0    7.0  6.00e-03  0.025  3.96e-03         -  2.92e-02      5.66  0.063
+s13_12|v3:ret_a_lin_urxp|fl+rid                       1280    3.0    7.0  2.22e-01  0.113  2.14e-01         -  9.80e-01      4.89  0.291
+s13_12|v3:ret_a_lin_urxp|fl+sec                       1280    3.0    7.0  5.88e-03  0.024  3.86e-03         -  2.85e-02      5.18  0.064
+s13_12|v3:ret_a_lin_urxp|fl+sel                       1280    3.0    7.0  5.99e-03  0.026  3.95e-03         -  2.91e-02      5.67  0.063
+s13_12|v3:ret_a_lin_urxp|full                         1280    3.0    7.0  2.32e-03  0.012  2.32e-03         -  1.09e-02      3.02  0.055
+s13_12|v3:ret_a_lin_urxp|full+l0                      1280    3.0    7.0  2.32e-03  0.012  2.32e-03         -  1.09e-02      3.03  0.055
+s13_12|v3:ret_a_lin_urxp|full+rid                     1280    3.0    7.0  5.52e-02  0.046  5.52e-02         -  2.49e-01      5.61  0.234
+s13_12|v3:ret_a_lin_urxp|full+sec                     1280    3.0    7.0  2.36e-03  0.012  2.36e-03         -  1.09e-02      3.09  0.055
+s13_12|v3:ret_a_lin_urxp|full+sel                     1280    3.0    7.0  2.32e-03  0.012  2.32e-03         -  1.09e-02      3.02  0.055
+w4K2|v3:ret_a_lin_urxp|fl                             1280    2.0    8.0  1.96e-01  0.108  1.91e-01         -  9.92e-01      1.39  0.312
+w4K2|v3:ret_a_lin_urxp|fl+l0                          1280    2.0    8.0  1.98e-01  0.111  1.93e-01         -  9.69e-01      1.52  0.315
+w4K2|v3:ret_a_lin_urxp|fl+rid                         1280    2.0    8.0  2.45e+00  0.502  2.44e+00         -  8.01e+00      6.47  0.776
+w4K2|v3:ret_a_lin_urxp|fl+sec                         1280    2.0    8.0  2.21e-01  0.120  2.15e-01         -  1.05e+00      1.39  0.338
+w4K2|v3:ret_a_lin_urxp|fl+sel                         1280    2.0    8.0  1.46e-01  0.088  1.43e-01         -  7.32e-01      1.11  0.269
+w4K2|v3:ret_a_lin_urxp|full                           1280    2.0    8.0  1.27e-01  0.088  1.27e-01         -  6.47e-01      1.15  0.301
+w4K2|v3:ret_a_lin_urxp|full+l0                        1280    2.0    8.0  1.27e-01  0.084  1.27e-01         -  6.46e-01      1.18  0.303
+w4K2|v3:ret_a_lin_urxp|full+rid                       1280    2.0    8.0  7.43e-01  0.234  7.43e-01         -  3.05e+00      4.12  0.619
+w4K2|v3:ret_a_lin_urxp|full+sec                       1280    2.0    8.0  1.50e-01  0.090  1.50e-01         -  8.27e-01      1.64  0.355
+w4K2|v3:ret_a_lin_urxp|full+sel                       1280    2.0    8.0  1.31e-01  0.083  1.31e-01         -  6.34e-01      0.97  0.307
+s112|v3:ret_a_lin_urxp|fl vs s112|v3:ret_a_lin_urxp|full               ratio 1.770 [1.514,2.167] dMM +0.0102 [+0.0023,+0.0187]
+s112|v3:ret_a_lin_urxp|fl+l0 vs s112|v3:ret_a_lin_urxp|full            ratio 1.772 [1.513,2.168] dMM +0.0102 [+0.0023,+0.0187]
+s112|v3:ret_a_lin_urxp|fl+l0 vs s112|v3:ret_a_lin_urxp|fl              ratio 1.001 [0.999,1.004] dMM +0.0000 [+0.0000,+0.0000]
+s112|v3:ret_a_lin_urxp|fl+rid vs s112|v3:ret_a_lin_urxp|full           ratio 261.777 [190.229,379.612] dMM +0.2156 [+0.1789,+0.2586]
+s112|v3:ret_a_lin_urxp|fl+rid vs s112|v3:ret_a_lin_urxp|fl             ratio 147.893 [109.322,216.297] dMM +0.2055 [+0.1680,+0.2508]
+s112|v3:ret_a_lin_urxp|fl+sec vs s112|v3:ret_a_lin_urxp|full           ratio 1.770 [1.514,2.167] dMM +0.0102 [+0.0023,+0.0187]
+s112|v3:ret_a_lin_urxp|fl+sec vs s112|v3:ret_a_lin_urxp|fl             ratio 1.000 [1.000,1.000] dMM +0.0000 [+0.0000,+0.0000]
+s112|v3:ret_a_lin_urxp|fl+sel vs s112|v3:ret_a_lin_urxp|full           ratio 1.770 [1.514,2.167] dMM +0.0102 [+0.0023,+0.0187]
+s112|v3:ret_a_lin_urxp|fl+sel vs s112|v3:ret_a_lin_urxp|fl             ratio 1.000 [1.000,1.000] dMM +0.0000 [+0.0000,+0.0000]
+s112|v3:ret_a_lin_urxp|full+l0 vs s112|v3:ret_a_lin_urxp|full          ratio 1.002 [1.001,1.003] dMM +0.0000 [+0.0000,+0.0000]
+s112|v3:ret_a_lin_urxp|full+rid vs s112|v3:ret_a_lin_urxp|full         ratio 192.353 [149.240,253.285] dMM +0.1844 [+0.1398,+0.2344]
+s112|v3:ret_a_lin_urxp|full+sec vs s112|v3:ret_a_lin_urxp|full         ratio 1.000 [1.000,1.000] dMM +0.0000 [+0.0000,+0.0000]
+s112|v3:ret_a_lin_urxp|full+sel vs s112|v3:ret_a_lin_urxp|full         ratio 1.000 [1.000,1.000] dMM +0.0000 [+0.0000,+0.0000]
+s13_12|v3:ret_a_lin_urxp|fl vs s13_12|v3:ret_a_lin_urxp|full           ratio 2.580 [2.281,2.913] dMM +0.0141 [+0.0062,+0.0219]
+s13_12|v3:ret_a_lin_urxp|fl+l0 vs s13_12|v3:ret_a_lin_urxp|full        ratio 2.584 [2.285,2.917] dMM +0.0133 [+0.0055,+0.0211]
+s13_12|v3:ret_a_lin_urxp|fl+l0 vs s13_12|v3:ret_a_lin_urxp|fl          ratio 1.002 [1.001,1.003] dMM -0.0008 [-0.0023,+0.0000]
+s13_12|v3:ret_a_lin_urxp|fl+rid vs s13_12|v3:ret_a_lin_urxp|full       ratio 95.627 [70.257,142.618] dMM +0.1016 [+0.0680,+0.1391]
+s13_12|v3:ret_a_lin_urxp|fl+rid vs s13_12|v3:ret_a_lin_urxp|fl         ratio 37.065 [25.750,53.324] dMM +0.0875 [+0.0602,+0.1195]
+s13_12|v3:ret_a_lin_urxp|fl+sec vs s13_12|v3:ret_a_lin_urxp|full       ratio 2.530 [2.221,2.876] dMM +0.0125 [+0.0055,+0.0195]
+s13_12|v3:ret_a_lin_urxp|fl+sec vs s13_12|v3:ret_a_lin_urxp|fl         ratio 0.981 [0.965,0.999] dMM -0.0016 [-0.0039,+0.0000]
+s13_12|v3:ret_a_lin_urxp|fl+sel vs s13_12|v3:ret_a_lin_urxp|full       ratio 2.580 [2.281,2.913] dMM +0.0141 [+0.0062,+0.0219]
+s13_12|v3:ret_a_lin_urxp|fl+sel vs s13_12|v3:ret_a_lin_urxp|fl         ratio 1.000 [1.000,1.000] dMM +0.0000 [+0.0000,+0.0000]
+s13_12|v3:ret_a_lin_urxp|full+l0 vs s13_12|v3:ret_a_lin_urxp|full      ratio 1.001 [1.000,1.001] dMM +0.0000 [+0.0000,+0.0000]
+s13_12|v3:ret_a_lin_urxp|full+rid vs s13_12|v3:ret_a_lin_urxp|full     ratio 23.766 [17.601,34.936] dMM +0.0344 [+0.0187,+0.0555]
+s13_12|v3:ret_a_lin_urxp|full+sec vs s13_12|v3:ret_a_lin_urxp|full     ratio 1.018 [1.002,1.033] dMM +0.0000 [+0.0000,+0.0000]
+s13_12|v3:ret_a_lin_urxp|full+sel vs s13_12|v3:ret_a_lin_urxp|full     ratio 1.000 [1.000,1.000] dMM +0.0000 [+0.0000,+0.0000]
+w4K2|v3:ret_a_lin_urxp|fl vs w4K2|v3:ret_a_lin_urxp|full               ratio 1.538 [1.225,1.913] dMM +0.0203 [+0.0086,+0.0328]
+w4K2|v3:ret_a_lin_urxp|fl+l0 vs w4K2|v3:ret_a_lin_urxp|full            ratio 1.554 [1.227,1.956] dMM +0.0234 [+0.0094,+0.0391]
+w4K2|v3:ret_a_lin_urxp|fl+l0 vs w4K2|v3:ret_a_lin_urxp|fl              ratio 1.010 [0.996,1.028] dMM +0.0031 [-0.0016,+0.0078]
+w4K2|v3:ret_a_lin_urxp|fl+rid vs w4K2|v3:ret_a_lin_urxp|full           ratio 19.192 [15.319,25.270] dMM +0.4141 [+0.3727,+0.4594]
+w4K2|v3:ret_a_lin_urxp|fl+rid vs w4K2|v3:ret_a_lin_urxp|fl             ratio 12.481 [9.667,15.619] dMM +0.3938 [+0.3477,+0.4383]
+w4K2|v3:ret_a_lin_urxp|fl+sec vs w4K2|v3:ret_a_lin_urxp|full           ratio 1.733 [1.545,1.980] dMM +0.0328 [+0.0148,+0.0500]
+w4K2|v3:ret_a_lin_urxp|fl+sec vs w4K2|v3:ret_a_lin_urxp|fl             ratio 1.127 [0.923,1.373] dMM +0.0125 [-0.0039,+0.0281]
+w4K2|v3:ret_a_lin_urxp|fl+sel vs w4K2|v3:ret_a_lin_urxp|full           ratio 1.149 [0.932,1.349] dMM +0.0000 [-0.0125,+0.0125]
+w4K2|v3:ret_a_lin_urxp|fl+sel vs w4K2|v3:ret_a_lin_urxp|fl             ratio 0.747 [0.515,0.999] dMM -0.0203 [-0.0430,-0.0023]
+w4K2|v3:ret_a_lin_urxp|full+l0 vs w4K2|v3:ret_a_lin_urxp|full          ratio 0.997 [0.976,1.019] dMM -0.0031 [-0.0078,+0.0016]
+w4K2|v3:ret_a_lin_urxp|full+rid vs w4K2|v3:ret_a_lin_urxp|full         ratio 5.831 [5.033,7.118] dMM +0.1461 [+0.1141,+0.1781]
+w4K2|v3:ret_a_lin_urxp|full+sec vs w4K2|v3:ret_a_lin_urxp|full         ratio 1.175 [1.077,1.271] dMM +0.0023 [-0.0117,+0.0164]
+w4K2|v3:ret_a_lin_urxp|full+sel vs w4K2|v3:ret_a_lin_urxp|full         ratio 1.025 [0.940,1.153] dMM -0.0047 [-0.0125,+0.0031]

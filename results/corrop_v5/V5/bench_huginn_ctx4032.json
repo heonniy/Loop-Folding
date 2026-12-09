@@ -1,0 +1,511 @@
+{
+ "model": "huginn",
+ "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+ "device": "NVIDIA H200",
+ "torch": "2.6.0+cu124",
+ "dtype": "bf16",
+ "D": 32,
+ "items": "w8K4j=8:4+|jac|last;w8K4o=8:4+|v4:w5it1_off_T_c0.75~l0.25|last;E1j=16:1/8:2/4:2/4:3|jac|last;E1o=16:1/8:2/4:2/4:3|v4:w5it1_off_T_c0.75~l0.25|last;w4K2j=4:2+|jac|last;w16K4j=16:4+|jac|last;suf16=@16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31|jac|last",
+ "profile_sha": "3ab973fddc873594,4a05753125195f30",
+ "n": 64,
+ "reps": 3,
+ "rows": [
+  {
+   "B": 1,
+   "ctx": 4032,
+   "kv_bytes_per_token": {
+    "full": 2787840,
+    "last": 168960,
+    "first_last": 253440,
+    "first2_last": 337920,
+    "l0r1": 190080
+   },
+   "kv_meta": {
+    "L": 4,
+    "D": 32,
+    "bank_bytes": 21120,
+    "pre_post_bytes": 84480
+   },
+   "kv_total_GB_at_ctx": {
+    "full": 11.24057088,
+    "last": 0.68124672,
+    "first_last": 1.02187008,
+    "first2_last": 1.36249344,
+    "l0r1": 0.76640256
+   },
+   "items": {
+    "w8K4j": {
+     "body": {
+      "graph": {
+       "med": 53.68966293334961,
+       "p95": 53.73334503173828,
+       "p05": 53.631263732910156
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "body_parity_rel": 0.0,
+     "core_calls_per_token": 16,
+     "total": {
+      "eager": {
+       "med": 60.24551963806152,
+       "p95": 60.2911376953125,
+       "p05": 60.200382232666016
+      },
+      "graph": {
+       "med": 56.17518424987793,
+       "p95": 56.22623825073242,
+       "p05": 56.130367279052734
+      }
+     },
+     "speedup_total_vs_native": 1.2024073767548695
+    },
+    "w8K4o": {
+     "body": {
+      "graph": {
+       "med": 61.52911949157715,
+       "p95": 61.58588790893555,
+       "p05": 61.4496955871582
+      }
+     },
+     "method": "v4:w5it1_off_T_c0.75~l0.25",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "kernel_parity_max_rel": 0.0,
+     "body_parity_rel": 0.0,
+     "core_calls_per_token": 16,
+     "total": {
+      "eager": {
+       "med": 78.34689712524414,
+       "p95": 80.01663970947266,
+       "p05": 78.1137924194336
+      },
+      "graph": {
+       "med": 64.03751754760742,
+       "p95": 64.12384033203125,
+       "p05": 63.96963119506836
+      }
+     },
+     "speedup_total_vs_native": 1.0547794249269868
+    },
+    "E1j": {
+     "body": {
+      "graph": {
+       "med": 23.792799949645996,
+       "p95": 23.823423385620117,
+       "p05": 23.758304595947266
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "body_parity_rel": 0.0,
+     "core_calls_per_token": 8,
+     "total": {
+      "eager": {
+       "med": 28.253727912902832,
+       "p95": 28.29193687438965,
+       "p05": 28.229087829589844
+      },
+      "graph": {
+       "med": 26.34921646118164,
+       "p95": 26.387968063354492,
+       "p05": 26.30886459350586
+      }
+     },
+     "speedup_total_vs_native": 2.5634711389663876
+    },
+    "E1o": {
+     "body": {
+      "graph": {
+       "med": 26.804768562316895,
+       "p95": 26.86992073059082,
+       "p05": 26.757535934448242
+      }
+     },
+     "method": "v4:w5it1_off_T_c0.75~l0.25",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "kernel_parity_max_rel": 0.0,
+     "body_parity_rel": 0.0,
+     "core_calls_per_token": 8,
+     "total": {
+      "eager": {
+       "med": 38.859344482421875,
+       "p95": 39.21708679199219,
+       "p05": 38.745025634765625
+      },
+      "graph": {
+       "med": 29.37951946258545,
+       "p95": 29.439008712768555,
+       "p05": 29.33344078063965
+      }
+     },
+     "speedup_total_vs_native": 2.2990660558160494
+    },
+    "w4K2j": {
+     "body": {
+      "graph": {
+       "med": 38.84388732910156,
+       "p95": 38.87209701538086,
+       "p05": 38.80860900878906
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "body_parity_rel": 0.0,
+     "core_calls_per_token": 16,
+     "total": {
+      "eager": {
+       "med": 49.6998233795166,
+       "p95": 50.25107192993164,
+       "p05": 49.481632232666016
+      },
+      "graph": {
+       "med": 41.36383819580078,
+       "p95": 41.38899230957031,
+       "p05": 41.314720153808594
+      }
+     },
+     "speedup_total_vs_native": 1.6329590985459936
+    },
+    "w16K4j": {
+     "body": {
+      "graph": {
+       "med": 39.14486312866211,
+       "p95": 39.256446838378906,
+       "p05": 39.07388687133789
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "body_parity_rel": 0.0,
+     "core_calls_per_token": 8,
+     "total": {
+      "eager": {
+       "med": 43.886030197143555,
+       "p95": 44.05180740356445,
+       "p05": 43.80051040649414
+      },
+      "graph": {
+       "med": 41.719295501708984,
+       "p95": 41.8197135925293,
+       "p05": 41.61097717285156
+      }
+     },
+     "speedup_total_vs_native": 1.6190459383440514
+    },
+    "suf16": {
+     "body": {
+      "graph": {
+       "med": 32.68675231933594,
+       "p95": 32.7209587097168,
+       "p05": 32.65840148925781
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "body_parity_rel": 0.0,
+     "core_calls_per_token": 16,
+     "total": {
+      "eager": {
+       "med": 47.17168045043945,
+       "p95": 47.670047760009766,
+       "p05": 46.8568000793457
+      },
+      "graph": {
+       "med": 35.04457664489746,
+       "p95": 35.07948684692383,
+       "p05": 35.01084899902344
+      }
+     },
+     "speedup_total_vs_native": 1.9274153777643623
+    }
+   },
+   "native_total": {
+    "eager": {
+     "med": 88.17683410644531,
+     "p95": 91.45667266845703,
+     "p05": 87.70291137695312
+    },
+    "graph": {
+     "med": 67.54545593261719,
+     "p95": 67.6165771484375,
+     "p05": 67.48892974853516
+    }
+   }
+  },
+  {
+   "B": 4,
+   "ctx": 4032,
+   "kv_bytes_per_token": {
+    "full": 2787840,
+    "last": 168960,
+    "first_last": 253440,
+    "first2_last": 337920,
+    "l0r1": 190080
+   },
+   "kv_meta": {
+    "L": 4,
+    "D": 32,
+    "bank_bytes": 21120,
+    "pre_post_bytes": 84480
+   },
+   "kv_total_GB_at_ctx": {
+    "full": 44.96228352,
+    "last": 2.72498688,
+    "first_last": 4.08748032,
+    "first2_last": 5.44997376,
+    "l0r1": 3.06561024
+   },
+   "items": {
+    "w8K4j": {
+     "body": {
+      "graph": {
+       "med": 125.55129623413086,
+       "p95": 125.58841705322266,
+       "p05": 125.51042938232422
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "core_calls_per_token": 16,
+     "total": {
+      "eager": {
+       "med": 132.9210205078125,
+       "p95": 132.95484924316406,
+       "p05": 132.88710021972656
+      },
+      "graph": {
+       "med": 128.67339324951172,
+       "p95": 128.70469665527344,
+       "p05": 128.64016723632812
+      }
+     },
+     "speedup_total_vs_native": 0.6196296885490178
+    },
+    "w8K4o": {
+     "body": {
+      "graph": {
+       "med": 134.829345703125,
+       "p95": 135.51898193359375,
+       "p05": 134.78713989257812
+      }
+     },
+     "method": "v4:w5it1_off_T_c0.75~l0.25",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "core_calls_per_token": 16,
+     "total": {
+      "eager": {
+       "med": 144.73572540283203,
+       "p95": 144.90357971191406,
+       "p05": 144.621826171875
+      },
+      "graph": {
+       "med": 138.746826171875,
+       "p95": 138.77667236328125,
+       "p05": 138.71971130371094
+      }
+     },
+     "speedup_total_vs_native": 0.5746427272143402
+    },
+    "E1j": {
+     "body": {
+      "graph": {
+       "med": 53.826255798339844,
+       "p95": 53.85657501220703,
+       "p05": 53.79792022705078
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "core_calls_per_token": 8,
+     "total": {
+      "eager": {
+       "med": 59.22657585144043,
+       "p95": 59.383583068847656,
+       "p05": 59.1901741027832
+      },
+      "graph": {
+       "med": 56.88681602478027,
+       "p95": 56.91980743408203,
+       "p05": 56.86345672607422
+      }
+     },
+     "speedup_total_vs_native": 1.4015524185605568
+    },
+    "E1o": {
+     "body": {
+      "graph": {
+       "med": 57.44088172912598,
+       "p95": 57.48108673095703,
+       "p05": 57.40220642089844
+      }
+     },
+     "method": "v4:w5it1_off_T_c0.75~l0.25",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "core_calls_per_token": 8,
+     "total": {
+      "eager": {
+       "med": 63.859567642211914,
+       "p95": 63.94771194458008,
+       "p05": 63.78950500488281
+      },
+      "graph": {
+       "med": 60.58279991149902,
+       "p95": 60.61257553100586,
+       "p05": 60.544639587402344
+      }
+     },
+     "speedup_total_vs_native": 1.3160477016613914
+    },
+    "w4K2j": {
+     "body": {
+      "graph": {
+       "med": 78.2216796875,
+       "p95": 78.40316772460938,
+       "p05": 78.1063003540039
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "core_calls_per_token": 16,
+     "total": {
+      "eager": {
+       "med": 85.22732543945312,
+       "p95": 85.37004852294922,
+       "p05": 85.08995056152344
+      },
+      "graph": {
+       "med": 81.22183990478516,
+       "p95": 81.40290832519531,
+       "p05": 81.11135864257812
+      }
+     },
+     "speedup_total_vs_native": 0.981630737215582
+    },
+    "w16K4j": {
+     "body": {
+      "graph": {
+       "med": 109.53311920166016,
+       "p95": 109.57804870605469,
+       "p05": 109.4909439086914
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "core_calls_per_token": 8,
+     "total": {
+      "eager": {
+       "med": 115.20727920532227,
+       "p95": 115.24492645263672,
+       "p05": 115.17011260986328
+      },
+      "graph": {
+       "med": 112.72385787963867,
+       "p95": 112.75430297851562,
+       "p05": 112.65420532226562
+      }
+     },
+     "speedup_total_vs_native": 0.7073023943952671
+    },
+    "suf16": {
+     "body": {
+      "graph": {
+       "med": 38.68387222290039,
+       "p95": 38.71059036254883,
+       "p05": 38.66444778442383
+      }
+     },
+     "method": "jac",
+     "fused_deferred_refresh": false,
+     "policy": "last",
+     "tcorr": "stale",
+     "kv_banks_logical": 4,
+     "kv_banks_physical_this_engine": 128,
+     "core_calls_per_token": 16,
+     "total": {
+      "eager": {
+       "med": 47.228816986083984,
+       "p95": 48.47836685180664,
+       "p05": 46.90457534790039
+      },
+      "graph": {
+       "med": 41.774335861206055,
+       "p95": 41.79548645019531,
+       "p05": 41.75244903564453
+      }
+     },
+     "speedup_total_vs_native": 1.9085846115816232
+    }
+   },
+   "native_total": {
+    "eager": {
+     "med": 86.96623992919922,
+     "p95": 88.02191925048828,
+     "p05": 86.68605041503906
+    },
+    "graph": {
+     "med": 79.72985458374023,
+     "p95": 79.77625274658203,
+     "p05": 79.64189147949219
+    }
+   }
+  },
+  {
+   "B": 16,
+   "ctx": 4032,
+   "skipped": "OOM (full per-loop KV engine)"
+  }
+ ],
+ "note": "total = embedding/prelude + body + coda/final norm + LM head, one decode token, CUDA graph"
+}

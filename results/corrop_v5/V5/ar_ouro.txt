@@ -1,0 +1,10 @@
+ouro14t|native           n= 50 acc=0.720 dacc=+0.000 flips -0/+0 ident=nan samepred=nan div_med=- len=1017 cap=0.24 calls/tok=4.0
+ouro14t|s13_12           n= 50 acc=0.740 dacc=+0.020 flips -1/+2 ident=0.00 samepred=0.86 div_med=48.0 len=1056 cap=0.28 calls/tok=7.0
+ouro14t|s13_12K          n= 50 acc=0.680 dacc=-0.040 flips -4/+2 ident=0.00 samepred=0.78 div_med=62.5 len=1059 cap=0.28 calls/tok=8.0
+ouro14t|s13_12f2l        n= 50 acc=0.700 dacc=-0.020 flips -2/+1 ident=0.00 samepred=0.84 div_med=42.5 len=1040 cap=0.26 calls/tok=7.0
+ouro14t|s13_12fl         n= 50 acc=0.720 dacc=+0.000 flips -2/+2 ident=0.00 samepred=0.84 div_med=37.0 len=1014 cap=0.26 calls/tok=7.0
+ouro26t|native           n= 50 acc=0.740 dacc=+0.000 flips -0/+0 ident=nan samepred=nan div_med=- len=976 cap=0.16 calls/tok=4.0
+ouro26t|s13_12           n= 50 acc=0.720 dacc=-0.020 flips -2/+1 ident=0.00 samepred=0.82 div_med=63.0 len=937 cap=0.20 calls/tok=7.0
+ouro26t|s13_12K          n= 50 acc=0.780 dacc=+0.040 flips -0/+2 ident=0.00 samepred=0.86 div_med=61.0 len=963 cap=0.16 calls/tok=8.0
+ouro26t|s13_12f2l        n= 50 acc=0.720 dacc=-0.020 flips -3/+2 ident=0.02 samepred=0.82 div_med=58.0 len=929 cap=0.10 calls/tok=7.0
+ouro26t|s13_12fl         n= 50 acc=0.760 dacc=+0.020 flips -1/+2 ident=0.00 samepred=0.82 div_med=55.5 len=951 cap=0.16 calls/tok=7.0

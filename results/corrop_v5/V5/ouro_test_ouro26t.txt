@@ -1,0 +1,14 @@
+cell                                                     n rounds  evals        KL     MM     KLpol   KLexact       p95 late/early  Kterm
+native|full                                           6144    4.0    4.0  0.00e+00  0.000  0.00e+00         -  0.00e+00         -      -
+nat|f2l                                               6144    4.0    4.0  1.15e-03  0.007  0.00e+00         -  5.42e-03     22.35  0.024
+nat|fl                                                6144    4.0    4.0  7.70e-03  0.024  0.00e+00         -  3.53e-02     11.75  0.060
+s13_12K|v3:ret_a_lin_urxp|f2l                         6144    4.0    8.0  3.87e-03  0.015  2.25e-03  3.87e-03  1.81e-02      4.04  0.024
+s13_12K|v3:ret_a_lin_urxp|fl                          6144    4.0    8.0  9.91e-03  0.027  2.03e-03  9.91e-03  4.51e-02      6.58  0.060
+s13_12K|v3:ret_a_lin_urxp|full                        6144    4.0    8.0  2.19e-03  0.010  2.19e-03  2.19e-03  9.86e-03      2.46  0.000
+s13_12|v3:ret_a_lin_urxp|f2l                          6144    3.0    7.0  5.21e-03  0.017  4.89e-03  3.87e-03  2.47e-02      5.69  0.065
+s13_12|v3:ret_a_lin_urxp|fl                           6144    3.0    7.0  1.00e-02  0.026  6.30e-03  9.91e-03  4.74e-02      8.01  0.074
+s13_12|v3:ret_a_lin_urxp|full                         6144    3.0    7.0  3.21e-03  0.014  3.21e-03  2.19e-03  1.53e-02      3.57  0.062
+s13_12K|v3:ret_a_lin_urxp|f2l vs s13_12K|v3:ret_a_lin_urxp|full        ratio 1.769 [1.604,1.942] dMM +0.0052 [+0.0031,+0.0075]
+s13_12K|v3:ret_a_lin_urxp|fl vs s13_12K|v3:ret_a_lin_urxp|full         ratio 4.524 [4.006,5.067] dMM +0.0174 [+0.0124,+0.0234]
+s13_12|v3:ret_a_lin_urxp|f2l vs s13_12|v3:ret_a_lin_urxp|full          ratio 1.621 [1.520,1.735] dMM +0.0031 [+0.0013,+0.0052]
+s13_12|v3:ret_a_lin_urxp|fl vs s13_12|v3:ret_a_lin_urxp|full           ratio 3.121 [2.808,3.438] dMM +0.0116 [+0.0076,+0.0158]

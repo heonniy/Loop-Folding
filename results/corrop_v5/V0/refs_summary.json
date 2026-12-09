@@ -1,0 +1,89 @@
+{
+ "source": "$LF_RAW/e01/v5ref/<model>/d<D>/*.jsonl (raw outputs not committed)",
+ "models": {
+  "dory": {
+   "depth": "4",
+   "hf_id": "nvidia/NVIDIA-Nemotron-Labs-Dory1.0-4B-BF16",
+   "revision": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d",
+   "decoding": "greedy",
+   "max_new": 2048,
+   "mmluprox": {
+    "n": 148,
+    "acc": 0.6081,
+    "len_med": 2048.0,
+    "len_p90": 2048,
+    "cap_frac": 0.9662
+   },
+   "gsm8ktr": {
+    "n": 240,
+    "acc": 0.6875,
+    "len_med": 2048.0,
+    "len_p90": 2048,
+    "cap_frac": 0.8083
+   }
+  },
+  "huginn": {
+   "depth": "32",
+   "hf_id": "tomg-group-umd/huginn-0125",
+   "revision": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+   "decoding": "greedy",
+   "max_new": 2048,
+   "mmluprox": {
+    "n": 148,
+    "acc": 0.1824,
+    "len_med": 76.0,
+    "len_p90": 213,
+    "cap_frac": 0.0068
+   },
+   "gsm8ktr": {
+    "n": 240,
+    "acc": 0.3583,
+    "len_med": 149.0,
+    "len_p90": 282,
+    "cap_frac": 0.0042
+   }
+  },
+  "ouro14t": {
+   "depth": "4",
+   "hf_id": "ByteDance/Ouro-1.4B-Thinking",
+   "revision": "3aaa2224253a92ca45cf2e3d427c360e1ef9c93d",
+   "decoding": "greedy",
+   "max_new": 2048,
+   "gsm8ktr": {
+    "n": 240,
+    "acc": 0.9,
+    "len_med": 568.5,
+    "len_p90": 1273,
+    "cap_frac": 0.0542
+   },
+   "mmluprox": {
+    "n": 148,
+    "acc": 0.4932,
+    "len_med": 1021.0,
+    "len_p90": 2048,
+    "cap_frac": 0.3041
+   }
+  },
+  "ouro26t": {
+   "depth": "4",
+   "hf_id": "ByteDance/Ouro-2.6B-Thinking",
+   "revision": "f1edd81e7ac41355db670500ceaf204e0f73af68",
+   "decoding": "greedy",
+   "max_new": 2048,
+   "gsm8ktr": {
+    "n": 240,
+    "acc": 0.9375,
+    "len_med": 606.0,
+    "len_p90": 1112,
+    "cap_frac": 0.05
+   },
+   "mmluprox": {
+    "n": 148,
+    "acc": 0.6149,
+    "len_med": 827.5,
+    "len_p90": 2048,
+    "cap_frac": 0.2432
+   }
+  }
+ }
+}
