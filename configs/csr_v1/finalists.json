@@ -1,0 +1,85 @@
+{
+ "rule": "csr-v1 stage-2 finalist freeze + job generator (pre-declared selection rules; never reads test outcomes).\n\nBudget deviation (recorded in RUN_STATUS_CSR_V1.md): the closed-loop dev pilot was dropped; finalists are chosen on the\npolicy-v1 DEV documents' LOCAL normalized residual (energy-weighted aggregate, results/csr_v1/CSR1/csr1_fits.json).\n\nPer model, three arms answer the architecture question, each at the level (L1 global | L2 depth-binned) with the lower\ndev aggregate residual:\n  common     = best of {C1 [d, cu], C16 [d, b16]}          (model-agnostic state basis)\n  structural = best of {S1 [d, S], Sx [S], H1 [d, W_h d]}   (architecture-derived direction only)\n  combined   = CS [d, S, b16]\nplus controls A1 [d] (scalar) and R1 [d, R] (rank-matched random direction), and ONE model-specific constraint variant\n(Huginn: structural ~l0.5 damping; Ouro: combined ~ret weighted-sphere retraction; Dory: none).\nFresh-test window jobs reuse the c2 ctl positions (same docs, npos, pos_seed) so every arm is paired with Jacobi.\nCSR4 own-cache replay compares Jacobi / prior frozen / structural / combined / common at identical static W/K/S.\n",
+ "fits_source": "results/csr_v1/CSR1/csr1_fits.json",
+ "finalists": {
+  "huginn": {
+   "arms": {
+    "common": "v3:csr_C16_L2",
+    "structural": "v3:csr_S1_L2",
+    "combined": "v3:csr_CS_L2",
+    "scalar": "v3:csr_A1_L2",
+    "random_ctl": "v3:csr_R1_L2",
+    "structural_damped": "v3:csr_S1_L2~l0.5"
+   },
+   "dev_agg_resid": {
+    "common": 0.8829163834025318,
+    "structural": 0.6994550172346929,
+    "combined": 0.6332238105924135,
+    "scalar": 0.9968947307753244,
+    "random_ctl": 0.9968945106145874
+   },
+   "prior": "v4:w5it1_off_T_c0.75~l0.25"
+  },
+  "ouro14t": {
+   "arms": {
+    "common": "v3:csr_C16_L2",
+    "structural": "v3:csr_S1_L2",
+    "combined": "v3:csr_CS_L2",
+    "scalar": "v3:csr_A1_L2",
+    "random_ctl": "v3:csr_R1_L2",
+    "combined_ret": "v3:csr_CS_L2~ret"
+   },
+   "dev_agg_resid": {
+    "common": 0.7261640866953927,
+    "structural": 0.8800101666802886,
+    "combined": 0.7236924828565244,
+    "scalar": 0.9304554202389993,
+    "random_ctl": 0.9304558814115941
+   },
+   "prior": "v3:ret_a_lin_urxp"
+  },
+  "ouro26t": {
+   "arms": {
+    "common": "v3:csr_C16_L2",
+    "structural": "v3:csr_S1_L2",
+    "combined": "v3:csr_CS_L2",
+    "scalar": "v3:csr_A1_L2",
+    "random_ctl": "v3:csr_R1_L2",
+    "combined_ret": "v3:csr_CS_L2~ret"
+   },
+   "dev_agg_resid": {
+    "common": 0.8011005485410069,
+    "structural": 0.9359834094085818,
+    "combined": 0.7837111909334168,
+    "scalar": 0.9854855659668889,
+    "random_ctl": 0.9854788419822041
+   },
+   "prior": "v3:ret_a_lin_urxp"
+  },
+  "dory": {
+   "arms": {
+    "common": "v3:csr_C1_L1",
+    "structural": "v3:csr_Sx_L2",
+    "combined": "v3:csr_CS_L2",
+    "scalar": "v3:csr_A1_L2",
+    "random_ctl": "v3:csr_R1_L2"
+   },
+   "dev_agg_resid": {
+    "common": 0.9617845166277433,
+    "structural": 0.9987957319329684,
+    "combined": 0.9723178260635837,
+    "scalar": 1.0029228349806383,
+    "random_ctl": 1.002922830328493
+   },
+   "prior": "v3:rw_lin_urxp"
+  }
+ },
+ "profile_sha256_16": {
+  "dory_csr.pt": "0af6882b780b6de5",
+  "huginn_csr.pt": "91cac3feefe97e13",
+  "ouro14t_csr.pt": "f84d586b83e8983b",
+  "ouro26t_csr.pt": "decde60fdef5821f"
+ },
+ "frozen_at": "2026-12-15T18:20+09:00 (before any c2fit/r4 test job)",
+ "note": "18:24 regenerated with Huginn c2fit grid reduced to 0:8,16:8,0:16 (budget); finalists unchanged"
+}

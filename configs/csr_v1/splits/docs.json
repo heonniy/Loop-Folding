@@ -1,0 +1,957 @@
+{
+ "continues": {
+  "offsets": {
+   "gsm": 210,
+   "nat": 160
+  },
+  "roles_sha256": "21296e240a0c7dd121a0856035d20bc80555e81bb78bc422e46a9b336fa98e22",
+  "split": "configs/policy_v1_splits/docs.json"
+ },
+ "fallback_note": "WikiText-103/WikiText-2/C4 not available offline; no new data acquisition authorised -> HotpotQA Wikipedia contexts are the natural-prose panel (raw-text protocol).",
+ "frozen_at": "2026-12-15T17:38:03+0900",
+ "licenses": {
+  "gsm8ktr": "MIT",
+  "hotpot": "CC BY-SA 4.0",
+  "math500": "MIT (MATH: MIT)"
+ },
+ "meta": {
+  "gsm8ktr/1034": {
+   "ds": "gsm8ktr",
+   "group": "gsm:077d8e77fccfcb6d",
+   "panel": "sol+gen",
+   "text_sha": "09f23ed5b017fbbb"
+  },
+  "gsm8ktr/1076": {
+   "ds": "gsm8ktr",
+   "group": "gsm:805ecdf482589213",
+   "panel": "sol+gen",
+   "text_sha": "9cd4cfba440a94fa"
+  },
+  "gsm8ktr/1144": {
+   "ds": "gsm8ktr",
+   "group": "gsm:07d3aa2d49fdd34d",
+   "panel": "sol+gen",
+   "text_sha": "25e2227a24b23cb7"
+  },
+  "gsm8ktr/1230": {
+   "ds": "gsm8ktr",
+   "group": "gsm:66444722425a5499",
+   "panel": "sol+gen",
+   "text_sha": "99f110925251738e"
+  },
+  "gsm8ktr/1774": {
+   "ds": "gsm8ktr",
+   "group": "gsm:7b101aec3759a0ce",
+   "panel": "sol+gen",
+   "text_sha": "ca5e4b6c137524f1"
+  },
+  "gsm8ktr/1777": {
+   "ds": "gsm8ktr",
+   "group": "gsm:2ca2c29fae10b4a5",
+   "panel": "sol+gen",
+   "text_sha": "c78f0379d764bc4f"
+  },
+  "gsm8ktr/1789": {
+   "ds": "gsm8ktr",
+   "group": "gsm:fabbe877a7e39242",
+   "panel": "sol+gen",
+   "text_sha": "55a6df99ab4473d5"
+  },
+  "gsm8ktr/18": {
+   "ds": "gsm8ktr",
+   "group": "gsm:4137ae6b78438398",
+   "panel": "sol+gen",
+   "text_sha": "9a1c5a51ab9e8009"
+  },
+  "gsm8ktr/1849": {
+   "ds": "gsm8ktr",
+   "group": "gsm:52a81b84c7a1c9ab",
+   "panel": "sol+gen",
+   "text_sha": "038eedbfcaf252a4"
+  },
+  "gsm8ktr/1953": {
+   "ds": "gsm8ktr",
+   "group": "gsm:17664648ce736fa5",
+   "panel": "sol+gen",
+   "text_sha": "3e83c35954401f0d"
+  },
+  "gsm8ktr/2104": {
+   "ds": "gsm8ktr",
+   "group": "gsm:6fc6c5e5a838d784",
+   "panel": "sol+gen",
+   "text_sha": "42d2640fb7754f8a"
+  },
+  "gsm8ktr/2183": {
+   "ds": "gsm8ktr",
+   "group": "gsm:6fd637fc7817ef98",
+   "panel": "sol+gen",
+   "text_sha": "8a32d04aed56d83b"
+  },
+  "gsm8ktr/219": {
+   "ds": "gsm8ktr",
+   "group": "gsm:2ad7631100736d5c",
+   "panel": "sol+gen",
+   "text_sha": "2d27fcd62bebd2bd"
+  },
+  "gsm8ktr/2442": {
+   "ds": "gsm8ktr",
+   "group": "gsm:b1d34b0cc28e4bfc",
+   "panel": "sol+gen",
+   "text_sha": "6b3d727486ae6321"
+  },
+  "gsm8ktr/2490": {
+   "ds": "gsm8ktr",
+   "group": "gsm:76f4e2a168956a6a",
+   "panel": "sol+gen",
+   "text_sha": "74c9a531ece22d98"
+  },
+  "gsm8ktr/2499": {
+   "ds": "gsm8ktr",
+   "group": "gsm:af68073d14e0647e",
+   "panel": "sol+gen",
+   "text_sha": "7653dcb9a3e75611"
+  },
+  "gsm8ktr/2504": {
+   "ds": "gsm8ktr",
+   "group": "gsm:63ff64695bed31d4",
+   "panel": "sol+gen",
+   "text_sha": "729f5e12652a2857"
+  },
+  "gsm8ktr/2573": {
+   "ds": "gsm8ktr",
+   "group": "gsm:827573a8cf25bfd8",
+   "panel": "sol+gen",
+   "text_sha": "dafce15917e8051c"
+  },
+  "gsm8ktr/2653": {
+   "ds": "gsm8ktr",
+   "group": "gsm:62e303edaa2f75c5",
+   "panel": "sol+gen",
+   "text_sha": "c1feb891093ca208"
+  },
+  "gsm8ktr/2736": {
+   "ds": "gsm8ktr",
+   "group": "gsm:64f3f9572aec15a7",
+   "panel": "sol+gen",
+   "text_sha": "5c42fd56217fb585"
+  },
+  "gsm8ktr/2760": {
+   "ds": "gsm8ktr",
+   "group": "gsm:e7a8cc14fe962c35",
+   "panel": "sol+gen",
+   "text_sha": "db3450833faae8d9"
+  },
+  "gsm8ktr/2928": {
+   "ds": "gsm8ktr",
+   "group": "gsm:abe4ba41dd2a5f27",
+   "panel": "sol+gen",
+   "text_sha": "e7ab2892ec9884af"
+  },
+  "gsm8ktr/3042": {
+   "ds": "gsm8ktr",
+   "group": "gsm:8d1e6f85388e39c5",
+   "panel": "sol+gen",
+   "text_sha": "ad60a7a9b051af2f"
+  },
+  "gsm8ktr/3123": {
+   "ds": "gsm8ktr",
+   "group": "gsm:91669fd5a07a70e7",
+   "panel": "sol+gen",
+   "text_sha": "e39a532631ab0d46"
+  },
+  "gsm8ktr/325": {
+   "ds": "gsm8ktr",
+   "group": "gsm:80290b1d032979c4",
+   "panel": "sol+gen",
+   "text_sha": "edb019f414f684d6"
+  },
+  "gsm8ktr/3508": {
+   "ds": "gsm8ktr",
+   "group": "gsm:7b54cc3687c267a7",
+   "panel": "sol+gen",
+   "text_sha": "e30f6f2711ba4412"
+  },
+  "gsm8ktr/3525": {
+   "ds": "gsm8ktr",
+   "group": "gsm:bac8ad194d2b63b2",
+   "panel": "sol+gen",
+   "text_sha": "4ea3f59cb1da12ee"
+  },
+  "gsm8ktr/3738": {
+   "ds": "gsm8ktr",
+   "group": "gsm:7841bee5f816856f",
+   "panel": "sol+gen",
+   "text_sha": "dba76f4ff3b7c19f"
+  },
+  "gsm8ktr/3975": {
+   "ds": "gsm8ktr",
+   "group": "gsm:5e6101a87389777e",
+   "panel": "sol+gen",
+   "text_sha": "dee97b376078c257"
+  },
+  "gsm8ktr/4216": {
+   "ds": "gsm8ktr",
+   "group": "gsm:c908dbddd1b485f9",
+   "panel": "sol+gen",
+   "text_sha": "55fbfdecd78c9adf"
+  },
+  "gsm8ktr/4318": {
+   "ds": "gsm8ktr",
+   "group": "gsm:d064f56ebce7e122",
+   "panel": "sol+gen",
+   "text_sha": "96a4cb2c1c0be0ed"
+  },
+  "gsm8ktr/4349": {
+   "ds": "gsm8ktr",
+   "group": "gsm:7e756ef3199b8100",
+   "panel": "sol+gen",
+   "text_sha": "04964d834e1e4229"
+  },
+  "gsm8ktr/4350": {
+   "ds": "gsm8ktr",
+   "group": "gsm:6ca76bfffb598d6a",
+   "panel": "sol+gen",
+   "text_sha": "46eb943c8d03387b"
+  },
+  "gsm8ktr/4365": {
+   "ds": "gsm8ktr",
+   "group": "gsm:79fe4dac04d1ebec",
+   "panel": "sol+gen",
+   "text_sha": "fb320f0bb83b05db"
+  },
+  "gsm8ktr/4392": {
+   "ds": "gsm8ktr",
+   "group": "gsm:fc2688bc769c3cf1",
+   "panel": "sol+gen",
+   "text_sha": "917daa081d6bdf59"
+  },
+  "gsm8ktr/4836": {
+   "ds": "gsm8ktr",
+   "group": "gsm:77f715c4ba85e126",
+   "panel": "sol+gen",
+   "text_sha": "69b608062ff5e6c3"
+  },
+  "gsm8ktr/5091": {
+   "ds": "gsm8ktr",
+   "group": "gsm:76b9825ad5d4bc61",
+   "panel": "sol+gen",
+   "text_sha": "0998c1ac939d51c2"
+  },
+  "gsm8ktr/5107": {
+   "ds": "gsm8ktr",
+   "group": "gsm:1b61fd054989a01c",
+   "panel": "sol+gen",
+   "text_sha": "c6396fd1c5a89141"
+  },
+  "gsm8ktr/5338": {
+   "ds": "gsm8ktr",
+   "group": "gsm:b8d4ddf0506ccd64",
+   "panel": "sol+gen",
+   "text_sha": "bd695d593334a923"
+  },
+  "gsm8ktr/5695": {
+   "ds": "gsm8ktr",
+   "group": "gsm:9bc053915a153751",
+   "panel": "sol+gen",
+   "text_sha": "eaa70f0f303cdae8"
+  },
+  "gsm8ktr/5739": {
+   "ds": "gsm8ktr",
+   "group": "gsm:fdd77f3f482ad7f2",
+   "panel": "sol+gen",
+   "text_sha": "d2ee31312c5ffb01"
+  },
+  "gsm8ktr/5742": {
+   "ds": "gsm8ktr",
+   "group": "gsm:d43a0ca1f82dd89f",
+   "panel": "sol+gen",
+   "text_sha": "804f2b6af39c0273"
+  },
+  "gsm8ktr/5778": {
+   "ds": "gsm8ktr",
+   "group": "gsm:896231aa22c4d0e8",
+   "panel": "sol+gen",
+   "text_sha": "a3ec8b95981b73da"
+  },
+  "gsm8ktr/5806": {
+   "ds": "gsm8ktr",
+   "group": "gsm:ec6828fa4d4bcb60",
+   "panel": "sol+gen",
+   "text_sha": "df1ca00dcb2cc670"
+  },
+  "gsm8ktr/5914": {
+   "ds": "gsm8ktr",
+   "group": "gsm:0a5b9e6c5b76fa8b",
+   "panel": "sol+gen",
+   "text_sha": "6b975531a34a279e"
+  },
+  "gsm8ktr/6106": {
+   "ds": "gsm8ktr",
+   "group": "gsm:5dde731801837c94",
+   "panel": "sol+gen",
+   "text_sha": "3d47ea62e27eb915"
+  },
+  "gsm8ktr/611": {
+   "ds": "gsm8ktr",
+   "group": "gsm:b9ddb7c3492b05ed",
+   "panel": "sol+gen",
+   "text_sha": "2c95ed5c9329b4ee"
+  },
+  "gsm8ktr/6196": {
+   "ds": "gsm8ktr",
+   "group": "gsm:d915ca81de601c8c",
+   "panel": "sol+gen",
+   "text_sha": "0397f66cd25dade9"
+  },
+  "gsm8ktr/6325": {
+   "ds": "gsm8ktr",
+   "group": "gsm:9fab5ca568afd450",
+   "panel": "sol+gen",
+   "text_sha": "a59d934f7d8661d2"
+  },
+  "gsm8ktr/6381": {
+   "ds": "gsm8ktr",
+   "group": "gsm:a636fbb54b72be08",
+   "panel": "sol+gen",
+   "text_sha": "a1cec00ee13ca672"
+  },
+  "gsm8ktr/6636": {
+   "ds": "gsm8ktr",
+   "group": "gsm:fe182e1e4785a84f",
+   "panel": "sol+gen",
+   "text_sha": "fc475756d4225eff"
+  },
+  "gsm8ktr/6637": {
+   "ds": "gsm8ktr",
+   "group": "gsm:a8ffd7c2c3e678f9",
+   "panel": "sol+gen",
+   "text_sha": "937b0317405f931f"
+  },
+  "gsm8ktr/6757": {
+   "ds": "gsm8ktr",
+   "group": "gsm:8dc7a4fa9fed727d",
+   "panel": "sol+gen",
+   "text_sha": "460e88b924d602a7"
+  },
+  "gsm8ktr/6769": {
+   "ds": "gsm8ktr",
+   "group": "gsm:d0973ecd78a120f9",
+   "panel": "sol+gen",
+   "text_sha": "17e86b1a3e8dc8b8"
+  },
+  "gsm8ktr/6853": {
+   "ds": "gsm8ktr",
+   "group": "gsm:c0f1a8cde6055324",
+   "panel": "sol+gen",
+   "text_sha": "80bfa1da8bd46959"
+  },
+  "gsm8ktr/6857": {
+   "ds": "gsm8ktr",
+   "group": "gsm:f672a5c4370cc098",
+   "panel": "sol+gen",
+   "text_sha": "fc6ea1aeb52472db"
+  },
+  "gsm8ktr/6931": {
+   "ds": "gsm8ktr",
+   "group": "gsm:ce39532c0859881a",
+   "panel": "sol+gen",
+   "text_sha": "7e72dae7358a108e"
+  },
+  "gsm8ktr/7039": {
+   "ds": "gsm8ktr",
+   "group": "gsm:c14131362b192212",
+   "panel": "sol+gen",
+   "text_sha": "a4b0ad72299c948a"
+  },
+  "gsm8ktr/7089": {
+   "ds": "gsm8ktr",
+   "group": "gsm:34cede80de71db5d",
+   "panel": "sol+gen",
+   "text_sha": "51db5061cc3302d1"
+  },
+  "gsm8ktr/734": {
+   "ds": "gsm8ktr",
+   "group": "gsm:b906f1754b41faa0",
+   "panel": "sol+gen",
+   "text_sha": "48553fa5c90a3135"
+  },
+  "gsm8ktr/7342": {
+   "ds": "gsm8ktr",
+   "group": "gsm:b4743f1ebe9497e7",
+   "panel": "sol+gen",
+   "text_sha": "ff5e6a31f68704d3"
+  },
+  "gsm8ktr/7383": {
+   "ds": "gsm8ktr",
+   "group": "gsm:f81c92b1de789b9b",
+   "panel": "sol+gen",
+   "text_sha": "ebac094d5d012082"
+  },
+  "gsm8ktr/7404": {
+   "ds": "gsm8ktr",
+   "group": "gsm:2813a327b5d124ec",
+   "panel": "sol+gen",
+   "text_sha": "28e5c46c6d9d39fd"
+  },
+  "gsm8ktr/833": {
+   "ds": "gsm8ktr",
+   "group": "gsm:36dd671923258aac",
+   "panel": "sol+gen",
+   "text_sha": "0fb86dac64d65c47"
+  },
+  "hotpot/5a7283355542991f9a20c4b1": {
+   "ds": "hotpot",
+   "group": "hp:0b576d3eeafdf86e",
+   "panel": "nat",
+   "text_sha": "3293260a42f186b4"
+  },
+  "hotpot/5a7291c35542991f9a20c4f4": {
+   "ds": "hotpot",
+   "group": "hp:8454e4cf00bfcdc5",
+   "panel": "nat",
+   "text_sha": "54ff28b3d6eda00e"
+  },
+  "hotpot/5a738093554299623ed4abbb": {
+   "ds": "hotpot",
+   "group": "hp:36aa0c9c8d14bf32",
+   "panel": "nat",
+   "text_sha": "3efd745ff6d4942d"
+  },
+  "hotpot/5a73d951554299623ed4ac77": {
+   "ds": "hotpot",
+   "group": "hp:b89d8a1a96a72308",
+   "panel": "nat",
+   "text_sha": "03405c0ac77cf024"
+  },
+  "hotpot/5a74e6e855429974ef308c8e": {
+   "ds": "hotpot",
+   "group": "hp:b17f507926b9a2d4",
+   "panel": "nat",
+   "text_sha": "9e4e8523cf7ecd92"
+  },
+  "hotpot/5a75d00a5542992db94736d1": {
+   "ds": "hotpot",
+   "group": "hp:2294a9eddb645547",
+   "panel": "nat",
+   "text_sha": "e93b77a38a5a7a27"
+  },
+  "hotpot/5a76b56d554299373536017b": {
+   "ds": "hotpot",
+   "group": "hp:9075091a241b941d",
+   "panel": "nat",
+   "text_sha": "eaa5b5383f359c62"
+  },
+  "hotpot/5a775e095542994aec3b72b4": {
+   "ds": "hotpot",
+   "group": "hp:89c8177a8b536092",
+   "panel": "nat",
+   "text_sha": "8f2199ddc730e0e1"
+  },
+  "hotpot/5a7a06775542996a35c1708c": {
+   "ds": "hotpot",
+   "group": "hp:756b7953f436009e",
+   "panel": "nat",
+   "text_sha": "df9bea8d0dcc0d08"
+  },
+  "hotpot/5a7a43f25542996a35c1716c": {
+   "ds": "hotpot",
+   "group": "hp:145caf9bf834ac74",
+   "panel": "nat",
+   "text_sha": "6380d8a1538a2031"
+  },
+  "hotpot/5a7aa07d55429941d65f2703": {
+   "ds": "hotpot",
+   "group": "hp:edc7b7cbd21a9a5d",
+   "panel": "nat",
+   "text_sha": "8a8744e32fe679c6"
+  },
+  "hotpot/5a7b2a2255429927d897bf4c": {
+   "ds": "hotpot",
+   "group": "hp:244f079086c0af7c",
+   "panel": "nat",
+   "text_sha": "4bf0369485ccc523"
+  },
+  "hotpot/5a7b681b554299042af8f767": {
+   "ds": "hotpot",
+   "group": "hp:8974691dcdab32bb",
+   "panel": "nat",
+   "text_sha": "9cbfb3d27e335b3d"
+  },
+  "hotpot/5a7e513a5542994959419996": {
+   "ds": "hotpot",
+   "group": "hp:4a921aab707bc7df",
+   "panel": "nat",
+   "text_sha": "2c42f5bcfd24389a"
+  },
+  "hotpot/5a7f1c195542993067513633": {
+   "ds": "hotpot",
+   "group": "hp:f5e87d453fe9fdce",
+   "panel": "nat",
+   "text_sha": "2325131a78e4e270"
+  },
+  "hotpot/5a7f1e805542993067513640": {
+   "ds": "hotpot",
+   "group": "hp:e2ddb2c7963f36c6",
+   "panel": "nat",
+   "text_sha": "411e346cc6731214"
+  },
+  "hotpot/5a7fb1e55542995d8a8ddef7": {
+   "ds": "hotpot",
+   "group": "hp:c9cbfaa4cd0cd1cc",
+   "panel": "nat",
+   "text_sha": "8086a0ee0b64c135"
+  },
+  "hotpot/5a81e097554299676cceb129": {
+   "ds": "hotpot",
+   "group": "hp:90ba43f078c5fccc",
+   "panel": "nat",
+   "text_sha": "9fe1e6a1a28050f9"
+  },
+  "hotpot/5a8398405542993344746050": {
+   "ds": "hotpot",
+   "group": "hp:352c152e7dbd1bd4",
+   "panel": "nat",
+   "text_sha": "03e40f133cc07158"
+  },
+  "hotpot/5a845e9055429933447460ec": {
+   "ds": "hotpot",
+   "group": "hp:d2755e91e581346e",
+   "panel": "nat",
+   "text_sha": "8c6f7a2369175e3a"
+  },
+  "hotpot/5a849c1b5542997175ce1ef9": {
+   "ds": "hotpot",
+   "group": "hp:d8f306079849b2b0",
+   "panel": "nat",
+   "text_sha": "c4ebf164a4b514bb"
+  },
+  "hotpot/5a84f06f5542994c784dda92": {
+   "ds": "hotpot",
+   "group": "hp:4cb30a5e9c8fdca9",
+   "panel": "nat",
+   "text_sha": "f6c6784043a3a7fa"
+  },
+  "hotpot/5a859a9c5542997175ce1fd6": {
+   "ds": "hotpot",
+   "group": "hp:0cd8075caf1419d4",
+   "panel": "nat",
+   "text_sha": "18d6ef106781c406"
+  },
+  "hotpot/5a882ffb5542994846c1ce0d": {
+   "ds": "hotpot",
+   "group": "hp:585359f4f22e0591",
+   "panel": "nat",
+   "text_sha": "5fdd0ece490801ad"
+  },
+  "hotpot/5a886c0c55429938390d3f51": {
+   "ds": "hotpot",
+   "group": "hp:15ea284c6e151ad3",
+   "panel": "nat",
+   "text_sha": "e1b3feb2e2cb73b5"
+  },
+  "hotpot/5a88bd1d554299206df2b357": {
+   "ds": "hotpot",
+   "group": "hp:959d05d933504177",
+   "panel": "nat",
+   "text_sha": "3f552c7609bf004f"
+  },
+  "hotpot/5a89b1de5542992e4fca8378": {
+   "ds": "hotpot",
+   "group": "hp:f388507e27179e9d",
+   "panel": "nat",
+   "text_sha": "470fe247e5b8691a"
+  },
+  "hotpot/5a89dca8554299669944a5dd": {
+   "ds": "hotpot",
+   "group": "hp:f58583a156624a8c",
+   "panel": "nat",
+   "text_sha": "db7f41549775fc1a"
+  },
+  "hotpot/5a8a423255429930ff3c0d30": {
+   "ds": "hotpot",
+   "group": "hp:8ad5f0d3b47de0f8",
+   "panel": "nat",
+   "text_sha": "e5270f6452bc0323"
+  },
+  "hotpot/5a8cddd1554299441c6b9f3a": {
+   "ds": "hotpot",
+   "group": "hp:ec4ac5698af7a257",
+   "panel": "nat",
+   "text_sha": "d5d04dfe4fde5e6c"
+  },
+  "hotpot/5a8d77525542994ba4e3dc90": {
+   "ds": "hotpot",
+   "group": "hp:d78527065588048e",
+   "panel": "nat",
+   "text_sha": "c01553372c616742"
+  },
+  "hotpot/5a8e2ba05542995085b373b8": {
+   "ds": "hotpot",
+   "group": "hp:d81cbeb604bb392d",
+   "panel": "nat",
+   "text_sha": "1afe4a8397f6a28f"
+  },
+  "hotpot/5a8eea4a5542990e94052bb7": {
+   "ds": "hotpot",
+   "group": "hp:4298a813ecf6552b",
+   "panel": "nat",
+   "text_sha": "fb87e93e2de09acc"
+  },
+  "hotpot/5a8f15ec554299458435d552": {
+   "ds": "hotpot",
+   "group": "hp:c866720e6b3d3360",
+   "panel": "nat",
+   "text_sha": "65b77a752903840d"
+  },
+  "hotpot/5ab2f4c95542991669774155": {
+   "ds": "hotpot",
+   "group": "hp:50c79fab68db3c45",
+   "panel": "nat",
+   "text_sha": "1fd3e5d7627ed022"
+  },
+  "hotpot/5ab3f24c5542992ade7c6eef": {
+   "ds": "hotpot",
+   "group": "hp:749607569737aae7",
+   "panel": "nat",
+   "text_sha": "fe4e280e75a8db5d"
+  },
+  "hotpot/5ab412da5542996a3a969f15": {
+   "ds": "hotpot",
+   "group": "hp:beff3471136bb9dd",
+   "panel": "nat",
+   "text_sha": "e3a3dba2ea7d2596"
+  },
+  "hotpot/5ab430fa5542991751b4d6dd": {
+   "ds": "hotpot",
+   "group": "hp:eab0617f66112b43",
+   "panel": "nat",
+   "text_sha": "b3a2f4914437e723"
+  },
+  "hotpot/5ab55e015542992aa134a2d3": {
+   "ds": "hotpot",
+   "group": "hp:246e1d4392de7c85",
+   "panel": "nat",
+   "text_sha": "0e6dc987e2db9e74"
+  },
+  "hotpot/5ab5cc4a554299637185c61b": {
+   "ds": "hotpot",
+   "group": "hp:fe5a4f4e855c493f",
+   "panel": "nat",
+   "text_sha": "413e4d9366690dd7"
+  },
+  "hotpot/5ab5ec2a5542992aa134a3e3": {
+   "ds": "hotpot",
+   "group": "hp:f70c25c7aa5ebcf8",
+   "panel": "nat",
+   "text_sha": "653c73cf2339dd46"
+  },
+  "hotpot/5ab678f455429954757d32d3": {
+   "ds": "hotpot",
+   "group": "hp:135eb930b7bfa503",
+   "panel": "nat",
+   "text_sha": "342cc57f43c87ecb"
+  },
+  "hotpot/5ab6993f554299110f219a2b": {
+   "ds": "hotpot",
+   "group": "hp:f6516e2527311554",
+   "panel": "nat",
+   "text_sha": "0c14df3cf4f6a95d"
+  },
+  "hotpot/5ab815865542995dae37ea2d": {
+   "ds": "hotpot",
+   "group": "hp:9bc68e74223fe7f4",
+   "panel": "nat",
+   "text_sha": "e93e4ebbe4af2a7b"
+  },
+  "hotpot/5abba581554299642a094af9": {
+   "ds": "hotpot",
+   "group": "hp:944db648faacd588",
+   "panel": "nat",
+   "text_sha": "1a6211c07559b747"
+  },
+  "hotpot/5abd0097554299700f9d7956": {
+   "ds": "hotpot",
+   "group": "hp:aedc453c7eec33a5",
+   "panel": "nat",
+   "text_sha": "6c89d3f3852dd1b3"
+  },
+  "hotpot/5abdf7055542993f32c2a06c": {
+   "ds": "hotpot",
+   "group": "hp:c91a652611fb1e18",
+   "panel": "nat",
+   "text_sha": "393e8acdef291d90"
+  },
+  "hotpot/5abe369055429976d4830a8a": {
+   "ds": "hotpot",
+   "group": "hp:e0665dfba7c2b59f",
+   "panel": "nat",
+   "text_sha": "b64374863c0c48ab"
+  },
+  "hotpot/5abf04ae5542993fe9a41dbf": {
+   "ds": "hotpot",
+   "group": "hp:dfb11a99aa6812f8",
+   "panel": "nat",
+   "text_sha": "ee015b8218218d93"
+  },
+  "hotpot/5abf63f15542997ec76fd3ea": {
+   "ds": "hotpot",
+   "group": "hp:ff646f73d3149781",
+   "panel": "nat",
+   "text_sha": "b79c4dba737ae85b"
+  },
+  "hotpot/5ac249f55542992f1f2b3831": {
+   "ds": "hotpot",
+   "group": "hp:05f371894c1845c3",
+   "panel": "nat",
+   "text_sha": "5bcf5f80654f3fa3"
+  },
+  "hotpot/5ac31129554299741d48a1a2": {
+   "ds": "hotpot",
+   "group": "hp:40d3a8bfc21d34ef",
+   "panel": "nat",
+   "text_sha": "e7bcd4eda7ea5024"
+  },
+  "hotpot/5ac371aa5542995ef918c191": {
+   "ds": "hotpot",
+   "group": "hp:54df9b93868df66f",
+   "panel": "nat",
+   "text_sha": "ae94b2fd0198a576"
+  },
+  "hotpot/5adc393f5542996e685252e7": {
+   "ds": "hotpot",
+   "group": "hp:3b716f1bd6fb7614",
+   "panel": "nat",
+   "text_sha": "cd463b57176ed2ac"
+  },
+  "hotpot/5ade45c75542992fa25da720": {
+   "ds": "hotpot",
+   "group": "hp:80f893c9f2bd933f",
+   "panel": "nat",
+   "text_sha": "bb4908ea5a2eb61b"
+  },
+  "hotpot/5ade51b45542997c77adedf4": {
+   "ds": "hotpot",
+   "group": "hp:0c0e60058b9833dc",
+   "panel": "nat",
+   "text_sha": "d44fae868121e306"
+  },
+  "hotpot/5adf39d45542992d7e9f92e5": {
+   "ds": "hotpot",
+   "group": "hp:9b994df7ad78a3f5",
+   "panel": "nat",
+   "text_sha": "3933b2bb687c85e1"
+  },
+  "hotpot/5adf50c05542992d7e9f931e": {
+   "ds": "hotpot",
+   "group": "hp:e3bef3a3e239a49d",
+   "panel": "nat",
+   "text_sha": "31a92b3382803d9d"
+  },
+  "hotpot/5adf6b405542992d7e9f9341": {
+   "ds": "hotpot",
+   "group": "hp:bb204bb11b2403f4",
+   "panel": "nat",
+   "text_sha": "7047f73fbb46df27"
+  },
+  "hotpot/5ae573b25542990ba0bbb2b4": {
+   "ds": "hotpot",
+   "group": "hp:0568446f85993a9f",
+   "panel": "nat",
+   "text_sha": "68d8f5361ec5f814"
+  },
+  "hotpot/5ae628fd5542995703ce8b33": {
+   "ds": "hotpot",
+   "group": "hp:9dd1ec11b791f988",
+   "panel": "nat",
+   "text_sha": "ffdeacb0534e4299"
+  },
+  "hotpot/5ae6368a5542992ae0d16284": {
+   "ds": "hotpot",
+   "group": "hp:16b5da39aa9b494a",
+   "panel": "nat",
+   "text_sha": "82faa9dda78d72ba"
+  },
+  "hotpot/5ae638865542992ae0d1628c": {
+   "ds": "hotpot",
+   "group": "hp:b77580a75d9beb3d",
+   "panel": "nat",
+   "text_sha": "15e7eb991f5a45e6"
+  },
+  "hotpot/5ae7a8d35542994a481bbdbb": {
+   "ds": "hotpot",
+   "group": "hp:b0579d0ac5dd0b2f",
+   "panel": "nat",
+   "text_sha": "ecedd0937a46d983"
+  }
+ },
+ "pool": {
+  "gsm": {
+   "fresh_groups": 7126,
+   "near_dup_pairs": 159172,
+   "train_rows": 7473,
+   "used_uids": 15386
+  },
+  "nat": {
+   "eligible_groups": 3117,
+   "examples": 7405,
+   "title_groups": 3184
+  }
+ },
+ "protocol": "csr-v1",
+ "roles": {
+  "gsm": {
+   "dev": [
+    "gsm8ktr/5338",
+    "gsm8ktr/6325",
+    "gsm8ktr/6637",
+    "gsm8ktr/6196",
+    "gsm8ktr/325",
+    "gsm8ktr/2104",
+    "gsm8ktr/7404",
+    "gsm8ktr/6381",
+    "gsm8ktr/7342",
+    "gsm8ktr/2653",
+    "gsm8ktr/5091",
+    "gsm8ktr/4836",
+    "gsm8ktr/1777",
+    "gsm8ktr/5739",
+    "gsm8ktr/1774",
+    "gsm8ktr/2504"
+   ],
+   "test": [
+    "gsm8ktr/3123",
+    "gsm8ktr/3738",
+    "gsm8ktr/2490",
+    "gsm8ktr/4350",
+    "gsm8ktr/5107",
+    "gsm8ktr/5914",
+    "gsm8ktr/611",
+    "gsm8ktr/3508",
+    "gsm8ktr/4318",
+    "gsm8ktr/7089",
+    "gsm8ktr/4392",
+    "gsm8ktr/833",
+    "gsm8ktr/219",
+    "gsm8ktr/2499",
+    "gsm8ktr/1144",
+    "gsm8ktr/6636",
+    "gsm8ktr/7383",
+    "gsm8ktr/1230",
+    "gsm8ktr/4349",
+    "gsm8ktr/1034",
+    "gsm8ktr/3525",
+    "gsm8ktr/2760",
+    "gsm8ktr/6853",
+    "gsm8ktr/3042",
+    "gsm8ktr/4216",
+    "gsm8ktr/6757",
+    "gsm8ktr/1789",
+    "gsm8ktr/2928",
+    "gsm8ktr/6931",
+    "gsm8ktr/1849",
+    "gsm8ktr/3975",
+    "gsm8ktr/1076",
+    "gsm8ktr/2573",
+    "gsm8ktr/18",
+    "gsm8ktr/6106",
+    "gsm8ktr/5695",
+    "gsm8ktr/7039",
+    "gsm8ktr/1953",
+    "gsm8ktr/2183",
+    "gsm8ktr/2736",
+    "gsm8ktr/6857",
+    "gsm8ktr/6769",
+    "gsm8ktr/5806",
+    "gsm8ktr/5778",
+    "gsm8ktr/5742",
+    "gsm8ktr/4365",
+    "gsm8ktr/734",
+    "gsm8ktr/2442"
+   ]
+  },
+  "nat": {
+   "dev": [
+    "hotpot/5ab3f24c5542992ade7c6eef",
+    "hotpot/5abf63f15542997ec76fd3ea",
+    "hotpot/5a73d951554299623ed4ac77",
+    "hotpot/5ab55e015542992aa134a2d3",
+    "hotpot/5ae638865542992ae0d1628c",
+    "hotpot/5a76b56d554299373536017b",
+    "hotpot/5a7e513a5542994959419996",
+    "hotpot/5adf6b405542992d7e9f9341",
+    "hotpot/5ae6368a5542992ae0d16284",
+    "hotpot/5a74e6e855429974ef308c8e",
+    "hotpot/5a849c1b5542997175ce1ef9",
+    "hotpot/5a7b2a2255429927d897bf4c",
+    "hotpot/5ac249f55542992f1f2b3831",
+    "hotpot/5a75d00a5542992db94736d1",
+    "hotpot/5a7283355542991f9a20c4b1",
+    "hotpot/5a8a423255429930ff3c0d30"
+   ],
+   "test": [
+    "hotpot/5adf39d45542992d7e9f92e5",
+    "hotpot/5a845e9055429933447460ec",
+    "hotpot/5ae573b25542990ba0bbb2b4",
+    "hotpot/5ab678f455429954757d32d3",
+    "hotpot/5a7aa07d55429941d65f2703",
+    "hotpot/5adf50c05542992d7e9f931e",
+    "hotpot/5a7fb1e55542995d8a8ddef7",
+    "hotpot/5ab2f4c95542991669774155",
+    "hotpot/5ac31129554299741d48a1a2",
+    "hotpot/5ae628fd5542995703ce8b33",
+    "hotpot/5a88bd1d554299206df2b357",
+    "hotpot/5a8e2ba05542995085b373b8",
+    "hotpot/5a89b1de5542992e4fca8378",
+    "hotpot/5abba581554299642a094af9",
+    "hotpot/5ab430fa5542991751b4d6dd",
+    "hotpot/5ab5ec2a5542992aa134a3e3",
+    "hotpot/5a8f15ec554299458435d552",
+    "hotpot/5a7a06775542996a35c1708c",
+    "hotpot/5a81e097554299676cceb129",
+    "hotpot/5a7b681b554299042af8f767",
+    "hotpot/5abe369055429976d4830a8a",
+    "hotpot/5a859a9c5542997175ce1fd6",
+    "hotpot/5a8cddd1554299441c6b9f3a",
+    "hotpot/5abdf7055542993f32c2a06c",
+    "hotpot/5ab412da5542996a3a969f15",
+    "hotpot/5a7291c35542991f9a20c4f4",
+    "hotpot/5ade51b45542997c77adedf4",
+    "hotpot/5a886c0c55429938390d3f51",
+    "hotpot/5ade45c75542992fa25da720",
+    "hotpot/5a7f1e805542993067513640",
+    "hotpot/5adc393f5542996e685252e7",
+    "hotpot/5ac371aa5542995ef918c191",
+    "hotpot/5a7a43f25542996a35c1716c",
+    "hotpot/5ab6993f554299110f219a2b",
+    "hotpot/5a7f1c195542993067513633",
+    "hotpot/5a775e095542994aec3b72b4",
+    "hotpot/5ab815865542995dae37ea2d",
+    "hotpot/5a8d77525542994ba4e3dc90",
+    "hotpot/5a8398405542993344746050",
+    "hotpot/5a84f06f5542994c784dda92",
+    "hotpot/5ab5cc4a554299637185c61b",
+    "hotpot/5a8eea4a5542990e94052bb7",
+    "hotpot/5abf04ae5542993fe9a41dbf",
+    "hotpot/5a882ffb5542994846c1ce0d",
+    "hotpot/5ae7a8d35542994a481bbdbb",
+    "hotpot/5a89dca8554299669944a5dd",
+    "hotpot/5abd0097554299700f9d7956",
+    "hotpot/5a738093554299623ed4abbb"
+   ]
+  }
+ },
+ "roles_sha256": "e68953e196435fa76fda053a80bbadb398c8322c555c8184f8636c6f29c0f36d",
+ "rule": "fresh family/group-level roles; whole groups to one role; GSM8K train rows exclude every earlier selection and any char-5gram Jaccard>=0.6 group touching a used or GSM8K-test-derived row; MATH-500 exposed",
+ "seed": 202612101,
+ "sources": {
+  "gsm8ktr": [
+   "openai/gsm8k:main/train",
+   "740312add88f781978c0658806c59bc2815b9866"
+  ],
+  "hotpot": [
+   "hotpotqa/hotpot_qa:distractor/validation",
+   "1908d6afbbead072334abe2965f91bd2709910ab",
+   "c20b638ca82b21d0"
+  ]
+ }
+}
