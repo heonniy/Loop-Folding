@@ -1,0 +1,56 @@
+{
+ "allocation_start": "2026-12-15T13:52",
+ "snapshot": "2026-12-15T21:09",
+ "wall_hours": 7.28,
+ "allocation_gpu_hours": 58.27,
+ "cap": {
+  "allocation_gpu_hours": 80,
+  "wall_hours": 10
+ },
+ "occupied_gpu_hours": 25.07,
+ "waves": {
+  "wave1": {
+   "job_slot_hours": 19.19,
+   "jobs": {
+    "done": 40
+   }
+  },
+  "wave1b": {
+   "job_slot_hours": 1.16,
+   "jobs": {
+    "done": 8
+   }
+  },
+  "wave2": {
+   "job_slot_hours": 33.3,
+   "jobs": {
+    "done": 46
+   }
+  },
+  "wave3": {
+   "job_slot_hours": 28.47,
+   "jobs": {
+    "done": 40
+   }
+  },
+  "wave4": {
+   "job_slot_hours": 6.53,
+   "jobs": {
+    "done": 10
+   }
+  },
+  "wave5": {
+   "job_slot_hours": 3.02,
+   "jobs": {
+    "done": 4
+   }
+  },
+  "wave6": {
+   "job_slot_hours": 1.88,
+   "jobs": {
+    "done": 4
+   }
+  }
+ },
+ "note": "allocation counts all 8 GPUs from the moment the previous workload was stopped (setup/coding time included)"
+}

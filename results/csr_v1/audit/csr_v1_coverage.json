@@ -1,0 +1,27 @@
+{
+ "protocol": "csr-v1 CSR0 coverage audit (reuse vs recompute vs missing), frozen before any csr-v1 test job",
+ "source_commits": {"policy_v1": "5093532", "csr_plan": "b914098"},
+ "data": {
+  "fit_docs": "configs/policy_v1_splits/docs.json roles fit (nat 32, gsm 32) -> first 16 per panel; exposed; correction-pair FITTING only",
+  "dev_docs": "policy-v1 dev roles (exposed): local-residual level choice and closed-loop dev pilot (selection only)",
+  "test_docs": "configs/csr_v1/splits/docs.json: FRESH groups continuing the policy-v1 pool order (nat 160.., gsm 210..), dev 16 + test 48 per panel; no overlap with any policy-v1 role (asserted); MATH-500 not used",
+  "panels": "nat = HotpotQA Wikipedia contexts (documented WikiText fallback, unchanged from policy-v1); sol = GSM8K reference solutions"
+ },
+ "cells": {
+  "CSR1 local (d,T) pairs": {"status": "NEW", "why": "existing CORROP/P3 stores keep no per-lane (d,T) pairs with normalization statistics; skip-path features need the lane's own norm inputs"},
+  "CSR1 frozen common operators (rw/ret_a lin_urxp, V5 Huginn adapter, Broyden)": {"status": "REUSED profiles", "paths": "$LF_RAW/corrop/v{3,4,5}/profiles (unchanged), run on fresh test as controls"},
+  "CSR1-A structural direction (skip-path Jacobian)": {"status": "NEW", "validation": "autograd with detached branches on the real models (window --validate)"},
+  "CSR2 K x S surface, all S incl. S<K, S>K, from cold constant init": {"status": "NEW", "why": "policy-v1 P2/P3 probe used stride menus {1,q,h,3q,W} and inherited driver anchors; exact-anchor all-S grid with per-depth trajectories not retained"},
+  "CSR3 actual-commit recovery curves": {"status": "NEW", "why": "P3 kept boundary/final errors and injection KL, not E at every continuation depth"},
+  "CSR3 fixed-norm injections": {"status": "NEW (1/3/10%)", "historical": "P3 inject 0.3/3/30% (results/policy_v1/P3) quoted as historical only"},
+  "KV K0-K6": {"status": "NEW", "historical": "CORROP-V4/V5 cache tables and policy-v1 P1 own-cache rows quoted with provenance; different docs/dtype -> not pooled"},
+  "CSR4 own-cache reference PPL": {"status": "NEW on fresh test", "historical": "policy-v1 P5 test (exposed docs) quoted for the static defaults"}
+ },
+ "audit_checks": {
+  "skip_jacobian_vs_autograd": "rel err <= 1e-5 (fp32) on Huginn / Ouro14t / Dory smoke; full table results/csr_v1/CSR2/csr2_surface.json skip_validation",
+  "featop_zero_equals_jacobi": "tests/test_csr_v1_unit.py",
+  "pairs_no_extra_calls": "T taken from the next round's actual lane evaluation; reported lane calls include no hidden calls",
+  "precision": "mechanistic window runs FP32 (C1F requirement for small perturbations); own-cache KV/CSR4 runs BF16 (actual)",
+  "historical_nll_aggregation": "unchanged policy-v1 contract: PPL = exp(sum NLL / tokens), relative PPL = exp(mean paired dNLL); never mean exp(token NLL)"
+ }
+}
