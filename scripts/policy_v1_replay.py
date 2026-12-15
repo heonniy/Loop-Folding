@@ -32,6 +32,7 @@ from loopfold import corrop_v4 as V4  # noqa: E402
 from loopfold import corrop_v5 as V5  # noqa: E402
 from loopfold import policy_v1 as P  # noqa: E402
 from loopfold import policy_v1_docs as PD  # noqa: E402
+from loopfold import csr_v1 as CS  # noqa: E402,F401  (registers FeatOp for csr-v1 profiles)
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 ap = argparse.ArgumentParser()
@@ -57,12 +58,14 @@ ap.add_argument("--dtype", default="fp32", choices=["fp32", "bf16"])
 ap.add_argument("--exp", default="p1")
 ap.add_argument("--tag", default="replay")
 ap.add_argument("--shard", default="0/1")
+ap.add_argument("--split", default="pv1", choices=["pv1", "csr"], help="document split (csr-v1 fresh roles: csr)")
+ap.add_argument("--ns", default="policy_v1", help="raw-store namespace (csr-v1 runs: csr_v1)")
 args = ap.parse_args()
 
 RAW = os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw"))
 spec = MODELS[args.model]
 D, FAM = spec.d_ref, spec.family
-SPLIT = json.load(open(f"{ROOT}/configs/policy_v1_splits/docs.json"))
+SPLIT = json.load(open(f"{ROOT}/configs/policy_v1_splits/docs.json" if args.split == "pv1" else f"{ROOT}/configs/csr_v1/splits/docs.json"))
 torch.backends.cuda.matmul.allow_tf32 = False
 torch.backends.cudnn.allow_tf32 = False
 PROFILE, PROF_SHA = None, None
@@ -134,7 +137,7 @@ cfg.update({"protocol": "policy-v1-replay", "bank_maps": {p: V5.bank_map(p, D) f
             "coef_sha": hashlib.sha256(open(args.coef, "rb").read()).hexdigest()[:16] if args.coef else None,
             "dep_sha": hashlib.sha256(open(args.dep, "rb").read()).hexdigest()[:16] if args.dep else None})
 CH = config_hash(cfg)
-store = UidStore(f"{RAW}/policy_v1/{args.docset}_{args.panel}_{args.role}/{args.model}/{args.exp}_{args.tag}", CH)
+store = UidStore(f"{RAW}/{args.ns}/{args.docset}_{args.panel}_{args.role}/{args.model}/{args.exp}_{args.tag}", CH)
 todo = [u for u in mine if not store.is_done(u)]
 print(json.dumps({"model": args.model, "rows": NR, "items": [i[0] for i in ITEMS], "policies": POLS, "todo": len(todo),
                   "store": store.root, "config_hash": CH}), flush=True)
@@ -177,6 +180,8 @@ T_eng = maxlen + 4
 if getattr(model, "freqs_cis", None) is not None:
     T_eng = min(T_eng, model.freqs_cis.shape[1])
 eng = Engine(spec, model, B=NR, T=T_eng, D=D)
+if args.ns != "policy_v1":  # csr-v1: skip-path statistics for FeatOp correctors (pure observation)
+    CS.install(eng)
 CALLS = {}
 
 
