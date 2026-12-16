@@ -1,0 +1,325 @@
+{
+ "_rule": "chosen on lf_v2 dev (closedB, closedB2; own cache, 32/48 docs per panel); <=3 deployable candidates per model; nat and ref are diagnostics only (never deployable). Test docs 0-63 of role test = Phase 1 confirmation, 64-127 reserved for Phase 4.",
+ "huginn": {
+  "profile": [
+   "$LF_RAW/lf_v2/profx/huginn_{sn}.pt",
+   "$LF_RAW/lf_v2/profx2/huginn_{sn}.pt",
+   "$LF_RAW/lf_v2/profx/uni_huginn.pt"
+  ],
+  "scheds": {
+   "w8k1": [
+    "8:1+",
+    0
+   ],
+   "w8k2": [
+    "8:2+",
+    0
+   ],
+   "w8k3": [
+    "8:3+",
+    0
+   ],
+   "w4k2": [
+    "4:2+",
+    0
+   ],
+   "w16k2": [
+    "16:2+",
+    0
+   ],
+   "w16k4": [
+    "16:4+",
+    0
+   ],
+   "k1133": [
+    "8:1/8:1/8:3/8:3",
+    0
+   ],
+   "k2244": [
+    "8:2/8:2/8:4/8:4",
+    0
+   ]
+  },
+  "long": [
+   "w8k2",
+   "w8k3",
+   "w8k1"
+  ],
+  "arms": {
+   "stale": "none|stale",
+   "nat": "none|nat.P",
+   "ref": "none|ref",
+   "k1": "none|mix:xp_layer",
+   "kf2": "none|mix:xfull_layer_2",
+   "uni": "none|mix:xp_uni"
+  },
+  "bench": [
+   "stale",
+   "k1",
+   "kf2",
+   "uni"
+  ],
+  "bench_scheds": [
+   "w8k2",
+   "w8k3",
+   "w4k2",
+   "w16k2",
+   "w8k1"
+  ]
+ },
+ "ouro14t": {
+  "profile": [
+   "$LF_RAW/lf_v2/profx/ouro14t_{sn}.pt",
+   "$LF_RAW/lf_v2/profx2/ouro14t_{sn}.pt"
+  ],
+  "scheds": {
+   "s13_12": [
+    "1:1/3:2",
+    0
+   ],
+   "s31_21": [
+    "3:2/1:1",
+    0
+   ],
+   "s211_111": [
+    "2:1/1:1/1:1",
+    0
+   ],
+   "w4k3": [
+    "4:3",
+    0
+   ],
+   "w2k1": [
+    "2:1/2:1",
+    0
+   ],
+   "s13_11": [
+    "1:1/3:1",
+    0
+   ],
+   "o4122": [
+    "4:1:2/2:1",
+    1
+   ],
+   "w4k2": [
+    "4:2",
+    0
+   ]
+  },
+  "long": [
+   "s13_12",
+   "s31_21",
+   "w2k1",
+   "s13_11"
+  ],
+  "arms": {
+   "stale": "none|stale",
+   "nat": "none|nat.P",
+   "ref": "none|ref",
+   "h2": "hm:all_layer_2.ret|stale",
+   "h2k5": "hm:all_layer_2.ret|mix:xfull_layer_2.g0.5",
+   "pr": "none|stale|ret",
+   "h2n": "hm:all_layer_2.ret|nat.P"
+  },
+  "bench": [
+   "stale",
+   "h2",
+   "h2k5",
+   "pr"
+  ],
+  "bench_scheds": [
+   "s13_12",
+   "s31_21",
+   "w4k3",
+   "w2k1",
+   "s13_11"
+  ]
+ },
+ "ouro26t": {
+  "profile": [
+   "$LF_RAW/lf_v2/profx/ouro26t_{sn}.pt",
+   "$LF_RAW/lf_v2/profx2/ouro26t_{sn}.pt"
+  ],
+  "scheds": {
+   "s13_12": [
+    "1:1/3:2",
+    0
+   ],
+   "s31_21": [
+    "3:2/1:1",
+    0
+   ],
+   "s211_111": [
+    "2:1/1:1/1:1",
+    0
+   ],
+   "w4k3": [
+    "4:3",
+    0
+   ],
+   "w2k1": [
+    "2:1/2:1",
+    0
+   ],
+   "s13_11": [
+    "1:1/3:1",
+    0
+   ],
+   "o4122": [
+    "4:1:2/2:1",
+    1
+   ],
+   "w4k2": [
+    "4:2",
+    0
+   ]
+  },
+  "long": [
+   "s13_12",
+   "s31_21",
+   "w2k1",
+   "s13_11"
+  ],
+  "arms": {
+   "stale": "none|stale",
+   "nat": "none|nat.P",
+   "ref": "none|ref",
+   "h2": "hm:all_layer_2.ret|stale",
+   "h2k5": "hm:all_layer_2.ret|mix:xfull_layer_2.g0.5",
+   "pr": "none|stale|ret",
+   "h2n": "hm:all_layer_2.ret|nat.P"
+  },
+  "bench": [
+   "stale",
+   "h2",
+   "h2k5",
+   "pr"
+  ],
+  "bench_scheds": [
+   "s13_12",
+   "s31_21",
+   "w4k3",
+   "w2k1",
+   "s13_11"
+  ]
+ },
+ "dory": {
+  "profile": [
+   "$LF_RAW/lf_v2/profx/dory_{sn}.pt",
+   "$LF_RAW/lf_v2/profx2/dory_{sn}.pt"
+  ],
+  "scheds": {
+   "s13_12": [
+    "1:1/3:2",
+    0
+   ],
+   "s31_21": [
+    "3:2/1:1",
+    0
+   ],
+   "w4k3": [
+    "4:3",
+    0
+   ],
+   "w2k1": [
+    "2:1/2:1",
+    0
+   ],
+   "s13_11": [
+    "1:1/3:1",
+    0
+   ],
+   "w4k2": [
+    "4:2",
+    0
+   ]
+  },
+  "long": [
+   "s13_12",
+   "w4k3",
+   "w4k2"
+  ],
+  "arms": {
+   "stale": "none|stale",
+   "nat": "none|nat.P",
+   "ref": "none|ref",
+   "h2": "hm:all_layer_2|stale",
+   "hc2": "hm:all_chan_2|stale",
+   "h2n": "hm:all_chan_2|nat.P"
+  },
+  "bench": [
+   "stale",
+   "h2",
+   "hc2"
+  ],
+  "bench_scheds": [
+   "s13_12",
+   "w4k3",
+   "w4k2"
+  ]
+ },
+ "_profile_sha256": {
+  "profx/huginn_w8k1.pt": "d85a5d82a43b110c34718426e0a297aea62c4558465d32f1841ce44cc6674eda",
+  "profx2/huginn_w8k1.pt": "5f30eb0ce7412fac04a0ae9082fb0d4bc219d256549e136a8e2cc3eb51846810",
+  "profx/uni_huginn.pt": "f539e0779de04bc3f8aab3e1f843abf1eb30226044dd14c9b539ce4e386eba6a",
+  "profx/huginn_w8k2.pt": "7a2e2ee1e93384be2ff3435215ef28e59bc62e19e40146084e01a4bc27eda2ee",
+  "profx2/huginn_w8k2.pt": "5224fba1d48d52f611ca0f54b0603f18252bca33516c863a7e43f0d7a0049979",
+  "profx/huginn_w8k3.pt": "b1110c6fd99d048ec8101b842a0924782c816337b23d89896ff2f740757271bc",
+  "profx2/huginn_w8k3.pt": "0675dcd2475f92da352c636c2c3b27f14feddb35bdb6694a5f9ce90cca186506",
+  "profx/huginn_w4k2.pt": "f4cfa3ecd6f874e851ee8bcd5aed508d48ab33d721dfd40712e47516aab50374",
+  "profx2/huginn_w4k2.pt": "49b27bf82bbe3fd1b7646d2957f310b160d44f04acf9e769d8ef3ec536b537ef",
+  "profx/huginn_w16k2.pt": "972a1a12ac8759cf44a337e909a7d9eaa437935751ac0e164cc0f528dbfcda0d",
+  "profx2/huginn_w16k2.pt": "7983fc25af116fe23f8aca1241acd39075f229c527fb31d3c0286ca3d355bfbf",
+  "profx/huginn_w16k4.pt": "419ac29acb0a9d7c5fd5ea60403c6864912d86fa1613ae7d8f1faf1cec80f4f3",
+  "profx2/huginn_w16k4.pt": "016428ae716fc75ee0291b0abb3fee9859678861ff98e28c2937d34270aeadf5",
+  "profx/huginn_k1133.pt": "e3e0a1017a50e2c8f01b945504e5d7e64cea03f16d1d40b5dba36b275f231538",
+  "profx2/huginn_k1133.pt": "ea95643efb553a0483cdd6f14951fdfd271271cae8f6af15a69608f7bf031502",
+  "profx/huginn_k2244.pt": "8e43245d977a51c5a4bf5dfca2dd5158e59e2e127f3c6b209a588aec63b809cd",
+  "profx2/huginn_k2244.pt": "2f455998c8a69e1c71bf3cc747a02b03330f4c4ced23ef58cb6d4ce219bef9c7",
+  "profx/ouro14t_s13_12.pt": "8a16edabed24e1ff102a4c736201513582ec834702a7d73f3c41598dfce5d5b1",
+  "profx2/ouro14t_s13_12.pt": "dd6bfbb26f787b934cff883d35f82775ea9bf525d16a43e8bf842b5b0720ef83",
+  "profx/ouro14t_s31_21.pt": "87efa2c14beeb68fbf375931c3503ad25b01abf77a0960735534bef64b8f88bf",
+  "profx2/ouro14t_s31_21.pt": "0d64dc6d4c9b26765c190ef9c67a66da8842162f1b2d721cd71dd8b2f9a56b24",
+  "profx/ouro14t_s211_111.pt": "88fd00f9757f0a73f0f3e565e3c820517a3d77c20c0471ccad44c4c8d0e478de",
+  "profx2/ouro14t_s211_111.pt": "c3a3af320475cdb0b8ff6dfad944de9c60fe638bfb86ccf9e4dd1175646b8b40",
+  "profx/ouro14t_w4k3.pt": "4d5529f4fe670846c400fc15a7999e3f0cca1a3ef393afc66b1ff0c6216ce131",
+  "profx2/ouro14t_w4k3.pt": "acb9bd943b657819d0fd67cce301949bd9bccab40ef6b81a091b3b7128ebc8ab",
+  "profx/ouro14t_w2k1.pt": "a564dab34b4597623079597a487b00964e1bc08447241d844cbb223be891b72a",
+  "profx2/ouro14t_w2k1.pt": "c6868e5d255733bf6e944f4111c0fa2e92d052dbce5b9bd23cda8e87a5bc75b3",
+  "profx/ouro14t_s13_11.pt": "06acc9c99e0087bc0072d19486fc10289e527973769f48c036123dd89059e26c",
+  "profx2/ouro14t_s13_11.pt": "cff1232812c07a35fc85d2910be1ef76586e66714c46d862ffbfc8021d9b7dbc",
+  "profx/ouro14t_o4122.pt": "3893e1ea58605b5f385506cda9ce6b66fed0cfbc75da06d215a9bcc4edbd1cf6",
+  "profx2/ouro14t_o4122.pt": "696ce72a73d4f5f45f64bb033bf846090892b6d09028d2baa8155b55849f36af",
+  "profx/ouro14t_w4k2.pt": "50200fe27da63bc3f6236df2d7c004fd5a1c250918bbf49335ae15e4fd82f4f8",
+  "profx2/ouro14t_w4k2.pt": "04de522dca09f1e60f545e88d964a0516e338bc80335c2d834c79fefc7804464",
+  "profx/ouro26t_s13_12.pt": "f7d2b59cbe47d02966210bc373049ac825498b3b550378b0f371eb7ce120beae",
+  "profx2/ouro26t_s13_12.pt": "28def28fdc2a2345ef24d77523f911d00338327d8889631ba6d8a00886678488",
+  "profx/ouro26t_s31_21.pt": "86f19b288d3037f40aeceb927dc36172cfe907b576ccdc38df4e5ceb3b0da074",
+  "profx2/ouro26t_s31_21.pt": "d4094e3926ea529853e49bbf9bd67fb4c396920e4641ba07138d61516e4a56ae",
+  "profx/ouro26t_s211_111.pt": "26697ed852b586ce2d2c3b5e43ab4723df29714f76335e98087b1e10864db2fd",
+  "profx2/ouro26t_s211_111.pt": "02dd938e3bb76f5d32a37c568a3c1fe82beda62b8117f92a1a9cf66fc7bef51e",
+  "profx/ouro26t_w4k3.pt": "aeb2ed9ccb021d83c0e0a9ebd77b29ab4c03f75c61a099577cb6ad7e85d27d40",
+  "profx2/ouro26t_w4k3.pt": "e3c7ac0e3334ee521c83b7426ffb4f0c26ccf9de8b06ad120c43c2bc03ad1a52",
+  "profx/ouro26t_w2k1.pt": "5592cdb47028d71f1125431efeee46c3cdf51499df4f77e2e0bb833a4cc024be",
+  "profx2/ouro26t_w2k1.pt": "8417f427e300ff9b75ce4d500b259585c6904a936b52476278025bb07564a72d",
+  "profx/ouro26t_s13_11.pt": "7695ac10048a7554f53b0d0380786fc443d19c70fd329ba719bfa040241d8cbd",
+  "profx2/ouro26t_s13_11.pt": "05cfba4bb4d47ec592461ca2fa532cdf2b00345eaf6bd9dd43ef9ac83ddd040a",
+  "profx/ouro26t_o4122.pt": "b33366d1b83b4c5d5fa1803426f93907662d3a9a9a1e9f968d2fa4c9f6429291",
+  "profx2/ouro26t_o4122.pt": "afd9d478c4e4eb0681421b8eb2043e719e93c94dd7d9f2df70554ec3bf26c156",
+  "profx/ouro26t_w4k2.pt": "42abeffc70d9b8a20fd849acfc8af17414492fa0e16571736d3f675201a06e5c",
+  "profx2/ouro26t_w4k2.pt": "ef077030bf3b79ceec7166395abd61082f4423a5d3effe69c115b4f6d892cb82",
+  "profx/dory_s13_12.pt": "a141f513b0e562baead624683e2d8b14fe423cdd25b83bba0320a725adf31d14",
+  "profx2/dory_s13_12.pt": "3883f31dab8a59124f7fe1a716f2cc83a03f83346c324fbb546db11f84a56168",
+  "profx/dory_s31_21.pt": "38d97c65f148478c90c1eb84d71b4e7b1da4d9fe4d115d07879b376709ac6506",
+  "profx2/dory_s31_21.pt": "a42166cb7281c54db7ea880b1d4e787cfd288263992c975352d3a8461076596e",
+  "profx/dory_w4k3.pt": "ae196fda300a77bea21462b3988bb869517472a683f584418fe5b3194302419d",
+  "profx2/dory_w4k3.pt": "8d47ffd819d82f69b15eea247926ab1221701a7309f46bba3eaef0b51550ad17",
+  "profx/dory_w2k1.pt": "b806e96b5ff4447b445f3232e00ca8d21bb3075ee6744eb29d1db5e9ce74e2cd",
+  "profx2/dory_w2k1.pt": "8588bc48c0c05f9cf1f24d035f79164ba29c114047165b218b03b504ac6f3cad",
+  "profx/dory_s13_11.pt": "c59f2ad375eec58aa533b86a666014c4cd95e5c0bd90450fb43abef38c7746f0",
+  "profx2/dory_s13_11.pt": "e8b0d90162cb895061f69b1373d1c3e21e39db500da03299dabccc56485dbec1",
+  "profx/dory_w4k2.pt": "af2c60159a1b1eade8056c7e2c695e39d1bb4ef8c3bf9d582f9af43af4dcb848",
+  "profx2/dory_w4k2.pt": "ba40f2e37765ff13747a147659714b428d7c50a030bee0ee0e054684ecc60933"
+ },
+ "_frozen_at": "2026-12-17 01:41:29 KST"
+}

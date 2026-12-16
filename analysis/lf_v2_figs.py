@@ -1,0 +1,167 @@
+"""lf_v2 figures from committed aggregate JSON (results/lf_v2/**). Needs matplotlib. python analysis/lf_v2_figs.py [names...]
+Every figure plots measured aggregates except `provenance`, which is a schematic and says so."""
+import json
+import os
+import sys
+
+import matplotlib
+
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+import numpy as np  # noqa: E402
+
+R = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "results", "lf_v2")
+OUT = f"{R}/figs"
+os.makedirs(OUT, exist_ok=True)
+BLUE, ORANGE, AQUA, YELLOW, MAGENTA, GREEN, VIOLET, RED = "#257de0", "#f47230", "#00b894", "#f2a600", "#ee7fac", "#008a17", "#6a4ce2", "#ec4647"
+INK, SUB, GRID, GRAY = "#191919", "#666666", "#e6e6e6", "#b5b5b5"
+plt.rcParams.update({"font.size": 9, "axes.edgecolor": GRID, "axes.labelcolor": SUB, "xtick.color": SUB, "ytick.color": SUB, "text.color": INK, "axes.titlesize": 10, "axes.titleweight": "bold",
+                     "axes.titlelocation": "left", "axes.spines.top": False, "axes.spines.right": False, "axes.grid": True, "grid.color": GRID, "grid.linewidth": .6, "axes.axisbelow": True,
+                     "legend.frameon": False, "figure.dpi": 150, "savefig.bbox": "tight", "lines.linewidth": 2, "lines.markersize": 6})
+NAME = {"huginn": "Huginn", "ouro14t": "Ouro 1.4B", "ouro26t": "Ouro 2.6B", "dory": "Dory"}
+MS = list(NAME)
+
+
+def load(p):
+    return json.load(open(f"{R}/{p}"))
+
+
+def ix(rows):
+    return {(r["model"], r["sched"], r["arm"]): r for r in rows}
+
+
+def save(f, n):
+    f.savefig(f"{OUT}/{n}.png")
+    plt.close(f)
+    print("wrote", n)
+
+
+def provenance():
+    """schematic: which function evaluation each lane's committed bank comes from (Jacobi W=4, K=1..3; protect-first 1:1/3:2)"""
+    f, ax = plt.subplots(1, 3, figsize=(11, 2.7))
+    col = {"exact": BLUE, "stale": ORANGE, "missing": GRAY}
+    for x, (t, segs) in zip(ax, (("W4 K2 (2 rounds)", [(4, 2)]), ("W1 K1 / W3 K2 (3 rounds)", [(1, 1), (3, 2)]), ("W2 K1 / W2 K1 (2 rounds)", [(2, 1), (2, 1)]))):
+        a0, r0 = 0, 0
+        inherited = False
+        for W, K in segs:
+            for r in range(K):
+                for i in range(W):
+                    ok = i <= r and not inherited
+                    com = r == K - 1
+                    x.add_patch(plt.Rectangle((a0 + i + .05, r0 + r + .08), .9, .84, facecolor=col["exact"] if ok else col["stale"], alpha=1 if com else .3, edgecolor="white", lw=1.5))
+                    lab = "exact" if ok else ("from approx.\nanchor" if i <= r else "input = guess" if r == 0 else f"input from\nround {r}")
+                    x.text(a0 + i + .5, r0 + r + .5, lab, ha="center", va="center", fontsize=6.5, color="white" if com else INK)
+            inherited = inherited or W > K
+            a0, r0 = a0 + W, r0 + K
+        x.set(xlim=(0, 4), ylim=(r0, 0), title=t, xlabel="recurrent loop", ylabel="sequential round" if x is ax[0] else "", xticks=[.5, 1.5, 2.5, 3.5], xticklabels=[1, 2, 3, 4], yticks=[i + .5 for i in range(r0)], yticklabels=range(1, r0 + 1))
+        x.grid(False)
+    h = [plt.Rectangle((0, 0), 1, 1, color=c) for c in (BLUE, ORANGE)]
+    f.legend(h, ["bank from the exact input", "bank from an input that was later corrected (stale) or from an approximate anchor"], loc="lower center", ncol=1, bbox_to_anchor=(.5, -.2))
+    f.suptitle("Schematic (not data): where each committed K/V bank comes from. Solid = committed round, pale = scratch", x=.01, ha="left", fontsize=10)
+    f.tight_layout()
+    save(f, "fig1_bank_provenance")
+
+
+def headroom():
+    """KL after replacing part of the committed bank by native values, relative to keeping stale banks"""
+    r = ix(load("phase1/headroom.json"))
+    f, ax = plt.subplots(1, 4, figsize=(13, 3.1), sharey=True)
+    pick = {"huginn": ["8:1+", "8:2+", "8:3+", "4:2+", "16:4+"], "ouro14t": ["1:1/3:2", "1:1/3:1", "4:2"], "ouro26t": ["1:1/3:2", "1:1/3:1", "4:2"], "dory": ["4:2", "4:1", "1:1/3:1"]}
+    arms = [("natK", "native K only", YELLOW), ("natV", "native V only", ORANGE), ("nat", "native K and V", BLUE)]
+    for x, m in zip(ax, MS):
+        for j, (a, l, c) in enumerate(arms):
+            v = [r[(m, s, a)] for s in pick[m]]
+            p = np.arange(len(v)) + (j - 1) * .27
+            x.bar(p, [q["kl_ratio"] for q in v], .24, color=c, label=l)
+            x.errorbar(p, [q["kl_ratio"] for q in v], [[q["kl_ratio"] - q["kl_ratio_ci"][0] for q in v], [q["kl_ratio_ci"][1] - q["kl_ratio"] for q in v]], fmt="none", ecolor=INK, lw=.8)
+        x.axhline(1, color=SUB, lw=1)
+        x.set(title=NAME[m], xticks=range(len(pick[m])), xticklabels=[s.rstrip("+") for s in pick[m]], ylim=(0, 1.1))
+        x.grid(axis="x", visible=False)
+    ax[0].set_ylabel("KL / KL with stale banks")
+    f.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.03, -.01), ncol=3)
+    f.suptitle("Oracle headroom: most of the cache damage is carried by V, not K (dev, own cache, 95% CI over documents)", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig2_kv_headroom")
+
+
+def depth():
+    r = ix(load("phase1/headroom.json"))
+    f, ax = plt.subplots(1, 4, figsize=(13, 2.9), sharey=True)
+    for x, m, ss in zip(ax, MS, (["8:1+", "8:2+", "8:3+"], ["1:1/3:2", "1:1/3:1", "4:2"], ["1:1/3:2", "1:1/3:1", "4:2"], ["4:2", "4:1", "1:1/3:1"])):
+        g = ["d0-7", "d8-15", "d16-23", "d24-31"] if m == "huginn" else ["d0", "d1", "d2", "d3"]
+        for s, c in zip(ss, (BLUE, ORANGE, AQUA)):
+            x.plot(range(4), [r[(m, s, q)]["kl_ratio"] for q in g], "o-", color=c, label=s.rstrip("+"))
+        x.axhline(1, color=SUB, lw=1)
+        x.set(title=NAME[m], xticks=range(4), xticklabels=["1-8", "9-16", "17-24", "25-32"] if m == "huginn" else [1, 2, 3, 4], ylim=(0, 1.15), xlabel="loops whose bank is made native")
+        x.legend(loc="lower left")
+    ax[0].set_ylabel("KL / KL with stale banks")
+    f.suptitle("Where the cache damage sits: last loop for the 4-loop models, spread over depth for Huginn", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig3_kv_depth")
+
+
+def local_vs_closed():
+    """local held-out bank residual (x) against closed-loop KL ratio (y) for every commit-time KV correction"""
+    r = ix(load("phase1/closedB.json"))
+    f, ax = plt.subplots(1, 4, figsize=(13, 3.3), sharey=True)
+    groups = [("inter-round secants", ["round_layer"], ORANGE, "s"), ("other loops' banks", ["cross_layer"], AQUA, "^"), ("projected unseen input (+ others)", ["xp_layer", "xcross_layer", "xfull_layer"], BLUE, "o")]
+    for x, m in zip(ax, MS):
+        for l, ks, c, mk in groups:
+            X, Y = [], []
+            for fn in sorted(os.listdir(f"{R}/fits")):
+                d = json.load(open(f"{R}/fits/{fn}"))
+                if d["model"] != m:
+                    continue
+                for (mm, s, a), q in r.items():
+                    if mm == m and a[2:] in ks and SN(m, d["sched"]) == s:
+                        e = d["kv"].get(a[2:])
+                        if e:
+                            X.append(np.mean([e[p]["all"] for p in e]))
+                            Y.append(q["kl_ratio"])
+            x.scatter(X, Y, s=34, color=c, marker=mk, edgecolor="white", lw=1, label=l)
+        x.axhline(1, color=SUB, lw=1)
+        x.axvline(1, color=SUB, lw=1)
+        x.set(title=NAME[m], yscale="log", xlabel="held-out local bank residual (1 = stale)")
+    ax[0].set_ylabel("closed-loop KL / stale")
+    f.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.03, -.01), ncol=3)
+    f.suptitle("A better local K/V reconstruction is not enough: it transfers to closed loop on Huginn, not on Ouro (dev)", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig4_local_vs_closed")
+
+
+def SN(m, name):
+    sys.path.insert(0, os.path.join(R, "..", "..", "scripts"))
+    import lf_v2_jobs as J
+    return {n: s + ("w" if w else "") for n, s, w in J.xsched(m) + J.p2sched(m)}.get(name)
+
+
+def joint():
+    """2 x 2 (hidden commit correction x KV correction), closed loop"""
+    r = ix(load("phase1/closedB.json"))
+    f, ax = plt.subplots(1, 4, figsize=(13, 3.2), sharey=True)
+    pick = {"huginn": ["8:1+", "8:2+", "8:3+", "4:2+"], "ouro14t": ["1:1/3:2", "3:2/1:1", "4:3", "2:1/2:1"], "ouro26t": ["1:1/3:2", "3:2/1:1", "4:3", "2:1/2:1"], "dory": ["1:1/3:2", "3:2/1:1", "4:3", "4:2"]}
+    for x, m in zip(ax, MS):
+        kv = "k_xp_layer" if m == "huginn" else "k_xfull_layer"
+        for j, (a, l, c) in enumerate(((kv, "K/V only", BLUE), ("h_l", "hidden only", ORANGE), ("j_l", "both", AQUA))):
+            v = [r[(m, s, a)] for s in pick[m]]
+            p = np.arange(len(v)) + (j - 1) * .25
+            y = [q["kl_ratio"] for q in v]
+            x.vlines(p, np.minimum(y, 1), np.maximum(y, 1), color=c, lw=2)
+            x.plot(p, y, "o", color=c, label=l, ms=7)
+        x.axhline(1, color=SUB, lw=1)
+        x.set(title=NAME[m], xticks=range(len(pick[m])), xticklabels=[s.rstrip("+") for s in pick[m]], yscale="log")
+        x.grid(axis="x", visible=False)
+    ax[0].set_ylabel("closed-loop KL / no correction")
+    f.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.03, -.01), ncol=3)
+    f.suptitle("What has to be corrected depends on the model: banks on Huginn, the committed hidden state on Ouro (dev)", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig5_joint_ablation")
+
+
+if __name__ == "__main__":
+    F = {k: v for k, v in globals().items() if callable(v) and getattr(v, "__module__", "") == "__main__" and k not in ("load", "ix", "save", "SN")}
+    for k in sys.argv[1:] or F:
+        try:
+            F[k]()
+        except FileNotFoundError as e:
+            print("skip", k, e)

@@ -178,9 +178,10 @@ def waveC():
     for m in MODELS:
         for sn, s, w in p2sched(m):
             for p in ("nat", "sol"):
-                arms = "j=none|stale;jn=none|nat.P;r=none|stale|ret;rn=none|nat.P|ret;T=none|stale|T;Tn=none|nat.P|T"
+                best = {"huginn": "none|mix:xp_layer", "dory": "hm:all_layer|stale"}.get(m, "hm:all_layer.ret|stale")
+                arms = f"j=none|stale;jn=none|nat.P;b={best};r=none|stale|ret;T=none|stale|T;Tn=none|nat.P|T"
                 J.append(cmd(f"tC_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 32 --N 192 --sched '{s}' --warm {w} --bd {6 if m == 'huginn' else 12} "
-                             f"--arms '{arms}' --traj 1 --exp traj"))
+                             f"--arms '{arms}' --profile $LF_RAW/lf_v2/profx/{m}_{sn}.pt --traj 1 --exp traj"))
     return J
 
 
@@ -216,7 +217,7 @@ def waveE():
                 J.append(cmd(f"eT_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 16 --N 128 --sched '{s}' --bd {4 if hg else 8} --arms '{arms}' --trace 4 --exp trace"))
         for sn, s, w in p2sched(m):
             segs = [x.rstrip("+").split(":") for x in s.split("/")]
-            if max(int(x[0]) for x in segs) == 1 or (hg and sn not in ("k1133", "k3311", "w8k1", "w8k2", "w8k3", "w4k2", "w16k2", "w16k4", "w32k6", "w32k8")):
+            if max(int(x[0]) for x in segs) == 1 or (hg and sn not in ("k1133", "k3311", "w8k1", "w8k2", "w8k3", "w4k2", "w16k2", "w16k4", "w32k6", "w32k8")) or (not hg and sn not in ("w4k3", "w4k2", "s13_12", "s31_21", "w2k1", "s13_11", "o4122", "o4222")):
                 continue
             K, Wm = max(int(x[1]) for x in segs), max(int(x[0]) for x in segs)
             nw = 32 // int(segs[0][0]) if s.endswith("+") else len(segs)
@@ -280,6 +281,54 @@ def waveH():
             a = ["full=none|stale"] + a
             for p in ("nat", "sol"):
                 J.append(cmd(f"aH_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role dev --n_docs {32 if hg else 48} --N 192 --sched '{s}' --bd {4 if hg else 8} --arms '{';'.join(a)}' {pf} --ktok 1 --exp adaptive"))
+    return J
+
+
+# ------------------------------------------------------------------------------------------------- frozen finalists: independent test, long, timing
+def finalists(ph):
+    """configs/lf_v2/finalists/phase<ph>.json: {model: {"profile": [paths], "scheds": {name: [sched, warm]}, "arms": {name: spec}, "bench": [arm names]}}; {sn} is replaced"""
+    return json.load(open(f"{ROOT}/configs/lf_v2/finalists/phase{ph}.json"))
+
+
+def fjobs(ph, pre, role, n, N, skip, exp, scheds=None):
+    J = []
+    for m, F in finalists(ph).items():
+        if m.startswith("_"):
+            continue
+        for sn, (s, w) in F["scheds"].items():
+            if scheds and sn not in F[scheds]:
+                continue
+            arms = {k: v for k, v in F["arms"].items() if sn in F.get("only", {}).get(k, [sn])}
+            pf = ",".join(x.replace("{sn}", sn) for x in F["profile"])
+            bd = max(1, (3 if m == "huginn" else 6) * 256 // max(N, 256))
+            for p in (("nat",) if role.startswith("long") else ("nat", "sol")):
+                J.append(cmd(f"{pre}_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role {role} --n_docs {n} --skip_docs {skip} --N {N} --sched '{s}' --warm {w} --bd {bd} "
+                             f"--arms '{';'.join(k + '=' + v.replace('{sn}', sn) for k, v in arms.items())}' --profile {pf} --exp {exp}"))
+    return J
+
+
+def waveT1():
+    return fjobs(1, "t1", "test", 64, 256, 0, "test1")
+
+
+def waveL1():
+    return fjobs(1, "l1", "long", 32, 1024, 0, "long1", "long")
+
+
+def waveM1():
+    """isolated-GPU latency (one process per GPU, nothing else running): native, baseline and frozen candidates"""
+    J = []
+    for m, F in finalists(1).items():
+        if m.startswith("_"):
+            continue
+        for sn in F["bench_scheds"]:
+            s, w = F["scheds"][sn]
+            it = ["native=nat"]
+            for k in F["bench"]:
+                h, kv, *c = F["arms"][k].replace("{sn}", sn).split("|")
+                it.append(f"{k}={s}|{h}|{kv}|{c[0] if c else 'jac'}" + ("|warm" if w else ""))
+            J.append({"name": f"b1_{m}_{sn}", "cmd": f"CUDA_VISIBLE_DEVICES={{GPU}} {PY[m]} scripts/lf_v2_bench.py --model {m} --items '{';'.join(it)}' --profile {','.join(x.replace('{sn}', sn) for x in F['profile'])} "
+                                                    f"--Bs 1,4,16 --ctxs 512,2048 --n 100 --reps 3 --out $LF_RAW/lf_v2/bench1/{m}_{sn}.json"})
     return J
 
 
