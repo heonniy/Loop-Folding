@@ -300,7 +300,7 @@ def fjobs(ph, pre, role, n, N, skip, exp, scheds=None):
                 continue
             arms = {k: v for k, v in F["arms"].items() if sn in F.get("only", {}).get(k, [sn])}
             pf = ",".join(x.replace("{sn}", sn) for x in F["profile"])
-            bd = max(1, (3 if m == "huginn" else 6) * 256 // max(N, 256))
+            bd = (3 if m == "huginn" else 6) if N <= 256 else (3 if m == "huginn" else 4 if m == "ouro26t" else 6)
             for p in (("nat",) if role.startswith("long") else ("nat", "sol")):
                 J.append(cmd(f"{pre}_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role {role} --n_docs {n} --skip_docs {skip} --N {N} --sched '{s}' --warm {w} --bd {bd} "
                              f"--arms '{';'.join(k + '=' + v.replace('{sn}', sn) for k, v in arms.items())}' --profile {pf} --exp {exp}"))
@@ -313,6 +313,11 @@ def waveT1():
 
 def waveL1():
     return fjobs(1, "l1", "long", 32, 1024, 0, "long1", "long")
+
+
+def waveM1b():
+    """Huginn part of waveM1 (first attempt failed on a missing stream synchronization)"""
+    return [j for j in waveM1() if "huginn" in j["name"]]
 
 
 def waveM1():
@@ -329,6 +334,20 @@ def waveM1():
                 it.append(f"{k}={s}|{h}|{kv}|{c[0] if c else 'jac'}" + ("|warm" if w else ""))
             J.append({"name": f"b1_{m}_{sn}", "cmd": f"CUDA_VISIBLE_DEVICES={{GPU}} {PY[m]} scripts/lf_v2_bench.py --model {m} --items '{';'.join(it)}' --profile {','.join(x.replace('{sn}', sn) for x in F['profile'])} "
                                                     f"--Bs 1,4,16 --ctxs 512,2048 --n 100 --reps 3 --out $LF_RAW/lf_v2/bench1/{m}_{sn}.json"})
+    return J
+
+
+def waveS():
+    """is the fitted hidden commit correction more than loop skipping? (dev; same banks)"""
+    J = []
+    for m in MODELS[1:]:
+        rt = "" if m == "dory" else ".ret"
+        for sn, s, w in xsched(m):
+            pf = ",".join(f"$LF_RAW/lf_v2/{x}.pt" for x in (f"profx/{m}_{sn}", f"profx2/{m}_{sn}", f"profx/skip_{m}_{sn}"))
+            a = ["stale=none|stale", f"h2=hm:all_layer_2{rt}|stale", "skip=hm:skip|stale", "skipl=hm:skip_last|stale", f"hc2=hm:all_chan_2{rt}|stale", "nat=none|nat.P", f"h2n=hm:all_layer_2{rt}|nat.P", "skipn=hm:skip|nat.P"]
+            a += ["pr=none|stale|ret"] if m != "dory" else []
+            for p in ("nat", "sol"):
+                J.append(cmd(f"sS_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 48 --N 256 --sched '{s}' --warm {w} --bd 12 --arms '{';'.join(a)}' --profile {pf} --exp skipctl"))
     return J
 
 

@@ -270,6 +270,7 @@ for B in map(int, a.Bs.split(",")):
                 s = Step(eng, it)
                 par = parity(eng, s)
                 eng.pos[:] = ctx
+                torch.cuda.synchronize()  # the new stream must not read positions / tokens before they are written
                 strm = torch.cuda.Stream()
                 with torch.cuda.stream(strm):
                     for _ in range(2):

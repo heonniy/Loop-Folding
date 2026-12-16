@@ -158,6 +158,51 @@ def joint():
     save(f, "fig5_joint_ablation")
 
 
+def drift():
+    """own-cache drift with scored position (long natural documents, 1024 scored tokens)"""
+    R_ = load("phase1/long1_drift.json")
+    pick = [("huginn", "8:2+", [("stale", "no correction", ORANGE), ("uni", "K/V correction", BLUE), ("nat", "native K/V (oracle)", GRAY)]),
+            ("huginn", "8:1+", [("stale", "no correction", ORANGE), ("uni", "K/V correction", BLUE), ("nat", "native K/V (oracle)", GRAY)]),
+            ("ouro26t", "1:1/3:2", [("stale", "no correction", ORANGE), ("h2", "hidden correction", AQUA), ("nat", "native K/V (oracle)", GRAY)]),
+            ("ouro14t", "2:1/2:1", [("stale", "no correction", ORANGE), ("h2", "hidden correction", AQUA), ("nat", "native K/V (oracle)", GRAY)])]
+    f, ax = plt.subplots(1, 4, figsize=(13, 3))
+    for x, (m, s, arms) in zip(ax, pick):
+        for a, l, c in arms:
+            q = next((r for r in R_ if (r["model"], r["sched"], r["arm"]) == (m, s, a)), None)
+            if q:
+                e = q["edges"]
+                x.plot([(u + v) / 2 for u, v in zip(e, e[1:])], q["kl"], "o-", color=c, label=l)
+                x.text(905, q["kl"][-1], " " + l.split(" (")[0], va="center", fontsize=7, color=SUB)
+        x.set(title=f"{NAME[m]}  {s.rstrip('+')}  (n={q['docs']} docs)", yscale="log", xlabel="scored token position", xlim=(0, 1330))
+    ax[0].set_ylabel("KL to native")
+    f.suptitle("Long own-cache runs: the correction keeps its advantage and the error reaches a plateau instead of growing", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig6_long_drift")
+
+
+def skip():
+    """fitted hidden commit correction vs simply skipping the mispredicted loops (Ouro)"""
+    r = ix(load("phase1/skipctl.json"))
+    ss = ["1:1/3:2", "3:2/1:1", "2:1/1:1/1:1", "4:3", "1:1/3:1", "2:1/2:1", "4:2"]
+    f, ax = plt.subplots(1, 2, figsize=(11, 3.2), sharey=True)
+    for x, m in zip(ax, ("ouro14t", "ouro26t")):
+        for j, (a, l, c) in enumerate((("skip", "skip the mispredicted loops", ORANGE), ("h2", "fitted hidden correction", BLUE), ("pr", "in-window corrector (prior)", AQUA))):
+            y = [r[(m, s, a)]["kl_ratio"] if (m, s, a) in r else np.nan for s in ss]
+            p = np.arange(len(ss)) + (j - 1) * .24
+            x.vlines(p, np.minimum(y, 1), np.maximum(y, 1), color=c, lw=2)
+            x.plot(p, y, "o", color=c, label=l, ms=7)
+        x.axhline(1, color=SUB, lw=1)
+        x.axvline(3.5, color=GRID, lw=1.5)
+        x.set(title=NAME[m], yscale="log", xticks=range(len(ss)), xticklabels=ss)
+        x.tick_params(axis="x", labelsize=7)
+        x.grid(axis="x", visible=False)
+    ax[0].set_ylabel("closed-loop KL / no correction")
+    f.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.03, -.01), ncol=3)
+    f.suptitle("Where the hidden correction is real: only where it beats skipping (left of the line 3 rounds, right 2 rounds; dev)", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig7_skip_control")
+
+
 if __name__ == "__main__":
     F = {k: v for k, v in globals().items() if callable(v) and getattr(v, "__module__", "") == "__main__" and k not in ("load", "ix", "save", "SN")}
     for k in sys.argv[1:] or F:
