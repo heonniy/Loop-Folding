@@ -1,0 +1,169 @@
+{
+ "_rule": "frozen on lf_v3 dev results only (exp k1, k2, c1, c2) before any test-role run; test = role 'test' (64 docs per panel, never used before) + nat role 'long' (32 docs, 2048-token prompts). No test tuning. Informative-lane / Anderson / adapter candidates are NOT finalists (negative on dev).",
+ "frozen_at": "2026-12-18 (KST)",
+ "split_sha": "6a4f4de44d5b3fed",
+ "finalists_sha256": "3d215a057c62bed1457f1bb446d07990a9dfca6cf6cde56f289054a82832610c",
+ "models": {
+  "huginn": {
+   "finalists": [
+    "p8 (last map, physical, 8 serial loops = pruned w8k2) + lx",
+    "p16 (last map, 16 loops) + lx"
+   ],
+   "same_policy_sequential": "seq (32 loops, last map)",
+   "v2_baselines": [
+    "w8k2 full KV (V2 logical)",
+    "w4k2 full KV"
+   ],
+   "jobs": [
+    {
+     "name": "seq",
+     "sched": "1:1+",
+     "map": "primary",
+     "arms": "jac=jac;lx=jac||lx:lx_uni",
+     "extra": "--profile $LF_RAW/lf_v2/profx/uni_huginn.pt,$LF_RAW/lf_v2/proff/unilast_huginn.pt",
+     "bd": 8
+    },
+    {
+     "name": "p8",
+     "sched": "s24/1:1+",
+     "map": "primary",
+     "arms": "jac=jac;lx=jac||lx:lx_uni",
+     "extra": "--profile $LF_RAW/lf_v2/profx/uni_huginn.pt,$LF_RAW/lf_v2/proff/unilast_huginn.pt",
+     "bd": 8
+    },
+    {
+     "name": "p16",
+     "sched": "s16/1:1+",
+     "map": "primary",
+     "arms": "jac=jac;lx=jac||lx:lx_uni",
+     "extra": "--profile $LF_RAW/lf_v2/profx/uni_huginn.pt,$LF_RAW/lf_v2/proff/unilast_huginn.pt",
+     "bd": 8
+    },
+    {
+     "name": "v2w8k2",
+     "sched": "8:2+",
+     "map": "full",
+     "arms": "jac=jac",
+     "bd": 8
+    },
+    {
+     "name": "v2w4k2",
+     "sched": "4:2+",
+     "map": "full",
+     "arms": "jac=jac",
+     "bd": 8
+    }
+   ]
+  },
+  "ouro14t": {
+   "finalists": [
+    "s13_12 (first+last map, physical, 3 evaluations)"
+   ],
+   "same_policy_sequential": "seq (4 loops, first+last map)",
+   "v2_baselines": [
+    "s13_12 full KV + h2 (V2 finalist), + ret, jac"
+   ],
+   "diagnostic": "V2 correctors under the V3 map (ret, h2)",
+   "jobs": [
+    {
+     "name": "seq",
+     "sched": "1:1+",
+     "map": "primary",
+     "arms": "jac=jac",
+     "bd": 16
+    },
+    {
+     "name": "s13_12",
+     "sched": "1:1/3:2",
+     "map": "primary",
+     "arms": "jac=jac;ret=ret;h2=jac|hm:all_layer_2.ret",
+     "extra": "--profile $LF_RAW/lf_v2/profx2/ouro14t_s13_12.pt",
+     "bd": 16
+    },
+    {
+     "name": "v2s13_12",
+     "sched": "1:1/3:2",
+     "map": "full",
+     "arms": "jac=jac;ret=ret;h2=jac|hm:all_layer_2.ret",
+     "extra": "--profile $LF_RAW/lf_v2/profx2/ouro14t_s13_12.pt",
+     "bd": 16
+    }
+   ]
+  },
+  "ouro26t": {
+   "finalists": [
+    "s13_12 (first+last map, physical, 3 evaluations)"
+   ],
+   "same_policy_sequential": "seq (4 loops, first+last map)",
+   "v2_baselines": [
+    "s13_12 full KV + h2 (V2 finalist), + ret, jac"
+   ],
+   "diagnostic": "V2 correctors under the V3 map (ret, h2)",
+   "jobs": [
+    {
+     "name": "seq",
+     "sched": "1:1+",
+     "map": "primary",
+     "arms": "jac=jac",
+     "bd": 16
+    },
+    {
+     "name": "s13_12",
+     "sched": "1:1/3:2",
+     "map": "primary",
+     "arms": "jac=jac;ret=ret;h2=jac|hm:all_layer_2.ret",
+     "extra": "--profile $LF_RAW/lf_v2/profx2/ouro26t_s13_12.pt",
+     "bd": 16
+    },
+    {
+     "name": "v2s13_12",
+     "sched": "1:1/3:2",
+     "map": "full",
+     "arms": "jac=jac;ret=ret;h2=jac|hm:all_layer_2.ret",
+     "extra": "--profile $LF_RAW/lf_v2/profx2/ouro26t_s13_12.pt",
+     "bd": 16
+    }
+   ]
+  },
+  "dory": {
+   "finalists": [
+    "w4k2 (last map, physical, 2 evaluations)",
+    "w4k1 (1 evaluation)"
+   ],
+   "same_policy_sequential": "seq (4 loops, last map = native last_loop)",
+   "v2_baselines": [
+    "w4k2 full KV"
+   ],
+   "jobs": [
+    {
+     "name": "seq",
+     "sched": "1:1+",
+     "map": "primary",
+     "arms": "jac=jac",
+     "bd": 8
+    },
+    {
+     "name": "w4k2",
+     "sched": "4:2",
+     "map": "primary",
+     "arms": "jac=jac",
+     "bd": 8
+    },
+    {
+     "name": "w4k1",
+     "sched": "4:1",
+     "map": "primary",
+     "arms": "jac=jac",
+     "bd": 8
+    },
+    {
+     "name": "v2w4k2",
+     "sched": "4:2",
+     "map": "full",
+     "arms": "jac=jac",
+     "bd": 8
+    }
+   ]
+  }
+ }
+}
