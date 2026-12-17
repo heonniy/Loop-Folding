@@ -215,6 +215,11 @@ def waveD3():
     return [{**j, "cmd": j["cmd"].replace("--bd 2 ", "--bd 1 ")} for j in waveD() if j["name"] in ("dD_huginn_w8k1_nat", "dD_huginn_w8k2_nat")]
 
 
+def waveD4():
+    """Ouro direction shards of wave D that did not fit in memory at six documents per batch"""
+    return [{**j, "cmd": j["cmd"].replace("--bd 6 ", "--bd 1 ")} for j in waveD() if j["name"].startswith("dD_ouro") and not (j["name"].startswith("dD_ouro14t") and j["name"].endswith("sol"))]
+
+
 def waveE():
     """CW-01..03 lane x round traces; CW-04/05 W / q / S / damping / round and window masks (closed loop, own cache, stale banks)"""
     J = []
@@ -482,6 +487,16 @@ def waveS():
 def waveZ():
     """remaining dev waves in one queue (no idle tail between waves)"""
     return [j for j in waveQ() + waveD() + waveH() + waveE() if j["name"] != "dD_huginn_w8k1_nat"]  # covered by D3
+
+
+def waveE4():
+    """the depth-4 part of waves H and E (small enough for two jobs per GPU); wave Z skips it afterwards through its own state"""
+    return [j for j in waveH() + waveE() if j["name"].split("_")[1] != "huginn"]
+
+
+def waveZ1():
+    """what is left of wave Z: Huginn and the FP32 direction probes, one job per GPU"""
+    return [j for j in waveZ() if j["name"][:2] == "dD" or j["name"][:2] == "fD" or j["name"].split("_")[1] == "huginn"]
 
 
 if __name__ == "__main__":

@@ -303,6 +303,46 @@ def propagation():
     save(f, "fig11_propagation")
 
 
+def pareto():
+    """frozen test quality vs isolated latency at batch 1, context 512"""
+    T = [r for r in load("phase4/pareto.json") if (r["B"], r["ctx"]) == (1, 512)]
+    f, ax = plt.subplots(1, 3, figsize=(13, 3.8))
+    H = [r for r in T if r["model"] == "huginn"]
+    G = [("last R loops, own banks", ORANGE, "o-", [f"nat{r}" for r in (4, 6, 8, 11, 16)]), ("last R loops, shared bank + projection", BLUE, "o-", [f"p{r}_lx" for r in (4, 6, 8, 11, 16)]),
+         ("folds, Phase 1 K/V correction", GRAY, "s", ["w8k2_uni", "w8k3_uni"]), ("folds, shared bank + projection", VIOLET, "s", ["w8k2_lx", "a42_lx", "a84_lx", "w8k3_lx"])]
+    nm = {"w8k2": "8:2", "a42": "skip16 4:2", "a84": "skip16 8:4", "w8k3": "8:3"}
+    for l, c, st, its in G:
+        y = [next(r for r in H if r["item"] == i) for i in its if any(r["item"] == i for r in H)]
+        ax[0].plot([q["speedup"] for q in y], [q["kl"] for q in y], st, color=c, label=l)
+        if c == BLUE:
+            for q in y:
+                ax[0].annotate("R=" + q["item"][1:-3], (q["speedup"], q["kl"]), textcoords="offset points", xytext=(4, -11), fontsize=7.5, color=SUB)
+        if st == "s":
+            for q in y:
+                t = {"w8k2_lx": "8:2 = skip16 8:4", "a42_lx": "skip16 4:2", "w8k3_lx": "8:3", "w8k2_uni": "8:2", "w8k3_uni": "8:3"}.get(q["item"])
+                if t:
+                    o = {"w8k2_lx": (-8, 6), "a42_lx": (6, 6), "w8k3_lx": (7, -4)}.get(q["item"], (-6, 6))
+                    ax[0].annotate(t, (q["speedup"], q["kl"]), textcoords="offset points", xytext=o, fontsize=7.5, color=VIOLET if c == VIOLET else SUB, ha="left" if o[0] > 0 else "right")
+    ax[0].set(yscale="log", xlabel="speedup over native", ylabel="KL to native", title="Huginn")
+    ax[0].legend(fontsize=7, loc="upper left", bbox_to_anchor=(0, -.17))
+    lab = {"s13_12": "1:1/3:2", "s121_111": "1:1/2:1/1:1", "s13_11": "1:1/3:1", "w4k3": "4:3"}
+    for x, m in zip(ax[1:], ("ouro14t", "ouro26t")):
+        O = [r for r in T if r["model"] == m]
+        for l, c, st, ok in (("fewer loops in sequence", ORANGE, "o-", lambda i: i in ("nat2", "nat3")), ("folds, no correction", GRAY, "s", lambda i: i.endswith("_stale") and not i.startswith("w4k3")), ("folds, best correction", BLUE, "s", lambda i: i in ("s13_12_h2", "s121_111_kr", "w4k3_h2"))):
+            y = sorted([r for r in O if ok(r["item"])], key=lambda r: r["speedup"])
+            x.plot([q["speedup"] for q in y], [q["kl"] for q in y], st, color=c, label=l)
+            if c != GRAY:
+                for q in y:
+                    t = lab.get(q["item"].rsplit("_", 1)[0], q["item"].replace("nat", "R="))
+                    x.annotate(t, (q["speedup"], q["kl"]), textcoords="offset points", xytext=(-6, -3) if c == BLUE else (6, 4), fontsize=7.5, color=SUB, ha="right" if c == BLUE else "left")
+        x.set(yscale="log", xlabel="speedup over native", title=NAME[m])
+        x.set_xlim(.8, 2.1)
+        x.legend(fontsize=7, loc="upper left", bbox_to_anchor=(0, -.17))
+    f.suptitle("Frozen test (128 documents) against isolated latency, batch 1, context 512", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig12_pareto")
+
+
 if __name__ == "__main__":
     F = {k: v for k, v in globals().items() if callable(v) and getattr(v, "__module__", "") == "__main__" and k not in ("load", "ix", "save", "SN")}
     for k in sys.argv[1:] or F:

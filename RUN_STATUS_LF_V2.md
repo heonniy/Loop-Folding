@@ -3,6 +3,7 @@
 - Plan commit 2e6ed4c. Branch `exp/cat1f-error-profiling-h200`. Namespace `lf_v2` only; no pre-existing file was modified except the lf_v2 registration in `AGENTS.md`.
 - Allocation: H200 × 8 (pod henn). Started about 17:20 KST 2026-12-16. The researcher lifted the GPU-hour limits of the plan ("한도없이") and asked for all phases, so the phases run back to back; each phase is still reported and pushed separately.
 - Not run (needs separate approval in the plan): free-running AR generation, main merge, final method lock.
+- Wall time: 2026-12-16 17:05 KST (allocation start) to 2026-12-17 about 14:10 KST on 8 H200 (about 21 h, about 170 allocation GPU-hours). The plan's GPU-hour limits were lifted by the researcher; no budget cap was applied.
 - Raw stores: `$LF_RAW/lf_v2` (tensors, per-document npz, profiles). Committed: code, job files, frozen finalists with profile SHA-256, aggregates, tables, figures.
 
 ## Reproduce
@@ -25,11 +26,11 @@ python -m pytest tests/test_lf_v2_unit.py
 | S | loop-skipping control for the hidden correction | 78 | done (5 Dory/Ouro shards being retried; affected rows have 60–72 docs instead of 96) |
 
 | C, G, G2, P | real trajectories; recovery-aware fits; reduced-path baselines | 164 / 64+ / 8 | done (first fits discarded, see 7) |
-| D, D2 | real error directions and K x S forks | 22 rerun as D2 | see 8 |
-| E, H | in-window traces, control grid; adaptive rounds | in wave Z | see below |
+| D, D2, D3, D4 | real error directions and K x S forks | 44 (22 + 2 rerun, 9 with smaller batches) | done, see 8 |
+| E, H (Z, E4, Z1) | in-window traces, control grid; adaptive rounds | in waves Z, E4, Z1 | done |
 | Q, V, W, U | skip-and-fold; final-state projection (moments, closed loop); shared last bank | – / 128 / 64 / 28 | done |
 | R | Phase 4 component ablation on dev | 66 | done |
-| T2 / L2 / M2 | frozen Phase 4 test (docs 64-127) / long 1024 / isolated latency | 50 / 10 / 13 | T2 done |
+| T2 / L2 / M2 | frozen Phase 4 test (docs 64-127) / long 1024 / isolated latency | 50 / 10 / 13 | done |
 
 ## Deviations and incidents
 1. The skip control (wave S) was added **after** the frozen test, when the fitted coefficients turned out to mean "return the committed input". It changes the interpretation of `h2`, not the frozen numbers.
