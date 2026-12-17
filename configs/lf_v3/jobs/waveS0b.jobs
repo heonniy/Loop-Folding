@@ -1,0 +1,1 @@
+{"name": "s0b_huginn", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v3_bench.py --model huginn --items 'p8=pruned|s24/1:1+|primary|triton|jac;w8k2pfsp=pruned|8:2+|primary|triton|ps.pf.sec.first;w8k2pfst=phys|8:2+|primary|triton|ps.pf.sec.first' --Bs 1,8,32 --ctxs 1024,3072 --n 30 --reps 2 --out $LF_RAW/lf_v3/bench/s0b_huginn.json "}

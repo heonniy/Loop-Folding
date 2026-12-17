@@ -1,0 +1,22 @@
+{
+ "_rule": "supplementary finalist, frozen on lf_v3 dev results only (exp c4b, Huginn nat_dev + sol_dev, 32 docs/panel each) AFTER the main finalists.json was frozen and while its test wave was running; its own test results had not been produced or seen. Same test protocol as finalists.json; no test tuning. Decision rule (dev): pfs beat jac on both panels in KL vs full (nat 2.61e-2 -> 2.25e-2, sol 1.83e-2 -> 1.38e-2) and hidden error; sol PPL ratio was worse (1.0029 -> 1.0068), reported as is.",
+ "frozen_at": "2026-12-18 02:50 (KST)",
+ "split_sha": "6a4f4de44d5b3fed",
+ "models": {
+  "huginn": {
+   "finalists": [
+    "w8k2 primary + pfs (first window lanes warm-started from the previous token's committed lane states, secant update with trust-region cap; later windows cold Jacobi). F=8 serial depth, 22 live lane evaluations per token (vs 8 for p8)."
+   ],
+   "jobs": [
+    {
+     "name": "w8k2pfs",
+     "sched": "8:2+",
+     "map": "primary",
+     "arms": "jac=jac;pfs=ps.pf.sec.first",
+     "bd": 8
+    }
+   ]
+  }
+ },
+ "finalists_sha256": "a4da15724dad71f8089ddb7ed3163a6bafd667e608fad34e242b8e599cb7f35a"
+}

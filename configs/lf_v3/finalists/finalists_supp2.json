@@ -1,0 +1,30 @@
+{
+ "_rule": "supplementary reference point (NOT a primary-contract finalist): Ouro with one more stored bank (map 0_1_3_3, P=3, KV 3/4), same-map sequential. Chosen from lf_v3 dev exp k2 only (nat_dev KL 1.17e-2 / 1.20e-2 vs primary 4.86e-2 / 4.07e-2), frozen before any test run of it. Purpose: test whether the Ouro loss is the bank contract (cause analysis), not to replace the primary map.",
+ "frozen_at": "2026-12-18 03:12 (KST)",
+ "split_sha": "6a4f4de44d5b3fed",
+ "models": {
+  "ouro14t": {
+   "jobs": [
+    {
+     "name": "seqP3",
+     "sched": "1:1+",
+     "map": "0_1_3_3",
+     "arms": "jac=jac",
+     "bd": 16
+    }
+   ]
+  },
+  "ouro26t": {
+   "jobs": [
+    {
+     "name": "seqP3",
+     "sched": "1:1+",
+     "map": "0_1_3_3",
+     "arms": "jac=jac",
+     "bd": 16
+    }
+   ]
+  }
+ },
+ "finalists_sha256": "d0f1593ff63578ed0ca22d68b0a12c2cd1532d6550a8173045e15d9ce0c564ff"
+}
