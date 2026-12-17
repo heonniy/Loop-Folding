@@ -38,7 +38,8 @@ ap.add_argument("--panel", required=True, choices=["nat", "sol"])
 ap.add_argument("--role", required=True)
 ap.add_argument("--n_docs", type=int, required=True)
 ap.add_argument("--skip_docs", type=int, default=0)
-ap.add_argument("--split", default="lf_v2", choices=["lf_v2", "csr_v1"])
+ap.add_argument("--split", default="lf_v2", choices=["lf_v2", "csr_v1", "lf_v3"])
+ap.add_argument("--ns", default="lf_v2", help="raw output namespace under $LF_RAW (lf_v3 runs reuse this rollout code)")
 ap.add_argument("--P", type=int, default=256)
 ap.add_argument("--N", type=int, default=256)
 ap.add_argument("--sched", required=True)
@@ -85,8 +86,10 @@ cfg = dict(vars(args), protocol="lf-v2-kv", revision=spec.revision, split_sha=SP
            segs=segs, rounds=sum(s[2] for s in segs), lane_evals=sum(s[1] * s[2] for s in segs),
            oracle_arms=[a.name for a in ARMS if a.oracle], runner_version=1)
 cfg.pop("dry_run")
+if args.ns == "lf_v2":  # keep the config hashes of every earlier lf_v2 run
+    cfg.pop("ns")
 CH = config_hash(cfg)
-OUT = f"{RAW}/lf_v2/{args.exp}/{args.model}/{args.panel}_{args.role}/{args.tag}"
+OUT = f"{RAW}/{args.ns}/{args.exp}/{args.model}/{args.panel}_{args.role}/{args.tag}"
 print(json.dumps({"store": OUT, "hash": CH, "segs": segs, "arms": [a.name for a in ARMS], "docs": len(docs)}), flush=True)
 if args.dry_run:
     sys.exit(0)
