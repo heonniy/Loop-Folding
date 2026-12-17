@@ -21,6 +21,16 @@ rng = np.random.default_rng(0)
 os.makedirs(a.out, exist_ok=True)
 
 
+class Z(dict):
+    files = property(lambda s: list(s))
+
+
+def load(f):
+    """decompress once (an open npz decompresses on every access)"""
+    with np.load(f) as z:
+        return Z({k: z[k] for k in z.files})
+
+
 def runs(exp):
     G = collections.defaultdict(list)
     for f in sorted(glob.glob(f"{RAW}/{exp}/*/*/*/b*.npz")):
@@ -28,7 +38,7 @@ def runs(exp):
         if m in a.models.split(","):
             G[(m, tag.split("_", 2)[2].rsplit("_", 1)[0])].append(f)
     for k, fs in sorted(G.items()):
-        yield k, json.load(open(glob.glob(os.path.dirname(fs[0]) + "/config_*.json")[0])), [np.load(f) for f in fs]
+        yield k, json.load(open(glob.glob(os.path.dirname(fs[0]) + "/config_*.json")[0])), [load(f) for f in fs]
 
 
 def ci(x):
@@ -74,11 +84,11 @@ if a.what == "traj":
     json.dump(res, open(f"{a.out}/traj.json", "w"), indent=1)
     for m in a.models.split(","):
         R = [r for r in res if r["model"] == m]
-        for arm in ("j", "r", "T", "jn", "rn", "Tn"):
+        for arm in ("j", "b", "r", "T", "jn", "Tn"):
             print(f"\n## {m} arm={arm}")
             for r in sorted([r for r in R if r["arm"] == arm], key=lambda r: (r["rounds"], r["kl"])):
                 w = " ".join(f"[{x['a']}:{x['a'] + x['S']} P{x['P']:.2f} I{x['I']:.2f} N{x['N']:.2f} Q{x['Q']:.2f} g{(x['gain_q'][1] or 0):.2f} c{(x['cosIN_q'][1] or 0):+.2f}]" for x in r["win"] if x["W"] > 1)
-                print(f"{r['sched_name']:9s} r{r['rounds']:2d} l{r['lane_evals']:3d} KL {r['kl']:.2e} ppl {r['relppl']:.4f} mm {100 * r['mm']:.1f}% hid {r['hid']:.3f} " + (w if arm in ("j", "r") else ""))
+                print(f"{r['sched_name']:9s} r{r['rounds']:2d} l{r['lane_evals']:3d} KL {r['kl']:.2e} ppl {r['relppl']:.4f} mm {100 * r['mm']:.1f}% hid {r['hid']:.3f} " + (w if arm in ("j", "b", "r") else ""))
 elif a.what == "dir":
     for (m, sn), c, zs in runs(a.exp or "dir"):
         dirs, eps, bnd = [str(x) for x in zs[0]["dirs"]], zs[0]["eps"], zs[0]["bnd"]

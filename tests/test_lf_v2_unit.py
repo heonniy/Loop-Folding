@@ -140,3 +140,9 @@ def test_aform_matches_reference_rolling_and_block():
             m = V.AFormV3(V.RetractOp(V.LinBasisOp(al, M)), q=q, block=bl, lam=0.5 if "g0.5" in c else 1.0)
             m.start(X[:, b], {"a": 1, "W": 5})
             assert torch.allclose(m.update(X[:, b].clone(), Y[:, b], {"a": 1, "k": 1}), out[:, b], atol=1e-4)
+
+
+def test_expand_skip_prefix():
+    assert LK.expand("8:2+", 32) == V.expand_sched(V.parse_sched("8:2+", 32), 32)
+    assert LK.expand("s24/1:1+", 32) == [(i, 1, 1, 1) for i in range(24, 32)]
+    assert LK.expand("s16/4:2+", 32) == [(a, 4, 2, 4) for a in (16, 20, 24, 28)]

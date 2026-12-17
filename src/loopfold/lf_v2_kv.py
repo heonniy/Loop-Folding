@@ -31,12 +31,21 @@ from .engine import Ctx
 from . import corrop_v3 as V
 
 KFEATS = ("s1", "s2", "cp", "cn", "c0", "ca", "sp")
+KFEATS_F = KFEATS + ("xp", "xf", "xq")  # xf = P_l(final state) - P_l(x_in_i), xq = P_l(final) - P_l(state one loop earlier)
 KFEATS_X = KFEATS + ("xp",)  # xp = P_l(x^c_i) - P_l(x_in_i): unseen input change through layer l's own norm + K/V projection
 HFEATS = ("ysec", "d", "u", "xsec", "up")
 EPS = 1e-30
 
 
 # ------------------------------------------------------------------------------------------------- arm grammar
+def expand(body, D):
+    """expand_sched with an optional prefix 's<a0>/': loops 0..a0-1 are not executed at all (the initial state goes straight to loop
+    a0) and their banks are never read. 's24/1:1+' is the sequential last-8-loop path, 's16/4:2+' folds only the last 16 loops"""
+    m = re.match(r"s(\d+)/(.*)", body)
+    a0 = int(m.group(1)) if m else 0
+    return [(a + a0, W, K, S) for a, W, K, S in V.expand_sched(V.parse_sched(m.group(2) if m else body, D - a0), D - a0)]
+
+
 def parse_range(s):
     out = set()
     for p in s.split("_"):
@@ -50,7 +59,7 @@ def parse_range(s):
 
 class KVSpec:
     """'<base>[.mod...][@k<N> | @x<N>]'
-    base: stale | nat | ref | nin | sel | sec | sec2 | l0 | share:<map> | mix:<key> | lr:<key> | rnd:<key>
+    base: stale | nat | ref | nin | sel | sec | sec2 | l0 | share:<map> | last | lastx:<key> | mix:<key> | lr:<key> | rnd:<key>
     mods: K / V (only that tensor), d<range>, l<range> (depths / layers), P (post bank native), g<gain>, rn (restore the
     per-head K norm), cl<c> (clip the correction to c x the observed bank secant norm)
     @k<N>: only at scored token N; @x<N>: at every scored token except N (elsewhere: stale)."""
@@ -82,7 +91,7 @@ class KVSpec:
                 self.gain = float(m[1:])
             else:
                 raise ValueError(f"bad KV modifier {m} in {self.raw}")
-        assert self.base in ("stale", "nat", "ref", "nin", "sel", "sec", "sec2", "l0", "share", "mix", "lr", "rnd"), self.raw
+        assert self.base in ("stale", "nat", "ref", "nin", "sel", "sec", "sec2", "l0", "share", "last", "lastx", "mix", "lr", "rnd"), self.raw
         self.oracle = self.base in self.ORACLE or self.post
 
     def active(self, k):
@@ -278,7 +287,8 @@ class Rig:
         self.need_ref = any(x.kv.base == "ref" for x in arms)
         self.need_nin = any(x.kv.base == "nin" for x in arms)
         self.kch = E.nkv * E.hd
-        self.need_xp = any("xp" in (self.prof.get("kv", {}).get(x.kv.key) or {}).get("feats", ()) for x in arms if x.kv.base in ("mix", "rnd"))
+        fs = {f for x in arms if x.kv.base in ("mix", "rnd", "lastx") for f in (self.prof.get("kv", {}).get(x.kv.key) or {}).get("feats", ())}
+        self.need_xp = 2 if fs & {"xf", "xq"} else int("xp" in fs)
 
     def sl(self, n):
         return slice(n * self.Bd, (n + 1) * self.Bd)
@@ -355,6 +365,11 @@ class Rig:
         xc = [None] * (D + 1)
         xc[0] = h0
         ver = [[] for _ in range(D)]
+        a0 = self.segs[0][0]
+        for i in range(a0):  # skipped loops: state passes through, banks stay empty and unread
+            xc[i + 1] = h0
+            z = torch.zeros(self.L, E.B, E.nkv, E.hd, device=E.dev, dtype=E.dtype)
+            ver[i] = [(h0, z, z)]
         self.kused = torch.zeros(len(self.segs), E.B, device=E.dev)  # rounds actually needed per row (adaptive arms)
         need_T = any(x.cs.oracle for x in self.arms) or self.tr is not None
         for si, (a, W, K, S) in enumerate(self.segs):
@@ -531,7 +546,12 @@ class Rig:
         F["sp"] = torch.cat([z[:, None], s1[:, :D - 1]], 1)
         if xp:
             xin = torch.stack([v[-1][0] for v in ver])
-            F["xp"] = self.project(xc[:D], e) - self.project(xin, e)
+            Pin = self.project(xin, e)
+            F["xp"] = self.project(xc[:D], e) - Pin
+            if xp == 2:
+                f = self.project(xc[D:], e)
+                F["xf"] = f - Pin
+                F["xq"] = (f - self.project(xc[D - 1:D], e)).expand_as(Pin)
         return B0, F
 
     def project(self, x, e, layers=None):
@@ -612,6 +632,11 @@ class Rig:
             elif sp.base == "share":
                 m = [int(q) for q in sp.key.split("_")]
                 new = b0[:, torch.tensor(m, device=b0.device)]
+            elif sp.base == "last":  # every loop reads the bank of the last executed loop
+                new = b0[:, -1:].expand_as(b0)
+            elif sp.base == "lastx":  # the same single bank, moved towards the final state by the projection (coefficients of the last loop)
+                C = self.prof["kv"][sp.key]
+                new = (b0[:, -1:] + sp.gain * sum(C["coef"][:, -1:, ..., q][:, :, :, None] * F[nm][:, -1:, :, r] for q, nm in enumerate(C["feats"]))).expand_as(b0)
             elif sp.base in ("sel", "sec", "sec2"):
                 new = self.analytic(sp.base, ver, res["xc"], B0, F, r)
             elif sp.base == "l0":

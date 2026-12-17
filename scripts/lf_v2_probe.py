@@ -15,6 +15,7 @@ evaluates sequential suffixes from states of the current token. Q never feeds an
 """
 import argparse
 import hashlib
+import gc
 import json
 import os
 import sys
@@ -53,6 +54,7 @@ ap.add_argument("--W", type=int, default=8)
 ap.add_argument("--Kmax", type=int, default=3)
 ap.add_argument("--corr", default="jac", help="fork mode: ';'-separated corrector specs of the forked windows")
 ap.add_argument("--profile", default="")
+ap.add_argument("--rel", type=float, default=0.03, help="recfit: perturbation size relative to the state norm")
 ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"])
 ap.add_argument("--out", default="", help="recfit: moment file")
 ap.add_argument("--exp", required=True)
@@ -137,6 +139,9 @@ for bi, batch in enumerate(batches):
     t0, b = time.time(), len(batch)
     n_tok = max(len(t) for _, _, t in batch) - 1
     T = max(len(p) for _, p, _ in batch) + n_tok + 2
+    E = N = Q = rig = g_ = q_ = x = y = None  # release the previous batch before allocating
+    gc.collect()
+    torch.cuda.empty_cache()
     E, N, Q = (Engine(spec, model, B=B_, T=T, D=D) for B_ in (A * b, b, NV * b))
     for g_ in (E, N, Q):
         for q_ in (g_.Kpre, g_.Vpre, g_.Kcore, g_.Vcore, g_.Kpost, g_.Vpost):
@@ -177,10 +182,11 @@ for bi, batch in enumerate(batches):
                 feats[a + S] = (hf[:, S - 1].clone(), X[S].clone())
             res = rig.run(h0, e, pos.repeat(A), kmax, nat_hs=hsn, hcol=col)
             rig.readout(E, res["final"], c)
+            lgn = rig.readout(N, hsn[-1], cn)  # every token: the coda layers of the native engine keep their own K/V history
             if k >= args.start and k % args.every == 0:
                 posq = pos.repeat(NV)
                 _, eq, cq = rq.begin(Q, ids.repeat(NV), posq, kmax)
-                lpn = torch.log_softmax(rig.readout(N, hsn[-1], cn), -1)
+                lpn = torch.log_softmax(lgn, -1)
                 kl = lambda lg, ref: (ref.exp() * (ref - torch.log_softmax(lg, -1).view(-1, b, ref.shape[-1]))).sum(-1)  # noqa: E731
 
                 def suffix(x, i0, keep=0):
@@ -261,9 +267,9 @@ for bi, batch in enumerate(batches):
                         acc["local"][bd] += torch.einsum("mbh,nbh->mn", Z.double(), Z.double())
                         if bd == D:
                             continue
-                        # central scale: each feature perturbs with norm min(its own, 3% of ||x||) (first-order response, rescaled)
+                        # central scale: each feature perturbs with norm min(its own, --rel * ||x||) (first-order response, rescaled)
                         nz = Z.norm(dim=-1, keepdim=True)
-                        sc = (0.03 * x.norm(dim=-1)[None, :, None] / nz.clamp_min(1e-12)).clamp(max=1.0)
+                        sc = (args.rel * x.norm(dim=-1)[None, :, None] / nz.clamp_min(1e-12)).clamp(max=1.0)
                         V_ = torch.cat([x[None], x[None] + sc * Z])
                         xT, _ = suffix(V_.flatten(0, 1), bd)
                         xT = xT.view(NV, b, -1)

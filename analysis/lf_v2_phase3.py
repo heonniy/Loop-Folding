@@ -17,6 +17,18 @@ ap.add_argument("--out", default="results/lf_v2/phase3")
 a = ap.parse_args()
 RAW = os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw")) + "/lf_v2"
 os.makedirs(a.out, exist_ok=True)
+
+
+class Z(dict):
+    files = property(lambda s: list(s))
+
+
+def load(f):
+    """decompress once (an open npz decompresses on every access)"""
+    with np.load(f) as z:
+        return Z({k: z[k] for k in z.files})
+
+
 G = collections.defaultdict(list)
 for f in sorted(glob.glob(f"{RAW}/{a.exp or a.what}/*/*/*/b*.npz")):
     m, pr, tag = f.split("/")[-4:-1]
@@ -25,7 +37,7 @@ res = []
 rng = np.random.default_rng(0)
 for (m, sn), fs in sorted(G.items()):
     c = json.load(open(glob.glob(os.path.dirname(fs[0]) + "/config_*.json")[0]))
-    zs = [np.load(f) for f in fs]
+    zs = [load(f) for f in fs]
     arms = [str(x) for x in zs[0]["arms"]]
     if a.what == "trace":
         for key in [k for k in zs[0].files if k.startswith("trace_") and k != "trace_tok"]:

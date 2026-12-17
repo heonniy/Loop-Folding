@@ -203,6 +203,106 @@ def skip():
     save(f, "fig7_skip_control")
 
 
+def traj():
+    """error of the committed state of each window and its inherited / new / history parts; the first non-native boundary is marked"""
+    T = {(r["model"], r["sched_name"], r["arm"]): r for r in load("phase2/traj.json")}
+    pick = [("huginn", "w4k2"), ("huginn", "w8k2"), ("ouro14t", "w2k1"), ("ouro14t", "s13_12")]
+    f, ax = plt.subplots(1, 4, figsize=(13, 3.1))
+    for x, (m, sn) in zip(ax, pick):
+        r = T[(m, sn, "j")]
+        w = r["win"]
+        b = [q["a"] + q["S"] for q in w]
+        for k, l, c in (("P", "total error", INK), ("N", "new approximation in this window", ORANGE), ("Q", "approximate K/V history", BLUE), ("I", "inherited from earlier windows", AQUA)):
+            x.plot(b, [q[k] for q in w], "o-", color=c, label=l, lw=2 if k != "P" else 1.5, ls="-" if k != "P" else "--", ms=5)
+        fb = next((q["a"] + q["S"] for q in w if q["W"] > q["K"]), None)
+        if fb:
+            x.axvline(fb, color=GRAY, lw=1, ls=":")
+            last = fb == b[-1]
+            x.text(fb, x.get_ylim()[1] * 1.03, "first approximate commit ", fontsize=6.5, color=SUB, va="bottom", ha="right" if last else "left")
+        x.set_title(f"{NAME[m]} {r['sched']}", pad=14)
+        x.set(xlabel="committed loop", xticks=b, ylim=(0, None))
+        x.text(.5, .9, f"KL {r['kl']:.3g}", transform=x.transAxes, ha="center", fontsize=8, color=SUB)
+    ax[0].set_ylabel("error / native state norm")
+    f.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.03, -.01), ncol=4)
+    f.suptitle("What each window adds: inherited error fades, new approximation and history dominate (dev, own cache, stale banks)", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig8_trajectory")
+
+
+def regional():
+    """same number of rounds and lane evaluations, different placement of the rounds over depth (Huginn)"""
+    T = [r for r in load("phase2/traj.json") if r["model"] == "huginn" and r["sched_name"][0] == "k"] + [r for r in load("phase2/traj.json") if r["model"] == "huginn" and r["sched_name"] in ("w8k2", "w8k3")]
+    f, ax = plt.subplots(1, 3, figsize=(12, 3.2), gridspec_kw={"width_ratios": [4, 7, 5]})
+    for x, n in zip(ax, (6, 8, 12)):
+        R_ = [r for r in T if r["rounds"] == n]
+        names = sorted({r["sched_name"] for r in R_}, key=lambda q: next(r["kl"] for r in R_ if (r["sched_name"], r["arm"]) == (q, "j")))
+        for j, (a, l, c) in enumerate((("j", "stale banks", ORANGE), ("b", "banks with K/V correction", BLUE))):
+            y = [next(r for r in R_ if (r["sched_name"], r["arm"]) == (q, a)) for q in names]
+            p = np.arange(len(names)) + (j - .5) * .2
+            x.vlines(p, [q["kl_ci"][0] for q in y], [q["kl_ci"][1] for q in y], color=c, lw=1.5)
+            x.plot(p, [q["kl"] for q in y], "o", color=c, label=l)
+        lab = {"w8k2": "2-2-2-2", "w8k3": "3-3-3-3"}
+        x.set(title=f"{n} rounds in total", xticks=range(len(names)), xticklabels=[lab.get(q, "-".join(q[1:])) for q in names], ylim=(0, None))
+        x.tick_params(axis="x", labelsize=7, rotation=30)
+        x.grid(axis="x", visible=False)
+    ax[0].set_ylabel("KL to native")
+    ax[1].set_xlabel("rounds given to the four 8-loop windows, first to last")
+    f.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.03, -.01), ncol=2)
+    f.suptitle("Huginn: the number of rounds decides the error, placement hardly; 2-2-2-2 is the exception with stale banks (dev, 95% document bootstrap)", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig9_regional")
+
+
+
+def suffix():
+    """Huginn dev: sequential last-R loops with four bank rules, and the folded schedules at the same number of rounds with the same rule"""
+    T = load("phase3/int01_h.json")
+    P = [r for r in T if r["sched"].endswith("/1:1+")]
+    rs = sorted({r["rounds"] for r in P})
+    f, ax = plt.subplots(1, 2, figsize=(11, 3.6))
+    for a, l, c in (("stale", "own banks", ORANGE), ("last", "one shared last bank", AQUA), ("lx", "shared last bank + projection", BLUE)):
+        y = [next(r for r in P if (r["rounds"], r["arm"]) == (n, a)) for n in rs]
+        ax[0].plot(rs, [q["kl"] for q in y], "o-", color=c, label=l)
+        ax[1].plot(rs, [100 * (q["relppl"] - 1) for q in y], "o-", color=c, label=l)
+    F = [("8:2+", "8:2 (64 lanes)", "^"), ("s16/4:2+", "skip 16, 4:2 (32)", "s"), ("s16/8:4+", "skip 16, 8:4 (64)", "D"), ("8:3+", "8:3 (96)", "v")]
+    for sc, l, mk in F:
+        y = next(r for r in T if (r["sched"], r["arm"]) == (sc, "lx_j"))
+        ax[0].plot(y["rounds"], y["kl"], mk, color=VIOLET, ms=7, label=l, mec="white", mew=.8)
+        ax[1].plot(y["rounds"], 100 * (y["relppl"] - 1), mk, color=VIOLET, ms=7, mec="white", mew=.8)
+    ax[0].set(yscale="log", xlabel="sequential rounds (= lanes for the lines)", ylabel="KL to native", title="Output divergence")
+    ax[1].set(yscale="symlog", xlabel="sequential rounds", ylabel="PPL change (%)", title="Perplexity", ylim=(-.3, 60))
+    ax[1].set_yscale("symlog", linthresh=1)
+    ax[1].set_yticks([0, 1, 3, 10, 50], ["0", "1", "3", "10", "50"])
+    f.legend(*ax[0].get_legend_handles_labels(), loc="upper left", bbox_to_anchor=(.03, .02), ncol=4, fontsize=8, title="lines: last R loops in sequence; violet: folds with the projection", title_fontsize=8, alignment="left")
+    f.suptitle("Huginn: most of the error of running fewer loops sits in the K/V history (dev, 64 documents)", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig10_suffix")
+
+
+def propagation():
+    """direction quality of the in-window correction, by round (last lane of the first window)"""
+    T = [r for r in load("phase3/trace.json") if r["arm"] == "r"]
+    G = [("huginn", "w16k4"), ("huginn", "w32k6"), ("ouro14t", "w4k3"), ("ouro26t", "w4k3")]
+    f, ax = plt.subplots(1, 2, figsize=(10, 3.2))
+    for (m, sn), c in zip(G, (BLUE, AQUA, ORANGE, YELLOW)):
+        R_ = [r for r in T if (r["model"], r["sched_name"]) == (m, sn) and r["win"] == 0]
+        if not R_:
+            continue
+        L = max(r["lane"] for r in R_)
+        R_ = sorted([r for r in R_ if r["lane"] == L], key=lambda r: r["round"])
+        k = [r["round"] + 1 for r in R_]
+        lab = f"{NAME[m]} {sn[1:].replace('k', ':')}"
+        ax[0].plot(k, [np.nan if r["cos_med"] is None else r["cos_med"] for r in R_], "o-", color=c, label=lab)
+        ax[1].plot(k, [100 * r["harm"] for r in R_], "o-", color=c, label=lab)
+    ax[0].axhline(0, color=GRAY, lw=1)
+    ax[0].set(xlabel="round in the window", ylabel="cosine, predicted vs true response", title="Direction of the correction", ylim=(-1, 1))
+    ax[1].set(xlabel="round in the window", ylabel="tokens made worse (%)", title="How often it hurts", ylim=(0, 100))
+    ax[0].legend(fontsize=8)
+    f.suptitle("In-window correction, last lane (dev)", x=.01, ha="left")
+    f.tight_layout()
+    save(f, "fig11_propagation")
+
+
 if __name__ == "__main__":
     F = {k: v for k, v in globals().items() if callable(v) and getattr(v, "__module__", "") == "__main__" and k not in ("load", "ix", "save", "SN")}
     for k in sys.argv[1:] or F:

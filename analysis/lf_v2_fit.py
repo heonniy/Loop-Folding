@@ -56,6 +56,8 @@ I = {n: i for i, n in enumerate(KF)}
 SETS = {"round": ["s1", "s2"], "cross": ["cp", "cn", "c0", "ca"], "full": ["s1", "s2", "cp", "cn", "c0", "ca", "sp"], "near": ["cp"]}
 if "xp" in KF:
     SETS.update({"xp": ["xp"], "xcross": ["xp", "cp", "cn", "c0", "ca"], "xfull": list(KF)})
+if "xf" in KF:
+    SETS = {"xp": ["xp"], "xf": ["xf"], "xpf": ["xp", "xf"], "xfq": ["xp", "xf", "xq"], "xffull": list(KF)}
 prof, rep = {"kv": {}, "hid": {}}, {"kv": {}, "hid": {}}
 
 

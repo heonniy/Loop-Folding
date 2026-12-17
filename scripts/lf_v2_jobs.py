@@ -205,6 +205,16 @@ def waveD():
 
 
 # ------------------------------------------------------------------------------------------------- Phase 3
+def waveD2():
+    """rerun of the Huginn / Dory part of wave D after the coda-history fix of lf_v2_probe.py (families without coda layers are unaffected)"""
+    return [j for j in waveD() if j["name"].split("_")[1] in ("huginn", "dory")]
+
+
+def waveD3():
+    """the two Huginn natural-panel direction shards of D2 that did not fit in memory, one document per batch"""
+    return [{**j, "cmd": j["cmd"].replace("--bd 2 ", "--bd 1 ")} for j in waveD() if j["name"] in ("dD_huginn_w8k1_nat", "dD_huginn_w8k2_nat")]
+
+
 def waveE():
     """CW-01..03 lane x round traces; CW-04/05 W / q / S / damping / round and window masks (closed loop, own cache, stale banks)"""
     J = []
@@ -232,14 +242,104 @@ def waveE():
     return J
 
 
+def pathspec(m):
+    """full path (parity), native reduced depth, last R, and the endpoint paths of the cold Jacobi schedules of waveC"""
+    if m == "huginn":
+        a = ["full=f32"] + [f"{k}{r}={k}{r}" for r in (4, 6, 8, 10, 12, 16, 24) for k in "fl"]
+        return a + [f"p_{n}={s}" for n, s in (("w8k1", "8:1+"), ("w16k2", "16:2+"), ("w16k3", "16:3+"), ("w8k2", "8:2+"), ("w4k1", "4:1+"), ("w16k4", "16:4+"), ("w8k3", "8:3+"), ("w16k6", "16:6+"),
+                                              ("k1133", "8:1/8:1/8:3/8:3"), ("k3311", "8:3/8:3/8:1/8:1"), ("w4k2", "4:2+"), ("w8k4", "8:4+"), ("w4k3", "4:3+"))]
+    import itertools
+    return ["full=f4"] + ["s" + "".join(map(str, c)) + "=@" + ",".join(map(str, c)) for r in (1, 2, 3) for c in itertools.combinations(range(4), r)]
+
+
+def waveP():
+    """reduced-path baselines on their own cache: what does folding buy over running only the loops its endpoint depends on?"""
+    return [cmd(f"pP_{m}_paths_{p}", m, "lf_v2_paths.py", f"--panel {p} --role dev --n_docs 32 --N 192 --bd {3 if m == 'huginn' else 12} --paths '{';'.join(pathspec(m))}' --exp paths") for m in MODELS for p in ("nat", "sol")]
+
+
+SKIPFOLD = {"p6": "s26/1:1+", "p8": "s24/1:1+", "p11": "s21/1:1+", "p16": "s16/1:1+",  # sequential suffix paths (same engine)
+            "a42": "s16/4:2+", "a43": "s20/4:3/4:3/4:2", "a82": "s16/8:2+", "a83": "s16/8:3+", "a84": "s16/8:4+", "a164": "s16/16:4", "a166": "s16/16:6", "a168": "s16/16:8",
+            "b42": "s8/4:2+", "b82": "s8/8:2+", "b83": "s8/8:3+", "b84": "s8/8:4+", "b122": "s8/12:2+", "b123": "s8/12:3+", "b124": "s8/12:4+", "b62": "s8/6:2+", "b63": "s8/6:3+",
+            "c42": "s20/4:2+", "c63": "s20/6:3+", "c64": "s20/6:4+", "c126": "s20/12:6", "c128": "s20/12:8", "c124": "s20/12:4", "d88": "s24/8:6", "d84": "s24/8:4", "d42": "s24/4:2+", "d43": "s24/4:3+"}
+
+
+def waveQ():
+    """Huginn: skip the first loops and fold only the rest (dev; stale and frozen universal K/V coefficients; nat = upper bound)"""
+    return [cmd(f"qQ_huginn_{n}_{p}", "huginn", "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 32 --N 192 --sched '{s}' --bd 8 --arms 'stale=none|stale;uni=none|mix:xp_uni;nat=none|nat.P' "
+                f"--profile $LF_RAW/lf_v2/profx/uni_huginn.pt --exp skipfold") for n, s in SKIPFOLD.items() for p in ("nat", "sol")]
+
+
+def vsched(m):
+    if m == "huginn":
+        q = {n: s for n, s, w in xsched(m)}
+        return [(n, SKIPFOLD[n], 0) for n in ("p6", "p8", "p11", "p16", "a42", "a84", "a164", "a168", "c124", "c42", "b42", "b84", "d84")] + [(n, q[n], 0) for n in ("w8k2", "w8k3", "w16k2", "w8k1")]
+    return [x for x in xsched(m) if x[0] in ("s13_12", "s121_111", "s13_11", "w2k1", "w4k2")]
+
+
+def waveV():
+    """moments with the final-state projection features (xf, xq), fit and dev roles, stale banks"""
+    return [cmd(f"mV_{m}_{sn}_{p}_{role}", m, "lf_v2_kv.py", f"--panel {p} --role {role} --n_docs {n} --N 192 --sched '{s}' --warm {w} --bd {12 if m == 'huginn' else 24} --arms 's=none|stale' --xfeats 2 "
+                f"--moments $LF_RAW/lf_v2/mom/f_{m}_{sn}_{p}_{role}.pt --exp mom") for m in MODELS for sn, s, w in vsched(m) for role, n in (("fit", 96), ("dev", 48)) for p in ("nat", "sol")]
+
+
+def waveW():
+    """closed-loop dev of the final-state projection K/V commit correction"""
+    J = []
+    for m in MODELS:
+        for sn, s, w in vsched(m):
+            a = ["stale=none|stale", "nat=none|nat.P"] + [f"{k}=none|mix:{k}_layer" for k in ("xp", "xf", "xpf", "xfq", "xffull")]
+            for p in ("nat", "sol"):
+                J.append(cmd(f"cW_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 32 --N 192 --sched '{s}' --warm {w} --bd {6 if m == 'huginn' else 12} --arms '{';'.join(a)}' "
+                             f"--profile $LF_RAW/lf_v2/proff/{m}_{sn}.pt --exp closedF"))
+    return J
+
+
+def waveU():
+    """Huginn: the strongest known baseline (one bank: the last loop's K/V for every loop, corrop-v4) against the final-state projection, on
+    suffix paths and folds; full = all 32 loops sequentially (cost of sharing / projecting alone)"""
+    J = []
+    q = {n: s for n, s, w in xsched("huginn")}
+    S = {"full": ("1:1+", "w8k3"), "p4": ("s28/1:1+", "p6")} | {n: (SKIPFOLD[n], n) for n in ("p6", "p8", "p11", "p16", "a42", "a84", "a164", "c124", "b42")} | {n: (q[n], n) for n in ("w8k2", "w8k1", "w8k3")}
+    for n, (sc, pf) in S.items():
+        a = ["stale=none|stale", "nat=none|nat.P", "xf=none|mix:xf_layer", "last=none|last", "lastx=none|lastx:xf_layer", "lastq=none|lastx:xfq_layer"]
+        for p in ("nat", "sol"):
+            J.append(cmd(f"cU_huginn_{n}_{p}", "huginn", "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 32 --N 192 --sched '{sc}' --bd 6 --arms '{';'.join(a)}' --profile $LF_RAW/lf_v2/proff/huginn_{pf}.pt --exp lastkv"))
+    return J
+
+
+def waveR():
+    """Phase 4 INT-01 on dev: K/V correction x in-window corrector x schedule; transfer of the shared-bank projection (lx_one = no calibration,
+    lx_loo = coefficients fitted without the evaluated schedule)"""
+    J = []
+    q = {n: s for n, s, w in xsched("huginn")}
+    pf = "$LF_RAW/lf_v2/profx/uni_huginn.pt,$LF_RAW/lf_v2/proff/unilast_huginn.pt"
+    for n, sc in {"w8k2": q["w8k2"], "a42": SKIPFOLD["a42"], "a84": SKIPFOLD["a84"], "w8k3": q["w8k3"], "b42": SKIPFOLD["b42"]}.items():
+        a = [f"{k}_{c}=none|{v}|{d}" for k, v in (("st", "stale"), ("uni", "mix:xp_uni"), ("la", "last"), ("lx", "lastx:lx_uni")) for c, d in (("j", "jac"), ("l", "lin"))]
+        J += [cmd(f"cR_huginn_{n}_{p}", "huginn", "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 32 --N 192 --sched '{sc}' --bd 4 --arms '{';'.join(a)}' --profile {pf} --exp int01") for p in ("nat", "sol")]
+    for n, (sc, loo) in {"p4": ("s28/1:1+", "p6"), "p6": ("s26/1:1+", "p6"), "p7": ("s25/1:1+", "p8"), "p8": ("s24/1:1+", "p8"), "p9": ("s23/1:1+", "p8"), "p10": ("s22/1:1+", "p11"), "p11": ("s21/1:1+", "p11"), "p12": ("s20/1:1+", "p11"),
+                         "p14": ("s18/1:1+", "p16"), "p16": ("s16/1:1+", "p16")}.items():
+        a = ["stale=none|stale", "last=none|last", "lx=none|lastx:lx_uni", "one=none|lastx:lx_one", f"loo=none|lastx:lx_loo_{loo}", "lx5=none|lastx:lx_uni.g0.5", "lx15=none|lastx:lx_uni.g1.5"]
+        J += [cmd(f"cR_huginn_{n}_{p}", "huginn", "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 32 --N 192 --sched '{sc}' --bd 5 --arms '{';'.join(a)}' --profile {pf} --exp int01") for p in ("nat", "sol")]
+    for m in MODELS[1:]:
+        q = {n: (s, w) for n, s, w in xsched(m)}
+        rt = "" if m == "dory" else ".ret"
+        for n in ("s13_12", "s121_111", "s13_11", "w2k1", "w4k2", "w4k3"):
+            sc, w = q[n]
+            a = [f"{k}_{c}={h}|{v}|{d}" for k, v in (("st", "stale"), ("kf", "mix:xfull_layer_2.g0.5"), ("fl", "share:0_3_3_3"), ("f2l", "share:0_1_3_3")) for c, h, d in
+                 ([("j", "none", "jac"), ("h", f"hm:all_layer_2{rt}", "jac")] + ([("r", "none", "ret")] if m != "dory" else []))]
+            J += [cmd(f"cR_{m}_{n}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 32 --N 192 --sched '{sc}' --warm {w} --bd 8 --arms '{';'.join(a)}' --profile $LF_RAW/lf_v2/profx2/{m}_{n}.pt --exp int01") for p in ("nat", "sol")]
+    return J
+
+
 def recsched(m):
     return [x for x in xsched(m) if x[0] in (("w8k1", "w8k2", "w8k3", "w4k2", "w16k2", "k1133") if m == "huginn" else
                                              ("s13_12", "s31_21", "s121_111", "s211_111", "w2k1", "s13_11", "s31_11", "o4122", "o4222"))]
 
 
 def waveF():
-    """CW-07 recovery-aware fits: responses of the terminal state / output to the commit features through the actual suffix"""
-    return [cmd(f"rF_{m}_{sn}_{p}", m, "lf_v2_probe.py", f"--mode recfit --panel {p} --role fit --n_docs {24 if m == 'huginn' else 64} --N 128 --bd {8 if m == 'huginn' else 16} --every 4 --sched '{s}' --warm {w} "
+    """CW-07 recovery-aware fits: responses of the terminal state / output to the commit features through the actual suffix.
+    FP32: in BF16 the response after many contracting loops is below the rounding noise, which all features share (spurious fit)"""
+    return [cmd(f"rF_{m}_{sn}_{p}", m, "lf_v2_probe.py", f"--mode recfit --panel {p} --role fit --n_docs {24 if m == 'huginn' else 64} --N 128 --bd {3 if m == 'huginn' else 8} --every 4 --sched '{s}' --warm {w} --dtype {'bf16' if m == 'dory' else 'fp32'} --rel {0.5 if m == 'dory' else 0.05} "
                 f"--arms 'j=none|stale' --out $LF_RAW/lf_v2/mom/rec_{m}_{sn}_{p}.pt --exp recfit") for m in MODELS for sn, s, w in recsched(m) for p in ("nat", "sol")]
 
 
@@ -260,6 +360,11 @@ def waveG():
                 J.append(cmd(f"cG_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role dev --n_docs {32 if m == 'huginn' else 48} --N 192 --sched '{s}' --warm {w} --bd {4 if m == 'huginn' else 6} "
                              f"--arms '{';'.join(a)}' --profile {pf} --exp recfit_cl"))
     return J
+
+
+def waveG2():
+    """waveG Huginn w4k2 with a smaller batch (8 windows need more arms than fit at 4 documents)"""
+    return [dict(j, cmd=j["cmd"].replace("--bd 4 ", "--bd 2 ")) for j in waveG() if "huginn_w4k2" in j["name"]]
 
 
 def waveH():
@@ -337,6 +442,29 @@ def waveM1():
     return J
 
 
+def waveT2():
+    """Phase 4 independent test: frozen finalists on docs 64-127, and the plain reduced-path baselines on the same documents"""
+    return fjobs(4, "t2", "test", 64, 256, 64, "test2") + [cmd(f"t2p_{m}_paths_{p}", m, "lf_v2_paths.py", f"--panel {p} --role test --skip_docs 64 --n_docs 64 --N 256 --bd {4 if m == 'huginn' else 12} --paths '{F['paths']}' --exp test2p")
+                                                           for m, F in finalists(4).items() if m[0] != "_" for p in ("nat", "sol")]
+
+
+def waveL2():
+    return fjobs(4, "l2", "long", 32, 1024, 0, "long2", "long")
+
+
+def waveM2():
+    """Phase 4 isolated latency; D4 profiles depend on the schedule, so each schedule is one process with the same native / reduced-depth references"""
+    J = []
+    for m, F in finalists(4).items():
+        if m[0] == "_":
+            continue
+        G = {"all": F["bench_items"]} if m == "huginn" else {sn: [i for i in F["bench_items"] if i.startswith("nat") or i.startswith(sn + "_")] for sn in F["scheds"]}
+        for g, it in G.items():
+            J.append({"name": f"b2_{m}_{g}", "cmd": f"CUDA_VISIBLE_DEVICES={{GPU}} {PY[m]} scripts/lf_v2_bench.py --model {m} --items '{';'.join(it)}' --profile {','.join(x.replace('{sn}', g) for x in F['profile'])} "
+                                                    f"--Bs 1,4,16 --ctxs 512,2048 --n 100 --reps 3 --out $LF_RAW/lf_v2/bench2/{m}_{g}.json"})
+    return J
+
+
 def waveS():
     """is the fitted hidden commit correction more than loop skipping? (dev; same banks)"""
     J = []
@@ -349,6 +477,11 @@ def waveS():
             for p in ("nat", "sol"):
                 J.append(cmd(f"sS_{m}_{sn}_{p}", m, "lf_v2_kv.py", f"--panel {p} --role dev --n_docs 48 --N 256 --sched '{s}' --warm {w} --bd 12 --arms '{';'.join(a)}' --profile {pf} --exp skipctl"))
     return J
+
+
+def waveZ():
+    """remaining dev waves in one queue (no idle tail between waves)"""
+    return [j for j in waveQ() + waveD() + waveH() + waveE() if j["name"] != "dD_huginn_w8k1_nat"]  # covered by D3
 
 
 if __name__ == "__main__":

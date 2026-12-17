@@ -54,18 +54,20 @@ class Step:
     def __init__(self, eng, item):
         self.E = eng
         p = (item.split("|") + ["", "", "", ""])[:5]
-        self.nat = p[0] == "nat"
+        self.nat = p[0].startswith("nat")  # nat = full depth, nat<r> = r sequential loops (cost of any r-loop path)
+        self.depth = int(p[0][3:] or D) if self.nat else D
         self.calls = 0
         if self.nat:
             return
-        self.segs = V.expand_sched(V.parse_sched(p[0], D), D)
+        self.segs = LK.expand(p[0], D)
         arm = LK.Arm("x=" + "|".join([p[1] or "none", p[2] or "stale", p[3] or "jac"]))
         self.arm, self.warm = arm, p[4] == "warm"
         win = [0] * D
         for s in self.segs:
             for i in range(s[0], s[0] + s[3]):
                 win[i] = s[0]
-        self.C = self.mu = self.H = None
+        self.C = self.mu = self.H = self.lx = None
+        self.share = False
         self.prevbank = False
         self.cx = None  # scalar coefficients of the projected unseen-input feature [2,D,L]
         self.l0 = arm.kv.base == "l0"
@@ -100,12 +102,18 @@ class Step:
                         M[:, :, i, i] -= c
             self.C = M.float().cuda()
             if self.cx is not None:
-                self.xdep = [i for i in range(D) if bool(self.cx[:, i].any())]
+                self.xdep = [i for i in range(D) if bool(self.cx[:, i].any()) and i >= self.segs[0][0]]
                 self.cx = self.cx[:, self.xdep].float().cuda()
             self.P1 = P1.float().cuda() if bool(P1.abs().sum() > 0) else None
             self.prevbank = self.P1 is not None
             if P.get("mu") is not None:
                 self.mu = (P["mu"].float() * arm.kv.gain).cuda().unflatten(-1, (eng.nkv, eng.hd))  # [2,D,L,nkv,hd]
+        elif arm.kv.base in ("last", "lastx"):  # one bank for all executed loops: the last loop's K/V (moved by the final-state projection)
+            self.share = True
+            if arm.kv.base == "lastx":
+                P = PROF["kv"][arm.kv.key]
+                assert P["feats"] == ["xf"] and bool((P["coef"] == P["coef"][..., :1, :]).all())
+                self.lx = (P["coef"][:, D - 1, :, 0, 0] * arm.kv.gain).float().cuda()  # [2,L]
         elif arm.kv.base not in ("stale", "l0"):
             raise ValueError("bench covers stale and mix KV arms")
         self.xix = torch.tensor(self.xdep, device="cuda", dtype=torch.long)
@@ -122,8 +130,8 @@ class Step:
     def __call__(self, tok, kmax):
         E = self.E
         if self.nat:
-            self.calls += D
-            return E.decode(tok, D, static_kmax=kmax)
+            self.calls += self.depth
+            return E.decode(tok, self.depth, static_kmax=kmax)
         pos = E.pos.clone()
         ar = torch.arange(E.B, device=E.dev)
         ctx, posids, pe = E.step_ctx(pos, kmax)
@@ -131,6 +139,7 @@ class Step:
         x = (E.s0[ar, pos] if FAM == "huginn" else h[:, 0]).float()
         tail, prevK = {}, {}
         xc, xin = [x] + [None] * D, [None] * D
+        xc[:self.segs[0][0] + 1] = [x] * (self.segs[0][0] + 1)
         for si, (a0, W, K, S) in enumerate(self.segs):
             X = x[None].repeat(W + 1, 1, 1)
             if self.warm:
@@ -173,10 +182,26 @@ class Step:
                 xc[a0 + j] = X[j]
             tail = {a0 + j: X[j] for j in range(S + 1, W + 1)}
         lg = E.head(E.post_hidden(x[:, None].to(E.dtype), posids, ctx, pe)[:, 0])
-        if self.C is not None or self.l0:
+        if self.share:
+            self.shared(pos, ar, posids, xc[D], xin[D - 1], e)
+        elif self.C is not None or self.l0:
             self.kv(pos, ar, posids, prevK, xc, xin, e)
         E.pos += 1
         return lg
+
+    def shared(self, pos, ar, posids, xf, xl, e):
+        E, a0 = self.E, self.segs[0][0]
+        dP = None
+        if self.lx is not None:
+            self.rig.set_rope(posids)
+            P = self.rig.project(torch.stack([xf, xl]), e)  # [2,2,L,B,C]
+            dP = ((P[:, 0] - P[:, 1]) * self.lx[:, :, None, None])[:, None].unflatten(-1, (E.nkv, E.hd))  # [2,1,L,B,nkv,hd]
+            dP = torch.stack([self.rig.rot(dP[0]), dP[1]])[:, 0].transpose(1, 2)  # [2,B,L,nkv,hd]
+        for w, buf in enumerate((E.Kcore, E.Vcore)):
+            b = buf[:, D - 1, ar, :, pos]  # [B,L,nkv,hd]
+            if dP is not None:
+                b = (b.float() + dP[w]).to(E.dtype)
+            buf[:, a0:, ar, :, pos] = b[:, :, None].expand(-1, -1, D - a0, -1, -1)
 
     def kv(self, pos, ar, posids, prevK, xc=None, xin=None, e=None):
         E = self.E
@@ -216,7 +241,7 @@ class Step:
 
 def parity(eng, s):
     """fast KV commit == reference Rig.commit math on random banks (single-round features only)"""
-    if s.nat or s.C is None:
+    if s.nat or (s.C is None and not s.share):
         return None
     sh = (eng.L, eng.B, eng.nkv, eng.hd)
     pos = torch.full((eng.B,), 5, device="cuda")
@@ -233,17 +258,22 @@ def parity(eng, s):
             prevK[a0] = tuple(torch.stack([g[a0 + j][0][w] for j in range(W)]).permute(2, 1, 0, 3, 4) for w in (0, 1))
     ctx, posids, pe = eng.step_ctx(pos, 8)
     s.rig.set_rope(posids)
-    P = PROF["kv"][s.arm.kv.key]
+    P = PROF["kv"].get(s.arm.kv.key) or {"feats": [], "coef": torch.zeros(1)}
     s.rig.prof = {"kv": {s.arm.kv.key: {"feats": P["feats"], "coef": P["coef"].cuda().float(), "mu": None if P.get("mu") is None else P["mu"].cuda().float()}}, "hid": {}}
     rx = lambda: torch.randn(D + 1, eng.B, eng.H, device="cuda")  # noqa: E731
     xc, xin, e = rx(), rx(), (torch.randn(eng.B, 1, eng.H, device="cuda").to(eng.dtype) if FAM != "ouro" else None)
-    s.kv(pos, ar, posids, prevK, xc, xin, e)
+    xin[:s.segs[0][0]] = xc[:s.segs[0][0]]  # skipped loops have no unseen input
+    if s.share:
+        s.shared(pos, ar, posids, xc[D], xin[D - 1], e)
+    else:
+        s.kv(pos, ar, posids, prevK, xc, xin, e)
     fast = torch.stack([eng.Kcore[:, :, ar, :, pos].float(), eng.Vcore[:, :, ar, :, pos].float()])
-    s.rig.need_xp = "xp" in P["feats"]
+    s.rig.need_xp = 2 if "xf" in P["feats"] else int("xp" in P["feats"])
     ver = [[(xin[i], *q[1:]) for q in v] for i, v in enumerate(ver)]
     ref = s.rig.commit(0, pos, {"ver": ver, "xc": xc}, e)
     rk = torch.stack([eng.Kcore[:, :, ar, :, pos].float(), eng.Vcore[:, :, ar, :, pos].float()])
-    return float((fast - rk).norm() / rk.norm())
+    a0 = s.segs[0][0]  # banks of skipped loops are never read
+    return float((fast - rk)[:, :, :, a0:].norm() / rk[:, :, :, a0:].norm())
 
 
 res = []
@@ -299,7 +329,7 @@ for B in map(int, a.Bs.split(",")):
         for nm, it, g, calls, par, lg, s in G:
             q = sorted(T[nm])
             r = {"model": a.model, "B": B, "ctx": ctx, "item": nm, "spec": it, "ms_med": st.median(q), "ms_p95": q[int(.95 * len(q))], "n": len(q), "grouped_F_calls": calls, "kv_parity": par,
-                 "lane_evals": D if s.nat else sum(x[1] * x[2] for x in s.segs), "tok_s": 1e3 * B / st.median(q)}
+                 "lane_evals": s.depth if s.nat else sum(x[1] * x[2] for x in s.segs), "tok_s": 1e3 * B / st.median(q)}
             nb = next((st.median(T[k]) for k, i_, *_ in G if i_ == "nat"), None)
             r["speedup_vs_native"] = nb / r["ms_med"] if nb else None
             res.append(r)

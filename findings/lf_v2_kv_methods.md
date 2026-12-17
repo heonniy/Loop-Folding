@@ -2,6 +2,8 @@
 
 > 추가 Backbone 호출은 없습니다. 모든 방법은 token을 확정(commit)할 때 한 번만 적용됩니다.
 
+> **정정 (2026-12-17).** 이 문서의 Huginn 비교에는 CORROP V4의 “마지막 loop bank 공유”가 빠져 있습니다. 그 baseline은 dev `8:2`에서 KL ×.375로, 3절의 방법(×.574)보다 좋습니다. 최종 권장안은 [integration](lf_v2_integration.md)을 보십시오.
+
 ## 1. 기존 방법은 왜 실패했나
 
 | 방법 | Local K/V 잔차 (1 = stale) | 실제 closed-loop | 실패 이유 |

@@ -72,7 +72,8 @@ SPLIT = json.load(open(f"{ROOT}/configs/{args.split}/splits/docs.json"))
 docs = SPLIT["roles"]["nat" if args.panel == "nat" else "gsm"][args.role][args.skip_docs:args.skip_docs + args.n_docs]
 ARMS = [LK.Arm(s) for s in args.arms.split(";") if s]
 assert len({a.name for a in ARMS}) == len(ARMS)
-segs = V.expand_sched(V.parse_sched(args.sched, D), D)
+segs = LK.expand(args.sched, D)
+assert segs[0][0] == 0 or not (args.traj or args.ao or args.lrdump or args.decomp or args.trace), "diagnostics need every loop"
 psha = None
 PROF = {"kv": {}, "hid": {}, "lr": {}}
 for pf in [p for p in args.profile.split(",") if p]:
@@ -112,7 +113,7 @@ for u in docs:
     (prepared if len(t) >= 24 else short).append((u, p, t))
 prepared.sort(key=lambda r: len(r[2]))  # batch by target length (metrics are masked per document)
 batches = [prepared[i:i + args.bd] for i in range(0, len(prepared), args.bd)]
-KF = LK.KFEATS_X if args.xfeats else LK.KFEATS
+KF = (LK.KFEATS, LK.KFEATS_X, LK.KFEATS_F)[args.xfeats]
 MF, MH = len(KF), len(LK.HFEATS)
 acc = {"kv": None, "hid": None, "ao": None, "dec": None}
 lrd = []
@@ -127,6 +128,8 @@ for bi, batch in enumerate(batches):
     b = len(batch)
     n_tok = max(len(t) for _, _, t in batch) - 1
     T = max(len(p) for _, p, _ in batch) + n_tok + 2  # finished documents keep stepping (masked), so size by the longest prompt
+    E = N = rig = tap = eng_ = q_ = None  # release the previous batch before allocating
+    torch.cuda.empty_cache()
     E = Engine(spec, model, B=A * b, T=T, D=D)
     N = Engine(spec, model, B=b, T=T, D=D)
     for eng_ in (E, N):  # masked slots still enter 0 * value: recycled memory may hold NaN, so clear the buffers
@@ -220,7 +223,7 @@ for bi, batch in enumerate(batches):
                 pass  # the schedule rewrote every bank of this token already
             if args.traj:
                 R["traj"][:, :, k] = rig.decompose(res, hsn, e, c, posE).view(D + 1, A, b, 10).permute(1, 2, 0, 3)
-            kf = rig.kfeats(res["ver"], res["xc"], e, bool(args.xfeats) or rig.need_xp)
+            kf = rig.kfeats(res["ver"], res["xc"], e, max(args.xfeats, rig.need_xp))
             com = rig.commit(k, posE, res, e, nat=nat, ref=ref, nin=nin, kf=kf)
             wd = w.double()
             er = (com.view(2, D, rig.L, A, b, -1) - nat[:, :, :, None]).double().pow(2).sum(-1)
@@ -238,6 +241,9 @@ for bi, batch in enumerate(batches):
             if args.moments:
                 Fm = torch.stack([F[q][:, :, :, r0] for q in KF])
                 Tm = torch.stack([nat - B0[:, :, :, r0]] + ([ref[:, :, :, r0] - B0[:, :, :, r0]] if args.reftgt else []))
+                if segs[0][0]:  # skipped loops have no bank to correct
+                    Fm[:, :, :segs[0][0]] = 0
+                    Tm[:, :, :segs[0][0]] = 0
                 acc["kv"] = LK.moments(Fm, Tm, acc["kv"], w=w)
             if args.decomp:
                 b0 = B0[:, :, :, r0]
