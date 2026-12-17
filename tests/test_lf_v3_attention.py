@@ -119,3 +119,27 @@ def test_adapter_identity_and_value_map(impl):
     ref = per_lane(q, k, v, Kh, Vm, pos, 30, sc, None)
     o2 = shared_attention(q, k, v, Kh, Vh, pos, 30, sc, impl=impl, vA=A[None].repeat(W, 1, 1, 1), vb=bb[None].repeat(W, 1, 1)).float()
     assert (o2 - ref).abs().max().item() < 5e-2
+
+
+@pytest.mark.skipif(not torch.cuda.is_available(), reason="cuda")
+def test_triton_large_bank_offsets():
+    """batch offsets past 2**31 elements (int32 overflow regression, seen at Huginn B128 ctx3072)"""
+    from loopfold.kernels.lf_v3_shared_attention import shared_attention_triton
+    B, nkv, T, hd = 96, 55, 4352, 96  # B*nkv*T*hd = 2.2e9 > 2**31
+    if torch.cuda.mem_get_info()[0] < 2 * B * nkv * T * hd * 2 + (4 << 30):
+        pytest.skip("memory")
+    g = torch.Generator(device="cuda").manual_seed(0)
+    Kh = torch.empty(B, nkv, T, hd, device="cuda", dtype=torch.bfloat16)
+    Vh = torch.empty_like(Kh)
+    pos = torch.full((B,), 64, device="cuda", dtype=torch.int32)
+    Kh[:, :, :64].normal_(generator=g)
+    Vh[:, :, :64].normal_(generator=g)
+    q = torch.randn(1, B, nkv, hd, device="cuda", dtype=torch.bfloat16, generator=g)
+    k = torch.randn(1, B, nkv, hd, device="cuda", dtype=torch.bfloat16, generator=g)
+    v = torch.randn(1, B, nkv, hd, device="cuda", dtype=torch.bfloat16, generator=g)
+    o = shared_attention_triton(q, k, v, Kh, Vh, pos, 64, hd ** -0.5)
+    for b in (0, B - 1):
+        kk = torch.cat([Kh[b, :, :64], k[0, b, :, None]], 1).float()
+        vv = torch.cat([Vh[b, :, :64], v[0, b, :, None]], 1).float()
+        r = torch.softmax(q[0, b, :, None].float() @ kk.transpose(1, 2) * hd ** -0.5, -1) @ vv
+        assert (o[0, b].float() - r[:, 0]).abs().max() < 2e-2

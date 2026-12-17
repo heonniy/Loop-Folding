@@ -169,17 +169,98 @@ def waveK2():
     return J
 
 
-def waveT():
+def waveS1():
+    """S1 capacity: largest batch that fits and its throughput at the longest context, native vs V2 vs V3 paths"""
+    J = []
+    for m in MODELS:
+        f = fam(m)
+        if f == "huginn":
+            it = "nat=native;v2w8k2=logical|8:2+|full||jac;seqt=phys|1:1+|last|triton|jac;w8k2p=pruned|8:2+|last|triton|jac"
+            Bs, c = "8,16,32,64,128,256", "3072"
+        elif f == "ouro":
+            it = "nat=native;v2s13_12=logical|1:1/3:2|full||jac;seqt=phys|1:1+|primary|triton|jac;s13_12p=pruned|1:1/3:2|primary|triton|jac"
+            Bs, c = "16,32,48,64,96,128", "4096"
+        else:
+            it = "nat=native;v2w4k2=logical|4:2|full||jac;seqt=phys|1:1+|primary|triton|jac;w4k2p=pruned|4:2|primary|triton|jac"
+            Bs, c = "16,32,64,128,256", "4096"
+        J.append(bench(f"s1_{m}", m, it, Bs, c, extra="--parity 0").copy())
+        J[-1]["cmd"] = J[-1]["cmd"].replace("--n 30 --reps 2", "--n 20 --reps 1")
+    return J
+
+
+def waveS0k():
+    """kernel-category breakdown rerun (Triton kernels classified as attention_triton)"""
+    return [dict(j, name=j["name"].replace("s0k_", "s0k2_"), cmd=j["cmd"].replace("/s0k_", "/s0k2_"))
+            for j in waveS0() if j["name"].startswith("s0k_") and "dory" not in j["name"]]
+
+
+def waveC4b():
+    """C4 pilots at full dev size: warm-start lanes (previous token's committed states), Anderson mixing of the token's
+    own measured responses, Ouro bank adapter (lf_v3_fit_bank, KV and V-only)"""
+    J = []
+    H = "huginn"
+    for p in ("nat", "sol"):
+        J.append(job3(f"c4b_huginn_p8_and_{p}", H, "s24/1:1+", p, "dev", 32,
+                      "jac=jac;a2=and.m2.s1;a3=and.m3.s4;a3b=and.m3.s4.b0.5", "c4b", 4))
+        J.append(job3(f"c4b_huginn_w8k2_warm_{p}", H, "8:2+", p, "dev", 32,
+                      "jac=jac;pf0=ps.pf.jac.first;pw0=ps.pw.jac.first;pf=ps.pf.jac;pfs=ps.pf.sec.first", "c4b", 4))
+        for m in ("ouro14t", "ouro26t"):
+            J.append(job3(f"c4b_{m}_s13_12_warm_{p}", m, "1:1/3:2", p, "dev", 32,
+                          "jac=jac;pf0=ps.pf.jac.first;pw0=ps.pw.jac.first;pw=ps.pw.jac;a2=and.m2.s1", "c4b", 8))
+        for kv in ("KV", "V"):
+            J.append(job3(f"c4b_ouro14t_seq_adapt{kv}_{p}", "ouro14t", "1:1+", p, "dev", 32, "jac=jac", "c4b", 16,
+                          extra=f"--adapt $LF_RAW/lf_v3/adapters/ouro14t_primary.pt --adapt_kv {kv}"))
+            J.append(job3(f"c4b_ouro14t_s13_12_adapt{kv}_{p}", "ouro14t", "1:1/3:2", p, "dev", 32, "jac=jac", "c4b", 16,
+                          extra=f"--adapt $LF_RAW/lf_v3/adapters/ouro14t_primary.pt --adapt_kv {kv}"))
+    return J
+
+
+def waveT(fn="finalists.json", pre="t_"):
     """C6 fresh test of the frozen finalists (configs/lf_v3/finalists/finalists.json): test role 64 docs per panel and
     the nat long role (32 docs, 2048-token prompts). Nothing here is tuned on test."""
-    F = json.load(open(os.path.join(os.path.dirname(__file__), "..", "configs/lf_v3/finalists/finalists.json")))
+    F = json.load(open(os.path.join(os.path.dirname(__file__), "..", "configs/lf_v3/finalists", fn)))
     J = []
     for m, spec in F["models"].items():
         for e in spec["jobs"]:
             for p, role, n, extra in (("nat", "test", 64, ""), ("sol", "test", 64, ""), ("nat", "long", 32, " --P 2048")):
                 bd = e.get("bd", 8) if role != "long" else max(2, e.get("bd", 8) // 4)
-                J.append(job3(f"t_{m}_{e['name']}_{p}{'L' if role == 'long' else ''}", m, e["sched"], p, role, n, e["arms"], "test", bd,
+                J.append(job3(f"{pre}{m}_{e['name']}_{p}{'L' if role == 'long' else ''}", m, e["sched"], p, role, n, e["arms"], "test", bd,
                               extra=(e.get("extra", "") + extra).strip(), mp=e["map"]))
+    return J
+
+
+def waveT2():
+    """C6 fresh test of the supplementary finalist (finalists_supp.json) plus its latency (exclusive GPU 7 wave is separate)"""
+    return waveT("finalists_supp.json", "t2_")
+
+
+def waveS0d():
+    """latency points needed by the integrated frontier: Ouro P=3 reference map (seq), Dory at B8 with w4k1"""
+    J = [bench(f"s0d_{m}", m, "nat=native;seqt=phys|1:1+|primary|triton|jac;seqP3t=phys|1:1+|0_1_3_3|triton|jac;"
+               "s13_12p=pruned|1:1/3:2|primary|triton|jac", "1,8,32", "1024,4096") for m in ("ouro14t", "ouro26t")]
+    J.append(bench("s0d_dory", "dory", "nat=native;v2w4k2=logical|4:2|full||jac;seqt=phys|1:1+|primary|triton|jac;"
+                   "w4k2p=pruned|4:2|primary|triton|jac;w4k1p=pruned|4:1|primary|triton|jac", "1,8,32", "1024,4096"))
+    return J
+
+
+def waveT3():
+    """C6 fresh test of the Ouro P=3 reference map (finalists_supp2.json)"""
+    return waveT("finalists_supp2.json", "t3_")
+
+
+def waveS0b():
+    return [bench("s0b_huginn", "huginn", "p8=pruned|s24/1:1+|primary|triton|jac;w8k2pfsp=pruned|8:2+|primary|triton|ps.pf.sec.first;"
+                  "w8k2pfst=phys|8:2+|primary|triton|ps.pf.sec.first", "1,8,32", "1024,3072")]
+
+
+def waveS0c():
+    """implementation-matched baseline: the same PhysEngine with the FULL map (no sharing, every loop keeps its bank,
+    preallocated, triton/fused attention) - separates the gain of KV sharing from the gain of the engine/kernel"""
+    J = []
+    for m, ctx, Bs in (("huginn", "1024,3072", "1,8,32"), ("ouro14t", "1024,4096", "1,8,32"), ("ouro26t", "1024,4096", "1,8,32"),
+                       ("dory", "1024,4096", "1,8,32")):
+        it = ["nat=native", "fullf=phys|1:1+|full|fused|jac", "fullt=phys|1:1+|full|triton|jac", "seqt=phys|1:1+|primary|triton|jac"]
+        J.append(bench(f"s0c_{m}", m, ";".join(it), Bs, ctx))
     return J
 
 

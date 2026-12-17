@@ -22,8 +22,8 @@ def _partial(Q, K, V, POS, ACC, ML,
     bh = tl.program_id(0)
     s = tl.program_id(1)
     ns = tl.num_programs(1)
-    b = bh // NKV
-    h = bh % NKV
+    b = (bh // NKV).to(tl.int64)  # int64: b * stride_b exceeds 2**31 at large B x T (Huginn B128 ctx3072)
+    h = (bh % NKV).to(tl.int64)
     p = tl.load(POS + b)
     lo = 0
     if WIN > 0:
@@ -64,8 +64,8 @@ def _combine(Q, KS, VS, ACC, ML, OUT,
              NKV, G, M, HD, NS, scale,
              BLOCK_M: tl.constexpr, BLOCK_D: tl.constexpr):
     bh = tl.program_id(0)
-    b = bh // NKV
-    h = bh % NKV
+    b = (bh // NKV).to(tl.int64)  # int64: b * stride_b exceeds 2**31 at large B x T (Huginn B128 ctx3072)
+    h = (bh % NKV).to(tl.int64)
     offs_m = tl.arange(0, BLOCK_M)
     offs_d = tl.arange(0, BLOCK_D)
     w = offs_m // G

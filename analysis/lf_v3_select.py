@@ -24,12 +24,17 @@ ap.add_argument("--out", required=True)
 a = ap.parse_args()
 
 Q = defaultdict(list)
+MK = defaultdict(list)
 for f in a.quality.split(","):
     for r in json.load(open(f)):
-        if r["set"] != a.panel or r["arm"] != "jac" or not r.get("done", True):
+        if r["set"] != a.panel or r["arm"] not in ("jac", "pfs") or not r.get("done", True):
             continue
-        Q[(r["model"], r["sched"], tuple(r["map"]))].append(r["kl"])
+        Q[(r["model"], r["sched"], tuple(r["map"]), r["arm"])].append(r["kl"])
+        if r["arm"] == "jac":
+            MK[(r["model"], tuple(r["map"]))].append(r["map_kl"])  # same-map sequential (D loops) vs native full
 Q = {k: sum(v) / len(v) for k, v in Q.items()}
+MK = {k: sum(v) / len(v) for k, v in MK.items()}
+CORR = {"jac": "jac", "ps.pf.sec.first": "pfs"}
 
 rows = []
 for f in sorted(glob.glob(f"{a.bench}/s*.json")):
@@ -41,12 +46,13 @@ def quality(r):
     m = r["model"]
     if r["kind"] == "native":
         return 0.0
-    if r.get("corr", "jac") != "jac":
+    arm = CORR.get(r.get("corr", "jac"))
+    if arm is None:
         return None
     mp = tuple(r["map"])
-    if r["kind"] == "logical" and mp == tuple(range(D[m])):  # V2 implementation of the full-KV fold
-        return Q.get((m, r["sched"], mp))
-    return Q.get((m, r["sched"], mp))
+    if r["sched"] in ("1:1+", "1:1") and arm == "jac" and (m, mp) in MK:  # same-map sequential (incl. full map = no sharing)
+        return MK[(m, mp)]
+    return Q.get((m, r["sched"], mp, arm))
 
 
 out = {}

@@ -164,7 +164,9 @@ def kernels(fn):
         t = ev.device_time_total / 5 / 1000.0  # ms per step
         if t <= 0:
             continue
-        if any(s in n for s in ("fmha", "attention", "flash", "efficient")):
+        if n.startswith("_partial") or n.startswith("_combine"):
+            c = "attention_triton"
+        elif any(s in n for s in ("fmha", "attention", "flash", "efficient")):
             c = "attention"
         elif any(s in n for s in ("gemm", "gemv", "cutlass", "xmma", "sm90", "cublas", "matmul", "nvjet")):
             c = "gemm"
@@ -202,8 +204,12 @@ for B in [int(x) for x in a.Bs.split(",")]:
                 par = None
                 if a.parity and it.kind == "pruned":  # pruned == unpruned fold on the same state (exact up to kernels)
                     saved = s.E.pos.clone()
+                    s(kb)  # populate stateful predictors (rig.prev) so both executors see the same warm state
+                    s.E.pos.copy_(saved)
+                    prev = None if s.rig.prev is None else s.rig.prev.clone()
                     lg_p = s(kb).clone()
                     s.E.pos.copy_(saved)
+                    s.rig.prev = prev
                     s.it.kind = "phys"
                     lg_f = s(kb).clone()
                     s.it.kind = "pruned"

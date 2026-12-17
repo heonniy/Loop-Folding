@@ -333,7 +333,9 @@ class Rig3:
         the evaluated output and, at commit, the evaluated slot's K/V (exact: same bank + same input = same F call).
         Under a shared map a cold W-lane K-round window has K live lanes, i.e. the serial path's cost."""
         E, D = self.E, self.D
-        assert len(self.arms) == 1 and self.arms[0].base == "jac" and self.arms[0].kv == "map"
+        arm = self.arms[0]
+        hyb = arm.base == "ps" and arm.first_only  # informative first window (full W lanes), cold pruned windows after it
+        assert len(self.arms) == 1 and (arm.base == "jac" or hyb) and arm.kv == "map"
         bidx = getattr(E, "bidx", list(range(D)))
         val = {"a0": h0}
         out, slot = {}, {}
@@ -341,7 +343,27 @@ class Rig3:
         anchor_id = "a0"
         xc = [h0] * (D + 1)
         live = 0
-        for a, W, K, S in self.segs:
+        for si, (a, W, K, S) in enumerate(self.segs):
+            if hyb and si == 0:
+                anc = val[anchor_id]
+                X = anc[None].repeat(W + 1, 1, 1)
+                if arm.pred != "c":
+                    X = self.predict(arm, self.sl(0), a, W, anc, xc)
+                X[0] = anc
+                bank = [bidx[a + j] for j in range(W)]
+                Xp = Yp = None
+                for k in range(K):
+                    Y = self.group(a, X[:W], e, pos, kmax)
+                    live += W
+                    Xn = torch.cat([X[:1], Y])
+                    if arm.cm == "sec":
+                        Xn, _ = sec_aform(X, Y, Xp, Yp, bank, arm.gamma, arm.ridge, cap=arm.cap)
+                    Yp, Xp, X = Y, X, Xn
+                for j in range(1, S + 1):
+                    xc[a + j] = X[j]
+                    val[f"w0_{j}"] = X[j]
+                anchor_id = f"w0_{S}"
+                continue
             ids = [anchor_id] * (W + 1)
             for k in range(K):
                 for j in range(W):

@@ -53,3 +53,35 @@ def test_pruned_fold_exact(name, impl):
             assert relmax(outs["serial"][0], outs["fold"][0]) < 2e-2, (fold, serial, relmax(outs["serial"][0], outs["fold"][0]))
         segs = expand(fold, D)
         assert outs["pruned"][2] == sum(k for _, _, k, _ in segs)
+
+
+@pytest.mark.parametrize("name", [m for m in MODELS_ if m == "huginn"])
+def test_pruned_hybrid_first_window(name):
+    """hybrid executor (informative first window + cold pruned windows) == the unpruned rig for the same arm"""
+    from loopfold.registry import MODELS
+    from loopfold.engine import load_native
+    from loopfold.lf_v3_engine import PhysEngine, parse_map
+    from loopfold.lf_v3_rig import Arm3, Rig3, expand
+    spec = MODELS[name]
+    D = spec.d_ref
+    m, tok = load_native(spec, depth=D, dtype=torch.bfloat16)
+    ids = tok("The history of the loop model starts with a simple question about depth and", return_tensors="pt").input_ids[0].cuda()
+    outs = {}
+    for mode in ("full", "pruned"):
+        torch.manual_seed(0)
+        E = PhysEngine(spec, m, B=1, T=64, D=D, bank_map=parse_map("primary", D, spec.family), impl="fused")
+        E.set_s0(0, 1234)
+        with torch.no_grad():
+            rig = Rig3(E, expand("8:2+", D), [Arm3("x=ps.pf.sec.first")])
+            for t in range(len(ids) - 1):  # rollout two decode-like tokens with the rig so that rig.prev is populated
+                pos = E.pos.clone()
+                h0, e, c = rig.begin(ids[t:t + 1], pos, int(pos.max()) + 1)
+                res = rig.run_pruned(h0, e, pos, int(pos.max()) + 1) if mode == "pruned" else rig.run(h0, e, pos, int(pos.max()) + 1)
+                rig.commit(res, e, c[1])
+            pos = E.pos.clone()
+            h0, e, c = rig.begin(ids[-1:], pos, int(pos.max()) + 1)
+            res = rig.run_pruned(h0, e, pos, int(pos.max()) + 1) if mode == "pruned" else rig.run(h0, e, pos, int(pos.max()) + 1)
+            outs[mode] = (rig.readout(res["final"], c).float(), res.get("live"))
+        E.close()
+    assert relmax(outs["pruned"][0], outs["full"][0]) < 2e-2, relmax(outs["pruned"][0], outs["full"][0])
+    assert outs["pruned"][1] == 8 * 2 + 3 * 2

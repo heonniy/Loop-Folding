@@ -55,7 +55,7 @@ if k1:
         ax.set_title(m, color=TXT)
         ax.set_xlabel("backbone evaluations / token")
     axs[0].set_ylabel("KL vs native full (nat dev)")
-    axs[0].legend(loc="upper right")
+    axs[0].legend(loc="lower left")
     save(fig, "k1_quality_vs_evals")
 
 # F2: C1 / C4 arms on one schedule per model (dev, both panels averaged by tokens)
@@ -148,3 +148,73 @@ if bench:
         ax.grid(axis="x", visible=False)
     axs[0].set_ylabel("allocated KV (GiB)")
     save(fig, "s1_kv_memory")
+
+
+# F6: integrated frontier on the fresh test: quality (nat_test KL vs native full) vs measured whole-token latency.
+# Latency cell per model (all methods fit): Huginn B8 ctx3072, Ouro B8 ctx4096, Dory B8 ctx4096 (exclusive H200, CUDA graph).
+test = load("test")
+if test and a.bench:
+    B = []
+    for f in glob.glob(f"{a.bench}/s0*_*.json") + glob.glob(f"{a.bench}/s1_*.json"):
+        if "/s0k" in f:
+            continue
+        B += [r for r in json.load(open(f)) if not r.get("oom")]
+    CELL = {"huginn": (8, 3072), "ouro14t": (8, 4096), "ouro26t": (8, 4096), "dory": (8, 4096)}
+    # test job/arm -> (bench item, family label); family decides color, fixed order
+    FAM = [("v2", "V2 logical fold (full KV)"), ("seq", "V3 same-map sequential"),
+           ("fold", "V3 fold, pruned (cold Jacobi)"), ("corr", "V3 fold + deployable correction"), ("p3", "Ouro P=3 reference map")]
+    MAPB = {"huginn": {("seq", "jac"): ("seqt", "seq"), ("p8", "jac"): ("p8", "fold"), ("p8", "lx"): ("p8", "corr"),
+                       ("p16", "jac"): ("w4k2p", "fold"), ("w8k2pfs", "pfs"): ("w8k2pfsp", "corr"),
+                       ("v2w8k2", "jac"): ("v2w8k2", "v2"), ("v2w4k2", "jac"): ("w4k2l", "v2")},
+            "dory": {("seq", "jac"): ("seqt", "seq"), ("w4k2", "jac"): ("w4k2p", "fold"), ("w4k1", "jac"): ("w4k1p", "fold"),
+                     ("v2w4k2", "jac"): ("v2w4k2", "v2")}}
+    for m in ("ouro14t", "ouro26t"):
+        MAPB[m] = {("seq", "jac"): ("seqt", "seq"), ("s13_12", "jac"): ("s13_12p", "fold"), ("v2s13_12", "h2"): ("v2s13_12", "v2"),
+                   ("v2s13_12", "jac"): ("v2s13_12", "v2"), ("seqP3", "jac"): ("seqP3t", "p3")}
+    LBL = {"seq": "seq", "p8": "p8", "p16": "p16", "w8k2pfs": "p8+pfs", "v2w8k2": "V2 w8k2", "v2w4k2": "V2 w4k2", "w4k2": "w4k2",
+           "w4k1": "w4k1", "s13_12": "s13_12", "v2s13_12": "V2 s13_12", "seqP3": "P=3 seq"}
+    fig, axs = plt.subplots(1, 4, figsize=(16, 4.2), gridspec_kw={"wspace": 0.32})
+    for ax, m in zip(axs, MODELS):
+        bs, cx = CELL[m]
+        lat = {}
+        for r in B:
+            if r["model"] == m and r["B"] == bs and r["ctx"] == cx:
+                lat[r["item"]] = r["ms"]
+        rows = [r for r in test if r["model"] == m and r["set"] == "nat_test"]
+        used = set()
+        xs = []
+        for r in rows:
+            job = r["tag"].split("_", 2)[2].rsplit("_", 1)[0]
+            k = MAPB[m].get((job, r["arm"]))
+            if not k or k[0] not in lat:
+                continue
+            fi = [f for f, _ in FAM].index(k[1])
+            ax.scatter(lat[k[0]], r["kl"], s=46, color=S[fi], edgecolor="white", linewidth=1.5, zorder=3,
+                       label=FAM[fi][1] if k[1] not in used else None)
+            used.add(k[1])
+            xs.append(lat[k[0]])
+            name = LBL.get(job, job) + ("" if r["arm"] in ("jac",) else f" {r['arm']}")
+            off = {"p8": (8, 7), "p8 lx": (8, -13), "p8+pfs pfs": (8, -3), "s13_12": (6, -9), "seq": (6, -11) if m == "dory" else (6, 2),
+                   "V2 s13_12": (-6, -10), "V2 s13_12 h2": (-6, 4),
+                   "V2 w8k2": (-6, 4), "V2 w4k2": (6, 5)}.get(name, (6, 3))
+            ax.annotate(name.replace("p8+pfs pfs", "p8 + pfs"), (lat[k[0]], r["kl"]), textcoords="offset points", xytext=off,
+                        fontsize=7.5, color=TXT2, ha="right" if off[0] < 0 else "left")
+        if "nat" in lat:
+            nat = lat["nat"]
+            ax.axvline(nat, color=TXT2, linewidth=1, linestyle=(0, (3, 3)))
+            xs.append(nat)
+            ax.annotate("native (reference)", (nat, 0.0), xycoords=("data", "axes fraction"), xytext=(4, 4),
+                        textcoords="offset points", fontsize=7.5, color=TXT2, ha="left", va="bottom")
+        ax.set_yscale("log")
+        ax.set_xlim(0, max(xs) * 1.3 if xs else None)
+        ax.set_title(f"{m}  (B{bs}, ctx {cx})", color=TXT)
+        ax.set_xlabel("whole-token latency (ms)")
+    axs[0].set_ylabel("KL vs native full (fresh test, nat)")
+    h, l = [], []
+    for ax in axs:
+        for hh, ll in zip(*ax.get_legend_handles_labels()):
+            if ll not in l:
+                h.append(hh)
+                l.append(ll)
+    fig.legend(h, l, loc="lower center", ncol=6, bbox_to_anchor=(0.5, -0.06))
+    save(fig, "t_frontier")
