@@ -1,0 +1,172 @@
+"""lf_v4 job-file generator (configs/lf_v4/jobs/<wave>.jobs for scripts/c1f_queue.py). python scripts/lf_v4_jobs.py waveP0
+
+V4 primary KV maps: Huginn last [31]*32, Ouro first two + last [0,1,3,3], Dory last [3]*4. Old engines and the V2 logical
+fold are reproduced on the physical engine with map 'full' (every loop reads its own bank = V2 full-KV semantics).
+GPU policy: physical GPUs 0-5 only (the queue driver is started with --gpus inside that set)."""
+import json
+import os
+import sys
+
+ROOT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
+PY = {"huginn": "$LF_PY_KVP", "ouro14t": "$LF_PY_KVP", "ouro26t": "$LF_PY_KVP", "dory": "$LF_PY_LF"}
+V2P = "$LF_RAW/lf_v2"
+HPROF = f"{V2P}/profx/uni_huginn.pt,{V2P}/proff/unilast_huginn.pt"
+
+
+def fam(m):
+    return "ouro" if m.startswith("ouro") else m
+
+
+def job(name, m, sched, panel, role, n, arms, exp, bd, N=256, extra="", skip=0, mp="primary", depth=0, ex="full", P=256):
+    return {"name": name, "cmd": f"CUDA_VISIBLE_DEVICES={{GPU}} {PY[m]} scripts/lf_v4_roll.py --model {m} --panel {panel} --role {role} "
+            f"--n_docs {n} --skip_docs {skip} --N {N} --P {P} --sched '{sched}' --map {mp} --depth {depth} --exec {ex} --bd {bd} "
+            f"--arms '{arms}' --exp {exp} --tag {name} {extra}".rstrip()}
+
+
+def p0_specs(m):
+    """(tag, sched, map, depth, arms, extra) of the Phase-0 dev frontier"""
+    f = fam(m)
+    if f == "huginn":
+        lx = "jac=jac;lxe=jac||lxe:lx_uni"
+        hp = f"--profile {HPROF}"
+        S = [("seq", "1:1+", "last", 0, lx, hp), ("fullt", "1:1+", "full", 0, "jac=jac", "")]
+        for R in (8, 9, 10, 11, 16):
+            S.append((f"r{R}", f"s{32 - R}/1:1+", "last", 0, lx, hp))
+        S.append(("w8k2", "8:2+", "last", 0, "jac=jac;pP=ps.pf.sec.first;pPC=ps.pf.sec.fc;pfj=ps.pf.jac.fc;lx=jac||lx:lx_uni;lxe=jac||lxe:lx_uni", hp))
+        S.append(("v2w8k2", "8:2+", "full", 0, "jac=jac", ""))
+        S.append(("v2w4k2", "4:2+", "full", 0, "jac=jac", ""))
+        for R in (8, 16):
+            S.append((f"nat{R}", "1:1+", "full", R, "jac=jac", ""))
+        return S
+    if f == "ouro":
+        h12 = f"--profile {V2P}/profx2/{m}_s13_12.pt"
+        h11 = f"--profile {V2P}/profx2/{m}_s13_11.pt"
+        return [("seq", "1:1+", "0_1_3_3", 0, "jac=jac", ""), ("fullt", "1:1+", "full", 0, "jac=jac", ""),
+                ("seqP2", "1:1+", "0_3_3_3", 0, "jac=jac", ""),
+                ("nat2", "1:1+", "full", 2, "jac=jac", ""), ("nat3", "1:1+", "full", 3, "jac=jac", ""),
+                ("path03", "path:0,3", "0_3_3_3", 0, "jac=jac", ""), ("path013", "path:0,1,3", "0_1_3_3", 0, "jac=jac", ""),
+                ("s13_11", "1:1/3:1", "0_1_3_3", 0, "jac=jac;h2=jac|hm:all_layer_2.ret", h11),
+                ("w4k2", "4:2", "0_1_3_3", 0, "jac=jac", ""),
+                ("s13_12", "1:1/3:2", "0_1_3_3", 0, "jac=jac;ret=ret;h2=jac|hm:all_layer_2.ret", h12),
+                ("v2s13_12", "1:1/3:2", "full", 0, "jac=jac;ret=ret;h2=jac|hm:all_layer_2.ret", h12),
+                ("v2s13_11", "1:1/3:1", "full", 0, "jac=jac;h2=jac|hm:all_layer_2.ret", h11),
+                ("v2w4k2", "4:2", "full", 0, "jac=jac", "")]
+    return [("seq", "1:1+", "last", 0, "jac=jac", ""), ("fullt", "1:1+", "full", 0, "jac=jac", ""),
+            ("nat2", "1:1+", "full", 2, "jac=jac", ""), ("nat3", "1:1+", "full", 3, "jac=jac", ""),
+            ("w4k2", "4:2", "last", 0, "jac=jac", ""), ("p3", "s1/1:1+", "last", 0, "jac=jac", ""),
+            ("v2w4k2", "4:2", "full", 0, "jac=jac", ""), ("v2w4k1", "4:1", "full", 0, "jac=jac", "")]
+
+
+BD = {"huginn": 8, "ouro": 16, "dory": 16}
+
+
+def waveP0():
+    """Phase-0 dev frontier: every model, nat + sol dev (48 docs each), N=256"""
+    J = []
+    for m in ["huginn", "ouro26t", "ouro14t", "dory"]:
+        for tag, sched, mp, depth, arms, extra in p0_specs(m):
+            for p in ("nat", "sol"):
+                na = arms.count("=")
+                bd = max(4, BD[fam(m)] * (2 if na <= 2 else 1) // (2 if na >= 5 else 1))
+                J.append(job(f"p0_{m}_{tag}_{p}", m, sched, p, "dev", 48, arms, "p0", bd, extra=extra, mp=mp, depth=depth))
+    return J
+
+
+def bench_items(m):
+    f = fam(m)
+    if f == "huginn":
+        it = ["nat=native", "nat8=native||||||8", "nat16=native||||||16", "fullt=pruned|1:1+|full|triton|jac",
+              "seq=pruned|1:1+|last|triton|jac"]
+        it += [f"r{R}=pruned|s{32 - R}/1:1+|last|triton|jac" for R in (8, 9, 10, 11, 16)]
+        it += ["r8lxe=pruned|s24/1:1+|last|triton|jac|lxe:lx_uni", "pPC=pruned|8:2+|last|triton|ps.pf.sec.fc",
+               "pP=phys|8:2+|last|triton|ps.pf.sec.first", "v2w8k2=logical|8:2+|full|fused|jac", "v2w8k2p=phys|8:2+|full|triton|jac",
+               "v2w4k2=logical|4:2+|full|fused|jac"]
+        return it
+    if f == "ouro":
+        return ["nat=native", "nat2=native||||||2", "nat3=native||||||3", "fullt=pruned|1:1+|full|triton|jac",
+                "seq=pruned|1:1+|0_1_3_3|triton|jac", "seqP2=pruned|1:1+|0_3_3_3|triton|jac",
+                "path03=pruned|path:0,3|0_3_3_3|triton|jac", "path013=pruned|path:0,1,3|0_1_3_3|triton|jac",
+                "s13_11=pruned|1:1/3:1|0_1_3_3|triton|jac", "w4k2=pruned|4:2|0_1_3_3|triton|jac",
+                "s13_12=pruned|1:1/3:2|0_1_3_3|triton|jac", "s13_12h2=phys|1:1/3:2|0_1_3_3|triton|jac>hm:all_layer_2.ret",
+                "v2s13_12h2=logical|1:1/3:2|full|fused|jac>hm:all_layer_2.ret", "v2s13_12h2p=phys|1:1/3:2|full|triton|jac>hm:all_layer_2.ret",
+                "v2s13_12=logical|1:1/3:2|full|fused|jac", "v2s13_12p=phys|1:1/3:2|full|triton|jac", "v2w4k2=logical|4:2|full|fused|jac"]
+    return ["nat=native", "nat2=native||||||2", "nat3=native||||||3", "fullt=pruned|1:1+|full|triton|jac",
+            "seq=pruned|1:1+|last|triton|jac", "w4k2=pruned|4:2|last|triton|jac", "p3=pruned|s1/1:1+|last|triton|jac",
+            "v2w4k2=logical|4:2|full|fused|jac", "v2w4k2p=phys|4:2|full|triton|jac"]
+
+
+def rjob(name, m, panel, arm_sched, extra, role="fit", n=16, N=128, bd=4, exp="p1"):
+    return {"name": name, "cmd": f"CUDA_VISIBLE_DEVICES={{GPU}} {PY[m]} scripts/lf_v4_recover.py --model {m} --panel {panel} --role {role} "
+            f"--n_docs {n} --N {N} --every 8 --arm_sched '{arm_sched}' --bd {bd} --exp {exp} --tag {name} {extra}".rstrip()}
+
+
+ARM1 = {"huginn": "8:2+", "ouro": "1:1/3:1", "dory": "4:2"}
+
+
+def waveP1():
+    """Phase-1 recovery characterisation (fit role, 16 docs x 2 panels, every 8th of 128 scored tokens)"""
+    J = []
+    for m in ["huginn", "ouro14t", "ouro26t", "dory"]:
+        f = fam(m)
+        for p in ("nat", "sol"):
+            a = ARM1[f]
+            J.append(rjob(f"p1_{m}_apx32_{p}", m, p, a, "--hist apx --dtype fp32 --trace 1"))
+            J.append(rjob(f"p1_{m}_exa32_{p}", m, p, a, "--hist exact --dtype fp32"))
+            J.append(rjob(f"p1_{m}_apx16_{p}", m, p, a, "--hist apx --dtype bf16"))
+            J.append(rjob(f"p1_{m}_nohist_{p}", m, p, a, "--hist apx --dtype fp32 --inter nohist --dirs act,rnd,tan,rad --eps 0.1"))
+            if f != "ouro":
+                for g in ("0.5", "0"):
+                    J.append(rjob(f"p1_{m}_inj{g}_{p}", m, p, a, f"--hist apx --dtype fp32 --inter inj{g} --dirs act,rnd,tan,rad --eps 0.1"))
+        if f == "ouro":
+            J.append(rjob(f"p1_{m}_w4k2apx32_nat", m, "nat", "4:2", "--hist apx --dtype fp32"))
+        if f == "huginn":
+            J.append(rjob(f"p1_{m}_pfsapx32_nat", m, "nat", "8:2+", "--hist apx --dtype fp32 --arm pfs=ps.pf.sec.fc"))
+    return J
+
+
+def kjob(name, m, panel, arm_sched, extra="", role="fit", n=16, N=256, bd=8, exp="p1"):
+    return {"name": name, "cmd": f"CUDA_VISIBLE_DEVICES={{GPU}} {PY[m]} scripts/lf_v4_kv2x2.py --model {m} --panel {panel} --role {role} "
+            f"--n_docs {n} --N {N} --arm_sched '{arm_sched}' --bd {bd} --exp {exp} --tag {name} {extra}".rstrip()}
+
+
+def waveP1kv():
+    """Phase-1 hidden x KV counterfactuals (fit role, 16 docs x 2 panels)"""
+    J = []
+    for m in ["huginn", "ouro14t", "ouro26t", "dory"]:
+        f = fam(m)
+        for p in ("nat", "sol"):
+            J.append(kjob(f"p1kv_{m}_{p}", m, p, ARM1[f], bd=4 if f == "huginn" else 8))
+        if f == "ouro":
+            J.append(kjob(f"p1kv_{m}_w4k2_nat", m, "nat", "4:2"))
+        if f == "huginn":
+            J.append(kjob(f"p1kv_{m}_pfs_nat", m, "nat", "8:2+", "--arm pfs=ps.pf.sec.fc", bd=4))
+            J.append(kjob(f"p1kv_{m}_r8_nat", m, "nat", "s24/1:1+", bd=4))
+    return J
+
+
+def waveP0r():
+    """Phase-0 jobs that ran out of memory at bd 16 with two jobs per GPU (re-run with bd 8)"""
+    J = []
+    for j in waveP0():
+        if j["name"] in ("p0_huginn_fullt_nat", "p0_huginn_v2w4k2_sol", "p0_huginn_v2w8k2_sol"):
+            j["cmd"] = j["cmd"].replace("--bd 16", "--bd 8").replace("--bd 8 ", "--bd 6 ") if "--bd 16" not in j["cmd"] else j["cmd"].replace("--bd 16", "--bd 8")
+            J.append(j)
+    return J
+
+
+CTX = {"huginn": "1024,3072", "ouro": "1024,4096", "dory": "1024,4096"}
+
+
+def bench_cmd(m, items, out, Bs="1,2,4,8,16,32", ctxs=None, n=50, reps=2, extra=""):
+    return (f"{PY[m]} scripts/lf_v4_bench.py --model {m} --items '{';'.join(items)}' --Bs {Bs} --ctxs {ctxs or CTX[fam(m)]} "
+            f"--n {n} --reps {reps} --out {out} {extra}".rstrip())
+
+
+if __name__ == "__main__":
+    w = sys.argv[1]
+    J = globals()[w]()
+    os.makedirs(f"{ROOT}/configs/lf_v4/jobs", exist_ok=True)
+    with open(f"{ROOT}/configs/lf_v4/jobs/{w}.jobs", "w") as fh:
+        for j in J:
+            fh.write(json.dumps(j) + "\n")
+    print(w, len(J), "jobs")
