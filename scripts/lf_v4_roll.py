@@ -31,7 +31,7 @@ from loopfold import policy_v1_docs as PD  # noqa: E402
 from loopfold import lf_v2_kv as LK  # noqa: E402
 from loopfold.lf_v3_engine import parse_map  # noqa: E402
 from loopfold.lf_v4_engine import PhysEngine4 as PhysEngine  # noqa: E402
-from loopfold.lf_v4_rig import Arm4, Rig4, expand4, check_map  # noqa: E402
+from loopfold.lf_v4_rig import r2_to, Arm4, Rig4, expand4, check_map  # noqa: E402
 
 ROOT = os.path.join(os.path.dirname(__file__), "..")
 ap = argparse.ArgumentParser()
@@ -73,7 +73,7 @@ MAPL = parse_map(PRIMARY[FAM] if args.map == "primary" else args.map, D, FAM)
 MAPM = parse_map(PRIMARY[FAM] if args.map == "primary" and D == DREF else (args.map if D == DREF else PRIMARY[FAM]), DREF, FAM)
 check_map(segs, MAPL)
 psha = None
-PROF = {"kv": {}, "hid": {}}
+PROF = {"kv": {}, "hid": {}, "r2": {}}
 for pf in [p for p in args.profile.split(",") if p]:
     q = torch.load(os.path.expandvars(pf), map_location="cpu", weights_only=False)
     for k in PROF:
@@ -105,6 +105,7 @@ if any(a.cs is not None and a.cs.prior for a in ARMS):
 for grp in PROF["kv"].values():
     grp["coef"] = grp["coef"].float().cuda()
 PROF["hid"] = {k: v.float().cuda() for k, v in PROF["hid"].items()}
+r2_to(PROF)
 A = len(ARMS)
 _H = {}
 
@@ -214,7 +215,11 @@ for bi, batch in enumerate(batches):
                 hsm = hsm.float()
                 lpm = torch.log_softmax(lgm, -1)
             h0, e, c = rig.begin(ids.repeat(A), posE, kmax)
-            res = rig.run_pruned(h0, e, posE, kmax, grouped=args.exec == "gpruned") if args.exec != "full" else rig.run(h0, e, posE, kmax)
+            if ARMS[0].r2 is not None:
+                assert A == 1, "r2 arms run one per job"
+                res = rig.run_r2(h0, e, posE, kmax)
+            else:
+                res = rig.run_pruned(h0, e, posE, kmax, grouped=args.exec == "gpruned") if args.exec != "full" else rig.run(h0, e, posE, kmax)
             live += res.get("live", 0)
             lp = torch.log_softmax(rig.readout(res["final"], c), -1).view(A, b, -1)
             R["kl"][:, :, k] = (pn * (lpn - lp)).sum(-1)

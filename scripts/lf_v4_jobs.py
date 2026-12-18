@@ -145,12 +145,42 @@ def waveP1kv():
 
 
 def waveP0r():
-    """Phase-0 jobs that ran out of memory at bd 16 with two jobs per GPU (re-run with bd 8)"""
+    """Phase-0 jobs that ran out of memory with two jobs per GPU (re-run with half the batch; finished batches are kept)"""
     J = []
     for j in waveP0():
-        if j["name"] in ("p0_huginn_fullt_nat", "p0_huginn_v2w4k2_sol", "p0_huginn_v2w8k2_sol"):
+        if j["name"] in ("p0_huginn_fullt_nat", "p0_huginn_v2w4k2_sol", "p0_huginn_v2w8k2_sol", "p0_ouro26t_w4k2_nat", "p0_ouro26t_v2w4k2_nat"):
             j["cmd"] = j["cmd"].replace("--bd 16", "--bd 8").replace("--bd 8 ", "--bd 6 ") if "--bd 16" not in j["cmd"] else j["cmd"].replace("--bd 16", "--bd 8")
             J.append(j)
+    return J
+
+
+def waveP3c():
+    """Phase 3 (D4): on-policy traces of the two-round executor (zero profile = 1:1/3:1) for predictor/combiner fitting;
+    fit split only (dev stays for selection)"""
+    J = []
+    for m in ("ouro14t", "ouro26t", "dory"):
+        py = "$LF_PY_LF" if m == "dory" else "$LF_PY_KVP"
+        for p in ("nat", "sol"):
+            J.append({"name": f"p3c_{m}_{p}", "cmd": f"CUDA_VISIBLE_DEVICES={{GPU}} {py} scripts/lf_v4_r2collect.py --model {m} --panel {p} --role fit "
+                      f"--n_docs 48 --N 256 --every 4 --bd 8 --exp p3 --tag c0"})
+    return J
+
+
+def waveP3d():
+    """Phase 3 dev rollouts of the model-specific candidates (fixed before dev: fitted keys come from the fit split)"""
+    J = []
+    for m in ("ouro14t", "ouro26t"):
+        prof = f"--profile $LF_RAW/lf_v4/p3/profiles/{m}_r2.pt"
+        for key in (("Tc", "Hc", "ALLc") if m == "ouro14t" else ("ALLc",)):  # confirmation of a smoke negative (4 docs)
+            arm = "r2=r2" + (":" + key if key else "")
+            for p in ("nat",):
+                J.append(job(f"p3_{m}_r2{key}_{p}", m, "1:1/3:1", p, "dev", 48, arm, "p3", 16, extra=prof, mp="0_1_3_3"))
+    for p in ("nat", "sol"):
+        J.append(job(f"p3_dory_r1_{p}", "dory", "s3/1:1+", p, "dev", 48, "jac=jac", "p3", 16, mp="last"))
+        J.append(job(f"p3_dory_r2_{p}", "dory", "s2/1:1+", p, "dev", 48, "jac=jac", "p3", 16, mp="last"))
+        for R in (12, 14):
+            J.append(job(f"p3_huginn_r{R}_{p}", "huginn", f"s{32 - R}/1:1+", p, "dev", 48, "jac=jac;lxe=jac||lxe:lx_uni", "p3", 8,
+                         extra=f"--profile {HPROF}", mp="last"))
     return J
 
 

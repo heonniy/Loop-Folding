@@ -34,7 +34,7 @@ from loopfold.engine import Engine, load_native  # noqa: E402
 from loopfold import corrop_v3 as V  # noqa: E402
 from loopfold.lf_v3_engine import parse_map  # noqa: E402
 from loopfold.lf_v4_engine import PhysEngine4 as PhysEngine  # noqa: E402
-from loopfold.lf_v4_rig import Arm4, Rig4, expand4, check_map  # noqa: E402
+from loopfold.lf_v4_rig import r2_to, Arm4, Rig4, expand4, check_map  # noqa: E402
 
 ap = argparse.ArgumentParser()
 ap.add_argument("--model", required=True)
@@ -55,7 +55,7 @@ model, tok = load_native(spec, depth=D, dtype=torch.bfloat16)
 model.requires_grad_(False)
 V.set_norm(model.model.norm.weight.float() if FAM == "ouro" else
            (model.transformer.core_block[-1].norm_4.weight.float() if FAM == "huginn" else None))
-PROF = {"kv": {}, "hid": {}}
+PROF = {"kv": {}, "hid": {}, "r2": {}}
 for pf in [p for p in a.profile.split(",") if p]:
     q = torch.load(os.path.expandvars(pf), map_location="cpu", weights_only=False)
     for k in PROF:
@@ -63,6 +63,7 @@ for pf in [p for p in a.profile.split(",") if p]:
 for grp in PROF["kv"].values():
     grp["coef"] = grp["coef"].float().cuda()
 PROF["hid"] = {k: v.float().cuda() for k, v in PROF["hid"].items()}
+r2_to(PROF)
 
 
 class Item:
@@ -124,7 +125,10 @@ class Step:
             return E.decode(self.tok, it.depth, static_kmax=kmax)
         pos = E.pos.clone()
         h0, e, c = self.rig.begin(self.tok, pos, kmax)
-        if it.kind in ("pruned", "gpruned"):
+        if it.arm.r2 is not None:  # D4 two-round executor
+            res = self.rig.run_r2(h0, e, pos, kmax)
+            self.live = res["live"]
+        elif it.kind in ("pruned", "gpruned"):
             fin, xc = self.pruned(h0, e, pos, kmax, grouped=it.kind == "gpruned")
             res = {"final": fin, "xc": xc}
         else:

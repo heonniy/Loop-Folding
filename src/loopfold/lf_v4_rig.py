@@ -51,6 +51,10 @@ class Arm4(Arm3):
     def __init__(self, s):
         name, _, body = s.partition("=")
         p = (body.split("|") + ["", ""])[:3]
+        self.r2 = None
+        if p[0].startswith("r2"):  # two-round D4 executor (Rig4.run_r2), profile key after ':' ('r2' = all-zero = s13_11)
+            self.r2 = p[0][3:] if p[0].startswith("r2:") else ""
+            p[0] = "jac"
         toks = p[0].split(".")
         self.fc = "fc" in toks
         if self.fc:
@@ -59,8 +63,16 @@ class Arm4(Arm3):
         self.lxe = kv.startswith("lxe:")
         if self.lxe:
             kv = "lx:" + kv[4:]
-        super().__init__(f"{name}={'.'.join(toks)}|{p[1]}|{kv}")
+        super().__init__(f"{name}={'.'.join(toks) if self.r2 is None else 'jac'}|{p[1]}|{kv}")
         self.raw = s
+
+
+def r2_to(prof, dev="cuda"):
+    """move a loaded 'r2' profile group to the device (scalars stay python floats: no host sync)"""
+    for v in prof.get("r2", {}).values():
+        for grp in ("a3", "a2", "c"):
+            v[grp] = {f: (c if isinstance(c, float) else c.float().to(dev)) for f, c in v.get(grp, {}).items()}
+    return prof
 
 
 class Rig4(Rig3):
@@ -272,6 +284,79 @@ class Rig4(Rig3):
         xcs = torch.stack(xc)
         self.prev = xcs
         return {"final": val[anchor_id], "xc": xcs, "live": live}
+
+    # ---------------------------------------------------------------- D4: two sequential rounds
+    R1F = ("d10", "H0", "G0", "P2", "P3", "P4")  # features known after round 1 (predictors p2, p3)
+    R2F = ("e2", "g3", "g4")                      # features known after round 2 (terminal combiner)
+
+    def run_r2(self, h0, e, pos, kmax, collect=False):
+        """two sequential backbone rounds for D=4 (one arm per rig; all rows use it):
+          R1  lanes F_0(h0) [-> h1, exact]  (+ probes F_1(h0), F_2(h0) when the profile uses H0 / G0)
+          R2  lanes F_1(h1) [-> h2, exact], F_2(p2) (when the profile uses p2), F_3(p3)
+              p_k = h1 + sum_f a_kf * f     f in R1F: d10 = h1-h0, H0 = F_1(h0)-h0, G0 = F_2(h0)-h0,
+                                                       P<j> = x^{t-1}_j - h1 (previous token's committed depth-j state)
+          out final = F_3(p3) + sum_g c_g * g   g in R2F: e2 = h2-p2, g3 = F_2(p2)-p3, g4 = F_3(p3)-p3
+        coefficients: scalars or per-channel [H] vectors (profile 'r2' -> key -> {'a3','a2','c'}). The all-zero profile is
+        exactly '1:1/3:1' (p2 = p3 = h1). Committed states: [h0, h1, h2, F_2(p2) or p3, final]. KV: depths 0 and 1 are
+        exact conditional evaluations, depth 3's K/V comes from the F_3(p3) lane (the stale-input bank, measured)."""
+        assert self.D == 4 and len(self.arms) == 1
+        arm = self.arms[0]
+        P = self.prof.get("r2", {}).get(arm.r2, {}) if arm.r2 else {}
+        a3, a2, cc = P.get("a3", {}), P.get("a2", {}), P.get("c", {})
+        use = set(a3) | set(a2)
+        probes = [d for d, f in ((1, "H0"), (2, "G0")) if f in use]
+        lane2 = bool(a2) or "e2" in cc or "g3" in cc
+        bidx = self.E.bidx
+        # round 1 (dedup lanes that read the same bank with the same input: under 'last' all three are one call)
+        r1 = [0] + [d for d in probes if bidx[d] != bidx[0] and all(bidx[d] != bidx[q] for q in probes if q < d)]
+        Y1 = self.group_lanes(r1, h0[None].repeat(len(r1), 1, 1), e, pos, kmax)
+        out1 = {d: Y1[n] for n, d in enumerate(r1)}
+        for d in probes:
+            if d not in out1:
+                out1[d] = out1[next(q for q in r1 if bidx[q] == bidx[d])]
+        h1 = out1[0]
+        self.evin[0] = h0
+        feats = {"d10": h1 - h0}
+        if 1 in out1:
+            feats["H0"] = out1[1] - h0
+        if 2 in out1:
+            feats["G0"] = out1[2] - h0
+        for j in (2, 3, 4):  # no previous token yet: P_j = h1 (zero feature)
+            feats[f"P{j}"] = self.prev[j] - h1 if self.prev is not None else torch.zeros_like(h1)
+
+        def lin(base, co, F):
+            x = base
+            for f, c in co.items():
+                x = x + (c if isinstance(c, float) else c.to(base.dtype)) * F[f]
+            return x
+        p3 = lin(h1, a3, feats)
+        p2 = lin(h1, a2, feats) if lane2 else None
+        lanes, X = [1], [h1]
+        if lane2:
+            lanes.append(2)
+            X.append(p2)
+        lanes.append(3)
+        X.append(p3)
+        Y2 = self.group_lanes(lanes, torch.stack(X), e, pos, kmax)
+        h2, y4 = Y2[0], Y2[-1]
+        y3 = Y2[1] if lane2 else None
+        self.evin[1] = h1
+        self.evin[3] = p3
+        if lane2:
+            self.evin[2] = p2
+        g = {"g4": y4 - p3}
+        if lane2:
+            g["e2"] = h2 - p2
+            g["g3"] = y3 - p3
+        final = lin(y4, cc, g)
+        x3 = y3 if lane2 else p3
+        xcs = torch.stack([h0, h1, h2, x3, final])
+        self.prev = xcs
+        res = {"final": final, "xc": xcs, "live": len(r1) + len(lanes)}
+        if collect:
+            res["vec"] = {"h0": h0, "h1": h1, "h2": h2, "y4": y4, "p3": p3, **{k: v for k, v in feats.items()},
+                          **({"y3": y3, "p2": p2} if lane2 else {})}
+        return res
 
     # ---------------------------------------------------------------- KV commit
     def commit(self, res, e, posids, active=None):
