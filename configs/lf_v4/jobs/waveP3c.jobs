@@ -1,0 +1,6 @@
+{"name": "p3c_ouro14t_nat", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v4_r2collect.py --model ouro14t --panel nat --role fit --n_docs 48 --N 256 --every 4 --bd 8 --exp p3 --tag c0"}
+{"name": "p3c_ouro14t_sol", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v4_r2collect.py --model ouro14t --panel sol --role fit --n_docs 48 --N 256 --every 4 --bd 8 --exp p3 --tag c0"}
+{"name": "p3c_ouro26t_nat", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v4_r2collect.py --model ouro26t --panel nat --role fit --n_docs 48 --N 256 --every 4 --bd 8 --exp p3 --tag c0"}
+{"name": "p3c_ouro26t_sol", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v4_r2collect.py --model ouro26t --panel sol --role fit --n_docs 48 --N 256 --every 4 --bd 8 --exp p3 --tag c0"}
+{"name": "p3c_dory_nat", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_LF scripts/lf_v4_r2collect.py --model dory --panel nat --role fit --n_docs 48 --N 256 --every 4 --bd 8 --exp p3 --tag c0"}
+{"name": "p3c_dory_sol", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_LF scripts/lf_v4_r2collect.py --model dory --panel sol --role fit --n_docs 48 --N 256 --every 4 --bd 8 --exp p3 --tag c0"}
