@@ -63,3 +63,20 @@ class PhysEngine4(PhysEngine):
                 out[it] = self._attend(q[it], k[it], v[it], self.Kb[l, p], self.Vb[l, p], pos, ctx.kmax, scale, win)
             j = j2
         return out
+
+
+def compile_submodules(model):
+    """kernel fusion for the native decoder layers without touching attention / cache code: torch.compile (inductor default mode,
+    no internal CUDA graphs, dynamic=False) of every MLP and every normalization module (pure tensor -> tensor functions).
+    Used identically by native baselines and LF items (fair timing). Returns the number of compiled modules."""
+    import torch._dynamo
+    # every instance shares its class's forward code object: one cache entry per (instance, shape) -> raise the limits
+    torch._dynamo.config.cache_size_limit = 1 << 16
+    torch._dynamo.config.accumulated_cache_size_limit = 1 << 20
+    n = 0
+    for name, mod in model.named_modules():
+        cls = type(mod).__name__
+        if cls.endswith(("MLP", "RMSNorm", "L2Norm")) or cls in ("LayerNorm",):
+            mod.forward = torch.compile(mod.forward, dynamic=False, fullgraph=True)
+            n += 1
+    return n

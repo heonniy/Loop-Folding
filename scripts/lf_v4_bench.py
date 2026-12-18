@@ -48,11 +48,16 @@ ap.add_argument("--reps", type=int, default=3)
 ap.add_argument("--warm", type=int, default=20)
 ap.add_argument("--kernels", type=int, default=0)
 ap.add_argument("--parity", type=int, default=1)
+ap.add_argument("--compile", type=int, default=0, help="1: torch.compile the native MLP and norm submodules (pure tensor "
+                "functions; applied to EVERY item, native baselines included, so ratios stay fair)")
 a = ap.parse_args()
 spec = MODELS[a.model]
 D, FAM = spec.d_ref, spec.family
 model, tok = load_native(spec, depth=D, dtype=torch.bfloat16)
 model.requires_grad_(False)
+if a.compile:
+    from loopfold.lf_v4_engine import compile_submodules
+    print("compiled submodules:", compile_submodules(model), flush=True)
 V.set_norm(model.model.norm.weight.float() if FAM == "ouro" else
            (model.transformer.core_block[-1].norm_4.weight.float() if FAM == "huginn" else None))
 PROF = {"kv": {}, "hid": {}, "r2": {}}
