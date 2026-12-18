@@ -43,7 +43,11 @@ for store in sorted(glob.glob(f"{RAW}/lf_v4/{args.exp}/*/*/*")):
     model, pr, tag = store.split("/")[-3:]
     recs, VAR, DEP = [], None, None
     for fn in files:
-        z = torch.load(fn, map_location="cpu", weights_only=False)
+        try:
+            z = torch.load(fn, map_location="cpu", weights_only=False)
+        except RuntimeError:  # a kv2x2 store (plain npz), not a recovery store
+            recs = []
+            break
         recs += z["recs"]
         VAR, DEP = z["variants"], z["depths"]
     if not recs or "diff" not in recs[0]:

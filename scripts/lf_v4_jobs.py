@@ -184,6 +184,61 @@ def waveP3d():
     return J
 
 
+# ---------------------------------------------------------------- frozen finalists (Phase 4)
+# (tag, sched, map, depth, arms, extra, bench item). 'final' = V4 method candidates chosen on dev; 'base' = native and strong
+# baselines. Written to configs/lf_v4/finalists/finalists.json (hashed) BEFORE any test-role run.
+def finalists():
+    hp = f"--profile {HPROF}"
+    H = [("final", "r16", "s16/1:1+", "last", 0, "jac=jac", "", "r16=gpruned|s16/1:1+|last|triton|jac"),
+         ("final", "r12", "s20/1:1+", "last", 0, "jac=jac;lxe=jac||lxe:lx_uni", hp, "r12lxe=gpruned|s20/1:1+|last|triton|jac|lxe:lx_uni"),
+         ("final", "r10", "s22/1:1+", "last", 0, "jac=jac;lxe=jac||lxe:lx_uni", hp, "r10lxe=gpruned|s22/1:1+|last|triton|jac|lxe:lx_uni"),
+         ("base", "seq", "1:1+", "last", 0, "jac=jac", "", "seq=gpruned|1:1+|last|triton|jac"),
+         ("base", "pfs", "8:2+", "last", 0, "pPC=ps.pf.sec.fc", hp, "pPC=pruned|8:2+|last|triton|ps.pf.sec.fc"),
+         ("base", "v2w4k2", "4:2+", "full", 0, "jac=jac", "", "v2w4k2=logical|4:2+|full|fused|jac"),
+         ("base", "nat16", "1:1+", "full", 16, "jac=jac", "", "nat16=native||||||16"),
+         ("base", "nat8", "1:1+", "full", 8, "jac=jac", "", "nat8=native||||||8")]
+    O = [("final", "seq", "1:1+", "0_1_3_3", 0, "jac=jac", "", "seq=gpruned|1:1+|0_1_3_3|triton|jac"),
+         ("final", "path013", "path:0,1,3", "0_1_3_3", 0, "jac=jac", "", "path013=gpruned|path:0,1,3|0_1_3_3|triton|jac"),
+         ("final", "path03", "path:0,3", "0_3_3_3", 0, "jac=jac", "", "path03=gpruned|path:0,3|0_3_3_3|triton|jac"),
+         ("base", "nat3", "1:1+", "full", 3, "jac=jac", "", "nat3=native||||||3"),
+         ("base", "nat2", "1:1+", "full", 2, "jac=jac", "", "nat2=native||||||2"),
+         ("base", "v2s13_12h2", "1:1/3:2", "full", 0, "h2=jac|hm:all_layer_2.ret", "PROF12",
+          "v2s13_12h2p=phys|1:1/3:2|full|triton|jac>hm:all_layer_2.ret")]
+    Dr = [("final", "r2", "s2/1:1+", "last", 0, "jac=jac", "", "r2=gpruned|s2/1:1+|last|triton|jac"),
+          ("final", "seq", "1:1+", "last", 0, "jac=jac", "", "seq=gpruned|1:1+|last|triton|jac"),
+          ("base", "nat2", "1:1+", "full", 2, "jac=jac", "", "nat2=native||||||2"),
+          ("base", "v2w4k2", "4:2", "full", 0, "jac=jac", "", "v2w4k2p=phys|4:2|full|triton|jac")]
+    return {"huginn": H, "ouro14t": O, "ouro26t": O, "dory": Dr}
+
+
+def write_finalists():
+    import hashlib
+    F = {m: [dict(zip(("kind", "tag", "sched", "map", "depth", "arms", "extra", "bench"), r)) for r in rows]
+         for m, rows in finalists().items()}
+    body = json.dumps(F, sort_keys=True)
+    out = {"models": F, "sha256_models": hashlib.sha256(body.encode()).hexdigest(),
+           "basis": "dev Phase 0 (p0_dev.json) and Phase 3 (p3_dev.json); fixed before any test-role run",
+           "test": {"nat": "test[0:96]", "sol": "gsm test[0:96]", "long": "nat long[8:24], P=2048"}}
+    os.makedirs(f"{ROOT}/configs/lf_v4/finalists", exist_ok=True)
+    json.dump(out, open(f"{ROOT}/configs/lf_v4/finalists/finalists.json", "w"), indent=1, sort_keys=True)
+    return out["sha256_models"]
+
+
+def waveT():
+    """Phase 4 fresh test (finalists frozen first): nat test 96, sol test 96, long composites 16 (P=2048)"""
+    J = []
+    for m, rows in finalists().items():
+        for kind, tag, sched, mp, depth, arms, extra, _ in rows:
+            if extra == "PROF12":
+                extra = f"--profile {V2P}/profx2/{m}_s13_12.pt"
+            bd = {"huginn": 8, "ouro": 16, "dory": 16}[fam(m)]
+            for p, role, n, skip, P in (("nat", "test", 96, 0, 256), ("sol", "test", 96, 0, 256), ("nat", "long", 16, 8, 2048)):
+                b = bd if P == 256 else max(2, bd // 4)
+                J.append(job(f"t_{m}_{tag}_{p}{'L' if role == 'long' else ''}", m, sched, p, role, n, arms, "t", b,
+                             extra=extra, mp=mp, depth=depth, skip=skip, P=P))
+    return J
+
+
 CTX = {"huginn": "1024,3072", "ouro": "1024,4096", "dory": "1024,4096"}
 
 
@@ -194,6 +249,9 @@ def bench_cmd(m, items, out, Bs="1,2,4,8,16,32", ctxs=None, n=50, reps=2, extra=
 
 if __name__ == "__main__":
     w = sys.argv[1]
+    if w == "freeze":
+        print("finalists sha256(models)", write_finalists())
+        sys.exit(0)
     J = globals()[w]()
     os.makedirs(f"{ROOT}/configs/lf_v4/jobs", exist_ok=True)
     with open(f"{ROOT}/configs/lf_v4/jobs/{w}.jobs", "w") as fh:
