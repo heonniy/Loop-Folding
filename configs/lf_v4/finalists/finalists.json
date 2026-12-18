@@ -1,0 +1,259 @@
+{
+ "basis": "dev Phase 0 (p0_dev.json) and Phase 3 (p3_dev.json); fixed before any test-role run",
+ "models": {
+  "dory": [
+   {
+    "arms": "jac=jac",
+    "bench": "r2=gpruned|s2/1:1+|last|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "last",
+    "sched": "s2/1:1+",
+    "tag": "r2"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "seq=gpruned|1:1+|last|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "last",
+    "sched": "1:1+",
+    "tag": "seq"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "nat2=native||||||2",
+    "depth": 2,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1+",
+    "tag": "nat2"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "v2w4k2p=phys|4:2|full|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "4:2",
+    "tag": "v2w4k2"
+   }
+  ],
+  "huginn": [
+   {
+    "arms": "jac=jac",
+    "bench": "r16=gpruned|s16/1:1+|last|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "last",
+    "sched": "s16/1:1+",
+    "tag": "r16"
+   },
+   {
+    "arms": "jac=jac;lxe=jac||lxe:lx_uni",
+    "bench": "r12lxe=gpruned|s20/1:1+|last|triton|jac|lxe:lx_uni",
+    "depth": 0,
+    "extra": "--profile $LF_RAW/lf_v2/profx/uni_huginn.pt,$LF_RAW/lf_v2/proff/unilast_huginn.pt",
+    "kind": "final",
+    "map": "last",
+    "sched": "s20/1:1+",
+    "tag": "r12"
+   },
+   {
+    "arms": "jac=jac;lxe=jac||lxe:lx_uni",
+    "bench": "r10lxe=gpruned|s22/1:1+|last|triton|jac|lxe:lx_uni",
+    "depth": 0,
+    "extra": "--profile $LF_RAW/lf_v2/profx/uni_huginn.pt,$LF_RAW/lf_v2/proff/unilast_huginn.pt",
+    "kind": "final",
+    "map": "last",
+    "sched": "s22/1:1+",
+    "tag": "r10"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "seq=gpruned|1:1+|last|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "base",
+    "map": "last",
+    "sched": "1:1+",
+    "tag": "seq"
+   },
+   {
+    "arms": "pPC=ps.pf.sec.fc",
+    "bench": "pPC=pruned|8:2+|last|triton|ps.pf.sec.fc",
+    "depth": 0,
+    "extra": "--profile $LF_RAW/lf_v2/profx/uni_huginn.pt,$LF_RAW/lf_v2/proff/unilast_huginn.pt",
+    "kind": "base",
+    "map": "last",
+    "sched": "8:2+",
+    "tag": "pfs"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "v2w4k2=logical|4:2+|full|fused|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "4:2+",
+    "tag": "v2w4k2"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "nat16=native||||||16",
+    "depth": 16,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1+",
+    "tag": "nat16"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "nat8=native||||||8",
+    "depth": 8,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1+",
+    "tag": "nat8"
+   }
+  ],
+  "ouro14t": [
+   {
+    "arms": "jac=jac",
+    "bench": "seq=gpruned|1:1+|0_1_3_3|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "0_1_3_3",
+    "sched": "1:1+",
+    "tag": "seq"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "path013=gpruned|path:0,1,3|0_1_3_3|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "0_1_3_3",
+    "sched": "path:0,1,3",
+    "tag": "path013"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "path03=gpruned|path:0,3|0_3_3_3|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "0_3_3_3",
+    "sched": "path:0,3",
+    "tag": "path03"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "nat3=native||||||3",
+    "depth": 3,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1+",
+    "tag": "nat3"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "nat2=native||||||2",
+    "depth": 2,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1+",
+    "tag": "nat2"
+   },
+   {
+    "arms": "h2=jac|hm:all_layer_2.ret",
+    "bench": "v2s13_12h2p=phys|1:1/3:2|full|triton|jac>hm:all_layer_2.ret",
+    "depth": 0,
+    "extra": "PROF12",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1/3:2",
+    "tag": "v2s13_12h2"
+   }
+  ],
+  "ouro26t": [
+   {
+    "arms": "jac=jac",
+    "bench": "seq=gpruned|1:1+|0_1_3_3|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "0_1_3_3",
+    "sched": "1:1+",
+    "tag": "seq"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "path013=gpruned|path:0,1,3|0_1_3_3|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "0_1_3_3",
+    "sched": "path:0,1,3",
+    "tag": "path013"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "path03=gpruned|path:0,3|0_3_3_3|triton|jac",
+    "depth": 0,
+    "extra": "",
+    "kind": "final",
+    "map": "0_3_3_3",
+    "sched": "path:0,3",
+    "tag": "path03"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "nat3=native||||||3",
+    "depth": 3,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1+",
+    "tag": "nat3"
+   },
+   {
+    "arms": "jac=jac",
+    "bench": "nat2=native||||||2",
+    "depth": 2,
+    "extra": "",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1+",
+    "tag": "nat2"
+   },
+   {
+    "arms": "h2=jac|hm:all_layer_2.ret",
+    "bench": "v2s13_12h2p=phys|1:1/3:2|full|triton|jac>hm:all_layer_2.ret",
+    "depth": 0,
+    "extra": "PROF12",
+    "kind": "base",
+    "map": "full",
+    "sched": "1:1/3:2",
+    "tag": "v2s13_12h2"
+   }
+  ]
+ },
+ "sha256_models": "70a6b15691b54de976522dfedbacbdc45b2cf4b72be124bb9bb84afcb85d783c",
+ "test": {
+  "long": "nat long[8:24], P=2048",
+  "nat": "test[0:96]",
+  "sol": "gsm test[0:96]"
+ }
+}
