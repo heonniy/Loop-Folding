@@ -91,7 +91,16 @@
   - inj0: d3 0.46, d1 0.13–0.24
   - nohist: d3 0.31
   - 입력 주입과 history가 모두 기여하지만, 어느 하나를 없애도 회복은 남는다.
-- **Trace:** loop에 들어서는 normalization에서 섭동이 즉시 ‖δ‖의 0.08–0.10배로 줄고, layer를 지나며 0.03까지 감쇠한다. 큰 residual norm을 가진 state를 normalization이 다시 정규화하는 구조적 감쇠다.
+- **Trace:** loop에 들어서는 normalization에서 섭동이 즉시 ‖δ‖의 0.08–0.10배로 줄고, layer를 지나며 0.03까지 감쇠한다.
+- **구조적 원인:**
+  - 모든 Dory decoder layer는 nGPT 계열 구조다.
+    - 입력에 `L2Norm`을 적용한다.
+    - h ← h + α_attn·(L2Norm(attn) − h), 이어서 h ← h + α_mlp·(L2Norm(mlp) − h)로 보간한다.
+    - q/k와 sub-layer 출력에도 `L2Norm`이 붙는다.
+    - loop 입력은 norm(h) + e다.
+  - 즉 state는 매 layer 구면 위로 다시 정규화되고, 매 sub-layer에서 새 출력 쪽으로 보간된다.
+  - 그래서 반경 방향과 대부분의 접선 방향 섭동이 첫 layer에서 대부분 사라진다.
+  - "loop 1 이후 거의 고정점"이라는 관찰은 이 구조의 결과다.
 
 ## 2. 실제 approximate KV의 오차와 회복 (hidden × KV 2×2, fit 16문서, KL vs native)
 
