@@ -1,0 +1,6 @@
+{"name": "q1_x32_nat", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v5_htrace.py --panel nat --role fit --n_docs 16 --N 128 --every 8 --bd 2 --exp q1 --tag q1_x32_nat --hist exact --dtype fp32"}
+{"name": "q1_a32_nat", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v5_htrace.py --panel nat --role fit --n_docs 16 --N 128 --every 8 --bd 2 --exp q1 --tag q1_a32_nat --hist apx --dtype fp32 --arm_sched s22/1:1+"}
+{"name": "q1_x16_nat", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v5_htrace.py --panel nat --role fit --n_docs 16 --N 128 --every 8 --bd 2 --exp q1 --tag q1_x16_nat --hist exact --dtype bf16"}
+{"name": "q1_x32_sol", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v5_htrace.py --panel sol --role fit --n_docs 16 --N 128 --every 8 --bd 2 --exp q1 --tag q1_x32_sol --hist exact --dtype fp32"}
+{"name": "q1_a32_sol", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v5_htrace.py --panel sol --role fit --n_docs 16 --N 128 --every 8 --bd 2 --exp q1 --tag q1_a32_sol --hist apx --dtype fp32 --arm_sched s22/1:1+"}
+{"name": "q1_x16_sol", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_KVP scripts/lf_v5_htrace.py --panel sol --role fit --n_docs 16 --N 128 --every 8 --bd 2 --exp q1 --tag q1_x16_sol --hist exact --dtype bf16"}
