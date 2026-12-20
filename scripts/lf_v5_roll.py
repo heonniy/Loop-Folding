@@ -223,7 +223,7 @@ for bi, batch in enumerate(batches):
             live += res.get("live", 0)
             if "dump" in res:  # [D+1,A*b,H] executor states + native per-loop states, valid tokens only (offline fits)
                 wm = w.bool()
-                DUMP.append({"x": res["dump"].view(D + 1, A, b, -1)[:, 0][:, wm].half().cpu(), "nat": hsn[:, wm].half().cpu(),
+                DUMP.append({"x": res["dump"].view(res["dump"].shape[0], A, b, -1)[:, 0][:, wm].half().cpu(), "nat": hsn[:, wm].half().cpu(),
                              "uid": [batch[j][0] for j in range(b) if bool(wm[j])], "k": k})
             lp = torch.log_softmax(rig.readout(res["final"], c), -1).view(A, b, -1)
             R["kl"][:, :, k] = (pn * (lpn - lp)).sum(-1)

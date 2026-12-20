@@ -35,6 +35,8 @@ from .lf_v4_rig import Arm4, Rig4
 
 class Arm5(Arm4):
     def __init__(self, s):
+        s, _, lv = s.partition("@lv")  # last-bank K/V repair suffix: '@lv=<gain>' (all layers) or '@lv0' (layer 0, exact)
+        self.lv = None if not _ and not lv else ("l0" if lv == "0" else float(lv.lstrip("=") or 1.0))
         name, _, body = s.partition("=")
         self.d4 = None
         self.sv = None
@@ -42,9 +44,11 @@ class Arm5(Arm4):
             spec, _, rest = body.partition("|")
             kv = dict(t.split("=") for t in spec[3:].split(",") if t)
             self.sv = {"R": int(kv.get("R", 8)), "st": kv.get("st", "s0"), "lanes": kv.get("lanes", ""),
-                       "comb": kv.get("comb", "last"), "beta": float(kv.get("beta", 1.0))}
+                       "comb": kv.get("comb", "last"), "beta": float(kv.get("beta", 1.0)),
+                       "every": int(kv.get("every", 0)), "term": int(kv.get("term", 0))}
             body = "jac" + ("|" + rest if rest else "")
         if body.startswith("d4:"):
+            body = body.split("|")[0]  # bench items append '||map'
             t = body.split(":")
             t += [""] * (5 - len(t))
             self.d4 = {"pred": t[1], "t2": t[2], "t3": t[3], "key": t[4]}
@@ -112,26 +116,39 @@ class Rig5(Rig4):
                 else:
                     x = x + beta * (y - x) if beta != 1.0 else y
         else:
-            Xp = Yl = None
-            for k in range(R - 1):
-                Y = self.group_lanes(list(range(M)), X, e, pos, kmax)
-                live += M
-                Xp, Yl = X, Y
-                X = X + beta * (Y - X) if beta != 1.0 else Y
-            if cf["comb"] == "avg" or Yl is None:
-                x = X.mean(0)
-            elif cf["comb"] == "aaL":
+            every, term = cf.get("every", 0), cf.get("term", 0)
+
+            def comb(X, Xp, Yl):
+                if cf["comb"] == "avg" or Yl is None:
+                    return X.mean(0)
+                if cf["comb"] != "aaL":
+                    raise ValueError(cf["comb"])
                 Rm = (Yl - Xp).double()  # last residuals [M,B,H]
                 Gm = torch.einsum("ibh,jbh->bij", Rm, Rm)
                 Gm = Gm + 1e-8 * Gm.diagonal(dim1=1, dim2=2).mean(-1)[:, None, None] * torch.eye(M, dtype=Gm.dtype, device=Gm.device)
-                z = torch.linalg.solve(Gm, torch.ones(Gm.shape[0], M, 1, dtype=Gm.dtype, device=Gm.device))[..., 0]
+                z = torch.linalg.solve_ex(Gm, torch.ones(Gm.shape[0], M, 1, dtype=Gm.dtype, device=Gm.device))[0][..., 0]  # no sync
                 c = (z / z.sum(-1, keepdim=True)).T.float()  # [M,B]
-                x = torch.einsum("mb,mbh->bh", c, X)
+                return torch.einsum("mb,mbh->bh", c, X)
+
+            Xp = Yl = None
+            nl = R if term else R - 1  # lane rounds
+            for k in range(nl):
+                slots = ([D - 1] + list(range(1, M))) if (term and k == nl - 1) else list(range(M))
+                Y = self.group_lanes(slots, X, e, pos, kmax)
+                live += M
+                Xp, Yl = X, Y
+                X = X + beta * (Y - X) if beta != 1.0 else Y
+                if every and (k + 1) % every == 0 and k < nl - 1:  # 'all strides': lane 0 restarts from the combination
+                    X = X.clone()
+                    X[0] = comb(X, Xp, Yl)
+            x = comb(X, Xp, Yl)
+            if term:  # TERMINAL correction: no actual F at the combined state; last-bank KV from lane 0's last call
+                final = x
+                self.evin[D - 1] = Xp[0]
             else:
-                raise ValueError(cf["comb"])
-            final = self.group_lanes([D - 1], x[None], e, pos, kmax)[0]
-            live += 1
-            self.evin[D - 1] = x
+                final = self.group_lanes([D - 1], x[None], e, pos, kmax)[0]
+                live += 1
+                self.evin[D - 1] = x
         xcs = torch.stack([h0] + [self.evin[D - 1]] * (D - 1) + [final])
         self.prev = xcs
         return {"final": final, "xc": xcs, "live": live}
@@ -167,6 +184,40 @@ class Rig5(Rig4):
             return co.get("at", 0.0) * Pd + co.get("ao", 0.0) * (dvec - Pd)
         raise ValueError(mode)
 
+    # ---------------------------------------------------------------- Q3: last-bank K/V repair (any family / map)
+    def commit(self, res, e, posids, active=None):
+        """'@lv' arms: the committed K/V of the LAST bank came from the backbone call at the evaluated input evin[D-1]; the best
+        available estimate of the true last-loop input is the committed state xc[D-1] (after in-round / Jacobi correction).
+        Repair: K, V += g_l * (proj_l(xc[D-1]) - proj_l(evin[D-1])), proj_l = norm + K/V projection of layer l (exact for
+        l = 0, a first-order residual-stream proxy for l > 0). '@lv0' repairs layer 0 only (exact recomputation); '@lv=g'
+        all layers with a uniform gain g. Parameter-free; no backbone call."""
+        if not any(getattr(x, "lv", None) is not None for x in self.arms):
+            return super().commit(res, e, posids, active=active)
+        assert len(self.arms) == 1, "lv arms run one per job"
+        g = self.arms[0].lv
+        E = self.E
+        D = self.D
+        xl_c = res["xc"][D - 1]
+        xl_e = self.evin[D - 1] if self.evin[D - 1] is not None else xl_c
+        src = E._srct
+        K = E.Ks[:, src].clone()
+        Vv = E.Vs[:, src].clone()
+        p = E.P - 1
+        layers = [0] if g == "l0" else list(range(E.L))
+        Pj = self.project(torch.stack([xl_c, xl_e]), e)  # [2(K/V),2,L,B,C]
+        dP = Pj[:, 0] - Pj[:, 1]  # [2,L,B,C]
+        gain = torch.zeros(E.L, device=dP.device)
+        gain[layers] = 1.0 if g == "l0" else float(g)
+        dP = dP * gain[None, :, None, None]
+        dK = self.rot_k(dP[0].unflatten(-1, (E.nkv, E.hd)), posids)
+        dV = dP[1].unflatten(-1, (E.nkv, E.hd))
+        K[:, p] = (K[:, p].float() + dK).to(K.dtype)
+        Vv[:, p] = (Vv[:, p].float() + dV).to(Vv.dtype)
+        if not torch.cuda.is_current_stream_capturing():
+            self.stats["lv_rel"] = self.stats.get("lv_rel", 0.0) + float(((xl_c - xl_e).norm(dim=-1) / xl_e.norm(dim=-1)).mean())
+            self.stats["lv_n"] = self.stats.get("lv_n", 0.0) + 1.0
+        return E.commit(K=K, V=Vv, active=active)
+
     @staticmethod
     def _pred(P, k, h0, h1):
         """fitted predictor of the depth-k state from (h0, h1): p = h1 + d @ A_k + h1 @ B_k + c_k, d = h1 - h0; A_k, B_k are
@@ -192,14 +243,18 @@ class Rig5(Rig4):
         Y1 = self.group_lanes([0], h0[None], e, pos, kmax)
         h1 = Y1[0]
         self.evin[0] = h0
-        if cf["pred"] == "tr":  # serial 4-loop trace (= seq under the map); returns all states for offline predictor fits
+        if cf["pred"] in ("tr", "trx"):  # serial 4-loop trace (= seq under the map); returns all states for offline fits
+            ext = []
+            if cf["pred"] == "trx":  # extra lane responses a 2-round executor can afford: R1 lanes F1(h0), F3(h0); R2 lane F3(h1)
+                Z = self.group_lanes([1, 3], torch.stack([h0, h0]), e, pos, kmax)
+                ext = [Z[0], Z[1], self.group_lanes([3], h1[None], e, pos, kmax)[0]]
             xs = [h0, h1]
             for i in (1, 2, 3):
                 self.evin[i] = xs[-1]
                 xs.append(self.group_lanes([i], xs[-1][None], e, pos, kmax)[0])
             xcs = torch.stack(xs)
             self.prev = xcs
-            return {"final": xs[-1], "xc": xcs, "live": 4, "dump": xcs}
+            return {"final": xs[-1], "xc": xcs, "live": 4, "dump": torch.cat([xcs, torch.stack(ext)]) if ext else xcs}
         if cf["pred"] == "c":
             p2 = p3 = h1
         elif cf["pred"].startswith("fit"):  # fitted skip predictor (offline calibration on fit docs): p_k = h1 + P_k(h1 - h0, h1)

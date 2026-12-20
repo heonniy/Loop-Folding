@@ -107,9 +107,63 @@ def waveQ4a():
     return J
 
 
+def waveQ2():
+    """Q2 placement of the lane correction at equal rounds (Huginn, V5 dev): late only (combine before the last real round,
+    = l2q), every 2 / 4 rounds (all strides), terminal only (combine after the last round, no actual F at the result)"""
+    J = []
+    for R in (8, 10):
+        arms = {f"e2_{R}": f"sv:R={R},lanes=s0+pf,comb=aaL,every=2", f"e4_{R}": f"sv:R={R},lanes=s0+pf,comb=aaL,every=4",
+                f"tm_{R}": f"sv:R={R},lanes=s0+pf,comb=aaL,term=1"}
+        for nm, a in arms.items():
+            for p in ("nat", "sol"):
+                J.append(job(f"q2_huginn_{nm}_{p}", "huginn", "1:1+", p, "dev", 48, f"{nm}={a}", "q4s", 8, mp="last"))
+    return J
+
+
+# frozen finalists for the fresh test (configs/lf_v5/freeze.json records the arm strings, profiles and code hashes)
+HUG_T_SER = [("r8", 8, "jac=jac;lxe=jac||lxe:lx_uni"), ("r10", 10, "jac=jac;lxe=jac||lxe:lx_uni"),
+             ("r12", 12, "jac=jac;lxe=jac||lxe:lx_uni"), ("r16", 16, "jac=jac")]
+HUG_T_SV = {"r9": "sv:R=9", "r11": "sv:R=11", "r13": "sv:R=13",
+            "l2q8": "sv:R=8,lanes=s0+pf,comb=aaL", "l2qx8": "sv:R=8,lanes=s0+pf,comb=aaL||lxe:lx_uni",
+            "l3q8": "sv:R=8,lanes=s0+s0b+pf,comb=aaL", "l2q10": "sv:R=10,lanes=s0+pf,comb=aaL",
+            "l2qx10": "sv:R=10,lanes=s0+pf,comb=aaL||lxe:lx_uni", "l3q10": "sv:R=10,lanes=s0+s0b+pf,comb=aaL",
+            "l2qx12": "sv:R=12,lanes=s0+pf,comb=aaL||lxe:lx_uni", "l3q12": "sv:R=12,lanes=s0+s0b+pf,comb=aaL",
+            "l2n8": "sv:R=8,lanes=s0+s0b,comb=aaL", "l2x8": "sv:R=8,lanes=s0+pfx,comb=aaL", "l2s8": "sv:R=8,lanes=s0+s0,comb=avg"}
+
+
+def waveTa():
+    """fresh test (96 docs per panel, never used for any choice): Huginn serial controls and frozen lane methods"""
+    J = []
+    for p in ("nat", "sol"):
+        for tag, R, arms in HUG_T_SER:
+            J.append(job(f"t_huginn_{tag}_{p}", "huginn", f"s{32 - R}/1:1+", p, "test", 96, arms, "test", 8, extra=HPROF, mp="last"))
+        J.append(job(f"t_huginn_seq_{p}", "huginn", "1:1+", p, "test", 96, "jac=jac", "test", 8, mp="last"))
+        for nm, a in HUG_T_SV.items():
+            J.append(job(f"t_huginn_{nm}_{p}", "huginn", "1:1+", p, "test", 96, f"{nm}={a}", "test", 8, extra=HPROF if "lxe" in a else "", mp="last"))
+    return J
+
+
+def waveTb():
+    """fresh test: Ouro (Full KV -> P3 -> 2-round bridge, frozen V2 corrector) and Dory controls"""
+    J = []
+    for m in ["ouro14t", "ouro26t", "dory"]:
+        for tag, sched, mp, depth, arms, extra in s0_specs(m):
+            for p in ("nat", "sol"):
+                na = arms.count("=")
+                bd = max(4, BD[fam(m)] * (2 if na <= 2 else 1))
+                J.append(job(f"t_{m}_{tag}_{p}", m, sched, p, "test", 96, arms, "test", bd, extra=extra, mp=mp, depth=depth))
+    return J
+
+
 def waveQ4o():
     """Ouro serial 4-loop traces under the P3 map (= seq) with native states, fit docs, for offline skip-predictor fits"""
     return [job(f"q4o_{m}_tr_{p}", m, "1:1+", p, "fit", 48, "tr=d4:tr:none:none", "q4o", 8, mp="0_1_3_3")
+            for m in ("ouro14t", "ouro26t") for p in ("nat", "sol")]
+
+
+def waveQ4x():
+    """Ouro serial traces plus the extra lane responses of a 2-round executor (F1(h0), F3(h0), F3(h1)), fit docs"""
+    return [job(f"q4x_{m}_trx_{p}", m, "1:1+", p, "fit", 48, "trx=d4:trx:none:none", "q4x", 8, mp="0_1_3_3")
             for m in ("ouro14t", "ouro26t") for p in ("nat", "sol")]
 
 
