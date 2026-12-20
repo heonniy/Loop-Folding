@@ -1,0 +1,1 @@
+{"name": "t_dory_fullt_nat", "cmd": "CUDA_VISIBLE_DEVICES={GPU} $LF_PY_LF scripts/lf_v5_roll.py --model dory --panel nat --role test --n_docs 96 --skip_docs 0 --N 256 --P 256 --sched '1:1+' --map full --depth 0 --exec full --bd 32 --arms 'jac=jac' --exp test --tag t_dory_fullt_nat"}
