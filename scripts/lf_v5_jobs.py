@@ -73,6 +73,34 @@ def waveQ1():
     return J
 
 
+def waveQ4s():
+    """Q4 last-map solver arms on V5 dev (48 docs x nat/sol, N=256): warm start, parallel multi-start lanes combined before
+    the final real round, serial round controls (one arm per job)"""
+    J = []
+    for R in (8, 10, 12):
+        arms = {f"pf{R}": f"sv:R={R},st=pf", f"l2a{R}": f"sv:R={R},lanes=s0+pf,comb=avg", f"l2q{R}": f"sv:R={R},lanes=s0+pf,comb=aaL",
+                f"l3q{R}": f"sv:R={R},lanes=s0+s0b+pf,comb=aaL", f"l3p{R}": f"sv:R={R},lanes=s0+pf+pfb,comb=aaL",
+                f"l2qx{R}": f"sv:R={R},lanes=s0+pf,comb=aaL||lxe:lx_uni"}
+        for nm, a in arms.items():
+            for p in ("nat", "sol"):
+                J.append(job(f"q4s_huginn_{nm}_{p}", "huginn", "1:1+", p, "dev", 48, f"{nm}={a}", "q4s", 8, extra=HPROF, mp="last"))
+    for R in (9, 11, 13):
+        for p in ("nat", "sol"):
+            J.append(job(f"q4s_huginn_r{R}_{p}", "huginn", "1:1+", p, "dev", 48, f"r{R}=sv:R={R}", "q4s", 8, mp="last"))
+    darms = {"dpf2": "sv:R=2,st=pf", "dl2q2": "sv:R=2,lanes=s0+pf,comb=aaL", "dl2a2": "sv:R=2,lanes=s0+pf,comb=avg", "dr3": "sv:R=3"}
+    for nm, a in darms.items():
+        for p in ("nat", "sol"):
+            J.append(job(f"q4s_dory_{nm}_{p}", "dory", "1:1+", p, "dev", 48, f"{nm}={a}", "q4s", 16, mp="last"))
+    return J
+
+
+def waveQ4h():
+    """Q4a e-homotopy lanes: trajectories under scaled e (x1.25..x3) saved for offline extrapolation tests (fit, 8 docs)"""
+    em = "orig,x1.25,x1.5,x2,x3,x0.5"
+    return [hjob(f"q4h_x32_{p}", p, f"--hist exact --dtype fp32 --emodes {em} --save_modes {em} --save_every 1 --ldep 31",
+                 n=8, exp="q4h") for p in ("nat", "sol")]
+
+
 if __name__ == "__main__":
     w = sys.argv[1]
     J = globals()[w]()

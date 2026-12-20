@@ -55,6 +55,7 @@ ap.add_argument("--profile", default="")
 ap.add_argument("--impl", default="fused", choices=["fused", "math", "gather", "triton"])
 ap.add_argument("--exp", default="p0")
 ap.add_argument("--tag", required=True)
+ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"], help="fp32: oracle / mechanism diagnostics only")
 ap.add_argument("--dry-run", action="store_true")
 args = ap.parse_args()
 
@@ -75,7 +76,7 @@ MAPL = parse_map(PRIMARY[FAM] if args.map == "primary" else args.map, D, FAM)
 MAPM = parse_map(PRIMARY[FAM] if args.map == "primary" and D == DREF else (args.map if D == DREF else PRIMARY[FAM]), DREF, FAM)
 check_map(segs, MAPL)
 psha = None
-PROF = {"kv": {}, "hid": {}, "r2": {}}
+PROF = {"kv": {}, "hid": {}, "r2": {}, "d4": {}}
 for pf in [p for p in args.profile.split(",") if p]:
     q = torch.load(os.path.expandvars(pf), map_location="cpu", weights_only=False)
     for k in PROF:
@@ -95,7 +96,7 @@ os.makedirs(OUT, exist_ok=True)
 json.dump(cfg, open(f"{OUT}/config_{CH}.json", "w"), indent=1, sort_keys=True)
 from loopfold.engine import Engine, load_native  # noqa: E402
 
-model, tok = load_native(spec, depth=DREF, dtype=torch.bfloat16)
+model, tok = load_native(spec, depth=DREF, dtype=torch.float32 if args.dtype == "fp32" else torch.bfloat16)
 model.requires_grad_(False)
 V.set_norm(model.model.norm.weight.float() if FAM == "ouro" else
            (model.transformer.core_block[-1].norm_4.weight.float() if FAM == "huginn" else None))

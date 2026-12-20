@@ -58,6 +58,7 @@ ap.add_argument("--save_every", type=int, default=2, help="save fp16 trajectorie
 ap.add_argument("--hist", default="exact", choices=["exact", "apx"])
 ap.add_argument("--arm_sched", default="s22/1:1+", help="deployable arm for --hist apx (Huginn r10 serial, map last)")
 ap.add_argument("--emodes", default="orig,x0,x0.5,x2,prevn,rot")
+ap.add_argument("--save_modes", default="orig", help="e-modes whose trajectories (all starts) are saved in fp16")
 ap.add_argument("--ldep", default="8,16,24,28,31")
 ap.add_argument("--leps", type=float, default=0.05)
 ap.add_argument("--dtype", default="fp32", choices=["bf16", "fp32"])
@@ -85,7 +86,7 @@ ROWS = [("T", m, s, None) for m in EM for s in STARTS] + [("L", "orig", "s0", d)
 NR = len(ROWS)
 RI = {(k, m, s, d): i for i, (k, m, s, d) in enumerate(ROWS)}
 cfg = dict(vars(args), protocol="lf-v5-htrace", revision=spec.revision, split_sha=SPLIT["roles_sha256"][:16], rows=ROWS,
-           arm_segs=asegs, runner_version=1)
+           arm_segs=asegs, runner_version=2)
 CH = config_hash(cfg)
 OUT = f"{RAW}/lf_v5/{args.exp}/{args.model}/{args.panel}_{args.role}/{args.tag}"
 os.makedirs(OUT, exist_ok=True)
@@ -204,8 +205,10 @@ for bi, batch in enumerate(batches):
             if analyse:
                 # ---- per-row e and start
                 en = e1.norm(dim=-1, keepdim=True)
-                emode = {"orig": e1, "x0": e1 * 0, "x0.5": e1 * 0.5, "x2": e1 * 2,
-                         "prevn": unit(e_prev) * en, "rot": unit(torch.randn(e1.shape, generator=gen, device="cuda")) * en}
+                emode = {"orig": e1, "prevn": unit(e_prev) * en, "rot": unit(torch.randn(e1.shape, generator=gen, device="cuda")) * en}
+                for m in EM:
+                    if m.startswith("x"):
+                        emode[m] = e1 * float(m[1:])
                 s0 = h0[:b]
                 s0b = G.s0[torch.arange(b, device="cuda"), pos - 1].float()
                 st = {"s0": s0, "s0b": s0b, "pf": prev_final}
@@ -308,23 +311,28 @@ for bi, batch in enumerate(batches):
                 if na % args.save_every == 0:
                     sv = torch.stack([Tv[:, RI[("T", "orig", s_, None)]] for s_ in STARTS])  # [3,D+1,b,H]
                     rec["traj16"] = sv.half().cpu()
+                    rec["trajm16"] = {m: torch.stack([Tv[:, RI[("T", m, s_, None)]] for s_ in STARTS]).half().cpu()
+                                      for m in args.save_modes.split(",") if m != "orig" and m in EM}
                     rec["e16"] = e1.half().cpu()
                     rec["lpn_top"] = lpn.topk(64, -1)  # native top-64 (values, ids) for offline KL proxies
                     rec["lpn_top"] = (rec["lpn_top"].values.cpu(), rec["lpn_top"].indices.cpu())
                 recs.append(rec)
                 na += 1
             e_prev = e1.clone()
-            # commit pass (history identical across rows)
+            # commit pass (history identical across rows). The readout of the committed final state writes this position's
+            # coda K/V (Huginn coda attends its own cache): without it later readouts would see an empty coda history.
             if args.hist == "exact":
                 X = h0
                 for i in range(D):
                     X = rig.group(i, X[None], e, posG, kmax, oracle=True)[0]
                 G.commit()
-                prev_final = X[:b].clone()
+                fin = X
             else:
                 ares = arig.run(h0, e, posG, kmax)
                 arig.commit(ares, e, c[1])
-                prev_final = ares["final"][:b].clone()
+                fin = ares["final"]
+            rig.readout(fin, c)
+            prev_final = fin[:b].clone()
             G.pos += 1
     torch.save({"recs": recs, "uids": [u for u, _, _ in batch], "rows": ROWS, "sec": time.time() - t0}, fn + ".tmp")
     os.replace(fn + ".tmp", fn)
