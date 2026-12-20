@@ -1,0 +1,242 @@
+[
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2q8_sol/l2q8",
+  "base": "t_huginn_r8_sol/jac",
+  "docs": 96,
+  "kl_method": 0.01724584080808967,
+  "kl_base": 0.021441436673110877,
+  "ratio": 0.8043230064763902,
+  "ci": [
+   0.7488604521647825,
+   0.8617232664672733
+  ],
+  "p_ratio_ge_1": 0.0
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l3q8_sol/l3q8",
+  "base": "t_huginn_r8_sol/jac",
+  "docs": 96,
+  "kl_method": 0.017076757676746584,
+  "kl_base": 0.021441436673110877,
+  "ratio": 0.7964371948154986,
+  "ci": [
+   0.7297871900061925,
+   0.8740997043801179
+  ],
+  "p_ratio_ge_1": 0.0
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2qx8_sol/l2qx8",
+  "base": "t_huginn_r8_sol/jac",
+  "docs": 96,
+  "kl_method": 0.015647883864793648,
+  "kl_base": 0.021441436673110877,
+  "ratio": 0.7297964265807446,
+  "ci": [
+   0.6764164560713285,
+   0.791319806309265
+  ],
+  "p_ratio_ge_1": 0.0
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_r8_sol/lxe",
+  "base": "t_huginn_r8_sol/jac",
+  "docs": 96,
+  "kl_method": 0.019171925935616195,
+  "kl_base": 0.021441436673110877,
+  "ratio": 0.8941530471071086,
+  "ci": [
+   0.8540014381496505,
+   0.9295928186305475
+  ],
+  "p_ratio_ge_1": 0.0
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2q10_sol/l2q10",
+  "base": "t_huginn_r10_sol/jac",
+  "docs": 96,
+  "kl_method": 0.007466840948820088,
+  "kl_base": 0.008814223400926496,
+  "ratio": 0.8471354320376336,
+  "ci": [
+   0.75924432228343,
+   0.9695502615543574
+  ],
+  "p_ratio_ge_1": 0.008
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l3q10_sol/l3q10",
+  "base": "t_huginn_r10_sol/jac",
+  "docs": 96,
+  "kl_method": 0.007444204006462782,
+  "kl_base": 0.008814223400926496,
+  "ratio": 0.8445672032411039,
+  "ci": [
+   0.7356614727458343,
+   1.0093348247504745
+  ],
+  "p_ratio_ge_1": 0.033
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2qx10_sol/l2qx10",
+  "base": "t_huginn_r10_sol/jac",
+  "docs": 96,
+  "kl_method": 0.006927829865481671,
+  "kl_base": 0.008814223400926496,
+  "ratio": 0.7859830129508018,
+  "ci": [
+   0.6907140864475204,
+   0.9219055922307106
+  ],
+  "p_ratio_ge_1": 0.003
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_r10_sol/lxe",
+  "base": "t_huginn_r10_sol/jac",
+  "docs": 96,
+  "kl_method": 0.008185441741115762,
+  "kl_base": 0.008814223400926496,
+  "ratio": 0.9286628405918733,
+  "ci": [
+   0.8993789046408676,
+   0.9565631305211264
+  ],
+  "p_ratio_ge_1": 0.0
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l3q12_sol/l3q12",
+  "base": "t_huginn_r12_sol/jac",
+  "docs": 96,
+  "kl_method": 0.003931799956155508,
+  "kl_base": 0.004292640176901308,
+  "ratio": 0.9159397932564948,
+  "ci": [
+   0.7432210514611571,
+   1.1718884867053414
+  ],
+  "p_ratio_ge_1": 0.2145
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2qx12_sol/l2qx12",
+  "base": "t_huginn_r12_sol/jac",
+  "docs": 96,
+  "kl_method": 0.0036709608511356147,
+  "kl_base": 0.004292640176901308,
+  "ratio": 0.8551755329713052,
+  "ci": [
+   0.708929730203141,
+   1.1048055457097046
+  ],
+  "p_ratio_ge_1": 0.1035
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_r12_sol/lxe",
+  "base": "t_huginn_r12_sol/jac",
+  "docs": 96,
+  "kl_method": 0.0038838806147075333,
+  "kl_base": 0.004292640176901308,
+  "ratio": 0.9047766536796376,
+  "ci": [
+   0.8801906632271408,
+   0.9273643893815346
+  ],
+  "p_ratio_ge_1": 0.0
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2s8_sol/l2s8",
+  "base": "t_huginn_r8_sol/jac",
+  "docs": 96,
+  "kl_method": 0.021468171788869804,
+  "kl_base": 0.021441436673110877,
+  "ratio": 1.0012468901299163,
+  "ci": [
+   0.9995442762533269,
+   1.0029396335037146
+  ],
+  "p_ratio_ge_1": 0.9165
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2x8_sol/l2x8",
+  "base": "t_huginn_r8_sol/jac",
+  "docs": 96,
+  "kl_method": 0.01954231326338611,
+  "kl_base": 0.021441436673110877,
+  "ratio": 0.9114274179161509,
+  "ci": [
+   0.864421245678319,
+   0.9575417040410945
+  ],
+  "p_ratio_ge_1": 0.0
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2n8_sol/l2n8",
+  "base": "t_huginn_r8_sol/jac",
+  "docs": 96,
+  "kl_method": 0.02047923974618023,
+  "kl_base": 0.021441436673110877,
+  "ratio": 0.9551244190582941,
+  "ci": [
+   0.9259115604480509,
+   0.985277510766304
+  ],
+  "p_ratio_ge_1": 0.001
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2q8_sol/l2q8",
+  "base": "t_huginn_l2x8_sol/l2x8",
+  "docs": 96,
+  "kl_method": 0.01724584080808967,
+  "kl_base": 0.01954231326338611,
+  "ratio": 0.8824871741464179,
+  "ci": [
+   0.8310066431038703,
+   0.9414505499256917
+  ],
+  "p_ratio_ge_1": 0.0
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "method": "t_huginn_l2q8_sol/l2q8",
+  "base": "t_huginn_r9_sol/r9",
+  "docs": 96,
+  "kl_method": 0.01724584080808967,
+  "kl_base": 0.013575616771934959,
+  "ratio": 1.2703541281264075,
+  "ci": [
+   1.1667147522675057,
+   1.392483101980654
+  ],
+  "p_ratio_ge_1": 1.0
+ }
+]

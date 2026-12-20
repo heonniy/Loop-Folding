@@ -1,4 +1,4 @@
-# RUN STATUS — LF V5 (진행 중)
+# RUN STATUS — LF V5 (완료, 2026-12-20 22:25 KST)
 
 - Plan: `docs/LF_V5_RECOVERY_GUIDED_PARALLEL_FOLDING.md` (commit 2cf5f26)
 - Namespace: `scripts/lf_v5_*`, `src/loopfold/lf_v5_*`, `configs/lf_v5`, `analysis/lf_v5`, `results/lf_v5`, `$LF_RAW/lf_v5`
@@ -9,9 +9,13 @@
 
 | wave | 내용 | GPU | 상태 |
 |---|---|---|---|
-| S0 | Stage 0 matched controls, V5 dev, 50 jobs | 0–5 | running |
-| Q1 | Huginn e-mode attraction, adapter geometry, late sensitivity (fit 16 docs, FP32/BF16, exact/own history) | 0–5 | running |
-| Q4h | Huginn scaled-e trajectories for e-homotopy lanes (fit 8 docs) | 0–5 | running |
+| S0 / S0r | Stage 0 matched controls, V5 dev (50 + OOM 재실행 2) | 0–5 | done |
+| Q1 | Huginn e-mode attraction, adapter geometry, late sensitivity (runner v2; v1은 coda 버그로 무효화) | 0–5 | done |
+| Q4h | Huginn e-scaled trajectories (e-homotopy, offline) | 0–5 | done (실패한 방법) |
+| Q4s / Q4a / Q2 | Huginn lane solver arms, 정보 제거 ablation, 결합 위치 (dev) | 0–5 | done |
+| Q4o / Q4x | Ouro serial trace + extra lane dumps (fit), skip predictor와 terminal readout fit | 0–5 | done (실패한 방법) |
+| bench | hser, hlane, ouro, ouro2 (독점 GPU 0/2/3) | 0, 2, 3 | done |
+| Ta (nat, sol) / Tb / Tbr / Tbr2 | fresh test 96문서, 동결 arm | 0–5 | done |
 
 ## 작업 기록 (실측, 작은 표본 — 확정 아님)
 
@@ -35,3 +39,11 @@
 
   FP32, central FD, t=0.005 결과도 같다: none 0.157, exact:exact 4.13e-2, exact:fd 0.744, exact:fdr 0.421.
   해석: 두 loop 분량의 변위에서는 정확한 1차 응답도 무보정보다 나쁘다(강한 비선형).
+
+## 완료 요약
+
+- 결과: `RESULTS_LF_V5.md`, findings 6개(`findings/lf_v5_*.md`).
+- 분석: `analysis/lf_v5/`(s0_dev, q1_fit, q4s_dev, q4h_offline, q4o/q4x fits, test, paired_test, frontier_dev / test).
+- bench: `results/lf_v5/bench/`.
+- job-hours 68.8(15 wave). bench는 독점 GPU에서 약 6 GPU-hour.
+- 24h loop_model 실행은 V5 종료 후 GPU 0–5에서 다시 시작한다.

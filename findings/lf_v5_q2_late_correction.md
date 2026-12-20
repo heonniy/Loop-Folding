@@ -38,6 +38,8 @@ R round serial 실행(r8 = s24/1:1+)의 오차는 truncation 오차이고, 마�
 
 참고로 V4의 late secant corrector `pPC`(W8K2, `ps.pf.sec.fc`)는 R=8에서 1.95e-2 / 1.98e-2다. 같은 R의 late-only lane 결합과 같은 수준이다.
 
+fresh test(동결 arm, 96문서)는 late-only 결합만 포함한다. l2q8 / r8 = 0.840 [0.810, 0.868](nat), 0.804 [0.749, 0.862](sol)이다. late-only 우위가 재현되었다. every-k와 terminal 변형은 dev에서 열등해서 동결하지 않았다.
+
 ## 3. 해석
 
 1. late only가 가장 좋다. 결합 직후 실제 round가 한 번 더 돌면서 다음 두 가지가 함께 얻어진다.

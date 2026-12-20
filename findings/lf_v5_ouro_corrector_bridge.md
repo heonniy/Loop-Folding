@@ -24,6 +24,20 @@ V2 corrector는 수정 없이 재사용했고 fitted 상태다.
 
 V2 corrector가 재현되었다. Full KV 3-round에서 ret/h2는 jac 대비 ×0.72–0.79(nat), ×0.59–0.77(sol)이다. V2 test에서 보고된 ×0.68–0.70과 같은 범위다.
 
+### 1.1 Fresh test 확인 (96문서, 문서 paired bootstrap)
+
+| 비교 | 14t nat | 14t sol | 26t nat | 26t sol |
+|---|---|---|---|---|
+| Full KV: ret / jac | 0.799 [0.780, 0.818] | 0.731 [0.686, 0.775] | 0.737 [0.709, 0.764] | 0.569 [0.533, 0.606] |
+| P3: ret / path013 | 1.009 [0.968, 1.048] | 1.042 [0.945, 1.164] | **1.168 [1.087, 1.281]** | **1.268 [1.190, 1.347]** |
+| 2-round: h2 / path03 | 1.004 [0.997, 1.009] | 0.959 [0.938, 0.979] | 0.971 [0.954, 0.985] | 0.932 [0.914, 0.949] |
+
+test KL:
+- 14t nat: fullt 7.8e-4, seq 1.22e-2, Full KV ret 1.77e-2, P3 ret 2.79e-2, path013 2.77e-2, 2-round 0.155–0.159.
+- 26t nat: Full KV ret 1.23e-2, P3 ret 2.22e-2, path013 1.90e-2, 2-round 8.2e-2.
+
+2-round에서 h2가 path03보다 3–7% 좋은 것(sol, 26t)은 corrector 효과가 아니다. 같은 executor의 jac와 h2가 같고(예: 14t sol 3.47e-2 vs 3.46e-2), 차이는 KV map(0_1_3_3 vs 0_3_3_3)에서 온다.
+
 ## 2. 지연시간 (ouro14t, ctx 2048, ms/token; 모든 baseline을 같은 phys executor로 맞춤)
 
 | executor | B1 | B8 | B32 | B32 peak memory |
