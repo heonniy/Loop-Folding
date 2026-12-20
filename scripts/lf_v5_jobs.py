@@ -94,6 +94,25 @@ def waveQ4s():
     return J
 
 
+def waveQ4a():
+    """information-removal ablations of the multi-start lanes (Huginn, V5 dev): no warm-start information (two native-noise
+    starts), wrong-token warm start (another row's previous final), and identical lanes (must equal serial)"""
+    J = []
+    for R in (8, 10):
+        arms = {f"l2n{R}": f"sv:R={R},lanes=s0+s0b,comb=aaL", f"l2x{R}": f"sv:R={R},lanes=s0+pfx,comb=aaL",
+                f"l2s{R}": f"sv:R={R},lanes=s0+s0,comb=avg"}
+        for nm, a in arms.items():
+            for p in ("nat", "sol"):
+                J.append(job(f"q4a_huginn_{nm}_{p}", "huginn", "1:1+", p, "dev", 48, f"{nm}={a}", "q4s", 8, mp="last"))
+    return J
+
+
+def waveQ4o():
+    """Ouro serial 4-loop traces under the P3 map (= seq) with native states, fit docs, for offline skip-predictor fits"""
+    return [job(f"q4o_{m}_tr_{p}", m, "1:1+", p, "fit", 48, "tr=d4:tr:none:none", "q4o", 8, mp="0_1_3_3")
+            for m in ("ouro14t", "ouro26t") for p in ("nat", "sol")]
+
+
 def waveQ4h():
     """Q4a e-homotopy lanes: trajectories under scaled e (x1.25..x3) saved for offline extrapolation tests (fit, 8 docs)"""
     em = "orig,x1.25,x1.5,x2,x3,x0.5"

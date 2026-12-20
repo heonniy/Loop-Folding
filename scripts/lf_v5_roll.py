@@ -87,6 +87,7 @@ cfg = dict(vars(args), protocol="lf-v5-roll", revision=spec.revision, split_sha=
            lane_evals=sum(s[1] * s[2] for s in segs), runner_version=1)
 cfg.pop("dry_run")
 CH = config_hash(cfg)
+DUMP = []
 OUT = f"{RAW}/lf_v5/{args.exp}/{args.model}/{args.panel}_{args.role}/{args.tag}"
 print(json.dumps({"store": OUT, "hash": CH, "segs": segs, "map": MAPL, "mapM": MAPM, "depth": D, "arms": [a.name for a in ARMS],
                   "docs": len(docs)}), flush=True)
@@ -220,6 +221,10 @@ for bi, batch in enumerate(batches):
             h0, e, c = rig.begin(ids.repeat(A), posE, kmax)
             res = rig.run_arm(h0, e, posE, kmax, args.exec)
             live += res.get("live", 0)
+            if "dump" in res:  # [D+1,A*b,H] executor states + native per-loop states, valid tokens only (offline fits)
+                wm = w.bool()
+                DUMP.append({"x": res["dump"].view(D + 1, A, b, -1)[:, 0][:, wm].half().cpu(), "nat": hsn[:, wm].half().cpu(),
+                             "uid": [batch[j][0] for j in range(b) if bool(wm[j])], "k": k})
             lp = torch.log_softmax(rig.readout(res["final"], c), -1).view(A, b, -1)
             R["kl"][:, :, k] = (pn * (lpn - lp)).sum(-1)
             R["nll"][:, :, k] = -lp.gather(-1, nxt.view(1, b, 1).expand(A, b, 1))[..., 0]
@@ -246,6 +251,9 @@ for bi, batch in enumerate(batches):
     st = {k_: float(v_) for k_, v_ in rig.stats.items()}
     out.update(valid=val.cpu().numpy(), uids=np.array([u for u, _, _ in batch]), arms=np.array([a.name for a in ARMS]),
                nF=rig.nF, lane_evals=rig.lane_evals, live=live, n_tok=n_tok, sec=time.time() - t0, stats=json.dumps(st))
+    if DUMP:
+        torch.save(DUMP, fn[:-4] + "_dump.pt")
+        DUMP.clear()
     np.savez_compressed(fn + ".tmp.npz", **out)
     os.replace(fn + ".tmp.npz", fn)
     v_ = out["valid"]

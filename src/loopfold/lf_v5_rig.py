@@ -96,6 +96,8 @@ class Rig5(Rig4):
         st = {"s0": h0, "pf": pf,
               "pfb": self.prev[D - 1] if self.prev is not None else h0,  # previous token's last evaluated input
               "s0b": self.E.s0[torch.arange(self.E.B, device=h0.device), (pos - 1).clamp_min(0)].float() if self.E.fam == "huginn" else h0}
+        if "pfx" in starts:  # information-removal control: another row's previous final (in-distribution, wrong token)
+            st["pfx"] = torch.roll(pf, 1, 0) if pf.shape[0] > 1 else h0
         X = torch.stack([st[s_] for s_ in starts])  # [M,B,H]
         M = X.shape[0]
         live = 0
@@ -165,6 +167,24 @@ class Rig5(Rig4):
             return co.get("at", 0.0) * Pd + co.get("ao", 0.0) * (dvec - Pd)
         raise ValueError(mode)
 
+    @staticmethod
+    def _pred(P, k, h0, h1):
+        """fitted predictor of the depth-k state from (h0, h1): p = h1 + d @ A_k + h1 @ B_k + c_k, d = h1 - h0; A_k, B_k are
+        [H,H] (ridge) or [H] (diagonal) tensors; missing terms are zero. Ouro: then retracted to the RMS of h1 (states are
+        output-normalised)."""
+        q = P[k]
+        d = h1 - h0
+        out = h1.clone()
+        for nm, x in (("A", d), ("B", h1)):
+            if nm in q:
+                W = q[nm].to(h1.device)
+                out = out + (x * W if W.dim() == 1 else x @ W)
+        if "c" in q:
+            out = out + q["c"].to(h1.device)
+        if q.get("retract", False):
+            out = V.retract(out, h1)
+        return out
+
     def run_d4(self, h0, e, pos, kmax, collect=False):
         assert self.D == 4
         arm = self.arms[0]
@@ -172,8 +192,21 @@ class Rig5(Rig4):
         Y1 = self.group_lanes([0], h0[None], e, pos, kmax)
         h1 = Y1[0]
         self.evin[0] = h0
+        if cf["pred"] == "tr":  # serial 4-loop trace (= seq under the map); returns all states for offline predictor fits
+            xs = [h0, h1]
+            for i in (1, 2, 3):
+                self.evin[i] = xs[-1]
+                xs.append(self.group_lanes([i], xs[-1][None], e, pos, kmax)[0])
+            xcs = torch.stack(xs)
+            self.prev = xcs
+            return {"final": xs[-1], "xc": xcs, "live": 4, "dump": xcs}
         if cf["pred"] == "c":
             p2 = p3 = h1
+        elif cf["pred"].startswith("fit"):  # fitted skip predictor (offline calibration on fit docs): p_k = h1 + P_k(h1 - h0, h1)
+            P = self.prof["d4"][cf["key"]]["pred"]
+            p2, p3 = self._pred(P, 2, h0, h1), self._pred(P, 3, h0, h1)
+            if cf["pred"] == "fit2":  # lane 2 probes the predicted h2 only; lane 3 keeps the predicted h3
+                pass
         else:
             raise ValueError(cf["pred"])
         Y2 = self.group_lanes([1, 2, 3], torch.stack([h1, p2, p3]), e, pos, kmax)
