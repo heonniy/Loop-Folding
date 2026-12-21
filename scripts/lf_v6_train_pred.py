@@ -44,7 +44,12 @@ t0 = time.time()
 rows, uids, files = [], [], []
 for g_ in args.data.split(","):
     for d in sorted(glob.glob(os.path.expandvars(g_))):
-        for f in sorted(glob.glob(f"{d}/b*_dump.pt")):
+        dn = sorted(glob.glob(f"{d}/done_*.json"), key=os.path.getmtime)
+        if not dn:
+            print("skip (no complete run):", d, flush=True)
+            continue
+        h = os.path.basename(dn[-1])[5:-5]  # newest COMPLETE run only (a code change re-hashes a store; never mix copies)
+        for f in sorted(glob.glob(f"{d}/b*_{h}_dump.pt")):
             files.append(f)
             for r in torch.load(f, weights_only=False):
                 rows.append(r["x"])  # [18,n,H] fp16

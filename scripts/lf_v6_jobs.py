@@ -242,6 +242,46 @@ def waveT1():
     return J
 
 
+def waveH2c():
+    """H2c warm-start mixing frontier (one arm per job: Rig6.run_arm executes arms[0] only; pairing is by document, all
+    jobs use the same docs and rows): serial+lxe (single sv lane from s0 = serial) vs the mixed start mw*s0 + (1-mw)*pf
+    (+lxe), mw 0.5 / 0.4, at R = 6..16; dev 48 x nat/sol, plus the long panel (24 composite docs, P = 2048) at R 6/8/10/12"""
+    J = []
+    for R in (6, 7, 8, 9, 10, 11, 12, 13, 14, 16):
+        A = {"ser": f"sv:R={R}{LX}", "mix": f"sv:R={R},st=mix{LX}", "mix4": f"sv:R={R},st=mix,mw=0.4{LX}"}
+        for nm, a in A.items():
+            for p in ("nat", "sol"):
+                J.append(svjob(f"h2c_huginn_{nm}{R}_{p}", a, p, exp="h2c"))
+            if R in (6, 8, 10, 12) and nm != "mix4":
+                J.append(svjob(f"h2c_huginn_{nm}{R}_long", a, "nat", role="long", n=24, N=256, exp="h2c", P=2048))
+    return J
+
+
+def waveT1t():
+    """training jobs of waveT1 only (small memory; run at a higher free-memory threshold than the rollouts)"""
+    return [j for j in waveT1() if j["name"].startswith("t_")]
+
+
+def waveT1e():
+    """evaluation jobs of waveT1 (launched after waveT1t has finished; checkpoints must exist)"""
+    J = [j for j in waveT1() if j["name"].startswith("e_")]
+    for j in J:
+        j.pop("after", None)
+    return J
+
+
+def waveGD():
+    """gate diagnosis (dev 16 docs, N128): teacher-style dumps of c ('cd') and of the learned net under its own history
+    ('nnd', dir seed 0) for both models on nat/sol"""
+    J = []
+    for m in ("ouro14t", "ouro26t"):
+        for p in ("nat", "sol"):
+            J.append(job(f"gd_cd_{m}_{p}", m, "1:1+", p, "dev", 16, "a=d4:cd:none:none", "gdiag", 16, N=128, mp="0_1_3_3"))
+            J.append(job(f"gd_nnd_{m}_{p}", m, "1:1+", p, "dev", 16, "a=d4:nnd:none:none", "gdiag", 16, N=128, mp="0_1_3_3",
+                         extra=f"--net $LF_RAW/lf_v6/gate/ckpt/{m}_dir_s0.pt"))
+    return J
+
+
 if __name__ == "__main__":
     w = sys.argv[1]
     J = globals()[w]()
