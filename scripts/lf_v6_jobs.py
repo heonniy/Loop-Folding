@@ -217,6 +217,31 @@ def waveG1():
             for m in ("ouro14t", "ouro26t") for p in ("nat", "sol")]
 
 
+GATE_VARIANTS = {"dir": "--loss dir --r 256 --depth 2", "mse": "--loss mse --r 256 --depth 2", "lin": "--loss dir --r 256 --depth 0"}
+
+
+def waveT1():
+    """training gate, round 1 (findings/lf_v6_training_gate.md): fit the Ouro two-round predictor on the G1 teacher dumps
+    (fit role, nat+sol pooled; dir loss x3 seeds, mse control, depth-0 linear control), then evaluate each checkpoint
+    with the deployable 'nn' executor on dev 48 x nat/sol (N256, same docs as Stage 0), next to c and cd"""
+    J = []
+    for m in ("ouro14t", "ouro26t"):
+        for p in ("nat", "sol"):
+            J.append(job(f"e_c_{m}_{p}", m, "1:1+", p, "dev", 48, "a=d4:c:none:none", "gate", 16, mp="0_1_3_3"))
+        runs = [("dir", s) for s in (0, 1, 2)] + [("mse", 0), ("lin", 0)]
+        for v, sd in runs:
+            ck = f"$LF_RAW/lf_v6/gate/ckpt/{m}_{v}_s{sd}.pt"
+            t = f"t_{m}_{v}_s{sd}"
+            J.append({"name": t, "cmd": f"CUDA_VISIBLE_DEVICES={{GPU}} $LF_PY_KVP scripts/lf_v6_train_pred.py --model {m} "
+                      f"--data '$LF_RAW/lf_v6/gate/{m}/*_fit/g_cd_{m}_*' --out {ck} {GATE_VARIANTS[v]} --seed {sd}"})
+            for p in ("nat", "sol"):
+                e = job(f"e_nn_{m}_{v}_s{sd}_{p}", m, "1:1+", p, "dev", 48, "a=d4:nn:none:none", "gate", 16, mp="0_1_3_3",
+                        extra=f"--net {ck}")
+                e["after"] = [t]
+                J.append(e)
+    return J
+
+
 if __name__ == "__main__":
     w = sys.argv[1]
     J = globals()[w]()
