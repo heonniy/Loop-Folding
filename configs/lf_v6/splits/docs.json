@@ -1,0 +1,4976 @@
+{
+ "excludes": [
+  "policy_v1",
+  "csr_v1",
+  "lf_v2",
+  "lf_v3",
+  "lf_v4",
+  "lf_v5"
+ ],
+ "frozen_at": "2026-12-21T19:22:14+0900",
+ "licenses": {
+  "gsm8ktr": "MIT",
+  "hotpot": "CC BY-SA 4.0",
+  "math500": "MIT (MATH: MIT)"
+ },
+ "meta": {
+  "gsm8ktr/1006": {
+   "group": "gsm:9fd78038357532f0",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "c2a0931fc1c571ba"
+  },
+  "gsm8ktr/1030": {
+   "group": "gsm:d8d07d081ce373be",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "3341cb8757861b67"
+  },
+  "gsm8ktr/1032": {
+   "group": "gsm:e0d1ecc409780b80",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "7afbca9c4a9c1822"
+  },
+  "gsm8ktr/1041": {
+   "group": "gsm:98fe969e632ebc50",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "b3c5c6af83b23818"
+  },
+  "gsm8ktr/1073": {
+   "group": "gsm:d6811a3d5a50352f",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "5777172806d7a89c"
+  },
+  "gsm8ktr/1125": {
+   "group": "gsm:9f909c5a584d9a2d",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "978a7618862b91e8"
+  },
+  "gsm8ktr/117": {
+   "group": "gsm:d1f6529fbb5c4ef3",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "aa23fc76346691b4"
+  },
+  "gsm8ktr/1199": {
+   "group": "gsm:7f4222867aa4d79a",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "df1e360d3faf2c3c"
+  },
+  "gsm8ktr/123": {
+   "group": "gsm:f58f862b8a50115c",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "7cc15d375f72a490"
+  },
+  "gsm8ktr/1298": {
+   "group": "gsm:f8025f0a2e437d73",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "6306a27fdf5ad9c3"
+  },
+  "gsm8ktr/1304": {
+   "group": "gsm:5133e73039ce7985",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "0fc2b66b2f3b2144"
+  },
+  "gsm8ktr/1312": {
+   "group": "gsm:d9ba6c224c331bdc",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "4f0f1d081d61a525"
+  },
+  "gsm8ktr/1315": {
+   "group": "gsm:b3a11a8231e72b8b",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "df9986cecd411001"
+  },
+  "gsm8ktr/1335": {
+   "group": "gsm:5e24506fa07de6fc",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "67c4b3a81a71e3c6"
+  },
+  "gsm8ktr/1386": {
+   "group": "gsm:d2c0e51c47294113",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "fa4be5e7d079132d"
+  },
+  "gsm8ktr/1389": {
+   "group": "gsm:bbbd4e385f612d3e",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "6ac06457da95ea07"
+  },
+  "gsm8ktr/1406": {
+   "group": "gsm:410f5fff1f4d111e",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "234f5114066eff15"
+  },
+  "gsm8ktr/1408": {
+   "group": "gsm:43217a1a79264277",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "08aed09103a01484"
+  },
+  "gsm8ktr/1454": {
+   "group": "gsm:5e83c761ef9795f2",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "7580ee7167d54325"
+  },
+  "gsm8ktr/1455": {
+   "group": "gsm:ca7fa08c892bc780",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "2857bc70ec0983e6"
+  },
+  "gsm8ktr/1509": {
+   "group": "gsm:9a8f42bb149d495d",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "0e96d8d527dfa257"
+  },
+  "gsm8ktr/1527": {
+   "group": "gsm:ce4678d4c09b2cfa",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "e004775f2b469d05"
+  },
+  "gsm8ktr/1547": {
+   "group": "gsm:493c918505cb73e1",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "403be773519dddca"
+  },
+  "gsm8ktr/1552": {
+   "group": "gsm:6f1f9f6bb30e4e5f",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "cfea41638e17a49c"
+  },
+  "gsm8ktr/1574": {
+   "group": "gsm:5fe60c1c7fe2f5d3",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "b8c71b572e22332a"
+  },
+  "gsm8ktr/1617": {
+   "group": "gsm:d107678d89ccb494",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "e950679fe5677969"
+  },
+  "gsm8ktr/1643": {
+   "group": "gsm:d19b6a95de25866a",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "028f2ad47230a795"
+  },
+  "gsm8ktr/1646": {
+   "group": "gsm:c6a989c9363acd86",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "f0f5aeaa6ce0a90b"
+  },
+  "gsm8ktr/1706": {
+   "group": "gsm:26b51259dc795ce3",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "704b2f0100d378e6"
+  },
+  "gsm8ktr/1710": {
+   "group": "gsm:bdbb69875c869071",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "c687fa5879b7108b"
+  },
+  "gsm8ktr/1778": {
+   "group": "gsm:0094c824884b9428",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "0ffcb5ae713e58aa"
+  },
+  "gsm8ktr/1782": {
+   "group": "gsm:a54fa10f1fbbc00c",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "bdd4bcfac546508a"
+  },
+  "gsm8ktr/1790": {
+   "group": "gsm:5230714d6ea88bbc",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "7e5b95d8f3ccb061"
+  },
+  "gsm8ktr/1794": {
+   "group": "gsm:486afda0a8475dfa",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "faa633e6185bb39e"
+  },
+  "gsm8ktr/1811": {
+   "group": "gsm:c814ad4390dc1eec",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "26e717eea2fa8a4a"
+  },
+  "gsm8ktr/1812": {
+   "group": "gsm:20a93f8270ad0a30",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "f82f468cdd4039e7"
+  },
+  "gsm8ktr/1888": {
+   "group": "gsm:6be659cc1fed8167",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "7981222fa4686c1b"
+  },
+  "gsm8ktr/189": {
+   "group": "gsm:5f06e6291312ff69",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "7b21b060d15fae0d"
+  },
+  "gsm8ktr/1913": {
+   "group": "gsm:8b9ecfaa7823784d",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "025f7d852e5df539"
+  },
+  "gsm8ktr/1942": {
+   "group": "gsm:ca823c7b959c2792",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "64850bf2fc5f5bc7"
+  },
+  "gsm8ktr/1951": {
+   "group": "gsm:d25c7ca238b4525e",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "15b095f5c73c5c3c"
+  },
+  "gsm8ktr/1962": {
+   "group": "gsm:d3731477c0e451d5",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "a9387121a45033f4"
+  },
+  "gsm8ktr/2073": {
+   "group": "gsm:678037c2b6887a07",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "998b4d8d376386f8"
+  },
+  "gsm8ktr/2082": {
+   "group": "gsm:b7cffe7f47ceddf4",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "9cf7f59ec9053af9"
+  },
+  "gsm8ktr/2087": {
+   "group": "gsm:73a1e1082d44a556",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "552e6bc4cf2b7ce6"
+  },
+  "gsm8ktr/2128": {
+   "group": "gsm:f3dbc1e6d4f447fe",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "53f058a959f8a1dd"
+  },
+  "gsm8ktr/2171": {
+   "group": "gsm:795b1cc2311c3efb",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "0d73c0d04ffa9fa1"
+  },
+  "gsm8ktr/2177": {
+   "group": "gsm:611ad664827767dc",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "8dc87f4ffa79a001"
+  },
+  "gsm8ktr/2196": {
+   "group": "gsm:500eeac11ff6c2a8",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "7e7771cd97e51096"
+  },
+  "gsm8ktr/2204": {
+   "group": "gsm:2faa15ee51503466",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "0a276c5e7184cf05"
+  },
+  "gsm8ktr/2225": {
+   "group": "gsm:9f395fbd6ab115ca",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "cb788920213acd70"
+  },
+  "gsm8ktr/2235": {
+   "group": "gsm:e4917649605bbe94",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "3efcb3038bcfd841"
+  },
+  "gsm8ktr/2255": {
+   "group": "gsm:788e28cbebe099d3",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "1e5493a1a129ff71"
+  },
+  "gsm8ktr/2267": {
+   "group": "gsm:1f21f25f843c1f76",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "5719620b5ea0e7fc"
+  },
+  "gsm8ktr/2279": {
+   "group": "gsm:3f51ad6b75ef573d",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "3f8edfb301722790"
+  },
+  "gsm8ktr/2311": {
+   "group": "gsm:6aeaad54b8322708",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "94f824705a7d7dd2"
+  },
+  "gsm8ktr/2328": {
+   "group": "gsm:6bfcdaa58b53eba4",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "f1426dc391a5a713"
+  },
+  "gsm8ktr/2339": {
+   "group": "gsm:a15102d1f84e5907",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "fc9f77c80784e1d3"
+  },
+  "gsm8ktr/2346": {
+   "group": "gsm:f53296db8c909314",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "fa33c86d100e5489"
+  },
+  "gsm8ktr/2378": {
+   "group": "gsm:6a7b39c5e60632be",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "bfab3c9d53e55b4d"
+  },
+  "gsm8ktr/2394": {
+   "group": "gsm:71a2843209b9071e",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "30edf9d33f4565d7"
+  },
+  "gsm8ktr/2396": {
+   "group": "gsm:5cf6c4e71b8f0ca1",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "ce3e2942d57ea90f"
+  },
+  "gsm8ktr/2414": {
+   "group": "gsm:0e1a72d5fba1aaf9",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "129d2c9e94bca4ac"
+  },
+  "gsm8ktr/2492": {
+   "group": "gsm:0da29d6c544c5f11",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "7292c0d115336d83"
+  },
+  "gsm8ktr/2507": {
+   "group": "gsm:5230128ea0d1ac43",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "43f0905e0b90a37f"
+  },
+  "gsm8ktr/2510": {
+   "group": "gsm:a5e4fb95c3269506",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "a832f1f39bb78f58"
+  },
+  "gsm8ktr/2513": {
+   "group": "gsm:f0480b281d9d410f",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "9aec85ef1cf38c00"
+  },
+  "gsm8ktr/2515": {
+   "group": "gsm:1f0ba5a16a768ea6",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "07816be0c8b34ee5"
+  },
+  "gsm8ktr/2524": {
+   "group": "gsm:bb3d6ca3d503123f",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "1999e3137047edbf"
+  },
+  "gsm8ktr/2525": {
+   "group": "gsm:a1fa6ca385d93c4a",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "668b48306598ddca"
+  },
+  "gsm8ktr/255": {
+   "group": "gsm:704b6e1622a9265d",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "773e3439d8563543"
+  },
+  "gsm8ktr/261": {
+   "group": "gsm:76a962f573e3a84e",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "7994b162be06fd9b"
+  },
+  "gsm8ktr/2623": {
+   "group": "gsm:27647bcea4e817e1",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "99eb0051a08fc07b"
+  },
+  "gsm8ktr/2639": {
+   "group": "gsm:1a3c6fd6ee1881f8",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "200e378804173d99"
+  },
+  "gsm8ktr/2656": {
+   "group": "gsm:0684be7a9596d711",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "ff83e967e7d6c999"
+  },
+  "gsm8ktr/2677": {
+   "group": "gsm:80c981f138cc872f",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "1710b874a439bae1"
+  },
+  "gsm8ktr/2684": {
+   "group": "gsm:f3ca399ea6b5aca5",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "e8af8de9dc5da9ea"
+  },
+  "gsm8ktr/2688": {
+   "group": "gsm:63c9510c70c983e8",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "b17c19fa6474c678"
+  },
+  "gsm8ktr/2693": {
+   "group": "gsm:35bddbc7a17b6dda",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "b633f6ccf8ec66c9"
+  },
+  "gsm8ktr/2738": {
+   "group": "gsm:5a9744339b233847",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "33b3116bb69f7ffe"
+  },
+  "gsm8ktr/2747": {
+   "group": "gsm:fa8c0abe698e2b04",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "093266dcdec43b78"
+  },
+  "gsm8ktr/2753": {
+   "group": "gsm:4ef5b4089d4c706a",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "d798ec92f5d5773e"
+  },
+  "gsm8ktr/2773": {
+   "group": "gsm:80c92c25ac32942d",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "a6cba43e9d108da3"
+  },
+  "gsm8ktr/2788": {
+   "group": "gsm:61555ceea3f61dd7",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "a233a9c5e3ec1d4e"
+  },
+  "gsm8ktr/2831": {
+   "group": "gsm:9dde4b66ef616009",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "975ac8723daaf008"
+  },
+  "gsm8ktr/2919": {
+   "group": "gsm:a168cf92e7effaf7",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "ad223200a4dbf836"
+  },
+  "gsm8ktr/2921": {
+   "group": "gsm:1497213771e26a0c",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "a8285e88bfecf074"
+  },
+  "gsm8ktr/2934": {
+   "group": "gsm:288b753ffc8036f0",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "c643c821d621b53e"
+  },
+  "gsm8ktr/2947": {
+   "group": "gsm:f322622cd6a0de36",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "8c51bf137e2502bd"
+  },
+  "gsm8ktr/2950": {
+   "group": "gsm:88bfa6990b3a8ae5",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "44564f7303409f9f"
+  },
+  "gsm8ktr/2958": {
+   "group": "gsm:0fe5c1c37be120f6",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "20ae2cbc46d5ed55"
+  },
+  "gsm8ktr/2961": {
+   "group": "gsm:efb7c5d35861e72a",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "b9aff46105574719"
+  },
+  "gsm8ktr/2985": {
+   "group": "gsm:b4a152a78b0c9517",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "340c7db7a2d4750c"
+  },
+  "gsm8ktr/2997": {
+   "group": "gsm:aeb1009da0cb02dc",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "76b71de3be59b502"
+  },
+  "gsm8ktr/3": {
+   "group": "gsm:4f7cc3867c205323",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "1ecd256a8506c50c"
+  },
+  "gsm8ktr/3001": {
+   "group": "gsm:db6c4641f706e353",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "10634ba919a9419c"
+  },
+  "gsm8ktr/3053": {
+   "group": "gsm:a3ddca2e134fda25",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "38f98dc95baeeacb"
+  },
+  "gsm8ktr/3171": {
+   "group": "gsm:949f9227a0d6dae7",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "5d673dc236b03778"
+  },
+  "gsm8ktr/3219": {
+   "group": "gsm:f0f3981f393f2f5d",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "c94ee36b8f33aee9"
+  },
+  "gsm8ktr/3230": {
+   "group": "gsm:c55905dd02412095",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "32f57c5049344fa0"
+  },
+  "gsm8ktr/3263": {
+   "group": "gsm:66145e8f91e23f6e",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "efa553adec7b874d"
+  },
+  "gsm8ktr/3269": {
+   "group": "gsm:2ec75992e19fa894",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "10a7009067a8fe1b"
+  },
+  "gsm8ktr/3284": {
+   "group": "gsm:96162f86b45a0baf",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "849cb3fd2b5748ae"
+  },
+  "gsm8ktr/3307": {
+   "group": "gsm:d414eeb4467fd80a",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "346c63f86c9b2afa"
+  },
+  "gsm8ktr/3341": {
+   "group": "gsm:3b86c38ef0e1b8f6",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "88cb248a41b8f34c"
+  },
+  "gsm8ktr/3376": {
+   "group": "gsm:9149084157685378",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "53298faa3a965c1b"
+  },
+  "gsm8ktr/34": {
+   "group": "gsm:61b5960706d44692",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "7e8213370c6dbe31"
+  },
+  "gsm8ktr/3429": {
+   "group": "gsm:28ea5bcb7ce1d257",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "a8ee6cfe88854083"
+  },
+  "gsm8ktr/3445": {
+   "group": "gsm:bb9d0eab6a1ce8bf",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "307e6a56768b056b"
+  },
+  "gsm8ktr/3452": {
+   "group": "gsm:6c74e58e1d7c45ed",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "180259a8645d5b2d"
+  },
+  "gsm8ktr/3482": {
+   "group": "gsm:9141b395d38f39df",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "7163f0819b36f636"
+  },
+  "gsm8ktr/350": {
+   "group": "gsm:93a66f2b1ddee48f",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "4ec4a816d0b6bed1"
+  },
+  "gsm8ktr/3545": {
+   "group": "gsm:4a41b3ec9b23071c",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "7352e1fb7919ff30"
+  },
+  "gsm8ktr/3594": {
+   "group": "gsm:1416e7f9cefc45b2",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "2653c3dc698d2d5e"
+  },
+  "gsm8ktr/3619": {
+   "group": "gsm:00a3da1f3e3ffac5",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "c48e9d4d9f3ebf82"
+  },
+  "gsm8ktr/367": {
+   "group": "gsm:e454266ecdc111b9",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "b2cf1ab0ae583fad"
+  },
+  "gsm8ktr/3713": {
+   "group": "gsm:c287fbcc81ddfb48",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "726eeb7b065fe51b"
+  },
+  "gsm8ktr/3716": {
+   "group": "gsm:8589cc15fa8a46bd",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "a8145c7e6ad29cea"
+  },
+  "gsm8ktr/3725": {
+   "group": "gsm:2da989d692b9d2d5",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "fd6ec40ec0e551b1"
+  },
+  "gsm8ktr/3745": {
+   "group": "gsm:3bef34af531d1620",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "df59d9482af486fc"
+  },
+  "gsm8ktr/3767": {
+   "group": "gsm:fc3ea022b58a99d3",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "c11b88c89510b78a"
+  },
+  "gsm8ktr/3790": {
+   "group": "gsm:3e52059fe674be67",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "8553f320f2463053"
+  },
+  "gsm8ktr/3802": {
+   "group": "gsm:117bb4dd3d1a3778",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "d4cced12345db362"
+  },
+  "gsm8ktr/3818": {
+   "group": "gsm:eda5fad55275dbda",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "cdffcece9979584b"
+  },
+  "gsm8ktr/3823": {
+   "group": "gsm:ca4a0ea6845876b6",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "8fc104bcb7555a9f"
+  },
+  "gsm8ktr/3860": {
+   "group": "gsm:4aceb9b882405a08",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "79faa7b2b8b1722d"
+  },
+  "gsm8ktr/3871": {
+   "group": "gsm:67857c1b87e6929e",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "968f9bddb1e75e7e"
+  },
+  "gsm8ktr/39": {
+   "group": "gsm:b33e2d490f9da3d5",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "3aa428ed826b10ea"
+  },
+  "gsm8ktr/3901": {
+   "group": "gsm:d1917181cce95b9f",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "779207d8277f062c"
+  },
+  "gsm8ktr/3936": {
+   "group": "gsm:6eea318d1ca96bc6",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "c3037a3413203a46"
+  },
+  "gsm8ktr/3953": {
+   "group": "gsm:76bfd555862d22d2",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "2c207c274dff92bb"
+  },
+  "gsm8ktr/40": {
+   "group": "gsm:c9bd80a29c67c3e0",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "b109cdf59d070de6"
+  },
+  "gsm8ktr/4021": {
+   "group": "gsm:b8a857aa5021fd5f",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "2a1dbd389abdab2a"
+  },
+  "gsm8ktr/4045": {
+   "group": "gsm:7e1c8d93c57642b1",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "63818c532b240dc8"
+  },
+  "gsm8ktr/406": {
+   "group": "gsm:4965409e443c2b83",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "6e7efa1cdd3ae4e2"
+  },
+  "gsm8ktr/4087": {
+   "group": "gsm:61d2a3ed4e228fa2",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "e463d9d068df1d53"
+  },
+  "gsm8ktr/4106": {
+   "group": "gsm:39543d28c6517de7",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "c4cabc49ce1dd480"
+  },
+  "gsm8ktr/4113": {
+   "group": "gsm:1bb564b1c5b5881c",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "8d8c7f288359b2c7"
+  },
+  "gsm8ktr/4131": {
+   "group": "gsm:d781a86fc2dc847b",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "b72362a8faec0761"
+  },
+  "gsm8ktr/4141": {
+   "group": "gsm:a40d6719dbc85ec1",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "f8b62e14e7e55255"
+  },
+  "gsm8ktr/4157": {
+   "group": "gsm:a6ffdff699606302",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "1e699f76623c3b7b"
+  },
+  "gsm8ktr/4174": {
+   "group": "gsm:162cf2d9dd4ceccf",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "af6ce7f436ff43c8"
+  },
+  "gsm8ktr/4185": {
+   "group": "gsm:8136a915e52c9c27",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "c8eeb89309332c23"
+  },
+  "gsm8ktr/4187": {
+   "group": "gsm:f921cd3b1b03fe5c",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "12b5ceaa000b5609"
+  },
+  "gsm8ktr/4204": {
+   "group": "gsm:e6bffdab14206dfd",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "423159c2815aa463"
+  },
+  "gsm8ktr/432": {
+   "group": "gsm:723aac9e950a4803",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "a18bb11a80f5b31d"
+  },
+  "gsm8ktr/433": {
+   "group": "gsm:e0ccb360f0d64b40",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "4a565f305423e45e"
+  },
+  "gsm8ktr/4344": {
+   "group": "gsm:74d1c3dfd7ff6271",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "e3ca72a5a328c88f"
+  },
+  "gsm8ktr/4376": {
+   "group": "gsm:ce1689a7c50a2d15",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "b9af66986f73d3ad"
+  },
+  "gsm8ktr/4497": {
+   "group": "gsm:6f4d3666cd72aec2",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "593a6d1b72c07715"
+  },
+  "gsm8ktr/4521": {
+   "group": "gsm:54cbcc969328bcaa",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "904587e43cb8f7d7"
+  },
+  "gsm8ktr/4529": {
+   "group": "gsm:7f78f0108e29148b",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "193cf09bd8cac1f8"
+  },
+  "gsm8ktr/453": {
+   "group": "gsm:9d26d48f21eba22c",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "c0f4f256bea8374c"
+  },
+  "gsm8ktr/454": {
+   "group": "gsm:48c2df76e56f81fd",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "0c916b0843c0d519"
+  },
+  "gsm8ktr/4542": {
+   "group": "gsm:a8c0425f533cedf8",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "e8a227d064725914"
+  },
+  "gsm8ktr/4550": {
+   "group": "gsm:4f5fcc5241f6ff8d",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "d4d22f1af62ee62b"
+  },
+  "gsm8ktr/4551": {
+   "group": "gsm:beedf9766497dfb9",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "0c638d8e7456c1ca"
+  },
+  "gsm8ktr/4564": {
+   "group": "gsm:7d975f3b6d510dcb",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "e26e14f7e3235516"
+  },
+  "gsm8ktr/459": {
+   "group": "gsm:f909d43cce44b17e",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "9e45f570ae5d1674"
+  },
+  "gsm8ktr/4590": {
+   "group": "gsm:0b698a6e6c810024",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "3fdaf90014fd5f51"
+  },
+  "gsm8ktr/4593": {
+   "group": "gsm:10c1df1cf6eb733e",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "3b2a780da59c2f0e"
+  },
+  "gsm8ktr/4598": {
+   "group": "gsm:72b3f610eff7262f",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "6fc35da46b2888a6"
+  },
+  "gsm8ktr/4693": {
+   "group": "gsm:626fe8d94be899c3",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "5abe3aaa66eb4efb"
+  },
+  "gsm8ktr/4699": {
+   "group": "gsm:88075215d2528853",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "0278d6e46644fb36"
+  },
+  "gsm8ktr/4753": {
+   "group": "gsm:c42f6804de7f8f26",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "6e78f89571b12019"
+  },
+  "gsm8ktr/4812": {
+   "group": "gsm:150857705d799fa5",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "8f61a762f6dae612"
+  },
+  "gsm8ktr/4817": {
+   "group": "gsm:38a2375853152f8e",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "e49fab8ae48f5b08"
+  },
+  "gsm8ktr/4830": {
+   "group": "gsm:f8c8889d06720282",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "f6bde4a68daf68a5"
+  },
+  "gsm8ktr/4845": {
+   "group": "gsm:664d4185ef40c436",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "0533958183138520"
+  },
+  "gsm8ktr/4886": {
+   "group": "gsm:88e5c946c17d1f0c",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "e4f226ae00b615c2"
+  },
+  "gsm8ktr/4898": {
+   "group": "gsm:3f534ba43cc884f6",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "97bde37561342643"
+  },
+  "gsm8ktr/4915": {
+   "group": "gsm:210636fb71a72c2c",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "287a1db0a38214c5"
+  },
+  "gsm8ktr/4948": {
+   "group": "gsm:1c365243218e2d0d",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "8ce41bd4d1590e64"
+  },
+  "gsm8ktr/4966": {
+   "group": "gsm:063fc37e56694a24",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "9b0b289026b2291b"
+  },
+  "gsm8ktr/4987": {
+   "group": "gsm:ee548247c6378007",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "a7ea37fa280234ba"
+  },
+  "gsm8ktr/5007": {
+   "group": "gsm:c351f67533ee68bc",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "4a934f48c750b3e1"
+  },
+  "gsm8ktr/5010": {
+   "group": "gsm:b2f8d0c69909f2aa",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "6fd0f40aae315176"
+  },
+  "gsm8ktr/5071": {
+   "group": "gsm:19b209325b20dce8",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "a9a6dc50adaa42e5"
+  },
+  "gsm8ktr/5117": {
+   "group": "gsm:3291df03ecd7c7dc",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "b6ad8c48bd14a025"
+  },
+  "gsm8ktr/5128": {
+   "group": "gsm:5972c7dc17907787",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "53079a588fb76218"
+  },
+  "gsm8ktr/5140": {
+   "group": "gsm:2b9ad990106515b5",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "3d7de99492e51fa4"
+  },
+  "gsm8ktr/5146": {
+   "group": "gsm:a8ff44fc08a1a9bc",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "069802f6a2216229"
+  },
+  "gsm8ktr/5212": {
+   "group": "gsm:609087ddd157a64d",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "d383f542e23ac807"
+  },
+  "gsm8ktr/5222": {
+   "group": "gsm:12ac3958039eead6",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "f1a1563eafceafff"
+  },
+  "gsm8ktr/5248": {
+   "group": "gsm:1a80e72df8258aae",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "13b60f108d3aa77c"
+  },
+  "gsm8ktr/5252": {
+   "group": "gsm:224babcda1fba84d",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "ad073cb620707991"
+  },
+  "gsm8ktr/527": {
+   "group": "gsm:2adacfbea455dfd2",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "d3b5f0c187b94d35"
+  },
+  "gsm8ktr/5286": {
+   "group": "gsm:af78c98122dce15f",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "df36ef02dce6b20c"
+  },
+  "gsm8ktr/5291": {
+   "group": "gsm:93c8a5ddd4b431f5",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "d899f295ef6065f6"
+  },
+  "gsm8ktr/532": {
+   "group": "gsm:b7bb36e5de75d182",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "d6418caa7b7017b7"
+  },
+  "gsm8ktr/5329": {
+   "group": "gsm:810ad97e3b5d0ca4",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "ed9c3fd26c752560"
+  },
+  "gsm8ktr/5366": {
+   "group": "gsm:51bc9a916a4d7d1d",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "c240c068383c4a27"
+  },
+  "gsm8ktr/5446": {
+   "group": "gsm:bbabb183c12d795b",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "2c3eb601070e41a2"
+  },
+  "gsm8ktr/546": {
+   "group": "gsm:2957002992e53e37",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "89754ca150554e33"
+  },
+  "gsm8ktr/5480": {
+   "group": "gsm:ef455d1e90a9d46d",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "3bcf48752bb6a3b9"
+  },
+  "gsm8ktr/5484": {
+   "group": "gsm:a8bab06b76c12cf1",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "e3ff74e2801f118c"
+  },
+  "gsm8ktr/5492": {
+   "group": "gsm:aecbc1cd7a4e3330",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "ec25d3d2ecfa6989"
+  },
+  "gsm8ktr/55": {
+   "group": "gsm:9cf81599172941ce",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "dcada8d89d4f130c"
+  },
+  "gsm8ktr/5511": {
+   "group": "gsm:e85353c79ca08d21",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "918f1547a2803339"
+  },
+  "gsm8ktr/5523": {
+   "group": "gsm:a47a59e1e2f56cc4",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "5993d8828f4665f3"
+  },
+  "gsm8ktr/5539": {
+   "group": "gsm:54244ca940a2362e",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "a31547d5b3dc691e"
+  },
+  "gsm8ktr/5587": {
+   "group": "gsm:07aeae0d29d711a4",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "aa21307982cf6329"
+  },
+  "gsm8ktr/5599": {
+   "group": "gsm:72b75fc7efc164b7",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "cae9d9a0cfa36aa9"
+  },
+  "gsm8ktr/5640": {
+   "group": "gsm:85292d4f6725a48f",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "d156ac42afc634f0"
+  },
+  "gsm8ktr/5663": {
+   "group": "gsm:c760bc08b55eea2c",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "38b26c7aa7cf432e"
+  },
+  "gsm8ktr/5724": {
+   "group": "gsm:dcb9f9c43b371673",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "595a0916edfef58c"
+  },
+  "gsm8ktr/5729": {
+   "group": "gsm:5830b02332009a30",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "0708534d734e2d60"
+  },
+  "gsm8ktr/5762": {
+   "group": "gsm:27adf0af134bdacf",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "785b30f96739300d"
+  },
+  "gsm8ktr/5828": {
+   "group": "gsm:198f26434ffd0383",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "57d4c2105ea4d197"
+  },
+  "gsm8ktr/5903": {
+   "group": "gsm:bf786150df2cd8c9",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "dff06f5b34462c7b"
+  },
+  "gsm8ktr/5912": {
+   "group": "gsm:d7e439cf8ad57cba",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "e66e7dbfe4b6496c"
+  },
+  "gsm8ktr/5920": {
+   "group": "gsm:ff27cec5a1e2cdd2",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "51e8f32494eca9a3"
+  },
+  "gsm8ktr/5956": {
+   "group": "gsm:e18688258a37a915",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "35ffc4c63bb6aff9"
+  },
+  "gsm8ktr/5989": {
+   "group": "gsm:146f18440e3d5466",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "9b153d8b1a0aeb43"
+  },
+  "gsm8ktr/6008": {
+   "group": "gsm:8a6edb2d18dfce02",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "9f0e5b6995ef6429"
+  },
+  "gsm8ktr/6013": {
+   "group": "gsm:6745d6883fc4495e",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "4332074b4ad77923"
+  },
+  "gsm8ktr/6037": {
+   "group": "gsm:33345a2152728e09",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "c78ac002cc08e90c"
+  },
+  "gsm8ktr/6107": {
+   "group": "gsm:cb751bc3f24b03e4",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "b02c03910495a885"
+  },
+  "gsm8ktr/6124": {
+   "group": "gsm:5a3b23845740b3fb",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "674dac76bbdf20f3"
+  },
+  "gsm8ktr/6125": {
+   "group": "gsm:f3b515a009f53efd",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "b13206528b2f2b1d"
+  },
+  "gsm8ktr/6135": {
+   "group": "gsm:48ba3b3e9e8e6e33",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "d4bba75dec116bfa"
+  },
+  "gsm8ktr/6177": {
+   "group": "gsm:d55b1003a96726de",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "74b87ee16e3e6d51"
+  },
+  "gsm8ktr/62": {
+   "group": "gsm:f6fc729919d5a806",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "66ea88496d8a11e4"
+  },
+  "gsm8ktr/6221": {
+   "group": "gsm:b4abb4622b868835",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "b5d49333f68b729b"
+  },
+  "gsm8ktr/623": {
+   "group": "gsm:883238fca347e302",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "31c88595bebf3ea6"
+  },
+  "gsm8ktr/6252": {
+   "group": "gsm:fa3510686987a99a",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "14f5b06bb3c2daac"
+  },
+  "gsm8ktr/6274": {
+   "group": "gsm:bf6c493764e8a727",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "bfccf588cb0a1725"
+  },
+  "gsm8ktr/6283": {
+   "group": "gsm:05a6dd7c56be09fd",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "bbccb1ebcf50e782"
+  },
+  "gsm8ktr/6289": {
+   "group": "gsm:7981fa0620a8ffd8",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "c7bec4f5fe6854c8"
+  },
+  "gsm8ktr/6333": {
+   "group": "gsm:dad0d2a74904a48e",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "3fdb597a8f883262"
+  },
+  "gsm8ktr/6343": {
+   "group": "gsm:155eb9535502fe4d",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "832a0507d7afe431"
+  },
+  "gsm8ktr/6352": {
+   "group": "gsm:7eaf7a115d9d0cae",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "f9f07f993b935c20"
+  },
+  "gsm8ktr/637": {
+   "group": "gsm:357c0a12d9cc9df9",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "bbaee4df6f0e7368"
+  },
+  "gsm8ktr/6370": {
+   "group": "gsm:83cf4feaf3f2283b",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "6d676b31a4bbfb2f"
+  },
+  "gsm8ktr/6372": {
+   "group": "gsm:6dc8faf67b017e75",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "47e8dd67ed6cd5ef"
+  },
+  "gsm8ktr/6387": {
+   "group": "gsm:9679ba0b4224fced",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "01ce349eea997c3d"
+  },
+  "gsm8ktr/6400": {
+   "group": "gsm:6ee53b4443a4f006",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "98a62313154cdafd"
+  },
+  "gsm8ktr/6406": {
+   "group": "gsm:999fb6422b7afcff",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "6226f09f4fcfb1c8"
+  },
+  "gsm8ktr/6472": {
+   "group": "gsm:54e2345766bd9f00",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "f7a17e1c955d4e29"
+  },
+  "gsm8ktr/6473": {
+   "group": "gsm:ad9955159b3e0db0",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "6bc7efd3f95b7ff1"
+  },
+  "gsm8ktr/6478": {
+   "group": "gsm:c88d561b4e95efec",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "270ba1fa1e677526"
+  },
+  "gsm8ktr/6481": {
+   "group": "gsm:12317f5ff198f1d5",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "87cff9165b1e7ac6"
+  },
+  "gsm8ktr/6518": {
+   "group": "gsm:0906a23140e09519",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "f42aa3413d48ada4"
+  },
+  "gsm8ktr/6519": {
+   "group": "gsm:591177873afad07f",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "882d5f44f7a43482"
+  },
+  "gsm8ktr/6529": {
+   "group": "gsm:2b0a1bcc3993624a",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "a3d4efd1516ad9cf"
+  },
+  "gsm8ktr/6565": {
+   "group": "gsm:b9d6f4a0f852be96",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "13af51e1a641bfbf"
+  },
+  "gsm8ktr/6573": {
+   "group": "gsm:c851967708522958",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "b0126fefc46f788c"
+  },
+  "gsm8ktr/6614": {
+   "group": "gsm:eb160953a3e2d9c8",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "5c33e664c08db059"
+  },
+  "gsm8ktr/6644": {
+   "group": "gsm:db1d5e862dc73481",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "82e952bdfdf86eca"
+  },
+  "gsm8ktr/6690": {
+   "group": "gsm:a01ab9114a904e08",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "4bde2175015f5e91"
+  },
+  "gsm8ktr/6754": {
+   "group": "gsm:0be08f980b16bb74",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "f74a68218f9d9b63"
+  },
+  "gsm8ktr/6787": {
+   "group": "gsm:22afa23cdad4b6d7",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "19300408ee70ded5"
+  },
+  "gsm8ktr/679": {
+   "group": "gsm:4f5bd611c3aca365",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "d48ba7d3f0f80545"
+  },
+  "gsm8ktr/6792": {
+   "group": "gsm:674bf93bf9a847c2",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "a77cb5d532cd9f9c"
+  },
+  "gsm8ktr/68": {
+   "group": "gsm:60e587afa70e2743",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "9558311e6ab6de8c"
+  },
+  "gsm8ktr/6809": {
+   "group": "gsm:46a745da50e8eb2c",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "98ba543fa15a8765"
+  },
+  "gsm8ktr/6816": {
+   "group": "gsm:0a39f8ea4350fe65",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "7a26f0cd03983490"
+  },
+  "gsm8ktr/6843": {
+   "group": "gsm:ac7eb2aa899b61f2",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "0c73ec4f56591588"
+  },
+  "gsm8ktr/6871": {
+   "group": "gsm:121ca5fa4575c681",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "53597a25e2a21976"
+  },
+  "gsm8ktr/6872": {
+   "group": "gsm:7d3b4227d6ceab69",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "d26117a49790bdc2"
+  },
+  "gsm8ktr/6874": {
+   "group": "gsm:90f5b5fa39dc0d22",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "61492201ccb01d41"
+  },
+  "gsm8ktr/6897": {
+   "group": "gsm:4ff1dd194b4bcc99",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "7e73bc16d6d72d66"
+  },
+  "gsm8ktr/6925": {
+   "group": "gsm:a535beeeae1f332e",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "d51657dd327181bf"
+  },
+  "gsm8ktr/6951": {
+   "group": "gsm:8028d349f81bdd31",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "61a87b4f5897638a"
+  },
+  "gsm8ktr/6972": {
+   "group": "gsm:081eab4d1025299a",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "7ee4e136af4e50ff"
+  },
+  "gsm8ktr/6981": {
+   "group": "gsm:e61ececf78018b92",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "408b1b4637c3fdbf"
+  },
+  "gsm8ktr/6996": {
+   "group": "gsm:2726d6e7bc1c9234",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "771e41bb81396676"
+  },
+  "gsm8ktr/7074": {
+   "group": "gsm:45549cd8e818d8dc",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "2a05a62893567928"
+  },
+  "gsm8ktr/7129": {
+   "group": "gsm:532d59f633cf89fa",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "5f03237672046127"
+  },
+  "gsm8ktr/7258": {
+   "group": "gsm:ffb4bdacb6d4cac4",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "5da070ade4f6a151"
+  },
+  "gsm8ktr/7290": {
+   "group": "gsm:322d38e9e88aeecb",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "57d5e043835a8498"
+  },
+  "gsm8ktr/7314": {
+   "group": "gsm:580895088892265b",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "253d91ea4f101ed5"
+  },
+  "gsm8ktr/7326": {
+   "group": "gsm:b14fc613a166785f",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "b4873fdc26fa0087"
+  },
+  "gsm8ktr/7367": {
+   "group": "gsm:be354111614c1435",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "9e31c1a365bb70cf"
+  },
+  "gsm8ktr/7391": {
+   "group": "gsm:5a3e3b6e7f89eda6",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "6462175e20885b0e"
+  },
+  "gsm8ktr/7426": {
+   "group": "gsm:83ed982b99e3d7d3",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "016c1c96e55ea2d6"
+  },
+  "gsm8ktr/7427": {
+   "group": "gsm:aff422276f4f7585",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "fe3593ccf712602f"
+  },
+  "gsm8ktr/7460": {
+   "group": "gsm:d10fb17c828924dc",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "4dca023e9965c0b2"
+  },
+  "gsm8ktr/753": {
+   "group": "gsm:221499a85bf7fbd3",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "724ba102d4909001"
+  },
+  "gsm8ktr/838": {
+   "group": "gsm:a0688d2a6bd55f0f",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "5b4c51c60dd31cb3"
+  },
+  "gsm8ktr/84": {
+   "group": "gsm:9489553e0a036f40",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "2a62c4731ed64333"
+  },
+  "gsm8ktr/865": {
+   "group": "gsm:df33aa20addff19d",
+   "panel": "sol",
+   "role": "fit",
+   "text_sha": "f9019595d1f749f0"
+  },
+  "gsm8ktr/878": {
+   "group": "gsm:f2cce9f30016ef4b",
+   "panel": "sol",
+   "role": "conf",
+   "text_sha": "a66fa680c0576b52"
+  },
+  "gsm8ktr/892": {
+   "group": "gsm:632e249e06e2dbd9",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "70c81061876597ae"
+  },
+  "gsm8ktr/931": {
+   "group": "gsm:3fe834e183659622",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "e7b180a6244eae6b"
+  },
+  "gsm8ktr/957": {
+   "group": "gsm:77af8354034f56bb",
+   "panel": "sol",
+   "role": "dev",
+   "text_sha": "c61dffe9126a002a"
+  },
+  "gsm8ktr/958": {
+   "group": "gsm:d677efe59bc1901f",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "22f0d5758777a13e"
+  },
+  "gsm8ktr/986": {
+   "group": "gsm:7a20bc1f5008f813",
+   "panel": "sol",
+   "role": "test",
+   "text_sha": "77e1c8dfbf46b743"
+  },
+  "hotpot/5a70f0a75542994082a3e403": {
+   "group": "hp:c2d9fb69cc49668d",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "1a16587f45106be0"
+  },
+  "hotpot/5a70f4c45542994082a3e437": {
+   "group": "hp:3331dc7b9914ccc3",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "f57a701b7916a887"
+  },
+  "hotpot/5a7115475542994082a3e56d": {
+   "group": "hp:451550a41d5e3615",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "643c0507cdd4f493"
+  },
+  "hotpot/5a7140585542994082a3e6fa": {
+   "group": "hp:97b0f0f702b3cf7d",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "3c2c82514467ad23"
+  },
+  "hotpot/5a7148005542994082a3e759": {
+   "group": "hp:f1cb3cc4896e3878",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "6ffe3a980e3c0073"
+  },
+  "hotpot/5a7261635542997f8278398a": {
+   "group": "hp:af5766218d2012a0",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "5e5c5ab52b143ed2"
+  },
+  "hotpot/5a72688c5542997f827839b2": {
+   "group": "hp:0c7b4366256c6723",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "fd7ca82bb8fb60df"
+  },
+  "hotpot/5a7283365542991f9a20c4b2": {
+   "group": "hp:eefb68b272b5c7d3",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "af3dd3b8b3c5132c"
+  },
+  "hotpot/5a72a9ab5542992359bc315a": {
+   "group": "hp:0ef0bf17982f24aa",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "dbca2c834a51db09"
+  },
+  "hotpot/5a72b9155542992359bc3187": {
+   "group": "hp:06b14852f10835d2",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "9dc5ee05ffb53b7b"
+  },
+  "hotpot/5a72c6f65542994cef4bc402": {
+   "group": "hp:e3463c6d1b5a5c65",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "8b778c88546cae98"
+  },
+  "hotpot/5a72d3525542991f9a20c5ab": {
+   "group": "hp:b07d828b471c5c49",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "467a6d0d89f27a13"
+  },
+  "hotpot/5a73250a5542991f9a20c643": {
+   "group": "hp:46713a17040671c8",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "e313223a810856d8"
+  },
+  "hotpot/5a7331de5542994cef4bc4a8": {
+   "group": "hp:ee9e51593ad50a65",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "a92f9160b625f642"
+  },
+  "hotpot/5a733b835542991f9a20c6b2": {
+   "group": "hp:6ec77d818693ed96",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "fd964cf34dcc7179"
+  },
+  "hotpot/5a73520c5542994cef4bc53f": {
+   "group": "hp:1e6dba342ff59861",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "b4533aa1a041d81f"
+  },
+  "hotpot/5a7353795542991f29ee2d82": {
+   "group": "hp:c57884c5fe2c9114",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "884cdc167ca16260"
+  },
+  "hotpot/5a735e9155429901807db00d": {
+   "group": "hp:4387ae95c8ba7ecf",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "fe196b633bc87933"
+  },
+  "hotpot/5a7391b655429978a71e902c": {
+   "group": "hp:e254b44ba50df6a1",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "5d82507c70550e01"
+  },
+  "hotpot/5a73b8d655429908901be31f": {
+   "group": "hp:4882d9d5e7d4ab7f",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "d47bdd39470fb8dd"
+  },
+  "hotpot/5a74122f55429929fddd83da": {
+   "group": "hp:7872055bdde6774d",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "d6e27050486ebe25"
+  },
+  "hotpot/5a74594a55429974ef308be1": {
+   "group": "hp:c59ea8c95920b728",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "86759bff464e265e"
+  },
+  "hotpot/5a74670855429929fddd840d": {
+   "group": "hp:7c28cbadd8cffb5d",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "f5b240b4664da619"
+  },
+  "hotpot/5a74701655429979e2882952": {
+   "group": "hp:14b590d478cc73a6",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "1b3f96e4c9449619"
+  },
+  "hotpot/5a7481d755429974ef308c12": {
+   "group": "hp:ae0be806f084ab85",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "0b91d6cae0494b0e"
+  },
+  "hotpot/5a74af7e55429916b01641d2": {
+   "group": "hp:03d1b61390a2036b",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "6a8b764ee378d4b8"
+  },
+  "hotpot/5a74ce9655429974ef308c6c": {
+   "group": "hp:98a5df7b7cad49a6",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "b9eb9177522a00ad"
+  },
+  "hotpot/5a74e93e55429974ef308c92": {
+   "group": "hp:8c6e9190c44510d7",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "d7efe45937fc7188"
+  },
+  "hotpot/5a74f8bd5542993748c8976a": {
+   "group": "hp:da281ba47deb87f9",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "4f3c60b29067d380"
+  },
+  "hotpot/5a752fb75542993748c897df": {
+   "group": "hp:1dbe7d1ca3a5ef3a",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "1986b51886724bfd"
+  },
+  "hotpot/5a7571095542992d0ec05f97": {
+   "group": "hp:48af73385f288d0a",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "3efdd392879a8fd0"
+  },
+  "hotpot/5a7574e25542996c70cfaf01": {
+   "group": "hp:8085b6d0848b734e",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "cb4132c109273117"
+  },
+  "hotpot/5a758c925542992db947367b": {
+   "group": "hp:c74a0b0121632a37",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "b328a653d4c48f41"
+  },
+  "hotpot/5a75d9b4554299109176e5a7": {
+   "group": "hp:6505bdd00594aeed",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "be4e7919ae8e1bd5"
+  },
+  "hotpot/5a75e3845542994ccc91864e": {
+   "group": "hp:9cdc4cd70f837af9",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "645d5344660367cf"
+  },
+  "hotpot/5a7602d8554299109176e5fb": {
+   "group": "hp:53cd83cb382c264c",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "5a00b02adb118ddb"
+  },
+  "hotpot/5a7605f85542994ccc91868d": {
+   "group": "hp:5509b2fb76551e33",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "066e8ac8a211b640"
+  },
+  "hotpot/5a76404b5542994ccc91873d": {
+   "group": "hp:6a3bca60fe2b9bc3",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "cfe46f4d8fcaacfc"
+  },
+  "hotpot/5a76a2b55542993569682c6c": {
+   "group": "hp:a6ad18fa028c8a4b",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "fac0961857e6f005"
+  },
+  "hotpot/5a773ae055429972597f14b0": {
+   "group": "hp:c77e6bb357de3805",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "9468ccd80f39582f"
+  },
+  "hotpot/5a77474855429972597f14e4": {
+   "group": "hp:42531b1160b545e3",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "ec77bf58f6a66563"
+  },
+  "hotpot/5a774e415542994aec3b7280": {
+   "group": "hp:4fdfb4f19fa3483f",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "22d9033a9dce43d4"
+  },
+  "hotpot/5a775bab5542994aec3b72a8": {
+   "group": "hp:1817f1c15af07d37",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "8f95fe4ffe033ea5"
+  },
+  "hotpot/5a776a7055429966f1a36d32": {
+   "group": "hp:91e0408971df49db",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "faea2fabc6ea46a8"
+  },
+  "hotpot/5a778b345542992a6e59decf": {
+   "group": "hp:8c21e0cf8dfff4e1",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "2c11fc6250da67b4"
+  },
+  "hotpot/5a77a7695542997042120ac4": {
+   "group": "hp:340cca9f03fc44b8",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "bcb36557c539ce8d"
+  },
+  "hotpot/5a77b5c255429967ab10523c": {
+   "group": "hp:3f05708259593d3e",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "198d3f11d2a7106f"
+  },
+  "hotpot/5a77d5b855429949eeb29f77": {
+   "group": "hp:c8f42e431fed7afc",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2c9958a7a51aaad8"
+  },
+  "hotpot/5a78a7025542990784727710": {
+   "group": "hp:e400e37d7c1caba8",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "1f448400a4afe399"
+  },
+  "hotpot/5a78b3f7554299148911f94c": {
+   "group": "hp:9706ab3f0fa6136f",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "521c41ee878f41d5"
+  },
+  "hotpot/5a78f753554299078472776e": {
+   "group": "hp:e2d52456564dca32",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "ce4c23d5963a047d"
+  },
+  "hotpot/5a7905f555429974737f7947": {
+   "group": "hp:5b51f64f4c99deed",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "57fc0102c2b74d05"
+  },
+  "hotpot/5a793d335542994bb9456fca": {
+   "group": "hp:122d78021b4d6bb0",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "52912bdc4d20d4c6"
+  },
+  "hotpot/5a799dfb5542994bb9457029": {
+   "group": "hp:4e5ad13c8b99c093",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "63ba400db5793db5"
+  },
+  "hotpot/5a79b495554299148911fa3b": {
+   "group": "hp:bba9298d450e9db2",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "18f8e0f8064e3001"
+  },
+  "hotpot/5a79caec5542994bb94570ad": {
+   "group": "hp:df0d4990b4842bc3",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "51847f0e82a5f5d7"
+  },
+  "hotpot/5a79eef75542996c55b2dca6": {
+   "group": "hp:ec9653594a9d4608",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "a0ec961e042fdb9f"
+  },
+  "hotpot/5a7a01b15542996c55b2dcd1": {
+   "group": "hp:57e989c750766aa6",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "c877c9aa28724c8b"
+  },
+  "hotpot/5a7a47be5542994f819ef1b2": {
+   "group": "hp:8d1b6c0d093783fd",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "18f4ffddc5a0f5eb"
+  },
+  "hotpot/5a7aa9425542992d025e66e4": {
+   "group": "hp:e6bd4aa1c7515e5c",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "366c51bd58bad920"
+  },
+  "hotpot/5a7adaa35542992d025e670c": {
+   "group": "hp:af44ef892c373f3a",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "3d284989974dab3a"
+  },
+  "hotpot/5a7b1c6b55429931da12c9ca": {
+   "group": "hp:567c32d5f45e40b5",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "00e9f29e60c69a1e"
+  },
+  "hotpot/5a7b48b15542995eb53be8eb": {
+   "group": "hp:1684ff19a9829f25",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "1251524c88045f48"
+  },
+  "hotpot/5a7b542455429927d897bf92": {
+   "group": "hp:7b96b87225677d73",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2e0b80c7e5ad8b1a"
+  },
+  "hotpot/5a7b695f5542997c3ec97156": {
+   "group": "hp:6740d86139a2b2bd",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "ba66785ce0ffb74c"
+  },
+  "hotpot/5a7b76735542997c3ec9719f": {
+   "group": "hp:10b00c6e2e773234",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "c2d4c75b9e35a564"
+  },
+  "hotpot/5a7b81715542997c3ec971d4": {
+   "group": "hp:146e4bff28a73a12",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "d11d61ee6f6bee05"
+  },
+  "hotpot/5a7bb7f2554299042af8f7b6": {
+   "group": "hp:dd35ea6726c28191",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "b650605d5986c22f"
+  },
+  "hotpot/5a7c220b5542990527d5545c": {
+   "group": "hp:ca4f7f494f1965d0",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "4cd2714914b10180"
+  },
+  "hotpot/5a7c25035542997c3ec972e5": {
+   "group": "hp:602854a5dd7d8bc3",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "27fff6c9324fd545"
+  },
+  "hotpot/5a7c3178554299683c1c62e1": {
+   "group": "hp:3a25c6ddcddba705",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "68861b9f1ae788eb"
+  },
+  "hotpot/5a7c465a5542990527d5547f": {
+   "group": "hp:9068edaba775b1ec",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "063471bffee1d231"
+  },
+  "hotpot/5a7c6c9d554299683c1c6302": {
+   "group": "hp:394b4141600c423a",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "0abd0c696e7f9079"
+  },
+  "hotpot/5a7c716d55429935c91b51b3": {
+   "group": "hp:015da2795472129b",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "7f92d0aaf134d9c8"
+  },
+  "hotpot/5a7c7c225542996dd594b93f": {
+   "group": "hp:6f0351a1f70e03b6",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "fb9e16b334fd4fe4"
+  },
+  "hotpot/5a7ca4485542990527d554f1": {
+   "group": "hp:7eb47985f2167795",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2e93908903ff1542"
+  },
+  "hotpot/5a7cba005542990527d55516": {
+   "group": "hp:1f56ea705756f1e4",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "4b94858300d756cb"
+  },
+  "hotpot/5a7cd28c554299452d57ba80": {
+   "group": "hp:9b97c5c7474cd79d",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "f8a10303166d31fc"
+  },
+  "hotpot/5a7cdc54554299683c1c63a5": {
+   "group": "hp:b95f0a9d60074f0e",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "e06705e7e5415ed4"
+  },
+  "hotpot/5a7cdf89554299683c1c63b0": {
+   "group": "hp:4c521d5b6895a36d",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "283eb4d8b88d3542"
+  },
+  "hotpot/5a7ce50f55429909bec76869": {
+   "group": "hp:1696d66135541d45",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "6fde58cffe836c8d"
+  },
+  "hotpot/5a7cf59b55429909bec768c7": {
+   "group": "hp:e6688fc5912f8dd3",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "761374d1d1375713"
+  },
+  "hotpot/5a7d1765554299452d57bade": {
+   "group": "hp:d85aa884e15deaca",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "b65cb3c39c0c1f3f"
+  },
+  "hotpot/5a7d1868554299452d57bae2": {
+   "group": "hp:352011cd9be1ddd0",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "54eedbc5e1ffd875"
+  },
+  "hotpot/5a7d61645542997cc2c47455": {
+   "group": "hp:380022ffb6b0d294",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "7eba0bb690e9819b"
+  },
+  "hotpot/5a7d97205542990b8f5039c7": {
+   "group": "hp:5b7124c3e666743e",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "5feb4a42eac98068"
+  },
+  "hotpot/5a7da98e5542990b8f503a17": {
+   "group": "hp:57a3a92dbde3c0d6",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "7b811cba6096163e"
+  },
+  "hotpot/5a7dbb605542997cc2c47486": {
+   "group": "hp:d122f021cf3b101a",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "fab36c695352838a"
+  },
+  "hotpot/5a7dd9445542997cc2c474ac": {
+   "group": "hp:127fab97cff6d811",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "d225c4c34768917f"
+  },
+  "hotpot/5a7e040f5542990b8f503b13": {
+   "group": "hp:eba1b5324df77719",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "018cfdf6334d1d20"
+  },
+  "hotpot/5a7e37095542995ed0d166d5": {
+   "group": "hp:1d77b4cd31fd3919",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "9eb9ae2fce77335c"
+  },
+  "hotpot/5a7e42df5542994959419954": {
+   "group": "hp:86224ecaad905003",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "aa7d542ce9f5490e"
+  },
+  "hotpot/5a7f18a35542994959419aa6": {
+   "group": "hp:4569d0bdbaa2a8ff",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "9913e15eb0c309ea"
+  },
+  "hotpot/5a7f251155429934daa2fcf2": {
+   "group": "hp:d205632b15829887",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "5b78f64431658fce"
+  },
+  "hotpot/5a7f697c5542992097ad2f59": {
+   "group": "hp:c963c4af1e62735e",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "83cee47fc0ec5273"
+  },
+  "hotpot/5a7f7c285542994857a76746": {
+   "group": "hp:c52a1537c1ae03dc",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "98602707347ec2a1"
+  },
+  "hotpot/5a7f8d755542992097ad2f9d": {
+   "group": "hp:10f006a0b73e3ff3",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "e92ccc2832db5dda"
+  },
+  "hotpot/5a7f924c55429969796c1aba": {
+   "group": "hp:7b264b6d743daa89",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "dd619338c44fcc76"
+  },
+  "hotpot/5a7f9cb55542995d8a8ddec1": {
+   "group": "hp:4a4b93be8bd28910",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "69df89c5ca75ebc2"
+  },
+  "hotpot/5a7fa48c5542994857a7679a": {
+   "group": "hp:621851ab311fa93a",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "5b58c65ed06d332a"
+  },
+  "hotpot/5a7fb1765542992e7d278d20": {
+   "group": "hp:2731111b98e1eaf4",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "f584444236fe2bbf"
+  },
+  "hotpot/5a801f215542992bc0c4a6b2": {
+   "group": "hp:c7d3ce755dec94fc",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "9bcd5d43ea1561ab"
+  },
+  "hotpot/5a802e135542992bc0c4a6c7": {
+   "group": "hp:29e682f290929fe6",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "273d42ba4bd997fd"
+  },
+  "hotpot/5a8072a5554299485f5985f1": {
+   "group": "hp:892b3712ab69cf6b",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "8d2fe693fe48fbc5"
+  },
+  "hotpot/5a80ac53554299485f5986a0": {
+   "group": "hp:3540ed2eaddb5f62",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "a33892e5a1217d8d"
+  },
+  "hotpot/5a80ad205542992bc0c4a79d": {
+   "group": "hp:c5180c90a39299f8",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "06aa0ff2eef949dd"
+  },
+  "hotpot/5a80b35c5542992bc0c4a7b8": {
+   "group": "hp:d65c2f32bdd76a53",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "7d7f283b810cdcb7"
+  },
+  "hotpot/5a80b52f554299485f5986d6": {
+   "group": "hp:fffe8d0eb1988cc2",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "e006587da95f584b"
+  },
+  "hotpot/5a80cf4c55429938b61421f6": {
+   "group": "hp:0fdedb1c20e78a67",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "d6bbd22490c30729"
+  },
+  "hotpot/5a80e03e55429938b614222c": {
+   "group": "hp:3cf7b27b99b7b3cc",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "2a8b1d96ae3c146b"
+  },
+  "hotpot/5a80e5f5554299260e20a1ae": {
+   "group": "hp:07f35371a349a33f",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "c9fbd69392c57a95"
+  },
+  "hotpot/5a813e1b55429903bc27b958": {
+   "group": "hp:3297ceaf8f28bbfc",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "9a826ca7b2a5f07d"
+  },
+  "hotpot/5a81711455429938b614233e": {
+   "group": "hp:d26a9764f7d7a095",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "b81b00e6fd491f5f"
+  },
+  "hotpot/5a81736255429903bc27b96e": {
+   "group": "hp:e7f5251ab0182efa",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "e4ad43532ce79a2e"
+  },
+  "hotpot/5a81ad9855429903bc27b9a3": {
+   "group": "hp:8a20919d0dd1e881",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "b321104f921aca79"
+  },
+  "hotpot/5a81b7205542990a1d231e79": {
+   "group": "hp:80921f47f446a118",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "a634b82fd2aa6806"
+  },
+  "hotpot/5a81cb2c5542990a1d231ec4": {
+   "group": "hp:832d7c9bbf5a4b8d",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "d61e2ae7b0a21b30"
+  },
+  "hotpot/5a81ea115542995ce29dcc78": {
+   "group": "hp:f0579c57c1729706",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "e1a74cf73e72308d"
+  },
+  "hotpot/5a81ff62554299676cceb1c4": {
+   "group": "hp:d92d812120c8c3aa",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "70f309fcfc3cfb08"
+  },
+  "hotpot/5a820f2f554299676cceb1ff": {
+   "group": "hp:893d067138866ee1",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "e9cdafdca1383b04"
+  },
+  "hotpot/5a825f2155429954d2e2eb1b": {
+   "group": "hp:e84cf6bb9b24e74d",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "f31b02dbd369dea1"
+  },
+  "hotpot/5a8268aa55429940e5e1a8aa": {
+   "group": "hp:3434cbc8bd2b7b90",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "38c1ef3c46ec9b8b"
+  },
+  "hotpot/5a82fcbd55429954d2e2ebe8": {
+   "group": "hp:ddd3087cfcaa571c",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "b223ffe4e43e7b3e"
+  },
+  "hotpot/5a8307c055429966c78a6af9": {
+   "group": "hp:7ead073b01ad2584",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "5e3a560fd536ddef"
+  },
+  "hotpot/5a8325b35542990548d0b18f": {
+   "group": "hp:403a8207f82d4a71",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "f177dc2a3621f936"
+  },
+  "hotpot/5a8327fd5542990548d0b1a3": {
+   "group": "hp:395f85bc5369211f",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "ab2ef9600fd44cc0"
+  },
+  "hotpot/5a843b045542996488c2e518": {
+   "group": "hp:0359a4e2a1a2e088",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "6b1a13a1f3bd8f3b"
+  },
+  "hotpot/5a8481ba5542997175ce1ed4": {
+   "group": "hp:5a0e6417eaf8e153",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "a54d76bc6115cd63"
+  },
+  "hotpot/5a84ac585542991dd0999d72": {
+   "group": "hp:aea9461936a7b609",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "cecf739e1121a623"
+  },
+  "hotpot/5a84af3e5542991dd0999d7c": {
+   "group": "hp:9fac0c1b8b536f8f",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "7ab6b8e1a4da5393"
+  },
+  "hotpot/5a84c4bb5542991dd0999dec": {
+   "group": "hp:1493e39bb8c1e128",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "4d6744642f71c98f"
+  },
+  "hotpot/5a84c6e65542994c784dda48": {
+   "group": "hp:adc143779668f306",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "cbc3714c88c24669"
+  },
+  "hotpot/5a84edf65542994c784dda8d": {
+   "group": "hp:4d1e4e4be339aa44",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "81efea0f0eda8bd4"
+  },
+  "hotpot/5a8545ba5542997b5ce3ffdd": {
+   "group": "hp:7f8df0d234fbbd8c",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "287f9642667a1fcd"
+  },
+  "hotpot/5a855ca15542992a431d1b12": {
+   "group": "hp:4322e6cb35275c54",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "b4cc2bdbe5912afd"
+  },
+  "hotpot/5a85a3005542991dd0999e72": {
+   "group": "hp:20fac45e905e68e8",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "16d9fe3d2b7674b8"
+  },
+  "hotpot/5a85d25b5542996432c570ee": {
+   "group": "hp:920ebe9c718be5d9",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "3cc4f92fc63e5f94"
+  },
+  "hotpot/5a860642554299211dda2a3e": {
+   "group": "hp:4e3768eec94da3ee",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "5d237763f4880760"
+  },
+  "hotpot/5a86265f55429960ec39b625": {
+   "group": "hp:9f46c1e1e07105f2",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "0f496237d4497343"
+  },
+  "hotpot/5a86ac555542996432c571e4": {
+   "group": "hp:ea5f14c6d3945754",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "a4db1da68bb22377"
+  },
+  "hotpot/5a8725a15542996432c57230": {
+   "group": "hp:a469e5e2d47d1681",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "fc8cb3d692dd4f2e"
+  },
+  "hotpot/5a883afc5542994846c1ce48": {
+   "group": "hp:623101dd7ba6ea19",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "dd9d679e4e798924"
+  },
+  "hotpot/5a88401c5542994846c1ce60": {
+   "group": "hp:7ce0c9ed2f3562e1",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "ddd62a40a4b8fec7"
+  },
+  "hotpot/5a8841a35542994846c1ce69": {
+   "group": "hp:75119589a913f7a1",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "6c82dee6e0d16e90"
+  },
+  "hotpot/5a88696b554299206df2b25b": {
+   "group": "hp:24a66bbb4b132b80",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "89ba5c4992334378"
+  },
+  "hotpot/5a8887a055429938390d3f72": {
+   "group": "hp:9259b8a43c09d5db",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "f6c30baae8991c0f"
+  },
+  "hotpot/5a888d535542997e5c09a617": {
+   "group": "hp:2f69197dffd6e144",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "93ec339ec90c84d3"
+  },
+  "hotpot/5a88abf75542997e5c09a6a1": {
+   "group": "hp:e67f2d8342e6d9f2",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "401df99d747d8e58"
+  },
+  "hotpot/5a88c4175542997e5c09a6ae": {
+   "group": "hp:8208c51de28f448d",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "fe5370a58654a8a5"
+  },
+  "hotpot/5a88f2cc55429938390d3ffb": {
+   "group": "hp:0424b82b46a28942",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "c2eba974e84ee4b1"
+  },
+  "hotpot/5a8900c75542997e5c09a6ed": {
+   "group": "hp:502e8fac04ca2c0d",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "0d1cc48466569acf"
+  },
+  "hotpot/5a89217455429938390d4039": {
+   "group": "hp:a72b0cad40a86728",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "3b599691fb6736f9"
+  },
+  "hotpot/5a8986fd55429938390d4046": {
+   "group": "hp:d2d18e1e88b0dc5e",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "4700eb82fa0f0a93"
+  },
+  "hotpot/5a89a74e554299669944a562": {
+   "group": "hp:8d642e9e4ebb0a76",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "a1165482d3d55026"
+  },
+  "hotpot/5a89a99f55429946c8d6e98f": {
+   "group": "hp:5f007616a27b4ec6",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "8fd23d081cc0225d"
+  },
+  "hotpot/5a89da93554299669944a5cc": {
+   "group": "hp:b9ad5d32ab1a4359",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2645f3737cdce274"
+  },
+  "hotpot/5a89df265542992e4fca840d": {
+   "group": "hp:e92207ba068859fa",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "4760fa7ce8c271f9"
+  },
+  "hotpot/5a89e57f5542992e4fca845d": {
+   "group": "hp:374d238362a4a620",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "c2a32846c6728c98"
+  },
+  "hotpot/5a89fb525542993b751ca9d6": {
+   "group": "hp:9b922ddd5a929976",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "8ebf3e45170acc66"
+  },
+  "hotpot/5a8a1dbc55429970aeb7025a": {
+   "group": "hp:d9c3b2b7b16ec992",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "b7aa1f2fe8bff990"
+  },
+  "hotpot/5a8a2e465542996c9b8d5e32": {
+   "group": "hp:06edefcb89bd1f45",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "0e2c229fbcfc5d3d"
+  },
+  "hotpot/5a8a39b355429930ff3c0d13": {
+   "group": "hp:7c71458d592d7e73",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "f4199cac5fcde534"
+  },
+  "hotpot/5a8a573355429970aeb7029a": {
+   "group": "hp:f4f864cfe06b3d41",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "930cd2c695f3413f"
+  },
+  "hotpot/5a8a647b55429930ff3c0dc1": {
+   "group": "hp:78639b2abbe4b06d",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "542bcad53e9612a6"
+  },
+  "hotpot/5a8a70ea55429970aeb702e4": {
+   "group": "hp:b005e63d92d56be4",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "36dbe783533d664a"
+  },
+  "hotpot/5a8ac38855429970aeb70300": {
+   "group": "hp:aac6d642272086c2",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "8b2710b966d33b58"
+  },
+  "hotpot/5a8af3b155429950cd6afc2c": {
+   "group": "hp:a7e81771e6ca3abf",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "38b28c27905cab4f"
+  },
+  "hotpot/5a8b2f2b5542995d1e6f12fa": {
+   "group": "hp:8dbd706372309d32",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "c27ffd3b89615b10"
+  },
+  "hotpot/5a8b45765542995d1e6f1333": {
+   "group": "hp:c9f0f74b13d40883",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "07e0b308d932a071"
+  },
+  "hotpot/5a8b78f055429971feec471a": {
+   "group": "hp:85bcecbb7e73f6b1",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "96055d749dc649cc"
+  },
+  "hotpot/5a8b86645542997f31a41d62": {
+   "group": "hp:3af8746cafabe1de",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "e80f6a2a9b5beb63"
+  },
+  "hotpot/5a8ba67755429971feec4748": {
+   "group": "hp:0c05665b825f2403",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "6ab34c46eb0e0fc8"
+  },
+  "hotpot/5a8bc0485542995d1e6f143d": {
+   "group": "hp:e8bc52dc4077047c",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "99f5598ab4b4ce7a"
+  },
+  "hotpot/5a8be8215542995e66a47518": {
+   "group": "hp:dca41eca779e9379",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "6eb403b4f205edc7"
+  },
+  "hotpot/5a8c493e554299653c1aa020": {
+   "group": "hp:e9c7e5852c36bcc2",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "81d2096eb9d3e9c0"
+  },
+  "hotpot/5a8c5c6f554299653c1aa04d": {
+   "group": "hp:9234983e5d7ba6d3",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "01ef6b5a55f5ef41"
+  },
+  "hotpot/5a8c72545542995e66a475f3": {
+   "group": "hp:3fe8874cbc641180",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "22aed80633d144de"
+  },
+  "hotpot/5a8cacce554299585d9e3718": {
+   "group": "hp:5525afa6986fd61a",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "279ead8d6b17e9af"
+  },
+  "hotpot/5a8cc7af554299653c1aa11e": {
+   "group": "hp:7cf60a7db6a6f1bb",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "295870f9ef89faf6"
+  },
+  "hotpot/5a8d0efd5542994ba4e3dbc6": {
+   "group": "hp:897a05e093a9d51c",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "fc51b3f12996ddf7"
+  },
+  "hotpot/5a8d427f5542994ba4e3dc41": {
+   "group": "hp:089c2c97bdd4747f",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "cfa0d1d922fd7065"
+  },
+  "hotpot/5a8d5f16554299585d9e37c5": {
+   "group": "hp:85343906667adc1f",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "c20dd29349c0b44a"
+  },
+  "hotpot/5a8d8abf5542994ba4e3dca1": {
+   "group": "hp:75baed1e427dce6a",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "63db19ad2d9aafd3"
+  },
+  "hotpot/5a8db348554299068b959dc2": {
+   "group": "hp:b1b697518348168d",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "e8474beb67254b8d"
+  },
+  "hotpot/5a8e296f554299068b959e71": {
+   "group": "hp:4e0f07b9babbbb84",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "d02af0a0a9a5bf32"
+  },
+  "hotpot/5a8e32d35542995a26add480": {
+   "group": "hp:0437ca4d7b009dfd",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "74081e5bb1b57f8d"
+  },
+  "hotpot/5a8e82ff5542995a26add4e2": {
+   "group": "hp:265813b43aec2e98",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "3ff143711f96e57d"
+  },
+  "hotpot/5a8ec02e5542995a26add501": {
+   "group": "hp:114fd330de9a7e02",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "b63a3ac76529b422"
+  },
+  "hotpot/5a8ed8b955429917b4a5bdd3": {
+   "group": "hp:084b81091f8d2bf7",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "c17a06b037d32e00"
+  },
+  "hotpot/5a8efef05542997ba9cb3178": {
+   "group": "hp:b236de7a80b4eaa5",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "8cb449a4b3d8643b"
+  },
+  "hotpot/5a8f43795542997ba9cb3204": {
+   "group": "hp:d8fe69f55be486bb",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "45e399854bb2d716"
+  },
+  "hotpot/5a8f45ca5542997ba9cb320e": {
+   "group": "hp:10c5134a2f1ea7e4",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "42c6e0ee41c9c603"
+  },
+  "hotpot/5a8f47a55542997ba9cb3219": {
+   "group": "hp:beb206d264fbde7c",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "31d71e4ec6e05d0e"
+  },
+  "hotpot/5a8f54215542992414482a54": {
+   "group": "hp:a7971b4ae431eb05",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "0f376bf9fbffc96a"
+  },
+  "hotpot/5a8f6b7c5542992414482abc": {
+   "group": "hp:0e8bb8799ca764cc",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "7589cf2f0704da12"
+  },
+  "hotpot/5a8f791c5542992414482ad9": {
+   "group": "hp:44a8e2fa1cceb9d9",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "ca963d05bd0ee017"
+  },
+  "hotpot/5a8fb3af5542997ba9cb32ee": {
+   "group": "hp:877afb0b1a807efc",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "30b7d0c46bf2046e"
+  },
+  "hotpot/5a901d6c5542995651fb50bd": {
+   "group": "hp:3803366cb6942f89",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "4e9f19581a83cb38"
+  },
+  "hotpot/5a90213255429933b8a20482": {
+   "group": "hp:8d25d8a4b8027354",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "a9747f1e5b1a4503"
+  },
+  "hotpot/5a9023d355429916514e742f": {
+   "group": "hp:b686714786cfc91d",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "6d94d791382c6006"
+  },
+  "hotpot/5a9068075542990a9849361a": {
+   "group": "hp:d0e28c678cfac414",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "41fb330843a9224f"
+  },
+  "hotpot/5a9073405542995b442420bb": {
+   "group": "hp:bd639f001cb83f2d",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "d6dd66cbada212ca"
+  },
+  "hotpot/5a907d1855429933b8a2052a": {
+   "group": "hp:d5bd2191ce3b9ec9",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "2080a8b246eb0dc1"
+  },
+  "hotpot/5ab1c693554299722f9b4c66": {
+   "group": "hp:16536e0ed0e5f2ed",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2fda5ea32602d1f5"
+  },
+  "hotpot/5ab1c6c5554299722f9b4c67": {
+   "group": "hp:a9d7294282df9649",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "0aa2b76fda580630"
+  },
+  "hotpot/5ab1dcab5542993be8fa985e": {
+   "group": "hp:cb53cba6f0e1f7c7",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "de30d5da133f264b"
+  },
+  "hotpot/5ab28c73554299340b525512": {
+   "group": "hp:eeec86508144ce83",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "9056495727d60b67"
+  },
+  "hotpot/5ab2e3c45542991669774126": {
+   "group": "hp:a45d87ab4b262a7e",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "56e2db4a97567bbe"
+  },
+  "hotpot/5ab2e84855429929539468a6": {
+   "group": "hp:5f4d29dab875da34",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "8f30860b2d06b40b"
+  },
+  "hotpot/5ab3b0bf5542992ade7c6e39": {
+   "group": "hp:bc2efb5cbfc136d3",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "ffd7309c6177595a"
+  },
+  "hotpot/5ab3b50055429969a97a818c": {
+   "group": "hp:3fa9f56dc7388274",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "86ea556c63d47bc6"
+  },
+  "hotpot/5ab3d69255429969a97a81c9": {
+   "group": "hp:c2bdeb9105eceff4",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "9469f63a8312e21e"
+  },
+  "hotpot/5ab3ddbc55429969a97a81dc": {
+   "group": "hp:9b2f8cac82c711ef",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "48bc0304dee5f3a6"
+  },
+  "hotpot/5ab3e45655429976abd1bcd4": {
+   "group": "hp:fbb5c2efdccdfcab",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "d47c0e132f62c4e6"
+  },
+  "hotpot/5ab3eb1955429969a97a81f6": {
+   "group": "hp:f57fb617b2cb7cf7",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "0e881b61a2e9b297"
+  },
+  "hotpot/5ab3eeb5554299233954fff4": {
+   "group": "hp:2dbce7807ee9cf09",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "f8dddb9082a9c612"
+  },
+  "hotpot/5ab4071955429976abd1bd38": {
+   "group": "hp:dde422992e1e7d9e",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "7cb24a228bd326ff"
+  },
+  "hotpot/5ab430f655429942dd415eca": {
+   "group": "hp:39acb75fe673788a",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "b519ccd09b5908b4"
+  },
+  "hotpot/5ab4428c5542990594ba9bda": {
+   "group": "hp:b656654d5d8b1919",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "64d63ee232b2ef73"
+  },
+  "hotpot/5ab467975542991751b4d75f": {
+   "group": "hp:9aef2aaed9179f7e",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "00f2a6e2e5b0e790"
+  },
+  "hotpot/5ab46f4e5542991751b4d770": {
+   "group": "hp:a245f1645a1cc6e2",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "2a996545ff484bc4"
+  },
+  "hotpot/5ab480715542991751b4d798": {
+   "group": "hp:0f2f535daaa6ff5a",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "e7499448016a5c9f"
+  },
+  "hotpot/5ab487765542990594ba9c4e": {
+   "group": "hp:d9088df23f5e87c1",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "7eaa6089162f344e"
+  },
+  "hotpot/5ab54e145542992aa134a2a1": {
+   "group": "hp:585c4eaa2870e437",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "caf4e415eb1059ce"
+  },
+  "hotpot/5ab55455554299488d4d993b": {
+   "group": "hp:62c261ced008a659",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "1b19cffd028f249c"
+  },
+  "hotpot/5ab57fc4554299488d4d99c0": {
+   "group": "hp:63cd1618a37cd5c5",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "0e1805f58ff87262"
+  },
+  "hotpot/5ab587ad5542992aa134a34b": {
+   "group": "hp:e85beaaf053fdba2",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "94722de0f37d972a"
+  },
+  "hotpot/5ab596d95542992aa134a371": {
+   "group": "hp:2b126acbfa2a23ca",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "a535153f7783190a"
+  },
+  "hotpot/5ab5ab5d5542992aa134a37d": {
+   "group": "hp:9762bd6139c2d5b9",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "55e7fce12223ece8"
+  },
+  "hotpot/5ab5b701554299637185c5e7": {
+   "group": "hp:60a009029bd7df31",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "ac45b7b7e24b6428"
+  },
+  "hotpot/5ab5cd4f554299488d4d9a31": {
+   "group": "hp:f2a977feb9150912",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "29e79613ea0765a2"
+  },
+  "hotpot/5ab5ed505542997d4ad1f255": {
+   "group": "hp:9933b6684c3e3165",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "ad7766860b9ef45a"
+  },
+  "hotpot/5ab6006a554299110f2199b5": {
+   "group": "hp:97ecae78c4770b1a",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "a61aaa081af200d6"
+  },
+  "hotpot/5ab6391755429953192ad2a7": {
+   "group": "hp:6f5917471f833d7a",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "c205da99c0e85f25"
+  },
+  "hotpot/5ab66fd355429954757d32b7": {
+   "group": "hp:39970a95b759edad",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "24009ca280a59859"
+  },
+  "hotpot/5ab674ee5542995eadeefff2": {
+   "group": "hp:334e30a0a88d2237",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "d23938713499e9ef"
+  },
+  "hotpot/5ab6b59f5542995eadef0065": {
+   "group": "hp:a07238f0428b6572",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "a63a234af4be6276"
+  },
+  "hotpot/5ab707d65542991d32223761": {
+   "group": "hp:5fecfcbe34f1275b",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "fc8ee7f835a5bc94"
+  },
+  "hotpot/5ab761d955429928e1fe3856": {
+   "group": "hp:bf4b5b14eb550825",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "54f87ba8541eb5eb"
+  },
+  "hotpot/5ab7a86d5542995dae37e986": {
+   "group": "hp:d9c96836fd3770b5",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "138fde7dc573e2a4"
+  },
+  "hotpot/5ab7b3cc55429928e1fe3893": {
+   "group": "hp:bba205d7c84c5c99",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "18dfec19d5a666a0"
+  },
+  "hotpot/5ab7bbbf55429928e1fe38bf": {
+   "group": "hp:d353f335d6603f49",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "4823786c8748e06f"
+  },
+  "hotpot/5ab7f7465542993667794071": {
+   "group": "hp:98ea974ff6292b71",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "3f0fa906f5d7796b"
+  },
+  "hotpot/5ab82fe155429919ba4e225a": {
+   "group": "hp:56b6f31e83e7cb26",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "1a3dbd1941ddcccb"
+  },
+  "hotpot/5ab833ad5542990e739ec86f": {
+   "group": "hp:3c89967fb3c838fd",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "547495dab6943ab8"
+  },
+  "hotpot/5ab8420555429919ba4e2290": {
+   "group": "hp:62cafd2c614d69ad",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "24eff398ef3f1b26"
+  },
+  "hotpot/5ab849d955429916710eb017": {
+   "group": "hp:6007d92ae83cac19",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "ea86d68c5b9d0ab9"
+  },
+  "hotpot/5ab8688b55429934fafe6daa": {
+   "group": "hp:2f11e2f175b77d34",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2bfda9a53078b634"
+  },
+  "hotpot/5ab8750255429934fafe6dd1": {
+   "group": "hp:a1bad38a40950042",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "9c0a03f3a6d03eae"
+  },
+  "hotpot/5ab90a2055429916710eb0ea": {
+   "group": "hp:f21181ee287c63f8",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "21886b2bc4600c85"
+  },
+  "hotpot/5ab94cca554299753720f7dd": {
+   "group": "hp:278c9377d5a0af76",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "723245b04e9ba06c"
+  },
+  "hotpot/5ab972485542996be20204f6": {
+   "group": "hp:f4a51906dcb13639",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "718c378af61f9999"
+  },
+  "hotpot/5ab97cd0554299753720f81a": {
+   "group": "hp:776e75a049a018bc",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "d389a5e4db4c71e5"
+  },
+  "hotpot/5ab9812d554299753720f821": {
+   "group": "hp:4d1f3e788e7620a2",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "56924d394bb3aaa4"
+  },
+  "hotpot/5ab98e2b5542996be202054e": {
+   "group": "hp:0ef4d022f98c2f6e",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "de88cd2b2aefb165"
+  },
+  "hotpot/5ab9aab555429970cfb8eb65": {
+   "group": "hp:78d0080698631c24",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "c636899b96e5bb91"
+  },
+  "hotpot/5ab9b4a555429970cfb8eb75": {
+   "group": "hp:07baf2865b0e5219",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "a2a076855e8743ed"
+  },
+  "hotpot/5ab9d13455429939ce03dc31": {
+   "group": "hp:a6b28803ac890dbe",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "e4c9514ab7ec0eff"
+  },
+  "hotpot/5ab9d7e4554299232ef4a21f": {
+   "group": "hp:0b48ec448e0cbf72",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "64237580c953f398"
+  },
+  "hotpot/5aba7cfe554299232ef4a2fd": {
+   "group": "hp:2093e48807df41f2",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "e81dc7a586c9407c"
+  },
+  "hotpot/5aba901055429955dce3ee87": {
+   "group": "hp:25c357699454d6fa",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "3577cd1b0c03070d"
+  },
+  "hotpot/5abaad5855429901930fa88f": {
+   "group": "hp:453765e625301dcc",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "8be143e8ece7346e"
+  },
+  "hotpot/5abae1e65542996cc5e49ed2": {
+   "group": "hp:a4637e313e8c8224",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "7a24bc47da9978d5"
+  },
+  "hotpot/5abaf3195542996cc5e49f2c": {
+   "group": "hp:f79e9dd712c7d8b1",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "94716fbd9e44073a"
+  },
+  "hotpot/5abb23035542992ccd8e7f22": {
+   "group": "hp:8dc446fcb5d7f6ac",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "4a8cdb2813f6ab29"
+  },
+  "hotpot/5abb7ea4554299642a094a96": {
+   "group": "hp:c321ae29fea1e7bb",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "331260c5c8fe1322"
+  },
+  "hotpot/5abb93275542993f40c73b3c": {
+   "group": "hp:dc3d666770844121",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "ea9e2f89cf40dfb4"
+  },
+  "hotpot/5abba4b4554299642a094af3": {
+   "group": "hp:72a0460c35f6a9f8",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "1b4cd7633f469b43"
+  },
+  "hotpot/5abbaf6c554299660624171c": {
+   "group": "hp:e69abd7797fb582b",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "fd15368d22768722"
+  },
+  "hotpot/5abbb42555429931dba144af": {
+   "group": "hp:96683a4e721246d9",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "eb69c3a9f3e20c0d"
+  },
+  "hotpot/5abbd34d5542993f40c73bc6": {
+   "group": "hp:6ea925bd3c3b7815",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "0b0e2821063c3d32"
+  },
+  "hotpot/5abbf9b355429931dba145fe": {
+   "group": "hp:b982866cbcd9f745",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "fde4ee57fa5c111e"
+  },
+  "hotpot/5abc3c545542993a06baf89f": {
+   "group": "hp:5345bbf009643a2e",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "fa7698b8fcfebb0f"
+  },
+  "hotpot/5abc40835542993a06baf8ba": {
+   "group": "hp:d0179fd6d3e7f959",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "20701f41b971cc33"
+  },
+  "hotpot/5abc6c2655429959677d6aac": {
+   "group": "hp:d5fbf953f626aa54",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "44b01d7a2b315178"
+  },
+  "hotpot/5abcc818554299658360048b": {
+   "group": "hp:e16caba5d0fdd2c8",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "cabc0b98b7424fe3"
+  },
+  "hotpot/5abccb235542996583600497": {
+   "group": "hp:fd8d89bb49e2fffe",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "2605720f2720f827"
+  },
+  "hotpot/5abce1af554299114383a178": {
+   "group": "hp:d63e0f2c02dc1870",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "c3cd8ecf31936e25"
+  },
+  "hotpot/5abce2fc5542993a06baf994": {
+   "group": "hp:83d73cf633d43b7b",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "272fa77992355232"
+  },
+  "hotpot/5abcefc45542993a06baf9b4": {
+   "group": "hp:5c690d0ab430d086",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2d70f41290d3b385"
+  },
+  "hotpot/5abcffc2554299700f9d7951": {
+   "group": "hp:7f66aba9c50a6976",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "002f43e571c20c71"
+  },
+  "hotpot/5abd420f55429933744ab75c": {
+   "group": "hp:72c7952771bef991",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "920c6ca81bf6d38f"
+  },
+  "hotpot/5abd4c6d5542993062266c47": {
+   "group": "hp:3b39be10fec954ab",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "a03f8d3d46dff8f5"
+  },
+  "hotpot/5abd578a5542993062266c5d": {
+   "group": "hp:693035b5b4c29aeb",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "7f38fe720bf5053e"
+  },
+  "hotpot/5abd96fe5542992ac4f382d9": {
+   "group": "hp:be420cb534f72ba2",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "be2c134b01a1b97a"
+  },
+  "hotpot/5abda6e955429965af743d9b": {
+   "group": "hp:c3a1c08e50aa5f2d",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "5b4a48aef8702002"
+  },
+  "hotpot/5abe18e055429976d4830a74": {
+   "group": "hp:7ae40b38157489e1",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "47c6e35f873c4b76"
+  },
+  "hotpot/5abe3abb55429965af743ea1": {
+   "group": "hp:e400d7e413931b68",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "30462cb695a7893c"
+  },
+  "hotpot/5abe3dc65542993f32c2a0c4": {
+   "group": "hp:ec87c19575b0ce44",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "772d9e0693d0cb4c"
+  },
+  "hotpot/5abe731255429965af743f0e": {
+   "group": "hp:76bb5d01d3982819",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "2305daf9e5a1a1e6"
+  },
+  "hotpot/5abea98d5542990832d3a07d": {
+   "group": "hp:632bfbcf1ef62f65",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "ffaf87643dc48f31"
+  },
+  "hotpot/5abee41a5542993fe9a41d79": {
+   "group": "hp:5104ba91a1dbccad",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "c6c539d3fc8483af"
+  },
+  "hotpot/5abf0bf95542997719eab63a": {
+   "group": "hp:f0e81e1be04bd100",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "4eb62327014f489a"
+  },
+  "hotpot/5abf10b75542997719eab659": {
+   "group": "hp:c9bd044952e08a7b",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "6e814e8c0c3e2e1a"
+  },
+  "hotpot/5abf1a6b5542997ec76fd3c1": {
+   "group": "hp:592bfbd6c7f26ae0",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "5da2ec70efd04b5d"
+  },
+  "hotpot/5abf1ad15542997ec76fd3c2": {
+   "group": "hp:fda28b65c04e4521",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "48f93674ebfc8fd1"
+  },
+  "hotpot/5abfb3425542990832d3a1c0": {
+   "group": "hp:37a909ac9f0c61a8",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "a3850d188b9a52a0"
+  },
+  "hotpot/5abfde655542997719eab6f2": {
+   "group": "hp:5d3952db8b32d8f6",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "e24c5753563d9c9d"
+  },
+  "hotpot/5ac02880554299012d1db5c0": {
+   "group": "hp:e3add28b14a79e87",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "0db6663ca7bfc6fc"
+  },
+  "hotpot/5ac0b6b15542996f0d89cc1e": {
+   "group": "hp:36a229b03f0fc9b7",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "04f329f15656bbe4"
+  },
+  "hotpot/5ac131575542994d76dccdb6": {
+   "group": "hp:8294be0e240197b6",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "2133c88484c64e94"
+  },
+  "hotpot/5ac17c025542994d76dcce70": {
+   "group": "hp:56126da526d91fde",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "f1a2d71751e2725f"
+  },
+  "hotpot/5ac1a04e5542991316484b63": {
+   "group": "hp:e28512de231dd02c",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "534dbd8385773578"
+  },
+  "hotpot/5ac1a9cc5542994ab5c67dc0": {
+   "group": "hp:e6b37ab8d54870ce",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "8145013d6f2e0b78"
+  },
+  "hotpot/5ac24d725542996366519966": {
+   "group": "hp:e1a9d29bf4030e15",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "b5f108e732a5e8a7"
+  },
+  "hotpot/5ac29da5554299218029dac3": {
+   "group": "hp:600e8d3d70bb2dc3",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "2b43addfdb3a6c4f"
+  },
+  "hotpot/5ac2bbd0554299218029db09": {
+   "group": "hp:118d3c8d21e2a5a0",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "c1801acc35a5e976"
+  },
+  "hotpot/5ac2bcf55542990b17b1546e": {
+   "group": "hp:eb17e525b311d8c4",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "3b9d24493ce893fc"
+  },
+  "hotpot/5ac2eb635542990b17b154a7": {
+   "group": "hp:77c2584e3f9f0de0",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "95680ceff0029ed1"
+  },
+  "hotpot/5ac31602554299741d48a1bf": {
+   "group": "hp:739b016165fac089",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "41b16aa29fef112e"
+  },
+  "hotpot/5ac322c95542995ef918c117": {
+   "group": "hp:a1b661a0c49a9ef0",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "92445192f44a529d"
+  },
+  "hotpot/5ac39df8554299741d48a2b6": {
+   "group": "hp:db8f691a2d745002",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "03a43dddb96cafc3"
+  },
+  "hotpot/5ac3a2fa5542993915413857": {
+   "group": "hp:dd4428028c618d7f",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "86f9dc28148e887d"
+  },
+  "hotpot/5ac3a7ce554299391541388f": {
+   "group": "hp:5f840600d9c09233",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "344e6eda1056ecff"
+  },
+  "hotpot/5ac3d2ac554299741d48a330": {
+   "group": "hp:0ee0ce23428f132f",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "22eb70ac78c74982"
+  },
+  "hotpot/5ac3dc9e5542997ea680c950": {
+   "group": "hp:738de9f032c6035a",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "85774d944e41c776"
+  },
+  "hotpot/5ac3dfb15542995c82c4ac71": {
+   "group": "hp:eb8273f2082866c3",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "da4f948deb322e93"
+  },
+  "hotpot/5ac434cb5542997ea680ca2f": {
+   "group": "hp:af2de1ab548136ce",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "95e000d8b7a4fb4c"
+  },
+  "hotpot/5ac4e9ab5542996feb3fe974": {
+   "group": "hp:4c94fe737213f998",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "7b2277d04b849ab6"
+  },
+  "hotpot/5ac4f12d55429924173fb4f6": {
+   "group": "hp:bcd487b6a21a27d9",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "37edc4efd639f55c"
+  },
+  "hotpot/5ac5188255429924173fb5a3": {
+   "group": "hp:77ea4a9a5ba6db4b",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "46c4e0fe59b6df69"
+  },
+  "hotpot/5adbcc085542996e6852523c": {
+   "group": "hp:ce34b02e383e8699",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "4c6c1372fe92b3b5"
+  },
+  "hotpot/5adbf2805542994650320c15": {
+   "group": "hp:af1951205c246b06",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "bc93a78e366f97ed"
+  },
+  "hotpot/5adc020a5542994650320c4c": {
+   "group": "hp:05d6857ea327e30d",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "600a90637a79f63a"
+  },
+  "hotpot/5adc0d3355429944faac2400": {
+   "group": "hp:72bea94574a041ce",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "f001dfc4320cc464"
+  },
+  "hotpot/5adc1af75542994650320c75": {
+   "group": "hp:d19750aa566fead2",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "af2c76dfd37383be"
+  },
+  "hotpot/5adc411f5542994650320cbc": {
+   "group": "hp:b55ce5c323d1f722",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "bdf2dea87ae8e098"
+  },
+  "hotpot/5adc6c4c5542994650320ce0": {
+   "group": "hp:8559ce85e58fb6c2",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "ea3c3c618f526931"
+  },
+  "hotpot/5adc8d4f554299473435373d": {
+   "group": "hp:0a9aec1af1d1d4b6",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "d0b8d85cf35f26c3"
+  },
+  "hotpot/5adcc21f5542990d50227d05": {
+   "group": "hp:9ed904e6ef1bb9f2",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "12e2cb38100fd267"
+  },
+  "hotpot/5adcc5715542990d50227d0a": {
+   "group": "hp:46d4db6e9770bbe4",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "ae8fd36930082802"
+  },
+  "hotpot/5adcc90c5542990d50227d1b": {
+   "group": "hp:d13445acdea3616f",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "4e273aa1c9c30c0a"
+  },
+  "hotpot/5add1d435542990d50227de8": {
+   "group": "hp:04927a6c3390c0dd",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "7cbf00f8b09be774"
+  },
+  "hotpot/5add22bc5542992ae4cec49f": {
+   "group": "hp:7b8d31f3960321d5",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "eede17b35dd9d6f5"
+  },
+  "hotpot/5add23d05542994734353871": {
+   "group": "hp:bd5a39faf69e136b",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "f7fa1131c5a80c6b"
+  },
+  "hotpot/5add3aaa5542992ae4cec500": {
+   "group": "hp:8b354aee10c167d0",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "19843e669156982d"
+  },
+  "hotpot/5add5f925542997545bbbd48": {
+   "group": "hp:81e4243d2115313f",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "e6ae64a677d66269"
+  },
+  "hotpot/5add63845542992ae4cec541": {
+   "group": "hp:ebeee6432296bebd",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "b96c8ea76a64c124"
+  },
+  "hotpot/5add695a5542992ae4cec557": {
+   "group": "hp:fbbc6b43d94f8fdd",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "b96b0e0836f09e13"
+  },
+  "hotpot/5add6cf45542992ae4cec55f": {
+   "group": "hp:a9248cda5746888e",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "0bc097ca2a3c1578"
+  },
+  "hotpot/5add6f975542992200553b18": {
+   "group": "hp:99c006e7f978cb9e",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "c787541c386ff542"
+  },
+  "hotpot/5add8ec55542997545bbbd7e": {
+   "group": "hp:60435d27b5fb6ea5",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "c77eb9bf4e92dc11"
+  },
+  "hotpot/5adda7585542997dc790700c": {
+   "group": "hp:3bdedd7929e39f22",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "801a23b2c121ee82"
+  },
+  "hotpot/5addda1b5542992200553b55": {
+   "group": "hp:c0b9eb623ed28d8b",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "4e9f2a4afb473d8b"
+  },
+  "hotpot/5addffa75542992200553bdc": {
+   "group": "hp:e50b64a2ac80d184",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "03f2719b271d00c2"
+  },
+  "hotpot/5ade02d05542997545bbbe0d": {
+   "group": "hp:8c0d439fff46e035",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "ed42b09b17c653aa"
+  },
+  "hotpot/5ade1c9e55429939a52fe822": {
+   "group": "hp:4dd75b582d7edfab",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "a78e443c89e60dfd"
+  },
+  "hotpot/5ade4da055429939a52fe878": {
+   "group": "hp:3c6260c2cc1ed74c",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "034b201689154658"
+  },
+  "hotpot/5ade662155429975fa854ebd": {
+   "group": "hp:39b43ba61c8e2c70",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "a8168bb5190c6c99"
+  },
+  "hotpot/5ade82ba5542992fa25da7a3": {
+   "group": "hp:526cba973cedacec",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "971943d4f2143663"
+  },
+  "hotpot/5ade9545554299728e26c740": {
+   "group": "hp:c8d5edbd2e8590cc",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "5ab1c3134327c671"
+  },
+  "hotpot/5adeaec455429939a52fe952": {
+   "group": "hp:98ff460f134d9b3a",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2aca043a5e14b968"
+  },
+  "hotpot/5adebea1554299728e26c7b6": {
+   "group": "hp:1cffd49db41a8631",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "b68cd0d9db99204a"
+  },
+  "hotpot/5adf315c5542995ec70e8f8b": {
+   "group": "hp:cf6616ecf32c1baf",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "dbfbb9e086402598"
+  },
+  "hotpot/5adf34ff5542992d7e9f92ce": {
+   "group": "hp:44c000b9691862d2",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "4b714ac819f81ea0"
+  },
+  "hotpot/5adf3a4f5542992d7e9f92ec": {
+   "group": "hp:a152fdcaa99a5139",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "5d98e8f4874b14fd"
+  },
+  "hotpot/5adf86355542993344016cbd": {
+   "group": "hp:a0e192c23a0784f7",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "311abba180704e93"
+  },
+  "hotpot/5adf8c965542993344016cf5": {
+   "group": "hp:dda6ef359c1313eb",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "6f1add3e58660690"
+  },
+  "hotpot/5adf95745542995534e8c7f8": {
+   "group": "hp:d55bab85749c8946",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "5c6e77fecafca075"
+  },
+  "hotpot/5adfd42555429942ec259b52": {
+   "group": "hp:7a50a9143489c30f",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "5fae6ed7bb03c314"
+  },
+  "hotpot/5adfda9655429925eb1afac0": {
+   "group": "hp:5ba92e546771f903",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "3d58e94e74a6bdea"
+  },
+  "hotpot/5adfeb0555429942ec259b88": {
+   "group": "hp:6a131cb063e5b4ca",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "37a0c528a862d12c"
+  },
+  "hotpot/5adff34555429942ec259baa": {
+   "group": "hp:4cd898238c014a08",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "5699f330fa5d752b"
+  },
+  "hotpot/5ae0036a55429942ec259bdf": {
+   "group": "hp:ee249e46b76fe9d4",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "384c455a4115fec2"
+  },
+  "hotpot/5ae0132d55429925eb1afc00": {
+   "group": "hp:112eb1d85fdf2dcf",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "71d178e731726273"
+  },
+  "hotpot/5ae088525542993d6555eba1": {
+   "group": "hp:5f85c1d5ed3fa768",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "dd2867d161eeec81"
+  },
+  "hotpot/5ae095f055429924de1b7103": {
+   "group": "hp:d339d60d10c95ed7",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "5c0bec17ff2fdff5"
+  },
+  "hotpot/5ae0a59a55429945ae9593e2": {
+   "group": "hp:904d6a7aaab4f404",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "087571cdea5897e3"
+  },
+  "hotpot/5ae0c7b055429945ae95944b": {
+   "group": "hp:cb8d96b541215766",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "b1aa7b066a126ab0"
+  },
+  "hotpot/5ae0ead25542990adbacf6c8": {
+   "group": "hp:00f8bdd0d00ab44f",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "0164753253b4c1a8"
+  },
+  "hotpot/5ae0f4645542997b2ef7d0aa": {
+   "group": "hp:23efecbf772a3451",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "2d77690cf89ca315"
+  },
+  "hotpot/5ae114f155429901ffe4ad5c": {
+   "group": "hp:6e739786d4c34b6f",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "87fa5519ef85323d"
+  },
+  "hotpot/5ae13bf1554299422ee99634": {
+   "group": "hp:a47abadb3cdd3215",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "314d745a30f77104"
+  },
+  "hotpot/5ae13c5155429920d5234336": {
+   "group": "hp:31d6b69aad42eb66",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "16e109c457c98c5e"
+  },
+  "hotpot/5ae143ed55429920d5234360": {
+   "group": "hp:4ed243bbe20c6dbb",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "fdbdb878550aa183"
+  },
+  "hotpot/5ae1443855429920d5234362": {
+   "group": "hp:306309b33e1bbdf8",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "2180e4eecf18ded2"
+  },
+  "hotpot/5ae151985542990adbacf74d": {
+   "group": "hp:ce61b3239c3c48c7",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "b9dd013e8ebc801e"
+  },
+  "hotpot/5ae1847e55429920d52343ee": {
+   "group": "hp:89ae0ab970ba18ab",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "8cb7139d1904852f"
+  },
+  "hotpot/5ae199305542997b2ef7d20e": {
+   "group": "hp:57ae260a1c26d592",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "339f50ff0a245c0b"
+  },
+  "hotpot/5ae1c214554299234fd042ed": {
+   "group": "hp:6ad46182e8a06c21",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "a98903308af3f79b"
+  },
+  "hotpot/5ae1c3cd554299492dc91b87": {
+   "group": "hp:253ba24f7e67f370",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "9e34b6f536b0e32a"
+  },
+  "hotpot/5ae1ce895542997f29b3c11e": {
+   "group": "hp:28f0e590ba621fe0",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "49ee691c1334d46e"
+  },
+  "hotpot/5ae1d1995542997283cd226c": {
+   "group": "hp:75012d7522ae1dc4",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "c40c580f1cc2fbfd"
+  },
+  "hotpot/5ae1d32a554299492dc91b9c": {
+   "group": "hp:138dfd50a8ac7640",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "c0758677d708d73f"
+  },
+  "hotpot/5ae20cd25542997283cd2376": {
+   "group": "hp:3ffd4873bcc4921b",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "65c1becac4ece06b"
+  },
+  "hotpot/5ae226755542996483e64906": {
+   "group": "hp:a7d1617d4085c3dd",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "14dea5ac2d039211"
+  },
+  "hotpot/5ae27df25542992decbdcd2a": {
+   "group": "hp:37433cb4fc1c64b2",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "72bf86e42ffd9316"
+  },
+  "hotpot/5ae28c0a554299495565daaa": {
+   "group": "hp:e8178eac3a3c8677",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "98d27a2b2a895f86"
+  },
+  "hotpot/5ae2a0a1554299495565dae9": {
+   "group": "hp:607d784465559908",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "43f08678c57195ad"
+  },
+  "hotpot/5ae2b794554299495565db10": {
+   "group": "hp:eaf2be7c029e8150",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "f3eb9958cfed9f4c"
+  },
+  "hotpot/5ae2f5b955429928c423957e": {
+   "group": "hp:68d4ce8d8e8cab9e",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "7020c8feac02af04"
+  },
+  "hotpot/5ae305df5542992decbdcdc3": {
+   "group": "hp:78976144d4fa1515",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "5a65881dfd23a10d"
+  },
+  "hotpot/5ae336495542990afbd1e0e1": {
+   "group": "hp:eb08f2dd84d0d470",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "1bc0b0ab759284fb"
+  },
+  "hotpot/5ae33c4d5542992f92d82262": {
+   "group": "hp:d5e53359d4eed1f0",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "d767db821f30145b"
+  },
+  "hotpot/5ae358c05542990afbd1e10f": {
+   "group": "hp:f4abfe2e339350db",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "8f23147b576f9e13"
+  },
+  "hotpot/5ae3776e5542992e3233c40c": {
+   "group": "hp:93d729ea00359b73",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "912abcb37138da29"
+  },
+  "hotpot/5ae3789b5542992e3233c412": {
+   "group": "hp:eb1847e25edec97e",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "d37f09fc25893340"
+  },
+  "hotpot/5ae3b30f5542994393b9e74f": {
+   "group": "hp:d094cbd8f48d56d2",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "42cad2f89c7312e5"
+  },
+  "hotpot/5ae3df6e5542992e3233c48e": {
+   "group": "hp:85aabf38e06b5218",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "4d6a23b4b0c915a1"
+  },
+  "hotpot/5ae3e59a5542994393b9e79e": {
+   "group": "hp:a75f92302a5e28bf",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "69e004777bc220c8"
+  },
+  "hotpot/5ae3eabc5542995dadf2424f": {
+   "group": "hp:b402ed7a69e7106c",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "febd3727528ca021"
+  },
+  "hotpot/5ae3ffba5542995dadf242b2": {
+   "group": "hp:f76b77df13565dba",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "74cfb5c48d6dfeef"
+  },
+  "hotpot/5ae402085542995dadf242ca": {
+   "group": "hp:88f3d4d221d093ae",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "0b59cd1b0c5f1a2b"
+  },
+  "hotpot/5ae4075b55429970de88d87a": {
+   "group": "hp:3aa1e961dbe7add4",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "c23551a1a5471a7c"
+  },
+  "hotpot/5ae45adc55429970de88d93f": {
+   "group": "hp:a15e17b180826a7a",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "d1f763812b9ee36d"
+  },
+  "hotpot/5ae479745542996836b02cb1": {
+   "group": "hp:f7c888e0d44ff6cb",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "97348d588644c2f6"
+  },
+  "hotpot/5ae47fe255429913cc204482": {
+   "group": "hp:1a44080e6023a55c",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "3a3dd51afe2747a3"
+  },
+  "hotpot/5ae4808455429970de88d990": {
+   "group": "hp:48c3d7b260033a38",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "c99848e16316425e"
+  },
+  "hotpot/5ae492955542995ad6573daa": {
+   "group": "hp:5a0a3a34827a48bc",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "cdf25245bed4dd68"
+  },
+  "hotpot/5ae4932855429970de88d9b8": {
+   "group": "hp:172cc49da85ea32e",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "424bfde2481251e1"
+  },
+  "hotpot/5ae499d755429970de88d9ca": {
+   "group": "hp:3e82807e6e526ff7",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "242abf54ca818b30"
+  },
+  "hotpot/5ae4a1ef55429970de88d9e7": {
+   "group": "hp:e7941743fae59709",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "24d267a8133b37a7"
+  },
+  "hotpot/5ae53fcb55429960a22e029e": {
+   "group": "hp:172d04b3e8c84468",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "8ddd467093eb8ee6"
+  },
+  "hotpot/5ae5691055429960a22e02f3": {
+   "group": "hp:97f997816c7d7c51",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "7129d188fa51fb0f"
+  },
+  "hotpot/5ae5a4e5554299546bf82f01": {
+   "group": "hp:a458cb796aaaf35d",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "d68902f049dc991f"
+  },
+  "hotpot/5ae5a8435542992663a4f208": {
+   "group": "hp:539e27a35033714d",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "93625814899b6ef1"
+  },
+  "hotpot/5ae5dae2554299546bf82fa4": {
+   "group": "hp:00fde3563c4aaffa",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "0afd1203065671de"
+  },
+  "hotpot/5ae5db98554299546bf82fa6": {
+   "group": "hp:04a5cb69e64ac879",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "0f902d799cdb4c47"
+  },
+  "hotpot/5ae60ea9554299546bf8304e": {
+   "group": "hp:5c370fd5fbabd7fe",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "8919af1e1367c187"
+  },
+  "hotpot/5ae617285542996de7b71b4c": {
+   "group": "hp:48273737705510a2",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "cb060de3c8854d61"
+  },
+  "hotpot/5ae628f55542995703ce8b32": {
+   "group": "hp:c55869bcd4c3190c",
+   "panel": "nat",
+   "role": "test",
+   "text_sha": "340fd49925381976"
+  },
+  "hotpot/5ae6453e55429908198fa56c": {
+   "group": "hp:d8f9c1dd151cce4a",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "c8399b331cf54a8e"
+  },
+  "hotpot/5ae676915542995703ce8b66": {
+   "group": "hp:fdec0879761fe89f",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "9a04ce30395e4196"
+  },
+  "hotpot/5ae678915542996d980e7b70": {
+   "group": "hp:fb6c59a39c6e3cd6",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "06610860738337fb"
+  },
+  "hotpot/5ae6860e5542991bbc976112": {
+   "group": "hp:e27fbf74669f8342",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "0c7fa37b59a654f5"
+  },
+  "hotpot/5ae765bf5542995703ce8c12": {
+   "group": "hp:183c00b9917d35e6",
+   "panel": "nat",
+   "role": "long",
+   "text_sha": "76beb6f4b657fb47"
+  },
+  "hotpot/5ae7a8175542993210983ed8": {
+   "group": "hp:ecdb5c956f9a77d8",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "39d4d08c3086df59"
+  },
+  "hotpot/5ae7d0675542994a481bbdf2": {
+   "group": "hp:6d506595281d037f",
+   "panel": "nat",
+   "role": "dev",
+   "text_sha": "110864de47878111"
+  },
+  "hotpot/5ae7eed8554299540e5a56b5": {
+   "group": "hp:b54df7ff32af3d22",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "487cdd09ff9fb028"
+  },
+  "hotpot/5ae8027d5542993210984031": {
+   "group": "hp:51cfc5ea66504367",
+   "panel": "nat",
+   "role": "conf",
+   "text_sha": "7eda018c8bbd6cc7"
+  },
+  "hotpot/5ae819ac55429952e35eaa16": {
+   "group": "hp:9853290f1435f3df",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "b9d3267fc8020c2e"
+  },
+  "hotpot/5ae824295542997ec272772f": {
+   "group": "hp:73560045f16a50ba",
+   "panel": "nat",
+   "role": "fit",
+   "text_sha": "0623edf04597241c"
+  }
+ },
+ "protocol": "lf-v6",
+ "roles": {
+  "gsm": {
+   "conf": [
+    "gsm8ktr/5663",
+    "gsm8ktr/1073",
+    "gsm8ktr/6333",
+    "gsm8ktr/5222",
+    "gsm8ktr/6135",
+    "gsm8ktr/3307",
+    "gsm8ktr/6124",
+    "gsm8ktr/5212",
+    "gsm8ktr/3860",
+    "gsm8ktr/6951",
+    "gsm8ktr/2747",
+    "gsm8ktr/1389",
+    "gsm8ktr/5010",
+    "gsm8ktr/4830",
+    "gsm8ktr/6565",
+    "gsm8ktr/1304",
+    "gsm8ktr/4693",
+    "gsm8ktr/1406",
+    "gsm8ktr/432",
+    "gsm8ktr/5599",
+    "gsm8ktr/4521",
+    "gsm8ktr/2947",
+    "gsm8ktr/6644",
+    "gsm8ktr/2524",
+    "gsm8ktr/6573",
+    "gsm8ktr/2515",
+    "gsm8ktr/6518",
+    "gsm8ktr/4344",
+    "gsm8ktr/4817",
+    "gsm8ktr/2950",
+    "gsm8ktr/878",
+    "gsm8ktr/7258",
+    "gsm8ktr/3818",
+    "gsm8ktr/6343",
+    "gsm8ktr/2831",
+    "gsm8ktr/367",
+    "gsm8ktr/1552",
+    "gsm8ktr/1710",
+    "gsm8ktr/3429",
+    "gsm8ktr/546",
+    "gsm8ktr/1782",
+    "gsm8ktr/6370",
+    "gsm8ktr/1032",
+    "gsm8ktr/5989",
+    "gsm8ktr/5146",
+    "gsm8ktr/637",
+    "gsm8ktr/350",
+    "gsm8ktr/6013"
+   ],
+   "dev": [
+    "gsm8ktr/62",
+    "gsm8ktr/3619",
+    "gsm8ktr/3936",
+    "gsm8ktr/2958",
+    "gsm8ktr/4497",
+    "gsm8ktr/3790",
+    "gsm8ktr/6221",
+    "gsm8ktr/7326",
+    "gsm8ktr/2510",
+    "gsm8ktr/6614",
+    "gsm8ktr/3767",
+    "gsm8ktr/189",
+    "gsm8ktr/1006",
+    "gsm8ktr/5523",
+    "gsm8ktr/2339",
+    "gsm8ktr/5912",
+    "gsm8ktr/3901",
+    "gsm8ktr/6690",
+    "gsm8ktr/2279",
+    "gsm8ktr/892",
+    "gsm8ktr/4845",
+    "gsm8ktr/4131",
+    "gsm8ktr/4204",
+    "gsm8ktr/2623",
+    "gsm8ktr/5903",
+    "gsm8ktr/3284",
+    "gsm8ktr/5484",
+    "gsm8ktr/1778",
+    "gsm8ktr/6037",
+    "gsm8ktr/5286",
+    "gsm8ktr/1315",
+    "gsm8ktr/453",
+    "gsm8ktr/4948",
+    "gsm8ktr/2225",
+    "gsm8ktr/1646",
+    "gsm8ktr/4174",
+    "gsm8ktr/5329",
+    "gsm8ktr/4551",
+    "gsm8ktr/6874",
+    "gsm8ktr/2492",
+    "gsm8ktr/6897",
+    "gsm8ktr/6809",
+    "gsm8ktr/6981",
+    "gsm8ktr/931",
+    "gsm8ktr/957",
+    "gsm8ktr/1386",
+    "gsm8ktr/1617",
+    "gsm8ktr/4915"
+   ],
+   "fit": [
+    "gsm8ktr/3263",
+    "gsm8ktr/6478",
+    "gsm8ktr/4157",
+    "gsm8ktr/6274",
+    "gsm8ktr/2073",
+    "gsm8ktr/1509",
+    "gsm8ktr/1951",
+    "gsm8ktr/4590",
+    "gsm8ktr/2507",
+    "gsm8ktr/454",
+    "gsm8ktr/4542",
+    "gsm8ktr/5539",
+    "gsm8ktr/1942",
+    "gsm8ktr/5920",
+    "gsm8ktr/5640",
+    "gsm8ktr/753",
+    "gsm8ktr/2997",
+    "gsm8ktr/2985",
+    "gsm8ktr/3452",
+    "gsm8ktr/3",
+    "gsm8ktr/5511",
+    "gsm8ktr/2204",
+    "gsm8ktr/5480",
+    "gsm8ktr/3053",
+    "gsm8ktr/4564",
+    "gsm8ktr/2171",
+    "gsm8ktr/2738",
+    "gsm8ktr/2396",
+    "gsm8ktr/1125",
+    "gsm8ktr/2328",
+    "gsm8ktr/117",
+    "gsm8ktr/6925",
+    "gsm8ktr/1643",
+    "gsm8ktr/2921",
+    "gsm8ktr/4699",
+    "gsm8ktr/5140",
+    "gsm8ktr/5956",
+    "gsm8ktr/3725",
+    "gsm8ktr/255",
+    "gsm8ktr/1962",
+    "gsm8ktr/2688",
+    "gsm8ktr/4966",
+    "gsm8ktr/2346",
+    "gsm8ktr/1312",
+    "gsm8ktr/3871",
+    "gsm8ktr/7290",
+    "gsm8ktr/3482",
+    "gsm8ktr/6400",
+    "gsm8ktr/123",
+    "gsm8ktr/1527",
+    "gsm8ktr/2656",
+    "gsm8ktr/6473",
+    "gsm8ktr/4185",
+    "gsm8ktr/4898",
+    "gsm8ktr/6107",
+    "gsm8ktr/2267",
+    "gsm8ktr/6787",
+    "gsm8ktr/6816",
+    "gsm8ktr/4021",
+    "gsm8ktr/4106",
+    "gsm8ktr/3745",
+    "gsm8ktr/4376",
+    "gsm8ktr/865",
+    "gsm8ktr/838",
+    "gsm8ktr/5291",
+    "gsm8ktr/3823",
+    "gsm8ktr/1455",
+    "gsm8ktr/6871",
+    "gsm8ktr/5117",
+    "gsm8ktr/68",
+    "gsm8ktr/6289",
+    "gsm8ktr/679",
+    "gsm8ktr/2196",
+    "gsm8ktr/3171",
+    "gsm8ktr/5724",
+    "gsm8ktr/4593",
+    "gsm8ktr/2934",
+    "gsm8ktr/4812",
+    "gsm8ktr/3376",
+    "gsm8ktr/2311",
+    "gsm8ktr/6352",
+    "gsm8ktr/2414",
+    "gsm8ktr/4113",
+    "gsm8ktr/527",
+    "gsm8ktr/84",
+    "gsm8ktr/1811",
+    "gsm8ktr/6792",
+    "gsm8ktr/6387",
+    "gsm8ktr/1454",
+    "gsm8ktr/6519",
+    "gsm8ktr/4187",
+    "gsm8ktr/3230",
+    "gsm8ktr/2639",
+    "gsm8ktr/3269",
+    "gsm8ktr/1030",
+    "gsm8ktr/2513"
+   ],
+   "test": [
+    "gsm8ktr/958",
+    "gsm8ktr/2788",
+    "gsm8ktr/4087",
+    "gsm8ktr/40",
+    "gsm8ktr/6843",
+    "gsm8ktr/6754",
+    "gsm8ktr/5071",
+    "gsm8ktr/5729",
+    "gsm8ktr/6481",
+    "gsm8ktr/4529",
+    "gsm8ktr/6008",
+    "gsm8ktr/6872",
+    "gsm8ktr/3341",
+    "gsm8ktr/2684",
+    "gsm8ktr/34",
+    "gsm8ktr/5252",
+    "gsm8ktr/7426",
+    "gsm8ktr/2394",
+    "gsm8ktr/2128",
+    "gsm8ktr/6177",
+    "gsm8ktr/7129",
+    "gsm8ktr/2919",
+    "gsm8ktr/3953",
+    "gsm8ktr/1574",
+    "gsm8ktr/1298",
+    "gsm8ktr/1913",
+    "gsm8ktr/3802",
+    "gsm8ktr/2525",
+    "gsm8ktr/2177",
+    "gsm8ktr/7391",
+    "gsm8ktr/1812",
+    "gsm8ktr/5366",
+    "gsm8ktr/623",
+    "gsm8ktr/2753",
+    "gsm8ktr/6372",
+    "gsm8ktr/4045",
+    "gsm8ktr/433",
+    "gsm8ktr/2773",
+    "gsm8ktr/1041",
+    "gsm8ktr/6125",
+    "gsm8ktr/2378",
+    "gsm8ktr/6406",
+    "gsm8ktr/459",
+    "gsm8ktr/2087",
+    "gsm8ktr/4886",
+    "gsm8ktr/1888",
+    "gsm8ktr/5762",
+    "gsm8ktr/6529",
+    "gsm8ktr/1335",
+    "gsm8ktr/3545",
+    "gsm8ktr/2255",
+    "gsm8ktr/7427",
+    "gsm8ktr/2693",
+    "gsm8ktr/532",
+    "gsm8ktr/5828",
+    "gsm8ktr/1706",
+    "gsm8ktr/986",
+    "gsm8ktr/406",
+    "gsm8ktr/261",
+    "gsm8ktr/4550",
+    "gsm8ktr/3219",
+    "gsm8ktr/3716",
+    "gsm8ktr/3713",
+    "gsm8ktr/1199",
+    "gsm8ktr/5587",
+    "gsm8ktr/1794",
+    "gsm8ktr/7074",
+    "gsm8ktr/3445",
+    "gsm8ktr/6283",
+    "gsm8ktr/2235",
+    "gsm8ktr/7367",
+    "gsm8ktr/1790",
+    "gsm8ktr/5248",
+    "gsm8ktr/4141",
+    "gsm8ktr/4753",
+    "gsm8ktr/4598",
+    "gsm8ktr/5492",
+    "gsm8ktr/1547",
+    "gsm8ktr/7460",
+    "gsm8ktr/55",
+    "gsm8ktr/5446",
+    "gsm8ktr/6252",
+    "gsm8ktr/39",
+    "gsm8ktr/2082",
+    "gsm8ktr/4987",
+    "gsm8ktr/6472",
+    "gsm8ktr/6972",
+    "gsm8ktr/2961",
+    "gsm8ktr/3594",
+    "gsm8ktr/2677",
+    "gsm8ktr/7314",
+    "gsm8ktr/6996",
+    "gsm8ktr/5128",
+    "gsm8ktr/3001",
+    "gsm8ktr/5007",
+    "gsm8ktr/1408"
+   ]
+  },
+  "nat": {
+   "conf": [
+    "hotpot/5ab3eb1955429969a97a81f6",
+    "hotpot/5a7f18a35542994959419aa6",
+    "hotpot/5ae5db98554299546bf82fa6",
+    "hotpot/5ade02d05542997545bbbe0d",
+    "hotpot/5ae5a8435542992663a4f208",
+    "hotpot/5ab674ee5542995eadeefff2",
+    "hotpot/5ab4428c5542990594ba9bda",
+    "hotpot/5a7cdc54554299683c1c63a5",
+    "hotpot/5abe3abb55429965af743ea1",
+    "hotpot/5ae1847e55429920d52343ee",
+    "hotpot/5a8b45765542995d1e6f1333",
+    "hotpot/5a855ca15542992a431d1b12",
+    "hotpot/5a7b695f5542997c3ec97156",
+    "hotpot/5ab94cca554299753720f7dd",
+    "hotpot/5ab972485542996be20204f6",
+    "hotpot/5abd4c6d5542993062266c47",
+    "hotpot/5a8d8abf5542994ba4e3dca1",
+    "hotpot/5ae143ed55429920d5234360",
+    "hotpot/5ab596d95542992aa134a371",
+    "hotpot/5ade4da055429939a52fe878",
+    "hotpot/5a8887a055429938390d3f72",
+    "hotpot/5ab7bbbf55429928e1fe38bf",
+    "hotpot/5abcc818554299658360048b",
+    "hotpot/5a7481d755429974ef308c12",
+    "hotpot/5a80cf4c55429938b61421f6",
+    "hotpot/5ac1a04e5542991316484b63",
+    "hotpot/5ae8027d5542993210984031",
+    "hotpot/5a74701655429979e2882952",
+    "hotpot/5a74122f55429929fddd83da",
+    "hotpot/5ae114f155429901ffe4ad5c",
+    "hotpot/5abc3c545542993a06baf89f",
+    "hotpot/5add6f975542992200553b18",
+    "hotpot/5a88f2cc55429938390d3ffb",
+    "hotpot/5a7140585542994082a3e6fa",
+    "hotpot/5a85a3005542991dd0999e72",
+    "hotpot/5ab467975542991751b4d75f",
+    "hotpot/5a7cba005542990527d55516",
+    "hotpot/5adf8c965542993344016cf5",
+    "hotpot/5a888d535542997e5c09a617",
+    "hotpot/5add5f925542997545bbbd48",
+    "hotpot/5ab28c73554299340b525512",
+    "hotpot/5a79eef75542996c55b2dca6",
+    "hotpot/5a7f7c285542994857a76746",
+    "hotpot/5ae151985542990adbacf74d",
+    "hotpot/5adbcc085542996e6852523c",
+    "hotpot/5ae5dae2554299546bf82fa4",
+    "hotpot/5a8841a35542994846c1ce69",
+    "hotpot/5ae3789b5542992e3233c412"
+   ],
+   "dev": [
+    "hotpot/5a8cc7af554299653c1aa11e",
+    "hotpot/5adcc5715542990d50227d0a",
+    "hotpot/5a7574e25542996c70cfaf01",
+    "hotpot/5ae27df25542992decbdcd2a",
+    "hotpot/5a8c72545542995e66a475f3",
+    "hotpot/5abf1ad15542997ec76fd3c2",
+    "hotpot/5a80ad205542992bc0c4a79d",
+    "hotpot/5adc020a5542994650320c4c",
+    "hotpot/5a80e03e55429938b614222c",
+    "hotpot/5ab9d13455429939ce03dc31",
+    "hotpot/5ae0a59a55429945ae9593e2",
+    "hotpot/5abccb235542996583600497",
+    "hotpot/5ae7d0675542994a481bbdf2",
+    "hotpot/5ab55455554299488d4d993b",
+    "hotpot/5add23d05542994734353871",
+    "hotpot/5ac131575542994d76dccdb6",
+    "hotpot/5a7b76735542997c3ec9719f",
+    "hotpot/5ae1d32a554299492dc91b9c",
+    "hotpot/5abfb3425542990832d3a1c0",
+    "hotpot/5ac2bbd0554299218029db09",
+    "hotpot/5abea98d5542990832d3a07d",
+    "hotpot/5ae20cd25542997283cd2376",
+    "hotpot/5ac29da5554299218029dac3",
+    "hotpot/5a7aa9425542992d025e66e4",
+    "hotpot/5abfde655542997719eab6f2",
+    "hotpot/5a8a647b55429930ff3c0dc1",
+    "hotpot/5ae4808455429970de88d990",
+    "hotpot/5add8ec55542997545bbbd7e",
+    "hotpot/5ab9d7e4554299232ef4a21f",
+    "hotpot/5a8f45ca5542997ba9cb320e",
+    "hotpot/5ae479745542996836b02cb1",
+    "hotpot/5a7c7c225542996dd594b93f",
+    "hotpot/5a75d9b4554299109176e5a7",
+    "hotpot/5ade9545554299728e26c740",
+    "hotpot/5ae2a0a1554299495565dae9",
+    "hotpot/5a7e42df5542994959419954",
+    "hotpot/5ab3b0bf5542992ade7c6e39",
+    "hotpot/5ae1c214554299234fd042ed",
+    "hotpot/5ab8420555429919ba4e2290",
+    "hotpot/5a8be8215542995e66a47518",
+    "hotpot/5a8e32d35542995a26add480",
+    "hotpot/5a773ae055429972597f14b0",
+    "hotpot/5a8f54215542992414482a54",
+    "hotpot/5a81cb2c5542990a1d231ec4",
+    "hotpot/5ab3b50055429969a97a818c",
+    "hotpot/5a84edf65542994c784dda8d",
+    "hotpot/5ab57fc4554299488d4d99c0",
+    "hotpot/5a86ac555542996432c571e4"
+   ],
+   "fit": [
+    "hotpot/5a8900c75542997e5c09a6ed",
+    "hotpot/5a8072a5554299485f5985f1",
+    "hotpot/5a733b835542991f9a20c6b2",
+    "hotpot/5ab5ed505542997d4ad1f255",
+    "hotpot/5adcc90c5542990d50227d1b",
+    "hotpot/5a7bb7f2554299042af8f7b6",
+    "hotpot/5a8fb3af5542997ba9cb32ee",
+    "hotpot/5adebea1554299728e26c7b6",
+    "hotpot/5a776a7055429966f1a36d32",
+    "hotpot/5a80b35c5542992bc0c4a7b8",
+    "hotpot/5a7f251155429934daa2fcf2",
+    "hotpot/5ac4f12d55429924173fb4f6",
+    "hotpot/5adff34555429942ec259baa",
+    "hotpot/5ae358c05542990afbd1e10f",
+    "hotpot/5a8c493e554299653c1aa020",
+    "hotpot/5ab98e2b5542996be202054e",
+    "hotpot/5a72c6f65542994cef4bc402",
+    "hotpot/5a8b78f055429971feec471a",
+    "hotpot/5ae45adc55429970de88d93f",
+    "hotpot/5ab487765542990594ba9c4e",
+    "hotpot/5ab97cd0554299753720f81a",
+    "hotpot/5ac3dc9e5542997ea680c950",
+    "hotpot/5a72a9ab5542992359bc315a",
+    "hotpot/5adc6c4c5542994650320ce0",
+    "hotpot/5a8efef05542997ba9cb3178",
+    "hotpot/5ae819ac55429952e35eaa16",
+    "hotpot/5ae678915542996d980e7b70",
+    "hotpot/5ab7a86d5542995dae37e986",
+    "hotpot/5abb23035542992ccd8e7f22",
+    "hotpot/5ac2eb635542990b17b154a7",
+    "hotpot/5adf95745542995534e8c7f8",
+    "hotpot/5ab707d65542991d32223761",
+    "hotpot/5adf315c5542995ec70e8f8b",
+    "hotpot/5a7a01b15542996c55b2dcd1",
+    "hotpot/5a7331de5542994cef4bc4a8",
+    "hotpot/5ae7a8175542993210983ed8",
+    "hotpot/5adf86355542993344016cbd",
+    "hotpot/5a7f924c55429969796c1aba",
+    "hotpot/5add1d435542990d50227de8",
+    "hotpot/5ac322c95542995ef918c117",
+    "hotpot/5a88c4175542997e5c09a6ae",
+    "hotpot/5abaf3195542996cc5e49f2c",
+    "hotpot/5ab833ad5542990e739ec86f",
+    "hotpot/5ae402085542995dadf242ca",
+    "hotpot/5add63845542992ae4cec541",
+    "hotpot/5adc0d3355429944faac2400",
+    "hotpot/5a74f8bd5542993748c8976a",
+    "hotpot/5a81b7205542990a1d231e79",
+    "hotpot/5a7cdf89554299683c1c63b0",
+    "hotpot/5a774e415542994aec3b7280",
+    "hotpot/5ac3dfb15542995c82c4ac71",
+    "hotpot/5ade82ba5542992fa25da7a3",
+    "hotpot/5ae0036a55429942ec259bdf",
+    "hotpot/5a8327fd5542990548d0b1a3",
+    "hotpot/5adbf2805542994650320c15",
+    "hotpot/5a7f8d755542992097ad2f9d",
+    "hotpot/5a8b86645542997f31a41d62",
+    "hotpot/5ab3ddbc55429969a97a81dc",
+    "hotpot/5abd578a5542993062266c5d",
+    "hotpot/5a7f697c5542992097ad2f59",
+    "hotpot/5a7148005542994082a3e759",
+    "hotpot/5a70f0a75542994082a3e403",
+    "hotpot/5addda1b5542992200553b55",
+    "hotpot/5a7adaa35542992d025e670c",
+    "hotpot/5adfeb0555429942ec259b88",
+    "hotpot/5ae1ce895542997f29b3c11e",
+    "hotpot/5ac434cb5542997ea680ca2f",
+    "hotpot/5ae336495542990afbd1e0e1",
+    "hotpot/5ab9812d554299753720f821",
+    "hotpot/5ac39df8554299741d48a2b6",
+    "hotpot/5a76404b5542994ccc91873d",
+    "hotpot/5ae7eed8554299540e5a56b5",
+    "hotpot/5a8af3b155429950cd6afc2c",
+    "hotpot/5a74af7e55429916b01641d2",
+    "hotpot/5a8481ba5542997175ce1ed4",
+    "hotpot/5adda7585542997dc790700c",
+    "hotpot/5ac31602554299741d48a1bf",
+    "hotpot/5a8986fd55429938390d4046",
+    "hotpot/5ae088525542993d6555eba1",
+    "hotpot/5a78b3f7554299148911f94c",
+    "hotpot/5a70f4c45542994082a3e437",
+    "hotpot/5adc1af75542994650320c75",
+    "hotpot/5a89a99f55429946c8d6e98f",
+    "hotpot/5a7115475542994082a3e56d",
+    "hotpot/5ae6453e55429908198fa56c",
+    "hotpot/5ae6860e5542991bbc976112",
+    "hotpot/5abcffc2554299700f9d7951",
+    "hotpot/5a8a39b355429930ff3c0d13",
+    "hotpot/5a8a573355429970aeb7029a",
+    "hotpot/5ae824295542997ec272772f",
+    "hotpot/5a8ba67755429971feec4748",
+    "hotpot/5ab2e3c45542991669774126",
+    "hotpot/5abbf9b355429931dba145fe",
+    "hotpot/5abb7ea4554299642a094a96",
+    "hotpot/5ae492955542995ad6573daa",
+    "hotpot/5a7605f85542994ccc91868d"
+   ],
+   "long": [
+    "long:hotpot/5a81ff62554299676cceb1c4+hotpot/5adeaec455429939a52fe952+hotpot/5a90213255429933b8a20482+hotpot/5a7ce50f55429909bec76869+hotpot/5a89e57f5542992e4fca845d+hotpot/5ab7f7465542993667794071",
+    "long:hotpot/5a7c716d55429935c91b51b3+hotpot/5a73250a5542991f9a20c643+hotpot/5ade662155429975fa854ebd+hotpot/5a72b9155542992359bc3187+hotpot/5ab90a2055429916710eb0ea+hotpot/5abcefc45542993a06baf9b4",
+    "long:hotpot/5ab1c693554299722f9b4c66+hotpot/5ae0f4645542997b2ef7d0aa+hotpot/5ae13c5155429920d5234336+hotpot/5ab9aab555429970cfb8eb65+hotpot/5abbaf6c554299660624171c+hotpot/5a72d3525542991f9a20c5ab",
+    "long:hotpot/5ae305df5542992decbdcdc3+hotpot/5adf3a4f5542992d7e9f92ec+hotpot/5ae1c3cd554299492dc91b87+hotpot/5a8b2f2b5542995d1e6f12fa+hotpot/5ab8688b55429934fafe6daa+hotpot/5a81ea115542995ce29dcc78",
+    "long:hotpot/5a8a2e465542996c9b8d5e32+hotpot/5a80ac53554299485f5986a0+hotpot/5abda6e955429965af743d9b+hotpot/5ac3a2fa5542993915413857+hotpot/5abf0bf95542997719eab63a+hotpot/5ab430f655429942dd415eca",
+    "long:hotpot/5ae226755542996483e64906+hotpot/5a79caec5542994bb94570ad+hotpot/5a7905f555429974737f7947+hotpot/5a8f6b7c5542992414482abc+hotpot/5a7e37095542995ed0d166d5+hotpot/5a860642554299211dda2a3e",
+    "long:hotpot/5adf34ff5542992d7e9f92ce+hotpot/5abd420f55429933744ab75c+hotpot/5ae4932855429970de88d9b8+hotpot/5a7e040f5542990b8f503b13+hotpot/5ae3e59a5542994393b9e79e+hotpot/5abb93275542993f40c73b3c",
+    "long:hotpot/5ac24d725542996366519966+hotpot/5a74594a55429974ef308be1+hotpot/5ac2bcf55542990b17b1546e+hotpot/5a7fa48c5542994857a7679a+hotpot/5ab3e45655429976abd1bcd4+hotpot/5ae1d1995542997283cd226c",
+    "long:hotpot/5abee41a5542993fe9a41d79+hotpot/5adfda9655429925eb1afac0+hotpot/5a77b5c255429967ab10523c+hotpot/5a7f9cb55542995d8a8ddec1+hotpot/5a9023d355429916514e742f+hotpot/5ae60ea9554299546bf8304e",
+    "long:hotpot/5ae0ead25542990adbacf6c8+hotpot/5ab849d955429916710eb017+hotpot/5a802e135542992bc0c4a6c7+hotpot/5a89a74e554299669944a562+hotpot/5aba7cfe554299232ef4a2fd+hotpot/5ac02880554299012d1db5c0",
+    "long:hotpot/5ab3eeb5554299233954fff4+hotpot/5ae3776e5542992e3233c40c+hotpot/5ae13bf1554299422ee99634+hotpot/5ae2f5b955429928c423957e+hotpot/5a8d427f5542994ba4e3dc41+hotpot/5ae3b30f5542994393b9e74f",
+    "long:hotpot/5a901d6c5542995651fb50bd+hotpot/5a7c3178554299683c1c62e1+hotpot/5ac3d2ac554299741d48a330+hotpot/5a84af3e5542991dd0999d7c+hotpot/5a7c465a5542990527d5547f+hotpot/5ab5ab5d5542992aa134a37d",
+    "long:hotpot/5a8f47a55542997ba9cb3219+hotpot/5a88abf75542997e5c09a6a1+hotpot/5a80e5f5554299260e20a1ae+hotpot/5adc8d4f554299473435373d+hotpot/5a8e296f554299068b959e71+hotpot/5a7ca4485542990527d554f1",
+    "long:hotpot/5a7391b655429978a71e902c+hotpot/5a7c25035542997c3ec972e5+hotpot/5add22bc5542992ae4cec49f+hotpot/5a7353795542991f29ee2d82+hotpot/5a7c6c9d554299683c1c6302+hotpot/5a81711455429938b614233e",
+    "long:hotpot/5a78f753554299078472776e+hotpot/5abce1af554299114383a178+hotpot/5ac3a7ce554299391541388f+hotpot/5a7cd28c554299452d57ba80+hotpot/5a77a7695542997042120ac4+hotpot/5adc411f5542994650320cbc",
+    "long:hotpot/5ab480715542991751b4d798+hotpot/5a8d0efd5542994ba4e3dbc6+hotpot/5a8545ba5542997b5ce3ffdd+hotpot/5abc6c2655429959677d6aac+hotpot/5abe18e055429976d4830a74+hotpot/5ab7b3cc55429928e1fe3893",
+    "long:hotpot/5abc40835542993a06baf8ba+hotpot/5a883afc5542994846c1ce48+hotpot/5a88696b554299206df2b25b+hotpot/5a7d61645542997cc2c47455+hotpot/5ae676915542995703ce8b66+hotpot/5a8ec02e5542995a26add501",
+    "long:hotpot/5a7dd9445542997cc2c474ac+hotpot/5a9068075542990a9849361a+hotpot/5abd96fe5542992ac4f382d9+hotpot/5ae765bf5542995703ce8c12+hotpot/5a73b8d655429908901be31f+hotpot/5a8cacce554299585d9e3718",
+    "long:hotpot/5a8a1dbc55429970aeb7025a+hotpot/5abba4b4554299642a094af3+hotpot/5add3aaa5542992ae4cec500+hotpot/5ae0132d55429925eb1afc00+hotpot/5a79b495554299148911fa3b+hotpot/5a7dbb605542997cc2c47486",
+    "long:hotpot/5abf1a6b5542997ec76fd3c1+hotpot/5a7da98e5542990b8f503a17+hotpot/5a8c5c6f554299653c1aa04d+hotpot/5a77d5b855429949eeb29f77+hotpot/5a89da93554299669944a5cc+hotpot/5a72688c5542997f827839b2",
+    "long:hotpot/5ab9b4a555429970cfb8eb75+hotpot/5a7d1868554299452d57bae2+hotpot/5aba901055429955dce3ee87+hotpot/5a758c925542992db947367b+hotpot/5a7b81715542997c3ec971d4+hotpot/5a799dfb5542994bb9457029",
+    "long:hotpot/5ab2e84855429929539468a6+hotpot/5a735e9155429901807db00d+hotpot/5ade1c9e55429939a52fe822+hotpot/5a84c6e65542994c784dda48+hotpot/5ab82fe155429919ba4e225a+hotpot/5ab1dcab5542993be8fa985e",
+    "long:hotpot/5a7b48b15542995eb53be8eb+hotpot/5ab6b59f5542995eadef0065+hotpot/5add6cf45542992ae4cec55f+hotpot/5add695a5542992ae4cec557+hotpot/5ab5cd4f554299488d4d9a31+hotpot/5a7fb1765542992e7d278d20",
+    "long:hotpot/5a88401c5542994846c1ce60+hotpot/5ae617285542996de7b71b4c+hotpot/5ae47fe255429913cc204482+hotpot/5a7b542455429927d897bf92+hotpot/5a74670855429929fddd840d+hotpot/5a89217455429938390d4039"
+   ],
+   "test": [
+    "hotpot/5a8725a15542996432c57230",
+    "hotpot/5abce2fc5542993a06baf994",
+    "hotpot/5ae4075b55429970de88d87a",
+    "hotpot/5a7b1c6b55429931da12c9ca",
+    "hotpot/5ab587ad5542992aa134a34b",
+    "hotpot/5a8db348554299068b959dc2",
+    "hotpot/5a86265f55429960ec39b625",
+    "hotpot/5addffa75542992200553bdc",
+    "hotpot/5a84c4bb5542991dd0999dec",
+    "hotpot/5a8d5f16554299585d9e37c5",
+    "hotpot/5a8ed8b955429917b4a5bdd3",
+    "hotpot/5a75e3845542994ccc91864e",
+    "hotpot/5a7571095542992d0ec05f97",
+    "hotpot/5a78a7025542990784727710",
+    "hotpot/5ae33c4d5542992f92d82262",
+    "hotpot/5ab8750255429934fafe6dd1",
+    "hotpot/5ac1a9cc5542994ab5c67dc0",
+    "hotpot/5a7c220b5542990527d5545c",
+    "hotpot/5ab66fd355429954757d32b7",
+    "hotpot/5ae0c7b055429945ae95944b",
+    "hotpot/5a8ac38855429970aeb70300",
+    "hotpot/5a8307c055429966c78a6af9",
+    "hotpot/5ae199305542997b2ef7d20e",
+    "hotpot/5abaad5855429901930fa88f",
+    "hotpot/5a907d1855429933b8a2052a",
+    "hotpot/5a81736255429903bc27b96e",
+    "hotpot/5a8e82ff5542995a26add4e2",
+    "hotpot/5a73520c5542994cef4bc53f",
+    "hotpot/5ab46f4e5542991751b4d770",
+    "hotpot/5abbd34d5542993f40c73bc6",
+    "hotpot/5a7283365542991f9a20c4b2",
+    "hotpot/5ae3eabc5542995dadf2424f",
+    "hotpot/5a82fcbd55429954d2e2ebe8",
+    "hotpot/5a843b045542996488c2e518",
+    "hotpot/5ac4e9ab5542996feb3fe974",
+    "hotpot/5a8f791c5542992414482ad9",
+    "hotpot/5a81ad9855429903bc27b9a3",
+    "hotpot/5abf10b75542997719eab659",
+    "hotpot/5ae2b794554299495565db10",
+    "hotpot/5abe731255429965af743f0e",
+    "hotpot/5a7d1765554299452d57bade",
+    "hotpot/5a74e93e55429974ef308c92",
+    "hotpot/5a820f2f554299676cceb1ff",
+    "hotpot/5a7d97205542990b8f5039c7",
+    "hotpot/5a752fb75542993748c897df",
+    "hotpot/5ab6006a554299110f2199b5",
+    "hotpot/5a7cf59b55429909bec768c7",
+    "hotpot/5abae1e65542996cc5e49ed2",
+    "hotpot/5a89fb525542993b751ca9d6",
+    "hotpot/5a77474855429972597f14e4",
+    "hotpot/5ac17c025542994d76dcce70",
+    "hotpot/5adcc21f5542990d50227d05",
+    "hotpot/5ae3df6e5542992e3233c48e",
+    "hotpot/5a775bab5542994aec3b72a8",
+    "hotpot/5ab1c6c5554299722f9b4c67",
+    "hotpot/5a8f43795542997ba9cb3204",
+    "hotpot/5a76a2b55542993569682c6c",
+    "hotpot/5a8325b35542990548d0b18f",
+    "hotpot/5ae499d755429970de88d9ca",
+    "hotpot/5a85d25b5542996432c570ee",
+    "hotpot/5a8bc0485542995d1e6f143d",
+    "hotpot/5abe3dc65542993f32c2a0c4",
+    "hotpot/5a793d335542994bb9456fca",
+    "hotpot/5ae3ffba5542995dadf242b2",
+    "hotpot/5ac5188255429924173fb5a3",
+    "hotpot/5adfd42555429942ec259b52",
+    "hotpot/5a8a70ea55429970aeb702e4",
+    "hotpot/5ab3d69255429969a97a81c9",
+    "hotpot/5a74ce9655429974ef308c6c",
+    "hotpot/5ab6391755429953192ad2a7",
+    "hotpot/5ae5691055429960a22e02f3",
+    "hotpot/5ab54e145542992aa134a2a1",
+    "hotpot/5ae095f055429924de1b7103",
+    "hotpot/5ab5b701554299637185c5e7",
+    "hotpot/5ae5a4e5554299546bf82f01",
+    "hotpot/5a89df265542992e4fca840d",
+    "hotpot/5ae628f55542995703ce8b32",
+    "hotpot/5a801f215542992bc0c4a6b2",
+    "hotpot/5ab4071955429976abd1bd38",
+    "hotpot/5a7602d8554299109176e5fb",
+    "hotpot/5ae1443855429920d5234362",
+    "hotpot/5a7261635542997f8278398a",
+    "hotpot/5a813e1b55429903bc27b958",
+    "hotpot/5ae4a1ef55429970de88d9e7",
+    "hotpot/5a825f2155429954d2e2eb1b",
+    "hotpot/5a8268aa55429940e5e1a8aa",
+    "hotpot/5a778b345542992a6e59decf",
+    "hotpot/5ae28c0a554299495565daaa",
+    "hotpot/5a9073405542995b442420bb",
+    "hotpot/5a84ac585542991dd0999d72",
+    "hotpot/5ab761d955429928e1fe3856",
+    "hotpot/5ae53fcb55429960a22e029e",
+    "hotpot/5abbb42555429931dba144af",
+    "hotpot/5a7a47be5542994f819ef1b2",
+    "hotpot/5ac0b6b15542996f0d89cc1e",
+    "hotpot/5a80b52f554299485f5986d6"
+   ]
+  }
+ },
+ "roles_sha256": "341365b68c96fcf9c552d9f86a709a5e2df855319424790aec46d9df0afbd7fd",
+ "seed": 202612101,
+ "sources": {
+  "gsm8ktr": [
+   "openai/gsm8k:main/train",
+   "740312add88f781978c0658806c59bc2815b9866"
+  ],
+  "hotpot": [
+   "hotpotqa/hotpot_qa:distractor/validation",
+   "1908d6afbbead072334abe2965f91bd2709910ab",
+   "c20b638ca82b21d0"
+  ]
+ }
+}
