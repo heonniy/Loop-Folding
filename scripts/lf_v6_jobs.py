@@ -181,6 +181,42 @@ def waveO3():
     return J
 
 
+def waveO2s():
+    """O1/O2 bridge in the ACTUAL metric (own BF16 history, dev 16 docs, N=128): 2-round executor whose R2 lane inputs are
+    moved from the deployed 'c' input h1 toward the exact same-history states x_2, x_3 (diagnostic oracle): along the deployed
+    direction (or), same norm random (on), same norm along the trajectory tangent (ot), and c plus random error (oc)"""
+    J = []
+    P = ["or1", "or0.75", "or0.5", "or0.25", "or0.1", "or0", "on0.5", "on0.25", "on0.1", "ot0.5", "ot0.25", "oc0.25", "oc0.5"]
+    for m in ("ouro14t", "ouro26t"):
+        for pr in P:
+            for p in ("nat", "sol"):
+                J.append(job(f"o2s_{m}_{pr}_{p}", m, "1:1+", p, "dev", 16, f"a=d4:{pr}:none:none", "o2s", 16, N=128, mp="0_1_3_3"))
+    return J
+
+
+def waveH2b():
+    """H2b start-point mixing (single lane = serial cost): start mw*s0 + (1-mw)*pf, with/without lxe, around the frontier;
+    plus two-lane s0+mix and mix with secant K/V (dev 48 x nat/sol)"""
+    J = []
+    for R in (6, 7, 8, 9, 10, 12):
+        A = {f"mx{R}": f"sv:R={R},st=mix", f"mxl{R}": f"sv:R={R},st=mix{LX}", f"mx4l{R}": f"sv:R={R},st=mix,mw=0.4{LX}",
+             f"mx3l{R}": f"sv:R={R},st=mix,mw=0.3{LX}"}
+        if R in (8, 10):
+            A.update({f"mx4{R}": f"sv:R={R},st=mix,mw=0.4", f"mx6{R}": f"sv:R={R},st=mix,mw=0.6",
+                      f"l2mxl{R}": f"sv:R={R},lanes=s0+pf+mix,comb=aaL{LX}", f"l2secxl{R}": f"sv:R={R},lanes=s0+pf,comb=aaL,kvr=secx{LX}"})
+        for nm, a in A.items():
+            for p in ("nat", "sol"):
+                J.append(svjob(f"h2b_huginn_{nm}_{p}", a, p, exp="h2"))
+    return J
+
+
+def waveG1():
+    """training-gate teacher data (fit role only, 96 docs x nat/sol, N=256): the probe-augmented 2-round executor 'cd'
+    (= 'c' + R1 probes F1(h0), F3(h0)) under its own history, with the same-history sequential reference (dumped)"""
+    return [job(f"g_cd_{m}_{p}", m, "1:1+", p, "fit", 96, "a=d4:cd:none:none", "gate", 16, mp="0_1_3_3")
+            for m in ("ouro14t", "ouro26t") for p in ("nat", "sol")]
+
+
 if __name__ == "__main__":
     w = sys.argv[1]
     J = globals()[w]()

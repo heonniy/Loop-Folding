@@ -9,7 +9,8 @@ Huginn multi-start lanes ('sv:' arms, Rig5.run_sv semantics kept; new keys, all 
   lam=, clip=                          ridge (relative) and clip for aaR / aaC / aaH
   life=j                               secondary lanes (index >= 1) evaluate only the last j of the R-1 lane rounds; they enter
                                        from their own start state (causal), lane 0 runs all rounds (live evals counted)
-  starts: s0 pf pfb s0b pfx (V5) + pf2 (final state two tokens back) + mix (0.5 s0 + 0.5 pf)
+  starts: s0 pf pfb s0b pfx (V5) + pf2 (final state two tokens back) + mix (mw s0 + (1 - mw) pf, mw=0.5 default):
+          a SINGLE lane from mix is a serial executor (no extra lanes) whose start already averages the two starts
   kvr=sec|secx                         last-bank K/V repair from the lanes' OWN actual K/V responses (no backbone call):
           the last lane round evaluated inputs Xp_m (scratch slot m holds their K/V); the final round evaluated x_c = evin[D-1]
           (slot D-1). Target input t = final (best available estimate of the fixed point). gamma = ridge LS of
@@ -71,7 +72,7 @@ class Arm6(Arm5):
         if self.sv is not None:
             spec = body.partition("|")[0]
             kv = dict(t.split("=") for t in spec[3:].split(",") if t)
-            for k in ("lam", "clip", "sg"):
+            for k in ("lam", "clip", "sg", "mw"):
                 if k in kv:
                     self.sv[k] = float(kv[k])
             for k in ("life", "dump"):
@@ -82,7 +83,8 @@ class Arm6(Arm5):
 
     @property
     def need_ref(self):
-        return bool(self.kx or self.hx or self.km or (self.sv is not None and self.sv.get("comb") == "orc"))
+        return bool(self.kx or self.hx or self.km or (self.sv is not None and self.sv.get("comb") == "orc")
+                    or (self.d4 is not None and (self.d4["pred"][:2] in ("or", "on", "ot", "oc") or self.d4["pred"].endswith("d"))))
 
 
 def affine_weights(Rm, lam):
@@ -173,7 +175,8 @@ class Rig6(Rig5):
         pf = self.prev[D] if self.prev is not None else h0
         pf2 = self.prev2[D] if self.prev2 is not None else pf
         starts = cf["lanes"].split("+") if cf["lanes"] else [cf["st"]]
-        st = {"s0": h0, "pf": pf, "pf2": pf2, "mix": 0.5 * (h0 + pf),
+        mw = cf.get("mw", 0.5)
+        st = {"s0": h0, "pf": pf, "pf2": pf2, "mix": mw * h0 + (1 - mw) * pf,
               "pfb": self.prev[D - 1] if self.prev is not None else h0,
               "s0b": self.E.s0[torch.arange(self.E.B, device=h0.device), (pos - 1).clamp_min(0)].float() if self.E.fam == "huginn" else h0}
         if "pfx" in starts:
@@ -215,6 +218,68 @@ class Rig6(Rig5):
             self._stat("w_min", float(c.min(0).values.mean()))
             self._stat("w_max", float(c.max(0).values.mean()))
             self._stat("w_n", 1.0)
+        return res
+
+    # ---------------------------------------------------------------- D4 two-round: V6 predictors (diagnostic + learned)
+    def _d4_preds(self, cf, h0, h1):
+        """(p2, p3) for the R2 lanes. 'or<r>': DIAGNOSTIC displacement-size sweep along the deployed direction,
+        p_k = x_k + r (h1 - x_k) with x_k the same-history sequential state (r = 1: the 'c' executor, r = 0: exact input);
+        'on<r>': same norm ||r (h1 - x_k)||, isotropic random direction (direction selectivity in the actual metric);
+        'ot<r>': same norm along the local trajectory tangent x_k - x_{k-1};
+        'oc<s>': the 'c' input h1 plus an isotropic random displacement of norm s ||h1 - x_k|| (cost of off-line error);
+        'nn': learned predictor module (training gate)."""
+        p = cf["pred"]
+        if p[:2] in ("or", "on", "ot", "oc"):
+            r = float(p[2:])
+            out = []
+            for k in (2, 3):
+                x = self.ref["x"][k]
+                d = h1 - x
+                if p[:2] in ("on", "oc"):
+                    z = torch.randn(d.shape, device=d.device, generator=self._gen())
+                    z = z / z.norm(dim=-1, keepdim=True) * d.norm(dim=-1, keepdim=True)
+                    out.append(x + r * z if p[:2] == "on" else h1 + r * z)
+                    continue
+                if p[:2] == "ot":
+                    t = x - self.ref["x"][k - 1]
+                    d = t / t.norm(dim=-1, keepdim=True).clamp_min(1e-30) * d.norm(dim=-1, keepdim=True)
+                out.append(x + r * d)
+            return out[0], out[1]
+        return None
+
+    def _gen(self):
+        if not hasattr(self, "_g"):
+            self._g = torch.Generator(device="cuda").manual_seed(1234)
+        return self._g
+
+    def run_d4(self, h0, e, pos, kmax, collect=False):
+        cf = self.arms[0].d4
+        pr = cf["pred"]
+        if pr[:2] not in ("or", "on", "ot", "oc") and pr not in ("cd", "nn", "nnd", "cp"):
+            return super().run_d4(h0, e, pos, kmax, collect=collect)
+        probes = pr in ("cd", "nn", "nnd", "cp")  # R1 probes F_1(h0), F_3(h0) in the same grouped call (slots 1, 3 are
+        # rewritten by R2, so the committed banks are unchanged)
+        q = self.prev if self.prev is not None else h0[None].expand(5, -1, -1)
+        if probes:
+            Y1 = self.group_lanes([0, 1, 3], h0[None].repeat(3, 1, 1), e, pos, kmax)
+            h1, a10, a30 = Y1[0], Y1[1], Y1[2]
+        else:
+            h1 = self.group_lanes([0], h0[None], e, pos, kmax)[0]
+        self.evin[0] = h0
+        if pr in ("nn", "nnd"):
+            p2, p3 = self.net(h0, h1, a10, a30, q[1], q[2], q[3], q[4])
+        elif pr in ("cd", "cp"):
+            p2 = p3 = h1
+        else:
+            p2, p3 = self._d4_preds(cf, h0, h1)
+        Y2 = self.group_lanes([1, 2, 3], torch.stack([h1, p2, p3]), e, pos, kmax)
+        h2, y3, y4 = Y2[0], Y2[1], Y2[2]
+        self.evin[1], self.evin[2], self.evin[3] = h1, p2, p3
+        xcs = torch.stack([h0, h1, h2, y3, y4])
+        res = {"final": y4, "xc": xcs, "live": 6 if probes else 4}
+        if pr.endswith("d") and pr != "nn":  # training / analysis dump (teacher = same-history sequential reference)
+            res["dump"] = torch.cat([torch.stack([h0, h1, a10, a30, h2, y3, y4, p2, p3]), q[1:5], self.ref["x"]])
+        self.prev = xcs
         return res
 
     # ---------------------------------------------------------------- Ouro two-round affine response interpolation
