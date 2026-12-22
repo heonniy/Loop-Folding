@@ -282,6 +282,30 @@ def waveGD():
     return J
 
 
+def waveH2d():
+    """H2d: mixing weight vs R (the mw=0.5 mix loses its gain at R>=12 on dev H2c): mw 0.6/0.7/0.8 (mw=1 is serial),
+    one arm per job, same dev 48 docs x nat/sol as H2c so pairs with h2c_huginn_ser{R} are by document"""
+    J = []
+    for R in (8, 10, 11, 12, 13, 14, 16):
+        for w in ("0.6", "0.7", "0.8"):
+            for p in ("nat", "sol"):
+                J.append(svjob(f"h2d_huginn_mw{w[2]}_{R}_{p}", f"sv:R={R},st=mix,mw={w}{LX}", p, exp="h2c"))
+    return J
+
+
+def waveO4():
+    """O4 Ouro: which loop to skip (3 rounds) / which two to keep (2 rounds); path013 and path03 are in S0.
+    map: every executed loop owns its slot, a skipped loop points at the next executed one (as path013 -> 0_1_3_3)"""
+    J = []
+    P = {"path023": ("path:0,2,3", "0_2_2_3"), "path012": ("path:0,1,2", "0_1_2_2"), "path123": ("path:1,2,3", "1_1_2_3"),
+         "path02": ("path:0,2", "0_2_2_2"), "path01": ("path:0,1", "0_1_1_1"), "path13": ("path:1,3", "1_1_3_3")}
+    for m in ("ouro14t", "ouro26t"):
+        for tag, (sched, mp) in P.items():
+            for p in ("nat", "sol"):
+                J.append(job(f"o4_{m}_{tag}_{p}", m, sched, p, "dev", 48, "jac=jac", "s0", 16, mp=mp))
+    return J
+
+
 if __name__ == "__main__":
     w = sys.argv[1]
     J = globals()[w]()
