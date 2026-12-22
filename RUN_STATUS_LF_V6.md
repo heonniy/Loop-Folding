@@ -1,4 +1,4 @@
-# RUN STATUS — LF V6 (진행 중)
+# RUN STATUS — LF V6 (완료, 2026-12-22)
 
 - 계획: `docs/LF_V6_ROBUST_FOLDING_DIRECTION_AWARE_KV.md` (90c8636), AGENTS 등록 9e60789. V5(7b4a95c)는 historical이다.
 - 브랜치: `exp/cat1f-error-profiling-h200`. namespace: `scripts/lf_v6_*`, `src/loopfold/lf_v6_*`, `configs/lf_v6`, `analysis/lf_v6`, `results/lf_v6`, `$LF_RAW/lf_v6`.
@@ -36,13 +36,61 @@
 | Ouro seq + `@hx` | KL = mapKL 9.79e-3, K/V 오차 0 |
 | 변위 sweep or1 / or0 | 0.147(= c) / 9.72e-3(= seq) |
 
-## Wave
+## Wave (queue driver, 물리 GPU 0–5)
 
-| wave | 내용 | job 수 | 시작 | 상태 |
+GPU-hour는 queue 상태 파일의 started~ended 합계이다(`scripts/lf_v6_gpuh.py`). 모든 wave는 실패 0으로 끝났다. 예외는 아래 표에 적었다.
+
+| wave | 내용 | job | GPU-h | wall-h |
 |---|---|---|---|---|
-| wave1 | H1 dump, H3 K/V 2x2, O1 회복(FP32), O3 KV 인과, S0 matched control, H2 lane 선별 | 339 | 12-21 19:35 | 실행 중 |
-| waveO2s | Ouro 2-round 입력 변위 sweep (실제 KL metric) | 52 | 12-21 20:25 | 실행 중 |
+| wave1 | H1 dump, H3 K/V 2×2, O1 회복(FP32), O3 KV 인과, S0 matched control, H2 lane 선별 | 339 (338 완료, 1 OOM → Fix2) | 67.3 | 5.5 |
+| waveO2s | Ouro 2-round 입력 변위 sweep | 52 | 3.2 | 1.2 |
+| waveG1 / waveT1t / waveT1e / waveGD | 학습 gate: teacher dump, 학습, 평가, 진단 | 4 / 10 / 24 / 8 | 1.4 / 0.3 / 3.2 / 0.5 | — |
+| waveT1(aborted) | 첫 gate 실행. 메모리 임계값 문제로 중단하고 T1t/T1e로 다시 실행 | 9 | 0.1 | — |
+| waveH2b | 시작점 mix 탐색 | 64 | 22.9 | 4.8 |
+| waveH2c | mix vs serial+lxe, R6–16, long 패널 | 68 | 36.1 | 6.7 |
+| waveH2d | mix 가중치 vs R | 42 | 13.8 | 1.9 |
+| waveH4 | lxe K/V gain | 48 | 15.5 | 1.6 |
+| waveO4 | Ouro loop path 선택 | 24 | 3.1 | 1.0 |
+| waveFix1 / waveFix2 | OOM S0 job 재실행. Fix1은 bd32로 다시 OOM, Fix2는 bd8로 완료 | 1 / 1 | 0 / 0.4 | — |
+| **waveTest** | **동결 후 fresh test(96문서 × nat/sol)** | **60** | **13.3** | **2.3** |
+| 합계 | | | **180.9** | |
 
-## 커밋
+추가 사용량:
+- exclusive timing bench: GPU 0–3 단독 사용. queue 밖에서 돌려서 위 합계에 들어 있지 않다.
+- H1 / O2 offline 분석: 짧은 단일 GPU 작업.
 
-- a2c0b64 코드, 1af7132 split·job 목록.
+## 동결과 test
+
+- 동결 기록 `configs/lf_v6/freeze.json`은 58cba7a로 커밋했다. test role 첫 rollout 전이다.
+- test는 waveTest 60 job이며 실패 0이다.
+  - 집계: `analysis/lf_v6/agg_test.json`
+  - paired CI: `paired_test.json`
+  - 같은 ms frontier: `frontier_test.json` / `.txt`
+- conf split은 쓰지 않았다. dev 튜닝이 작은 차이(2–3%)에 대한 선택이어서, test 한 번으로 판정했다.
+
+## 결과 문서
+
+`RESULTS_LF_V6.md`. findings는 다음 9개이다.
+- `lf_v6_huginn_predictor.md`, `lf_v6_huginn_corrector.md`, `lf_v6_huginn_kv.md`
+- `lf_v6_ouro_direction_recovery.md`, `lf_v6_ouro_corrector.md`, `lf_v6_ouro_kv.md`
+- `lf_v6_training_gate.md`, `lf_v6_frontier_robustness.md`
+
+## 커밋 (주요)
+
+| 커밋 | 내용 |
+|---|---|
+| a2c0b64, 1af7132 | 코드, split, job 목록 |
+| 6c1f5f4 | H1 geometry, O2 span |
+| 2b1e1a4 → 8db82e4 | 학습 gate 사전 등록 → 결과(실패) |
+| ef1d58f, 73766a5 | gate 진단, H2c wave, timing bench |
+| a590978, 0fc2d60 | 집계기 수정, dev 집계와 paired CI |
+| c7a2ef1, 945a02f, 8ac34c7 | H2d / O4 / Fix wave, exclusive timing, frontier, H4 |
+| c6f30f7 | dev findings |
+| b34959d | (연구자) RESEARCH_HISTORY.md |
+| 58cba7a | 후보 동결과 waveTest |
+| 7e8e56d, ff90260 | test frontier 코드, dev 튜닝 findings |
+| (이 커밋 이후) | test 집계, 최종 보고서 |
+
+## 남은 운영 작업
+
+- V6 종료 후 연구자 소유 24h loop_model 실행을 GPU 0–5에서 다시 시작한다(중단 시 약속).

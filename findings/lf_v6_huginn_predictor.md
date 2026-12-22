@@ -1,6 +1,6 @@
 # LF V6 — Huginn predictor / lane: 왜 V5 lane이 작동하고, 무엇이 더 나은 시작점인가
 
-상태: dev 결과(2026-12-22). test 결과는 동결 후 §8에 추가한다. 숫자는 모두 dev 48문서 × N=256, 문서 단위 bootstrap(2000회) paired CI이다. 따로 적은 곳만 다르다.
+상태: dev 결과(2026-12-22)와 동결 후 fresh test(§8). 숫자는 모두 dev 48문서 × N=256, 문서 단위 bootstrap(2000회) paired CI이다. 따로 적은 곳만 다르다.
 
 ## 1. 질문
 
@@ -156,9 +156,24 @@ long panel(6문서 composite, prompt 2048, 24문서)의 nat ratio는 다음과 �
 
 ## 7. 미해결
 
-- test에서도 ratio가 유지되는가(동결 후).
 - aggressive stride와의 연결: R6–7에서 상대 이득이 가장 크다(nat 16–18%, sol 25–28%). 공격적인 stride일수록 mix의 가치가 크다는 뜻이다. 다만 R6의 절대 KL(4.8e-2)은 여전히 크다.
 
 ## 8. Test (동결 후 기록)
 
-(대기)
+- 동결: `configs/lf_v6/freeze.json`(58cba7a), test 열기 전에 커밋. test role 96문서 × nat/sol, N=256, 처음 사용하는 문서.
+- 비교: 동결한 mix schedule(mixw) vs serial+lxe(같은 단일 lane 실행기, 같은 문서). 문서 단위 paired bootstrap 2000회. `analysis/lf_v6/paired_test.json`.
+
+| R | mw | nat ratio [95% CI] | sol ratio [95% CI] | KL nat mix / ser |
+|---|---|---|---|---|
+| 6 | 0.5 | **0.833** [0.810, 0.857] | **0.769** [0.726, 0.829] | 4.50e-2 / 5.40e-2 |
+| 8 | 0.5 | **0.854** [0.819, 0.891] | **0.853** [0.760, 0.964] | 1.67e-2 / 1.96e-2 |
+| 10 | 0.5 | **0.935** [0.876, 0.999] | 1.036 [0.749, 1.503] | 7.59e-3 / 8.12e-3 |
+| 12 | 0.6 | 1.010 [0.866, 1.260] | 0.997 [0.780, 1.181] | 4.11e-3 / 4.07e-3 |
+| 14 | 0.8 | **0.965** [0.940, 0.987] | 0.982 [0.881, 1.056] | 2.33e-3 / 2.41e-3 |
+
+- **R6–8: dev 결과가 test에서 그대로 재현된다.** nat 15–17%, sol 15–23% KL 감소, CI가 1을 넉넉히 피한다.
+- **R10: nat만 경계에서 유의하다.** sol은 dev(0.798)와 달리 test에서 이득이 없다(CI 넓음, 소수 문서의 꼬리). R10을 mix의 보장 구간에 넣지 않는다.
+- **R12–14: 손해가 없다.** mw를 R에 따라 올린 schedule이 dev에서 본 R≥12 손해를 없앴다. R14 nat은 작은 유의 이득(3.5%).
+- mix{R} vs serial{R+2}: 1.22–2.30. mix의 이득은 recurrent step 2개보다 훨씬 작다(R8 nat에서 log-KL 보간으로 약 0.36 step).
+- 보조 lane 방법(R8): l2mxl8은 mixw8보다 nat 4.3% [1.8, 6.9], sol 6.9% [3.8, 9.8] 낮다. V5 l2qx8은 mixw8보다 nat 2.4%(경계), sol 5.6% 낮다. 둘 다 latency가 3–6% 더 든다. 같은 latency 비교는 `lf_v6_frontier_robustness.md`.
+- 결론: **Huginn V6 method = warm-start mix + lxe, 보장 구간 R6–8(nat은 R10까지), R≥12에서는 serial과 같다.** 학습 없음, 추가 비용 없음.

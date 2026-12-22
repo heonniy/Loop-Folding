@@ -80,4 +80,4 @@ V5 Lane Corrector는 s0, pf 두 lane을 aaL(regularized Anderson-type least squa
 ## 6. 미해결
 
 - mw(R) 조정(H2d)과 lxe gain(H4)을 결합한 최종 설정.
-- test에서도 결합 규칙의 포화가 유지되는가.
+- test(`lf_v6_huginn_predictor.md` §8): 3-lane aaL(l2mxl8)은 단일 mix보다 4–7% 낮은 KL을 유지한다. 결합 규칙 자체(aaR/aaC 등)는 test에서 다시 재지 않았다.
