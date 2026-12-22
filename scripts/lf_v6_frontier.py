@@ -33,8 +33,34 @@ def q(m, p, t, arm):
     return Q.get((m, p, t, arm))
 
 
+def quality_test(model, item, p):
+    """bench item -> held-out test KL (waveTest stores t_<model>_<tag>_<panel>); the frozen mix schedule mixw{R} has the
+    serial cost of every mix{R} timing point (mw does not change the executed work), so mix{R} timing pairs with mixw{R}"""
+    if model == "huginn":
+        if item.startswith("r") and item.endswith("lxe"):
+            return q("huginn", p, f"t_huginn_ser{item[1:-3]}", "a")
+        if item.startswith("mix"):
+            return q("huginn", p, f"t_huginn_mixw{item[3:]}", "a")
+        if item == "l2qx8":
+            return q("huginn", p, "t_huginn_l2qx8", "a")
+        if item == "l2mx8":
+            return q("huginn", p, "t_huginn_l2mxl8", "a")
+        return None
+    if model.startswith("ouro"):
+        if item in ("fullt", "seq", "path013", "path03"):
+            return q(model, p, f"t_{model}_{item}", "jac")
+        if item == "s13_12":
+            return q(model, p, f"t_{model}_s13_12", "ret")
+        return None
+    if model == "dory" and item in ("fullt", "seq", "r2", "r3"):
+        return q("dory", p, f"t_dory_{item}", "jac")
+    return None
+
+
 def quality(model, item, p):
     """bench item -> dev KL (None if not evaluated)"""
+    if a.role == "test":
+        return 0.0 if item == "nat" else quality_test(model, item, p)
     if item.startswith("nat") and item in ("nat",):
         return 0.0
     if model == "huginn":
