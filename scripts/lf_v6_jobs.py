@@ -319,6 +319,42 @@ def waveH4():
     return J
 
 
+def mw_of(R):
+    """frozen mixing-weight schedule (dev H2c/H2d, nat-led; configs/lf_v6/freeze.json): mw 0.5 up to R=11, 0.6 at R=12-13,
+    0.8 from R=14 (the mix gain is gone there; mw 0.8 is the closest-to-serial safe point)"""
+    return "0.5" if R <= 11 else ("0.6" if R <= 13 else "0.8")
+
+
+def waveTest():
+    """fresh held-out test (role test, 96 docs x nat/sol, N=256), frozen finalists + strongest baselines (configs/lf_v6/freeze.json).
+    Huginn: serial+lxe vs frozen mix schedule at R 6/8/10/12/14 (one sv arm per job, paired by document), V5 l2qx8,
+    V6 l2mxl8, seq/fullt references. Ouro 14t/26t: fullt, seq (P3), path013, path023, path03, V2 s13_12 (jac/ret/h2).
+    Dory: seq, fullt, r2, r3."""
+    J = []
+    for R in (6, 8, 10, 12, 14):
+        A = {f"ser{R}": f"sv:R={R}{LX}", f"mixw{R}": f"sv:R={R},st=mix,mw={mw_of(R)}{LX}"}
+        for nm, a in A.items():
+            for p in ("nat", "sol"):
+                J.append(svjob(f"t_huginn_{nm}_{p}", a, p, role="test", n=96, exp="test"))
+    for nm, a in (("l2qx8", HUG_V5["l2qx8"]), ("l2mxl8", f"sv:R=8,lanes=s0+pf+mix,comb=aaL{LX}")):
+        for p in ("nat", "sol"):
+            J.append(svjob(f"t_huginn_{nm}_{p}", a, p, role="test", n=96, exp="test"))
+    keep = {"huginn": ("seq", "fullt"), "ouro14t": ("seq", "fullt", "path013", "path03", "s13_12"),
+            "ouro26t": ("seq", "fullt", "path013", "path03", "s13_12"), "dory": ("seq", "fullt", "r2", "r3")}
+    for m in ("huginn", "ouro14t", "ouro26t", "dory"):
+        for tag, sched, mp, depth, arms, extra in s0_specs(m):
+            if tag not in keep[m]:
+                continue
+            for p in ("nat", "sol"):
+                na = arms.count("=")
+                bd = max(4, BD[fam(m)] * (2 if na <= 2 else 1))
+                J.append(job(f"t_{m}_{tag}_{p}", m, sched, p, "test", 96, arms, "test", bd, extra=extra, mp=mp, depth=depth))
+        if m.startswith("ouro"):
+            for p in ("nat", "sol"):
+                J.append(job(f"t_{m}_path023_{p}", m, "path:0,2,3", p, "test", 96, "jac=jac", "test", 16, mp="0_2_2_3"))
+    return J
+
+
 if __name__ == "__main__":
     w = sys.argv[1]
     J = globals()[w]()

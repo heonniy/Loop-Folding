@@ -1,0 +1,19 @@
+{
+ "frozen_at": "2026-12-22 KST, before any test-role rollout",
+ "split": "configs/lf_v6/splits/docs.json (roles_sha256 341365b68c96fcf9); test role = 96 docs x nat/sol, untouched until now; long panel (24) was used in dev and is not re-scored",
+ "selection_data": "dev role only (analysis/lf_v6/agg_s0.json, agg_h2c.json, agg_h3.json, agg_o3.json; tune_table.py)",
+ "huginn": {
+  "method": "warm-start mix + lxe (single lane, serial cost): start = mw*s0 + (1-mw)*pf, lx_uni coefficients at gain 1",
+  "mw_schedule": {"R<=11": 0.5, "R=12-13": 0.6, "R>=14": 0.8},
+  "lx_gain": "1,1 (H4: no K/V gain in {0.75..2} beat 1,1 by more than 2% on dev)",
+  "auxiliary": "l2mxl8 = lanes s0+pf+mix, comb aaL, +lxe (+3-6% latency)",
+  "baselines": ["serial+lxe R6/8/10/12/14 (sv ser)", "V5 l2qx8", "seq", "fullt"]
+ },
+ "ouro": {
+  "method": "no 2-round method passes (training gate failed; information barrier). Frontier = loop-subset paths with full-KV banks",
+  "path_choice": "3 rounds: path013 (O4: path023 ties, path012 worse, any path without loop 0 or loop 3 fails); 2 rounds: path03",
+  "tested": ["fullt", "seq (P3 map)", "path013", "path023", "path03", "V2 s13_12 (jac/ret/h2)"]
+ },
+ "dory": {"tested": ["seq", "fullt", "r2", "r3"]},
+ "primary_metric": "token-weighted KL(native||arm), paired ratio vs matched serial with 95% doc bootstrap CI"
+}
