@@ -1,0 +1,72 @@
+huginn   nat  mix6_long      a     F= 6.00 KL=4.70e-02 [4.1e-02,5.2e-02] PPL=1.0508 top1=0.902 hid=0.248 klm=4.8e-02 map=2.1e-03 docs=24 
+huginn   nat  mix6_nat       a     F= 6.00 KL=4.80e-02 [4.4e-02,5.3e-02] PPL=1.0447 top1=0.907 hid=0.246 klm=4.8e-02 map=2.2e-03 docs=48 
+huginn   nat  mix46_nat      a     F= 6.00 KL=4.91e-02 [4.3e-02,5.4e-02] PPL=1.0454 top1=0.908 hid=0.246 klm=4.9e-02 map=2.2e-03 docs=48 
+huginn   nat  ser6_long      a     F= 6.00 KL=5.78e-02 [5.2e-02,6.6e-02] PPL=1.0605 top1=0.891 hid=0.277 klm=5.9e-02 map=2.1e-03 docs=24 
+huginn   nat  ser6_nat       a     F= 6.00 KL=5.83e-02 [5.2e-02,6.4e-02] PPL=1.0535 top1=0.895 hid=0.278 klm=5.8e-02 map=2.2e-03 docs=48 
+huginn   nat  mix7_nat       a     F= 7.00 KL=2.93e-02 [2.6e-02,3.3e-02] PPL=1.0238 top1=0.927 hid=0.186 klm=2.9e-02 map=2.2e-03 docs=48 
+huginn   nat  mix47_nat      a     F= 7.00 KL=3.00e-02 [2.7e-02,3.3e-02] PPL=1.0240 top1=0.928 hid=0.186 klm=2.9e-02 map=2.2e-03 docs=48 
+huginn   nat  ser7_nat       a     F= 7.00 KL=3.48e-02 [3.1e-02,3.9e-02] PPL=1.0281 top1=0.919 hid=0.210 klm=3.4e-02 map=2.2e-03 docs=48 
+huginn   nat  mix8_long      a     F= 8.00 KL=1.67e-02 [1.4e-02,1.9e-02] PPL=1.0136 top1=0.942 hid=0.140 klm=1.8e-02 map=2.1e-03 docs=24 
+huginn   nat  mix8_nat       a     F= 8.00 KL=1.82e-02 [1.6e-02,2.0e-02] PPL=1.0127 top1=0.944 hid=0.142 klm=1.7e-02 map=2.2e-03 docs=48 
+huginn   nat  mix48_nat      a     F= 8.00 KL=1.86e-02 [1.6e-02,2.1e-02] PPL=1.0130 top1=0.943 hid=0.142 klm=1.8e-02 map=2.2e-03 docs=48 
+huginn   nat  ser8_long      a     F= 8.00 KL=1.98e-02 [1.7e-02,2.3e-02] PPL=1.0139 top1=0.936 hid=0.155 klm=2.1e-02 map=2.1e-03 docs=24 
+huginn   nat  ser8_nat       a     F= 8.00 KL=2.09e-02 [1.8e-02,2.3e-02] PPL=1.0140 top1=0.938 hid=0.159 klm=2.0e-02 map=2.2e-03 docs=48 
+huginn   nat  mix9_nat       a     F= 9.00 KL=1.28e-02 [1.1e-02,1.5e-02] PPL=1.0059 top1=0.952 hid=0.111 klm=1.2e-02 map=2.2e-03 docs=48 
+huginn   nat  mix49_nat      a     F= 9.00 KL=1.30e-02 [1.1e-02,1.5e-02] PPL=1.0062 top1=0.952 hid=0.111 klm=1.2e-02 map=2.2e-03 docs=48 
+huginn   nat  ser9_nat       a     F= 9.00 KL=1.46e-02 [1.2e-02,1.7e-02] PPL=1.0068 top1=0.950 hid=0.123 klm=1.4e-02 map=2.2e-03 docs=48 
+huginn   nat  mix10_long     a     F=10.00 KL=7.17e-03 [6.1e-03,8.3e-03] PPL=1.0030 top1=0.962 hid=0.083 klm=8.4e-03 map=2.1e-03 docs=24 
+huginn   nat  ser10_long     a     F=10.00 KL=8.40e-03 [7.0e-03,9.9e-03] PPL=1.0047 top1=0.960 hid=0.091 klm=9.3e-03 map=2.1e-03 docs=24 
+huginn   nat  mix10_nat      a     F=10.00 KL=9.00e-03 [7.5e-03,1.1e-02] PPL=1.0041 top1=0.961 hid=0.088 klm=8.2e-03 map=2.2e-03 docs=48 
+huginn   nat  mix410_nat     a     F=10.00 KL=9.21e-03 [7.6e-03,1.1e-02] PPL=1.0042 top1=0.961 hid=0.088 klm=8.4e-03 map=2.2e-03 docs=48 
+huginn   nat  ser10_nat      a     F=10.00 KL=9.62e-03 [8.1e-03,1.1e-02] PPL=1.0039 top1=0.958 hid=0.096 klm=9.0e-03 map=2.2e-03 docs=48 
+huginn   nat  mix11_nat      a     F=11.00 KL=6.59e-03 [5.4e-03,7.9e-03] PPL=1.0015 top1=0.967 hid=0.071 klm=5.9e-03 map=2.2e-03 docs=48 
+huginn   nat  mix411_nat     a     F=11.00 KL=6.74e-03 [5.5e-03,8.0e-03] PPL=1.0020 top1=0.965 hid=0.071 klm=6.1e-03 map=2.2e-03 docs=48 
+huginn   nat  ser11_nat      a     F=11.00 KL=6.94e-03 [5.7e-03,8.3e-03] PPL=1.0011 top1=0.964 hid=0.077 klm=6.4e-03 map=2.2e-03 docs=48 
+huginn   nat  mix12_long     a     F=12.00 KL=3.78e-03 [3.0e-03,4.6e-03] PPL=1.0007 top1=0.973 hid=0.053 klm=4.6e-03 map=2.1e-03 docs=24 
+huginn   nat  ser12_long     a     F=12.00 KL=4.06e-03 [3.4e-03,4.8e-03] PPL=1.0008 top1=0.971 hid=0.057 klm=4.7e-03 map=2.1e-03 docs=24 
+huginn   nat  mix12_nat      a     F=12.00 KL=5.06e-03 [4.1e-03,6.1e-03] PPL=1.0018 top1=0.972 hid=0.058 klm=4.2e-03 map=2.2e-03 docs=48 
+huginn   nat  ser12_nat      a     F=12.00 KL=5.17e-03 [4.3e-03,6.3e-03] PPL=1.0015 top1=0.970 hid=0.062 klm=4.3e-03 map=2.2e-03 docs=48 
+huginn   nat  mix412_nat     a     F=12.00 KL=5.26e-03 [4.1e-03,6.3e-03] PPL=1.0014 top1=0.969 hid=0.059 klm=4.4e-03 map=2.2e-03 docs=48 
+huginn   nat  mix413_nat     a     F=13.00 KL=4.29e-03 [3.3e-03,5.2e-03] PPL=1.0004 top1=0.973 hid=0.050 klm=3.6e-03 map=2.2e-03 docs=48 
+huginn   nat  mix13_nat      a     F=13.00 KL=4.29e-03 [3.4e-03,5.5e-03] PPL=1.0006 top1=0.974 hid=0.050 klm=3.6e-03 map=2.2e-03 docs=48 
+huginn   nat  ser13_nat      a     F=13.00 KL=4.43e-03 [3.4e-03,5.8e-03] PPL=1.0003 top1=0.973 hid=0.053 klm=3.7e-03 map=2.2e-03 docs=48 
+huginn   nat  ser14_nat      a     F=14.00 KL=3.56e-03 [2.7e-03,4.7e-03] PPL=1.0005 top1=0.976 hid=0.045 klm=2.6e-03 map=2.2e-03 docs=48 
+huginn   nat  mix14_nat      a     F=14.00 KL=3.69e-03 [2.8e-03,4.9e-03] PPL=1.0010 top1=0.976 hid=0.043 klm=2.6e-03 map=2.2e-03 docs=48 
+huginn   nat  mix414_nat     a     F=14.00 KL=3.81e-03 [2.9e-03,5.0e-03] PPL=1.0012 top1=0.975 hid=0.044 klm=2.9e-03 map=2.2e-03 docs=48 
+huginn   nat  ser16_nat      a     F=16.00 KL=2.77e-03 [2.1e-03,3.9e-03] PPL=1.0006 top1=0.981 hid=0.036 klm=1.6e-03 map=2.2e-03 docs=48 
+huginn   nat  mix16_nat      a     F=16.00 KL=3.13e-03 [2.1e-03,4.2e-03] PPL=1.0009 top1=0.981 hid=0.036 klm=2.0e-03 map=2.2e-03 docs=48 
+huginn   nat  mix416_nat     a     F=16.00 KL=3.15e-03 [2.0e-03,4.2e-03] PPL=1.0010 top1=0.980 hid=0.036 klm=2.1e-03 map=2.2e-03 docs=48 
+huginn   sol  mix46_sol      a     F= 6.00 KL=4.51e-02 [3.7e-02,5.3e-02] PPL=1.0269 top1=0.941 hid=0.279 klm=4.7e-02 map=2.8e-03 docs=48 
+huginn   sol  mix6_sol       a     F= 6.00 KL=4.59e-02 [3.7e-02,5.6e-02] PPL=1.0299 top1=0.941 hid=0.282 klm=4.8e-02 map=2.8e-03 docs=48 
+huginn   sol  ser6_sol       a     F= 6.00 KL=6.08e-02 [5.1e-02,7.1e-02] PPL=1.0490 top1=0.935 hid=0.327 klm=6.2e-02 map=2.8e-03 docs=48 
+huginn   sol  mix47_sol      a     F= 7.00 KL=2.47e-02 [2.1e-02,2.9e-02] PPL=1.0063 top1=0.960 hid=0.214 klm=2.7e-02 map=2.8e-03 docs=48 
+huginn   sol  mix7_sol       a     F= 7.00 KL=2.52e-02 [2.1e-02,3.0e-02] PPL=1.0058 top1=0.958 hid=0.217 klm=2.8e-02 map=2.8e-03 docs=48 
+huginn   sol  ser7_sol       a     F= 7.00 KL=3.52e-02 [2.8e-02,4.5e-02] PPL=1.0156 top1=0.955 hid=0.253 klm=3.6e-02 map=2.8e-03 docs=48 
+huginn   sol  mw6_8_sol      a     F= 8.00 KL=1.26e-02 [8.6e-03,1.6e-02] PPL=0.9667 top1=0.972 hid=0.168 klm=1.3e-02 map=8.3e-04 docs=8 PARTIAL
+huginn   sol  mw7_8_sol      a     F= 8.00 KL=1.34e-02 [9.6e-03,1.7e-02] PPL=0.9613 top1=0.969 hid=0.173 klm=1.3e-02 map=8.3e-04 docs=8 PARTIAL
+huginn   sol  mw8_8_sol      a     F= 8.00 KL=1.45e-02 [1.0e-02,1.9e-02] PPL=0.9619 top1=0.972 hid=0.178 klm=1.4e-02 map=8.3e-04 docs=8 PARTIAL
+huginn   sol  mix48_sol      a     F= 8.00 KL=1.52e-02 [1.2e-02,1.8e-02] PPL=0.9921 top1=0.974 hid=0.166 klm=1.8e-02 map=2.8e-03 docs=48 
+huginn   sol  mix8_sol       a     F= 8.00 KL=1.57e-02 [1.3e-02,1.9e-02] PPL=0.9906 top1=0.973 hid=0.168 klm=1.8e-02 map=2.8e-03 docs=48 
+huginn   sol  ser8_sol       a     F= 8.00 KL=2.13e-02 [1.7e-02,2.5e-02] PPL=0.9956 top1=0.966 hid=0.195 klm=2.3e-02 map=2.8e-03 docs=48 
+huginn   sol  mix49_sol      a     F= 9.00 KL=1.04e-02 [8.7e-03,1.3e-02] PPL=0.9895 top1=0.978 hid=0.131 klm=1.3e-02 map=2.8e-03 docs=48 
+huginn   sol  mix9_sol       a     F= 9.00 KL=1.07e-02 [8.5e-03,1.3e-02] PPL=0.9883 top1=0.977 hid=0.132 klm=1.3e-02 map=2.8e-03 docs=48 
+huginn   sol  ser9_sol       a     F= 9.00 KL=1.42e-02 [1.2e-02,1.7e-02] PPL=0.9912 top1=0.971 hid=0.152 klm=1.6e-02 map=2.8e-03 docs=48 
+huginn   sol  mw6_10_sol     a     F=10.00 KL=4.62e-03 [3.4e-03,5.6e-03] PPL=0.9916 top1=0.986 hid=0.103 klm=4.9e-03 map=8.3e-04 docs=8 PARTIAL
+huginn   sol  mix410_sol     a     F=10.00 KL=7.58e-03 [5.9e-03,9.5e-03] PPL=0.9924 top1=0.984 hid=0.103 klm=9.5e-03 map=2.8e-03 docs=48 
+huginn   sol  mix10_sol      a     F=10.00 KL=7.61e-03 [5.9e-03,9.5e-03] PPL=0.9920 top1=0.984 hid=0.104 klm=9.5e-03 map=2.8e-03 docs=48 
+huginn   sol  ser10_sol      a     F=10.00 KL=9.54e-03 [7.4e-03,1.2e-02] PPL=0.9931 top1=0.979 hid=0.119 klm=1.1e-02 map=2.8e-03 docs=48 
+huginn   sol  mix411_sol     a     F=11.00 KL=5.57e-03 [4.2e-03,7.1e-03] PPL=0.9932 top1=0.988 hid=0.084 klm=6.9e-03 map=2.8e-03 docs=48 
+huginn   sol  mix11_sol      a     F=11.00 KL=5.58e-03 [4.2e-03,7.3e-03] PPL=0.9923 top1=0.987 hid=0.084 klm=7.0e-03 map=2.8e-03 docs=48 
+huginn   sol  ser11_sol      a     F=11.00 KL=6.40e-03 [4.7e-03,8.0e-03] PPL=0.9930 top1=0.985 hid=0.095 klm=7.5e-03 map=2.8e-03 docs=48 
+huginn   sol  mix12_sol      a     F=12.00 KL=4.08e-03 [3.1e-03,5.3e-03] PPL=0.9917 top1=0.990 hid=0.069 klm=5.2e-03 map=2.8e-03 docs=48 
+huginn   sol  mix412_sol     a     F=12.00 KL=4.18e-03 [3.0e-03,5.5e-03] PPL=0.9926 top1=0.988 hid=0.069 klm=5.2e-03 map=2.8e-03 docs=48 
+huginn   sol  ser12_sol      a     F=12.00 KL=4.50e-03 [3.3e-03,5.9e-03] PPL=0.9920 top1=0.986 hid=0.077 klm=6.0e-03 map=2.8e-03 docs=48 
+huginn   sol  mix13_sol      a     F=13.00 KL=3.47e-03 [2.5e-03,4.5e-03] PPL=0.9927 top1=0.989 hid=0.058 klm=4.4e-03 map=2.8e-03 docs=48 
+huginn   sol  ser13_sol      a     F=13.00 KL=3.71e-03 [2.7e-03,5.1e-03] PPL=0.9939 top1=0.989 hid=0.064 klm=4.9e-03 map=2.8e-03 docs=48 
+huginn   sol  mix413_sol     a     F=13.00 KL=3.87e-03 [2.7e-03,5.2e-03] PPL=0.9937 top1=0.989 hid=0.058 klm=4.7e-03 map=2.8e-03 docs=48 
+huginn   sol  mix14_sol      a     F=14.00 KL=2.96e-03 [1.9e-03,4.4e-03] PPL=0.9955 top1=0.990 hid=0.050 klm=3.7e-03 map=2.8e-03 docs=48 
+huginn   sol  ser14_sol      a     F=14.00 KL=2.98e-03 [2.0e-03,4.1e-03] PPL=0.9947 top1=0.991 hid=0.053 klm=4.1e-03 map=2.8e-03 docs=48 
+huginn   sol  mix414_sol     a     F=14.00 KL=3.02e-03 [1.9e-03,4.4e-03] PPL=0.9957 top1=0.990 hid=0.050 klm=3.8e-03 map=2.8e-03 docs=48 
+huginn   sol  ser16_sol      a     F=16.00 KL=2.33e-03 [1.5e-03,3.6e-03] PPL=0.9957 top1=0.992 hid=0.041 klm=3.1e-03 map=2.8e-03 docs=48 
+huginn   sol  mix416_sol     a     F=16.00 KL=2.56e-03 [1.5e-03,3.8e-03] PPL=0.9976 top1=0.991 hid=0.040 klm=3.2e-03 map=2.8e-03 docs=48 
+huginn   sol  mix16_sol      a     F=16.00 KL=2.59e-03 [1.5e-03,3.7e-03] PPL=0.9966 top1=0.991 hid=0.040 klm=3.2e-03 map=2.8e-03 docs=48 

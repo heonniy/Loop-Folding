@@ -1,0 +1,220 @@
+ouro14t/nat_fit/ouro14t_b3jF_nat armKL 2.68e-02
+   d0 dom=2.48 orth=2.10 rad=1.96 rnd=1.92 tan=1.37
+   d1 dom=1.07 orth=0.69 rad=0.27 rnd=0.64 tan=0.14
+   d2 dom=0.86 orth=0.63 rad=0.42 rnd=0.65 tan=0.18
+   d3 dom=0.90 inp=0.43 orth=0.86 rad=0.76 rnd=0.87 tan=0.43
+ouro14t/nat_fit/ouro14t_b3jP_nat armKL 5.35e-02
+   d0 dom=2.60 orth=1.80 rad=1.91 rnd=1.79 tan=1.34
+   d1 dom=1.02 orth=0.64 rad=0.29 rnd=0.60 tan=0.13
+   d2 dom=0.86 orth=0.63 rad=0.37 rnd=0.65 tan=0.17
+   d3 dom=0.91 inp=0.44 orth=0.87 rad=0.75 rnd=0.89 tan=0.46
+ouro14t/nat_fit/ouro14t_b3rF_nat armKL 1.94e-02
+   d0 dom=2.61 orth=1.90 rad=1.94 rnd=1.90 tan=1.36
+   d1 act=0.40 dom=1.08 inp=0.40 orth=0.66 rad=0.28 rnd=0.70 tan=0.14
+   d2 act=0.18 dom=0.86 inp=0.18 orth=0.65 rad=0.42 rnd=0.63 tan=0.18
+   d3 act=0.35 dom=0.90 inp=0.40 orth=0.86 rad=0.75 rnd=0.84 tan=0.43
+ouro14t/nat_fit/ouro14t_b3rP_nat armKL 3.54e-02
+   d0 dom=2.48 orth=1.83 rad=1.91 rnd=2.05 tan=1.32
+   d1 act=0.39 dom=1.01 inp=0.39 orth=0.66 rad=0.29 rnd=0.66 tan=0.13
+   d2 act=0.17 dom=0.86 inp=0.17 orth=0.65 rad=0.37 rnd=0.66 tan=0.16
+   d3 act=0.34 dom=0.90 inp=0.42 orth=0.87 rad=0.76 rnd=0.87 tan=0.46
+ouro14t/nat_fit/ouro14t_fx_nat armKL 8.39e-02
+   d0 dom=2.71 orth=1.93 rad=1.93 rnd=1.88 tan=1.37
+   d1 dom=1.03 orth=0.63 rad=0.28 rnd=0.69 tan=0.13
+   d2 dom=0.85 inp=0.17 orth=0.65 rad=0.42 rnd=0.69 tan=0.18
+   d3 act=0.43 dom=0.91 inp=0.38 orth=0.86 rad=0.73 rnd=0.87 tan=0.42
+ouro14t/nat_fit/ouro14t_paKV_nat armKL 9.45e-02
+   d0 dom=2.65 orth=1.91 rad=1.92 rnd=1.93 tan=1.35
+   d1 dom=1.03 orth=0.67 rad=0.29 rnd=0.65 tan=0.13
+   d2 dom=0.89 inp=0.17 orth=0.65 rad=0.37 rnd=0.68 tan=0.16
+   d3 act=0.45 dom=0.92 inp=0.37 orth=0.86 rad=0.75 rnd=0.87 tan=0.45
+ouro14t/nat_fit/ouro14t_paK_nat armKL 1.40e-01
+   d0 dom=2.68 orth=1.88 rad=2.01 rnd=2.14 tan=1.43
+   d1 dom=1.03 orth=0.68 rad=0.30 rnd=0.71 tan=0.14
+   d2 dom=0.86 inp=0.17 orth=0.65 rad=0.41 rnd=0.66 tan=0.18
+   d3 act=0.43 dom=0.91 inp=0.40 orth=0.87 rad=0.88 rnd=0.86 tan=0.49
+ouro14t/nat_fit/ouro14t_paV_nat armKL 1.06e-01
+   d0 dom=2.58 orth=1.93 rad=1.84 rnd=1.84 tan=1.31
+   d1 dom=1.00 orth=0.63 rad=0.28 rnd=0.62 tan=0.13
+   d2 dom=0.84 inp=0.16 orth=0.67 rad=0.36 rnd=0.63 tan=0.15
+   d3 act=0.44 dom=0.90 inp=0.36 orth=0.89 rad=0.74 rnd=0.85 tan=0.46
+ouro14t/nat_fit/ouro14t_pa_nat armKL 1.48e-01
+   d0 dom=2.75 orth=1.98 rad=2.02 rnd=1.98 tan=1.38
+   d1 dom=1.05 orth=0.64 rad=0.28 rnd=0.65 tan=0.13
+   d2 dom=0.84 inp=0.17 orth=0.64 rad=0.40 rnd=0.65 tan=0.18
+   d3 act=0.43 dom=0.90 inp=0.40 orth=0.90 rad=0.87 rnd=0.84 tan=0.51
+ouro14t/nat_fit/ouro14t_pnh_nat armKL 9.45e-02
+   d0 dom=1.36 orth=1.86 rad=3.43 rnd=1.76 tan=1.72
+   d1 dom=1.76 orth=1.59 rad=2.09 rnd=1.60 tan=0.85
+   d2 dom=1.66 inp=2.18 orth=1.52 rad=3.66 rnd=1.49 tan=1.19
+   d3 act=0.93 dom=1.18 inp=2.40 orth=1.12 rad=2.33 rnd=1.13 tan=0.95
+ouro14t/nat_fit/ouro14t_px_nat armKL 9.45e-02
+   d0 dom=2.61 orth=1.93 rad=1.92 rnd=1.83 tan=1.35
+   d1 dom=1.05 orth=0.66 rad=0.29 rnd=0.62 tan=0.13
+   d2 dom=0.85 inp=0.17 orth=0.64 rad=0.37 rnd=0.67 tan=0.16
+   d3 act=0.45 dom=0.92 inp=0.37 orth=0.86 rad=0.75 rnd=0.85 tan=0.45
+ouro14t/sol_fit/ouro14t_b3jF_sol armKL 6.72e-03
+   d0 dom=2.34 orth=1.16 rad=1.16 rnd=1.16 tan=0.51
+   d1 dom=0.88 orth=0.44 rad=0.17 rnd=0.47 tan=0.09
+   d2 dom=0.82 orth=0.53 rad=0.26 rnd=0.54 tan=0.15
+   d3 dom=0.89 inp=0.43 orth=0.80 rad=0.54 rnd=0.82 tan=0.38
+ouro14t/sol_fit/ouro14t_b3jP_sol armKL 1.46e-02
+   d0 dom=2.16 orth=1.22 rad=1.23 rnd=1.21 tan=0.51
+   d1 dom=0.78 orth=0.46 rad=0.18 rnd=0.44 tan=0.10
+   d2 dom=0.82 orth=0.56 rad=0.26 rnd=0.58 tan=0.15
+   d3 dom=0.91 inp=0.44 orth=0.83 rad=0.54 rnd=0.85 tan=0.47
+ouro14t/sol_fit/ouro14t_b3rF_sol armKL 5.99e-03
+   d0 dom=2.16 orth=1.16 rad=1.16 rnd=1.18 tan=0.51
+   d1 act=0.35 dom=0.81 inp=0.35 orth=0.44 rad=0.17 rnd=0.44 tan=0.09
+   d2 act=0.14 dom=0.81 inp=0.14 orth=0.53 rad=0.26 rnd=0.55 tan=0.15
+   d3 act=0.31 dom=0.89 inp=0.40 orth=0.79 rad=0.54 rnd=0.81 tan=0.39
+ouro14t/sol_fit/ouro14t_b3rP_sol armKL 9.13e-03
+   d0 dom=2.27 orth=1.18 rad=1.22 rnd=1.19 tan=0.52
+   d1 act=0.34 dom=0.81 inp=0.34 orth=0.46 rad=0.18 rnd=0.47 tan=0.10
+   d2 act=0.14 dom=0.82 inp=0.14 orth=0.57 rad=0.26 rnd=0.55 tan=0.15
+   d3 act=0.32 dom=0.92 inp=0.41 orth=0.82 rad=0.54 rnd=0.82 tan=0.47
+ouro14t/sol_fit/ouro14t_fx_sol armKL 1.88e-02
+   d0 dom=2.01 orth=1.23 rad=1.18 rnd=1.15 tan=0.51
+   d1 dom=0.88 orth=0.43 rad=0.17 rnd=0.45 tan=0.09
+   d2 dom=0.82 inp=0.15 orth=0.54 rad=0.26 rnd=0.54 tan=0.15
+   d3 act=0.43 dom=0.89 inp=0.35 orth=0.81 rad=0.54 rnd=0.80 tan=0.37
+ouro14t/sol_fit/ouro14t_paKV_sol armKL 2.35e-02
+   d0 dom=2.28 orth=1.18 rad=1.24 rnd=1.22 tan=0.52
+   d1 dom=0.81 orth=0.47 rad=0.18 rnd=0.49 tan=0.10
+   d2 dom=0.82 inp=0.16 orth=0.55 rad=0.26 rnd=0.58 tan=0.14
+   d3 act=0.45 dom=0.90 inp=0.35 orth=0.83 rad=0.53 rnd=0.83 tan=0.47
+ouro14t/sol_fit/ouro14t_paK_sol armKL 3.52e-02
+   d0 dom=2.43 orth=1.21 rad=1.22 rnd=1.26 tan=0.52
+   d1 dom=0.91 orth=0.47 rad=0.18 rnd=0.46 tan=0.10
+   d2 dom=0.80 inp=0.15 orth=0.56 rad=0.27 rnd=0.57 tan=0.16
+   d3 act=0.43 dom=0.88 inp=0.37 orth=0.85 rad=0.59 rnd=0.84 tan=0.48
+ouro14t/sol_fit/ouro14t_paV_sol armKL 3.57e-02
+   d0 dom=2.14 orth=1.20 rad=1.23 rnd=1.24 tan=0.52
+   d1 dom=0.81 orth=0.46 rad=0.18 rnd=0.44 tan=0.10
+   d2 dom=0.81 inp=0.16 orth=0.61 rad=0.26 rnd=0.58 tan=0.14
+   d3 act=0.44 dom=0.93 inp=0.35 orth=0.83 rad=0.53 rnd=0.82 tan=0.47
+ouro14t/sol_fit/ouro14t_pa_sol armKL 4.69e-02
+   d0 dom=2.45 orth=1.33 rad=1.23 rnd=1.21 tan=0.50
+   d1 dom=0.89 orth=0.46 rad=0.18 rnd=0.47 tan=0.10
+   d2 dom=0.79 inp=0.15 orth=0.55 rad=0.26 rnd=0.55 tan=0.16
+   d3 act=0.42 dom=0.87 inp=0.36 orth=0.82 rad=0.59 rnd=0.80 tan=0.49
+ouro14t/sol_fit/ouro14t_pnh_sol armKL 2.35e-02
+   d0 dom=1.08 orth=1.18 rad=2.42 rnd=1.37 tan=1.23
+   d1 dom=1.71 orth=1.38 rad=1.58 rnd=1.40 tan=0.95
+   d2 dom=1.96 inp=1.01 orth=1.63 rad=2.30 rnd=1.54 tan=1.17
+   d3 act=1.17 dom=1.55 inp=1.46 orth=1.60 rad=3.02 rnd=1.55 tan=1.08
+ouro14t/sol_fit/ouro14t_px_sol armKL 2.35e-02
+   d0 dom=2.22 orth=1.16 rad=1.24 rnd=1.14 tan=0.52
+   d1 dom=0.79 orth=0.46 rad=0.18 rnd=0.47 tan=0.10
+   d2 dom=0.82 inp=0.16 orth=0.58 rad=0.26 rnd=0.60 tan=0.14
+   d3 act=0.45 dom=0.93 inp=0.35 orth=0.84 rad=0.53 rnd=0.85 tan=0.47
+ouro26t/nat_fit/ouro26t_b3jF_nat armKL 1.63e-02
+   d0 dom=2.21 orth=2.15 rad=1.79 rnd=2.16 tan=0.88
+   d1 dom=0.93 orth=1.26 rad=0.24 rnd=1.38 tan=0.11
+   d2 dom=0.83 orth=1.55 rad=0.40 rnd=1.44 tan=0.18
+   d3 dom=0.91 inp=0.48 orth=1.82 rad=0.77 rnd=1.73 tan=0.41
+ouro26t/nat_fit/ouro26t_b3jP_nat armKL 4.35e-02
+   d0 dom=2.06 orth=1.95 rad=1.83 rnd=2.02 tan=0.88
+   d1 dom=0.86 orth=1.36 rad=0.25 rnd=1.41 tan=0.11
+   d2 dom=0.83 orth=1.41 rad=0.39 rnd=1.64 tan=0.16
+   d3 dom=0.91 inp=0.50 orth=1.92 rad=0.81 rnd=1.80 tan=0.49
+ouro26t/nat_fit/ouro26t_b3rF_nat armKL 1.49e-02
+   d0 dom=1.98 orth=2.04 rad=1.76 rnd=2.10 tan=0.88
+   d1 act=0.56 dom=0.89 inp=0.56 orth=1.34 rad=0.24 rnd=1.39 tan=0.11
+   d2 act=0.16 dom=0.87 inp=0.16 orth=1.52 rad=0.40 rnd=1.46 tan=0.17
+   d3 act=0.31 dom=0.91 inp=0.41 orth=1.76 rad=0.76 rnd=1.86 tan=0.41
+ouro26t/nat_fit/ouro26t_b3rP_nat armKL 3.08e-02
+   d0 dom=2.02 orth=1.93 rad=1.85 rnd=1.95 tan=0.88
+   d1 act=0.55 dom=0.86 inp=0.55 orth=1.38 rad=0.25 rnd=1.37 tan=0.11
+   d2 act=0.16 dom=0.83 inp=0.16 orth=1.69 rad=0.39 rnd=1.57 tan=0.16
+   d3 act=0.30 dom=0.93 inp=0.40 orth=1.76 rad=0.81 rnd=1.83 tan=0.49
+ouro26t/nat_fit/ouro26t_fx_nat armKL 6.15e-02
+   d0 dom=2.06 orth=1.96 rad=1.79 rnd=2.06 tan=0.88
+   d1 dom=0.87 orth=1.43 rad=0.24 rnd=1.42 tan=0.11
+   d2 dom=0.84 inp=0.16 orth=1.56 rad=0.39 rnd=1.55 tan=0.18
+   d3 act=0.48 dom=0.92 inp=0.33 orth=1.82 rad=0.76 rnd=1.78 tan=0.39
+ouro26t/nat_fit/ouro26t_paKV_nat armKL 6.82e-02
+   d0 dom=2.14 orth=1.99 rad=1.86 rnd=1.95 tan=0.90
+   d1 dom=0.88 orth=1.42 rad=0.25 rnd=1.43 tan=0.11
+   d2 dom=0.83 inp=0.16 orth=1.41 rad=0.37 rnd=1.47 tan=0.15
+   d3 act=0.50 dom=0.91 inp=0.31 orth=1.89 rad=0.81 rnd=1.78 tan=0.48
+ouro26t/nat_fit/ouro26t_paK_nat armKL 1.21e-01
+   d0 dom=2.18 orth=2.21 rad=1.85 rnd=2.08 tan=0.90
+   d1 dom=0.89 orth=1.33 rad=0.24 rnd=1.40 tan=0.12
+   d2 dom=0.87 inp=0.16 orth=1.50 rad=0.41 rnd=1.59 tan=0.17
+   d3 act=0.47 dom=0.91 inp=0.32 orth=1.85 rad=0.88 rnd=1.93 tan=0.51
+ouro26t/nat_fit/ouro26t_paV_nat armKL 8.33e-02
+   d0 dom=2.08 orth=2.11 rad=1.73 rnd=1.94 tan=0.86
+   d1 dom=0.88 orth=1.22 rad=0.24 rnd=1.26 tan=0.11
+   d2 dom=0.82 inp=0.16 orth=1.58 rad=0.37 rnd=1.51 tan=0.14
+   d3 act=0.49 dom=0.93 inp=0.29 orth=1.80 rad=0.79 rnd=1.86 tan=0.48
+ouro26t/nat_fit/ouro26t_pa_nat armKL 1.16e-01
+   d0 dom=2.10 orth=2.06 rad=1.79 rnd=2.09 tan=0.87
+   d1 dom=0.92 orth=1.30 rad=0.23 rnd=1.42 tan=0.11
+   d2 dom=0.86 inp=0.15 orth=1.42 rad=0.38 rnd=1.55 tan=0.17
+   d3 act=0.46 dom=0.93 inp=0.31 orth=1.85 rad=0.88 rnd=1.72 tan=0.52
+ouro26t/nat_fit/ouro26t_pnh_nat armKL 6.82e-02
+   d0 dom=0.00 orth=0.00 rad=0.01 rnd=0.00 tan=0.00
+   d1 dom=1.35 orth=2.62 rad=1.60 rnd=2.72 tan=0.41
+   d2 dom=1.41 inp=0.97 orth=2.59 rad=2.35 rnd=2.68 tan=0.76
+   d3 act=0.97 dom=1.34 inp=1.74 orth=2.40 rad=3.58 rnd=2.42 tan=0.91
+ouro26t/nat_fit/ouro26t_px_nat armKL 6.82e-02
+   d0 dom=2.08 orth=2.05 rad=1.86 rnd=1.99 tan=0.90
+   d1 dom=0.88 orth=1.42 rad=0.25 rnd=1.40 tan=0.11
+   d2 dom=0.83 inp=0.16 orth=1.61 rad=0.37 rnd=1.71 tan=0.15
+   d3 act=0.50 dom=0.92 inp=0.31 orth=1.83 rad=0.81 rnd=1.84 tan=0.48
+ouro26t/sol_fit/ouro26t_b3jF_sol armKL 5.93e-03
+   d0 dom=1.77 orth=1.26 rad=1.17 rnd=1.34 tan=0.31
+   d1 dom=0.91 orth=0.94 rad=0.19 rnd=0.94 tan=0.07
+   d2 dom=0.85 orth=1.17 rad=0.20 rnd=1.17 tan=0.14
+   d3 dom=0.91 inp=0.50 orth=1.53 rad=0.40 rnd=1.47 tan=0.34
+ouro26t/sol_fit/ouro26t_b3jP_sol armKL 1.61e-02
+   d0 dom=1.72 orth=1.28 rad=1.19 rnd=1.29 tan=0.32
+   d1 dom=0.90 orth=0.83 rad=0.19 rnd=0.99 tan=0.07
+   d2 dom=0.84 orth=1.26 rad=0.21 rnd=1.19 tan=0.11
+   d3 dom=0.93 inp=0.52 orth=1.55 rad=0.39 rnd=1.57 tan=0.46
+ouro26t/sol_fit/ouro26t_b3rF_sol armKL 3.21e-03
+   d0 dom=1.78 orth=1.31 rad=1.17 rnd=1.28 tan=0.31
+   d1 act=0.40 dom=0.90 inp=0.40 orth=0.99 rad=0.19 rnd=0.97 tan=0.07
+   d2 act=0.13 dom=0.85 inp=0.13 orth=1.23 rad=0.20 rnd=1.16 tan=0.14
+   d3 act=0.26 dom=0.91 inp=0.41 orth=1.57 rad=0.40 rnd=1.59 tan=0.35
+ouro26t/sol_fit/ouro26t_b3rP_sol armKL 7.26e-03
+   d0 dom=1.75 orth=1.33 rad=1.20 rnd=1.35 tan=0.32
+   d1 act=0.38 dom=0.92 inp=0.38 orth=0.94 rad=0.19 rnd=1.04 tan=0.07
+   d2 act=0.13 dom=0.79 inp=0.13 orth=1.14 rad=0.21 rnd=1.27 tan=0.11
+   d3 act=0.28 dom=0.93 inp=0.42 orth=1.55 rad=0.39 rnd=1.57 tan=0.46
+ouro26t/sol_fit/ouro26t_fx_sol armKL 1.66e-02
+   d0 dom=1.77 orth=1.29 rad=1.19 rnd=1.29 tan=0.31
+   d1 dom=0.90 orth=0.94 rad=0.19 rnd=1.13 tan=0.07
+   d2 dom=0.86 inp=0.13 orth=1.21 rad=0.21 rnd=1.20 tan=0.14
+   d3 act=0.51 dom=0.92 inp=0.26 orth=1.66 rad=0.40 rnd=1.59 tan=0.33
+ouro26t/sol_fit/ouro26t_paKV_sol armKL 2.10e-02
+   d0 dom=1.71 orth=1.35 rad=1.17 rnd=1.27 tan=0.32
+   d1 dom=0.84 orth=1.02 rad=0.20 rnd=1.06 tan=0.08
+   d2 dom=0.80 inp=0.13 orth=1.26 rad=0.21 rnd=1.23 tan=0.11
+   d3 act=0.54 dom=0.95 inp=0.25 orth=1.53 rad=0.39 rnd=1.55 tan=0.45
+ouro26t/sol_fit/ouro26t_paK_sol armKL 2.78e-02
+   d0 dom=1.81 orth=1.28 rad=1.12 rnd=1.26 tan=0.32
+   d1 dom=0.95 orth=1.03 rad=0.18 rnd=0.88 tan=0.07
+   d2 dom=0.80 inp=0.12 orth=1.16 rad=0.20 rnd=1.15 tan=0.13
+   d3 act=0.49 dom=0.90 inp=0.26 orth=1.57 rad=0.41 rnd=1.56 tan=0.47
+ouro26t/sol_fit/ouro26t_paV_sol armKL 2.55e-02
+   d0 dom=1.77 orth=1.32 rad=1.17 rnd=1.31 tan=0.32
+   d1 dom=0.87 orth=0.99 rad=0.20 rnd=0.94 tan=0.08
+   d2 dom=0.82 inp=0.13 orth=1.31 rad=0.21 rnd=1.26 tan=0.11
+   d3 act=0.55 dom=0.97 inp=0.25 orth=1.58 rad=0.39 rnd=1.52 tan=0.46
+ouro26t/sol_fit/ouro26t_pa_sol armKL 2.43e-02
+   d0 dom=1.72 orth=1.22 rad=1.07 rnd=1.29 tan=0.31
+   d1 dom=0.83 orth=1.00 rad=0.17 rnd=0.91 tan=0.07
+   d2 dom=0.80 inp=0.11 orth=1.16 rad=0.20 rnd=1.24 tan=0.13
+   d3 act=0.47 dom=0.90 inp=0.25 orth=1.49 rad=0.41 rnd=1.58 tan=0.50
+ouro26t/sol_fit/ouro26t_pnh_sol armKL 2.10e-02
+   d0 dom=0.00 orth=0.00 rad=0.01 rnd=0.00 tan=0.00
+   d1 dom=2.48 orth=3.21 rad=1.76 rnd=3.25 tan=0.82
+   d2 dom=2.02 inp=0.65 orth=2.91 rad=1.80 rnd=3.07 tan=0.76
+   d3 act=1.12 dom=1.64 inp=0.80 orth=2.94 rad=2.15 rnd=3.06 tan=1.00
+ouro26t/sol_fit/ouro26t_px_sol armKL 2.10e-02
+   d0 dom=1.76 orth=1.31 rad=1.17 rnd=1.39 tan=0.32
+   d1 dom=0.90 orth=1.00 rad=0.20 rnd=1.04 tan=0.08
+   d2 dom=0.81 inp=0.13 orth=1.25 rad=0.21 rnd=1.24 tan=0.11
+   d3 act=0.54 dom=0.93 inp=0.25 orth=1.54 rad=0.39 rnd=1.57 tan=0.45
