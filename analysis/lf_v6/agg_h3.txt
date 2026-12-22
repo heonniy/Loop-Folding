@@ -1,0 +1,60 @@
+huginn   nat  serhk8_nat     a     F= 8.00 KL=2.81e-03 [6.1e-04,6.8e-03] PPL=1.0045 top1=0.985 hid=0.024 klm=0.0e+00 map=2.8e-03 docs=16 
+huginn   nat  lanhx8_nat     a     F= 8.00 KL=1.06e-02 [6.1e-03,1.6e-02] PPL=1.0106 top1=0.962 hid=0.079 klm=8.8e-03 map=2.8e-03 docs=16 
+huginn   nat  serhx8_nat     a     F= 8.00 KL=1.32e-02 [8.3e-03,2.0e-02] PPL=1.0095 top1=0.947 hid=0.091 klm=1.1e-02 map=2.8e-03 docs=16 
+huginn   nat  lankx8_nat     a     F= 8.00 KL=1.52e-02 [1.2e-02,1.9e-02] PPL=1.0161 top1=0.955 hid=0.122 klm=1.3e-02 map=2.8e-03 docs=16 
+huginn   nat  serkx8_nat     a     F= 8.00 KL=1.81e-02 [1.4e-02,2.3e-02] PPL=1.0207 top1=0.949 hid=0.140 klm=1.6e-02 map=2.8e-03 docs=16 
+huginn   nat  serV8_nat      a     F= 8.00 KL=2.05e-02 [1.6e-02,2.7e-02] PPL=1.0225 top1=0.943 hid=0.147 klm=1.9e-02 map=2.8e-03 docs=16 
+huginn   nat  lansecx8_nat   a     F= 8.00 KL=2.10e-02 [1.6e-02,2.8e-02] PPL=1.0193 top1=0.948 hid=0.141 klm=1.9e-02 map=2.8e-03 docs=16 
+huginn   nat  lanlx8_nat     a     F= 8.00 KL=2.13e-02 [1.6e-02,2.7e-02] PPL=1.0189 top1=0.946 hid=0.141 klm=2.0e-02 map=2.8e-03 docs=16 
+huginn   nat  lansec8_nat    a     F= 8.00 KL=2.25e-02 [1.7e-02,2.8e-02] PPL=1.0203 top1=0.945 hid=0.146 klm=2.1e-02 map=2.8e-03 docs=16 
+huginn   nat  serkl0_8_nat   a     F= 8.00 KL=2.27e-02 [1.7e-02,3.0e-02] PPL=1.0220 top1=0.935 hid=0.154 klm=2.1e-02 map=2.8e-03 docs=16 
+huginn   nat  serkl1_8_nat   a     F= 8.00 KL=2.31e-02 [1.7e-02,3.0e-02] PPL=1.0234 top1=0.937 hid=0.157 klm=2.1e-02 map=2.8e-03 docs=16 
+huginn   nat  lan8_nat       a     F= 8.00 KL=2.33e-02 [1.8e-02,2.9e-02] PPL=1.0215 top1=0.944 hid=0.147 klm=2.2e-02 map=2.8e-03 docs=16 
+huginn   nat  serK8_nat      a     F= 8.00 KL=2.45e-02 [1.9e-02,3.1e-02] PPL=1.0260 top1=0.935 hid=0.163 klm=2.3e-02 map=2.8e-03 docs=16 
+huginn   nat  serlx8_nat     a     F= 8.00 KL=2.46e-02 [1.8e-02,3.2e-02] PPL=1.0252 top1=0.934 hid=0.160 klm=2.3e-02 map=2.8e-03 docs=16 
+huginn   nat  serkl3_8_nat   a     F= 8.00 KL=2.59e-02 [2.0e-02,3.3e-02] PPL=1.0258 top1=0.932 hid=0.166 klm=2.4e-02 map=2.8e-03 docs=16 
+huginn   nat  serkl2_8_nat   a     F= 8.00 KL=2.66e-02 [2.1e-02,3.3e-02] PPL=1.0241 top1=0.935 hid=0.166 klm=2.5e-02 map=2.8e-03 docs=16 
+huginn   nat  ser8_nat       a     F= 8.00 KL=2.82e-02 [2.1e-02,3.6e-02] PPL=1.0258 top1=0.932 hid=0.169 klm=2.7e-02 map=2.8e-03 docs=16 
+huginn   nat  serhk12_nat    a     F=12.00 KL=2.81e-03 [6.3e-04,6.9e-03] PPL=1.0045 top1=0.985 hid=0.024 klm=0.0e+00 map=2.8e-03 docs=16 
+huginn   nat  lanhx12_nat    a     F=12.00 KL=4.07e-03 [1.7e-03,8.2e-03] PPL=1.0074 top1=0.980 hid=0.038 klm=1.9e-03 map=2.8e-03 docs=16 
+huginn   nat  serhx12_nat    a     F=12.00 KL=4.28e-03 [1.8e-03,8.8e-03] PPL=1.0065 top1=0.981 hid=0.042 klm=2.1e-03 map=2.8e-03 docs=16 
+huginn   nat  lankx12_nat    a     F=12.00 KL=5.40e-03 [2.6e-03,9.9e-03] PPL=1.0061 top1=0.974 hid=0.048 klm=3.2e-03 map=2.8e-03 docs=16 
+huginn   nat  serV12_nat     a     F=12.00 KL=5.41e-03 [2.9e-03,9.1e-03] PPL=1.0062 top1=0.972 hid=0.056 klm=3.4e-03 map=2.8e-03 docs=16 
+huginn   nat  serkx12_nat    a     F=12.00 KL=5.44e-03 [2.9e-03,1.0e-02] PPL=1.0066 top1=0.973 hid=0.054 klm=3.2e-03 map=2.8e-03 docs=16 
+huginn   nat  lansecx12_nat  a     F=12.00 KL=6.16e-03 [3.4e-03,1.0e-02] PPL=1.0078 top1=0.971 hid=0.055 klm=4.2e-03 map=2.8e-03 docs=16 
+huginn   nat  lanlx12_nat    a     F=12.00 KL=6.28e-03 [3.1e-03,1.0e-02] PPL=1.0071 top1=0.970 hid=0.056 klm=4.3e-03 map=2.8e-03 docs=16 
+huginn   nat  lansec12_nat   a     F=12.00 KL=6.32e-03 [3.2e-03,1.1e-02] PPL=1.0082 top1=0.971 hid=0.057 klm=4.4e-03 map=2.8e-03 docs=16 
+huginn   nat  serlx12_nat    a     F=12.00 KL=6.55e-03 [3.7e-03,1.1e-02] PPL=1.0072 top1=0.972 hid=0.062 klm=4.5e-03 map=2.8e-03 docs=16 
+huginn   nat  lan12_nat      a     F=12.00 KL=6.66e-03 [3.5e-03,1.1e-02] PPL=1.0089 top1=0.970 hid=0.058 klm=4.7e-03 map=2.8e-03 docs=16 
+huginn   nat  ser12_nat      a     F=12.00 KL=6.85e-03 [3.8e-03,1.1e-02] PPL=1.0080 top1=0.970 hid=0.065 klm=4.8e-03 map=2.8e-03 docs=16 
+huginn   nat  serK12_nat     a     F=12.00 KL=6.89e-03 [3.7e-03,1.2e-02] PPL=1.0087 top1=0.973 hid=0.063 klm=4.8e-03 map=2.8e-03 docs=16 
+huginn   sol  serhk8_sol     a     F= 8.00 KL=1.20e-03 [3.8e-04,2.9e-03] PPL=1.0016 top1=0.996 hid=0.026 klm=0.0e+00 map=1.2e-03 docs=16 
+huginn   sol  lanhx8_sol     a     F= 8.00 KL=8.70e-03 [5.1e-03,1.3e-02] PPL=0.9998 top1=0.980 hid=0.101 klm=1.0e-02 map=1.2e-03 docs=16 
+huginn   sol  serhx8_sol     a     F= 8.00 KL=9.52e-03 [6.0e-03,1.4e-02] PPL=1.0017 top1=0.982 hid=0.118 klm=1.0e-02 map=1.2e-03 docs=16 
+huginn   sol  lankx8_sol     a     F= 8.00 KL=9.58e-03 [7.3e-03,1.2e-02] PPL=0.9947 top1=0.983 hid=0.140 klm=9.0e-03 map=1.2e-03 docs=16 
+huginn   sol  serkx8_sol     a     F= 8.00 KL=1.22e-02 [9.8e-03,1.5e-02] PPL=0.9937 top1=0.974 hid=0.167 klm=1.2e-02 map=1.2e-03 docs=16 
+huginn   sol  lansecx8_sol   a     F= 8.00 KL=1.42e-02 [1.0e-02,1.9e-02] PPL=0.9932 top1=0.981 hid=0.165 klm=1.5e-02 map=1.2e-03 docs=16 
+huginn   sol  serV8_sol      a     F= 8.00 KL=1.45e-02 [1.2e-02,1.8e-02] PPL=0.9927 top1=0.974 hid=0.179 klm=1.4e-02 map=1.2e-03 docs=16 
+huginn   sol  lanlx8_sol     a     F= 8.00 KL=1.46e-02 [1.1e-02,1.9e-02] PPL=0.9938 top1=0.978 hid=0.166 klm=1.6e-02 map=1.2e-03 docs=16 
+huginn   sol  serkl0_8_sol   a     F= 8.00 KL=1.48e-02 [1.1e-02,1.8e-02] PPL=0.9959 top1=0.977 hid=0.187 klm=1.5e-02 map=1.2e-03 docs=16 
+huginn   sol  lansec8_sol    a     F= 8.00 KL=1.58e-02 [1.2e-02,2.1e-02] PPL=0.9934 top1=0.977 hid=0.173 klm=1.7e-02 map=1.2e-03 docs=16 
+huginn   sol  lan8_sol       a     F= 8.00 KL=1.63e-02 [1.2e-02,2.2e-02] PPL=0.9945 top1=0.977 hid=0.173 klm=1.8e-02 map=1.2e-03 docs=16 
+huginn   sol  serkl3_8_sol   a     F= 8.00 KL=1.67e-02 [1.4e-02,2.0e-02] PPL=0.9931 top1=0.975 hid=0.197 klm=1.8e-02 map=1.2e-03 docs=16 
+huginn   sol  serkl1_8_sol   a     F= 8.00 KL=1.68e-02 [1.3e-02,2.1e-02] PPL=0.9931 top1=0.972 hid=0.193 klm=1.7e-02 map=1.2e-03 docs=16 
+huginn   sol  serK8_sol      a     F= 8.00 KL=1.75e-02 [1.4e-02,2.2e-02] PPL=0.9961 top1=0.975 hid=0.197 klm=1.8e-02 map=1.2e-03 docs=16 
+huginn   sol  serlx8_sol     a     F= 8.00 KL=1.77e-02 [1.3e-02,2.3e-02] PPL=0.9932 top1=0.975 hid=0.195 klm=1.9e-02 map=1.2e-03 docs=16 
+huginn   sol  serkl2_8_sol   a     F= 8.00 KL=1.84e-02 [1.4e-02,2.2e-02] PPL=0.9927 top1=0.975 hid=0.201 klm=1.9e-02 map=1.2e-03 docs=16 
+huginn   sol  ser8_sol       a     F= 8.00 KL=1.99e-02 [1.6e-02,2.5e-02] PPL=0.9965 top1=0.974 hid=0.205 klm=2.1e-02 map=1.2e-03 docs=16 
+huginn   sol  serhk12_sol    a     F=12.00 KL=1.20e-03 [3.9e-04,2.8e-03] PPL=1.0016 top1=0.996 hid=0.026 klm=0.0e+00 map=1.2e-03 docs=16 
+huginn   sol  lanhx12_sol    a     F=12.00 KL=1.79e-03 [1.2e-03,2.4e-03] PPL=0.9995 top1=0.994 hid=0.046 klm=1.5e-03 map=1.2e-03 docs=16 
+huginn   sol  serhx12_sol    a     F=12.00 KL=1.89e-03 [1.4e-03,2.6e-03] PPL=1.0006 top1=0.994 hid=0.051 klm=1.5e-03 map=1.2e-03 docs=16 
+huginn   sol  lansecx12_sol  a     F=12.00 KL=2.70e-03 [2.0e-03,3.6e-03] PPL=0.9966 top1=0.992 hid=0.065 klm=2.5e-03 map=1.2e-03 docs=16 
+huginn   sol  lanlx12_sol    a     F=12.00 KL=2.71e-03 [1.9e-03,3.6e-03] PPL=0.9959 top1=0.992 hid=0.065 klm=2.6e-03 map=1.2e-03 docs=16 
+huginn   sol  lansec12_sol   a     F=12.00 KL=2.85e-03 [2.0e-03,3.8e-03] PPL=0.9971 top1=0.993 hid=0.068 klm=2.7e-03 map=1.2e-03 docs=16 
+huginn   sol  lan12_sol      a     F=12.00 KL=2.91e-03 [2.0e-03,4.0e-03] PPL=0.9945 top1=0.994 hid=0.068 klm=3.1e-03 map=1.2e-03 docs=16 
+huginn   sol  lankx12_sol    a     F=12.00 KL=3.12e-03 [1.7e-03,5.1e-03] PPL=0.9969 top1=0.990 hid=0.056 klm=2.4e-03 map=1.2e-03 docs=16 
+huginn   sol  serlx12_sol    a     F=12.00 KL=3.19e-03 [2.4e-03,4.1e-03] PPL=0.9931 top1=0.987 hid=0.076 klm=3.2e-03 map=1.2e-03 docs=16 
+huginn   sol  serkx12_sol    a     F=12.00 KL=3.30e-03 [2.0e-03,5.0e-03] PPL=0.9946 top1=0.992 hid=0.065 klm=2.7e-03 map=1.2e-03 docs=16 
+huginn   sol  serV12_sol     a     F=12.00 KL=3.34e-03 [2.2e-03,4.9e-03] PPL=0.9941 top1=0.991 hid=0.069 klm=2.9e-03 map=1.2e-03 docs=16 
+huginn   sol  ser12_sol      a     F=12.00 KL=3.61e-03 [2.5e-03,4.8e-03] PPL=0.9927 top1=0.990 hid=0.080 klm=3.8e-03 map=1.2e-03 docs=16 
+huginn   sol  serK12_sol     a     F=12.00 KL=3.65e-03 [2.5e-03,4.9e-03] PPL=0.9912 top1=0.989 hid=0.077 klm=3.7e-03 map=1.2e-03 docs=16 

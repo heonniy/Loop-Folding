@@ -1,0 +1,126 @@
+dory     nat  r2_nat         jac   F= 2.00 KL=4.69e-03 [3.6e-03,6.2e-03] PPL=0.9997 top1=0.973 hid=0.014 klm=4.3e-03 map=3.9e-03 docs=48 
+dory     nat  nat2_nat       jac   F= 2.00 KL=6.08e-03 [5.0e-03,7.7e-03] PPL=1.0010 top1=0.970 hid=0.014 klm=7.6e-03 map=3.9e-03 docs=48 
+dory     nat  r3_nat         jac   F= 3.00 KL=4.26e-03 [2.5e-03,8.0e-03] PPL=1.0009 top1=0.977 hid=0.012 klm=2.2e-03 map=3.9e-03 docs=48 
+dory     nat  fullt_nat      jac   F= 4.00 KL=1.38e-03 [1.2e-03,1.5e-03] PPL=1.0000 top1=0.981 hid=0.006 klm=0.0e+00 map=1.4e-03 docs=48 
+dory     nat  seq_nat        jac   F= 4.00 KL=3.88e-03 [2.5e-03,6.3e-03] PPL=1.0015 top1=0.978 hid=0.012 klm=0.0e+00 map=3.9e-03 docs=48 
+dory     sol  r2_sol         jac   F= 2.00 KL=1.01e-02 [7.5e-03,1.3e-02] PPL=0.9942 top1=0.977 hid=0.030 klm=5.5e-03 map=7.7e-03 docs=48 
+dory     sol  nat2_sol       jac   F= 2.00 KL=1.53e-02 [1.2e-02,1.8e-02] PPL=1.0035 top1=0.967 hid=0.028 klm=2.2e-02 map=7.7e-03 docs=48 
+dory     sol  r3_sol         jac   F= 3.00 KL=7.48e-03 [5.5e-03,9.9e-03] PPL=0.9982 top1=0.984 hid=0.026 klm=1.9e-03 map=7.7e-03 docs=48 
+dory     sol  fullt_sol      jac   F= 4.00 KL=6.94e-04 [6.1e-04,7.9e-04] PPL=0.9993 top1=0.991 hid=0.007 klm=0.0e+00 map=6.9e-04 docs=48 
+dory     sol  seq_sol        jac   F= 4.00 KL=7.72e-03 [5.8e-03,1.0e-02] PPL=0.9967 top1=0.983 hid=0.026 klm=0.0e+00 map=7.7e-03 docs=48 
+huginn   nat  r6_nat         lxe   F= 6.00 KL=5.83e-02 [5.2e-02,6.3e-02] PPL=1.0532 top1=0.894 hid=0.278 klm=5.8e-02 map=2.2e-03 docs=48 
+huginn   nat  r6_nat         jac   F= 6.00 KL=6.61e-02 [5.9e-02,7.3e-02] PPL=1.0614 top1=0.888 hid=0.292 klm=6.6e-02 map=2.2e-03 docs=48 
+huginn   nat  r7_nat         lxe   F= 7.00 KL=3.48e-02 [3.1e-02,3.9e-02] PPL=1.0279 top1=0.919 hid=0.210 klm=3.4e-02 map=2.2e-03 docs=48 
+huginn   nat  r7_nat         jac   F= 7.00 KL=3.90e-02 [3.5e-02,4.4e-02] PPL=1.0326 top1=0.915 hid=0.220 klm=3.9e-02 map=2.2e-03 docs=48 
+huginn   nat  l2qx8_nat      a     F= 8.00 KL=1.78e-02 [1.6e-02,2.0e-02] PPL=1.0113 top1=0.946 hid=0.137 klm=1.7e-02 map=2.2e-03 docs=48 
+huginn   nat  l3q8_nat       a     F= 8.00 KL=1.90e-02 [1.7e-02,2.1e-02] PPL=1.0117 top1=0.942 hid=0.140 klm=1.9e-02 map=2.2e-03 docs=48 
+huginn   nat  l2q8_nat       a     F= 8.00 KL=1.98e-02 [1.7e-02,2.2e-02] PPL=1.0126 top1=0.940 hid=0.144 klm=1.9e-02 map=2.2e-03 docs=48 
+huginn   nat  r8_nat         lxe   F= 8.00 KL=2.09e-02 [1.9e-02,2.4e-02] PPL=1.0140 top1=0.938 hid=0.159 klm=2.0e-02 map=2.2e-03 docs=48 
+huginn   nat  l2x8_nat       a     F= 8.00 KL=2.31e-02 [2.0e-02,2.6e-02] PPL=1.0158 top1=0.937 hid=0.162 klm=2.2e-02 map=2.2e-03 docs=48 
+huginn   nat  l2s8_nat       a     F= 8.00 KL=2.39e-02 [2.1e-02,2.7e-02] PPL=1.0170 top1=0.935 hid=0.167 klm=2.3e-02 map=2.2e-03 docs=48 
+huginn   nat  r8_nat         jac   F= 8.00 KL=2.39e-02 [2.1e-02,2.6e-02] PPL=1.0161 top1=0.934 hid=0.167 klm=2.3e-02 map=2.2e-03 docs=48 
+huginn   nat  r9_nat         lxe   F= 9.00 KL=1.44e-02 [1.2e-02,1.6e-02] PPL=1.0073 top1=0.950 hid=0.123 klm=1.4e-02 map=2.2e-03 docs=48 
+huginn   nat  r9_nat         jac   F= 9.00 KL=1.54e-02 [1.4e-02,1.7e-02] PPL=1.0079 top1=0.948 hid=0.128 klm=1.5e-02 map=2.2e-03 docs=48 
+huginn   nat  l2qx10_nat     a     F=10.00 KL=8.65e-03 [7.1e-03,1.0e-02] PPL=1.0028 top1=0.962 hid=0.084 klm=8.0e-03 map=2.2e-03 docs=48 
+huginn   nat  l2q10_nat      a     F=10.00 KL=9.48e-03 [7.9e-03,1.1e-02] PPL=1.0033 top1=0.962 hid=0.088 klm=8.9e-03 map=2.2e-03 docs=48 
+huginn   nat  r10_nat        lxe   F=10.00 KL=9.61e-03 [8.2e-03,1.1e-02] PPL=1.0040 top1=0.959 hid=0.096 klm=9.0e-03 map=2.2e-03 docs=48 
+huginn   nat  r10_nat        jac   F=10.00 KL=1.08e-02 [9.1e-03,1.2e-02] PPL=1.0042 top1=0.958 hid=0.101 klm=1.0e-02 map=2.2e-03 docs=48 
+huginn   nat  r11_nat        lxe   F=11.00 KL=6.87e-03 [5.7e-03,8.2e-03] PPL=1.0012 top1=0.965 hid=0.077 klm=6.4e-03 map=2.2e-03 docs=48 
+huginn   nat  r11_nat        jac   F=11.00 KL=7.45e-03 [6.3e-03,8.8e-03] PPL=1.0015 top1=0.965 hid=0.080 klm=7.0e-03 map=2.2e-03 docs=48 
+huginn   nat  l2qx12_nat     a     F=12.00 KL=4.86e-03 [3.8e-03,6.0e-03] PPL=1.0009 top1=0.972 hid=0.055 klm=4.1e-03 map=2.2e-03 docs=48 
+huginn   nat  r12_nat        lxe   F=12.00 KL=5.14e-03 [4.1e-03,6.2e-03] PPL=1.0011 top1=0.972 hid=0.062 klm=4.3e-03 map=2.2e-03 docs=48 
+huginn   nat  r12_nat        jac   F=12.00 KL=5.46e-03 [4.6e-03,6.7e-03] PPL=1.0010 top1=0.969 hid=0.065 klm=4.6e-03 map=2.2e-03 docs=48 
+huginn   nat  r13_nat        lxe   F=13.00 KL=4.40e-03 [3.3e-03,5.7e-03] PPL=1.0003 top1=0.975 hid=0.053 klm=3.7e-03 map=2.2e-03 docs=48 
+huginn   nat  r13_nat        jac   F=13.00 KL=4.41e-03 [3.5e-03,5.5e-03] PPL=1.0001 top1=0.975 hid=0.054 klm=3.8e-03 map=2.2e-03 docs=48 
+huginn   nat  r14_nat        lxe   F=14.00 KL=3.55e-03 [2.6e-03,4.6e-03] PPL=0.9999 top1=0.978 hid=0.045 klm=2.5e-03 map=2.2e-03 docs=48 
+huginn   nat  r14_nat        jac   F=14.00 KL=3.76e-03 [2.7e-03,4.9e-03] PPL=1.0005 top1=0.978 hid=0.046 klm=2.7e-03 map=2.2e-03 docs=48 
+huginn   nat  r16_nat        lxe   F=16.00 KL=2.78e-03 [1.8e-03,4.0e-03] PPL=1.0007 top1=0.983 hid=0.036 klm=1.6e-03 map=2.2e-03 docs=48 
+huginn   nat  r16_nat        jac   F=16.00 KL=2.88e-03 [2.0e-03,4.1e-03] PPL=1.0007 top1=0.981 hid=0.037 klm=1.7e-03 map=2.2e-03 docs=48 
+huginn   nat  fullt_nat      jac   F=32.00 KL=3.82e-04 [3.7e-04,4.0e-04] PPL=1.0001 top1=0.991 hid=0.015 klm=0.0e+00 map=3.8e-04 docs=48 
+huginn   nat  seq_nat        jac   F=32.00 KL=2.17e-03 [1.3e-03,3.2e-03] PPL=1.0010 top1=0.985 hid=0.027 klm=0.0e+00 map=2.2e-03 docs=48 
+huginn   nat  seq_nat        lxe   F=32.00 KL=2.21e-03 [1.3e-03,3.2e-03] PPL=1.0010 top1=0.985 hid=0.027 klm=4.5e-04 map=2.2e-03 docs=48 
+huginn   sol  r6_sol         lxe   F= 6.00 KL=6.08e-02 [5.1e-02,7.1e-02] PPL=1.0486 top1=0.936 hid=0.327 klm=6.2e-02 map=3.0e-03 docs=48 
+huginn   sol  r6_sol         jac   F= 6.00 KL=6.89e-02 [5.7e-02,8.4e-02] PPL=1.0610 top1=0.931 hid=0.345 klm=7.0e-02 map=3.0e-03 docs=48 
+huginn   sol  r7_sol         lxe   F= 7.00 KL=3.53e-02 [2.8e-02,4.3e-02] PPL=1.0158 top1=0.955 hid=0.253 klm=3.6e-02 map=3.0e-03 docs=48 
+huginn   sol  r7_sol         jac   F= 7.00 KL=4.14e-02 [3.1e-02,5.2e-02] PPL=1.0237 top1=0.951 hid=0.267 klm=4.3e-02 map=3.0e-03 docs=48 
+huginn   sol  l2qx8_sol      a     F= 8.00 KL=1.58e-02 [1.3e-02,1.9e-02] PPL=0.9969 top1=0.971 hid=0.164 klm=1.9e-02 map=2.8e-03 docs=48 
+huginn   sol  l3q8_sol       a     F= 8.00 KL=1.73e-02 [1.3e-02,2.2e-02] PPL=0.9992 top1=0.970 hid=0.169 klm=2.1e-02 map=2.8e-03 docs=48 
+huginn   sol  l2q8_sol       a     F= 8.00 KL=1.80e-02 [1.4e-02,2.2e-02] PPL=1.0001 top1=0.970 hid=0.172 klm=2.1e-02 map=2.8e-03 docs=48 
+huginn   sol  r8_sol         lxe   F= 8.00 KL=2.13e-02 [1.8e-02,2.5e-02] PPL=0.9947 top1=0.968 hid=0.195 klm=2.3e-02 map=3.0e-03 docs=48 
+huginn   sol  l2x8_sol       a     F= 8.00 KL=2.29e-02 [1.7e-02,2.9e-02] PPL=1.0073 top1=0.964 hid=0.193 klm=2.5e-02 map=2.8e-03 docs=48 
+huginn   sol  r8_sol         jac   F= 8.00 KL=2.44e-02 [2.0e-02,3.1e-02] PPL=1.0001 top1=0.967 hid=0.206 klm=2.5e-02 map=3.0e-03 docs=48 
+huginn   sol  l2s8_sol       a     F= 8.00 KL=2.46e-02 [1.9e-02,3.1e-02] PPL=1.0012 top1=0.964 hid=0.206 klm=2.5e-02 map=2.8e-03 docs=48 
+huginn   sol  r9_sol         lxe   F= 9.00 KL=1.42e-02 [1.1e-02,1.8e-02] PPL=0.9904 top1=0.972 hid=0.152 klm=1.6e-02 map=3.0e-03 docs=48 
+huginn   sol  r9_sol         jac   F= 9.00 KL=1.55e-02 [1.2e-02,1.9e-02] PPL=0.9887 top1=0.973 hid=0.160 klm=1.8e-02 map=3.0e-03 docs=48 
+huginn   sol  l2qx10_sol     a     F=10.00 KL=7.54e-03 [5.9e-03,9.4e-03] PPL=0.9931 top1=0.982 hid=0.102 klm=9.7e-03 map=2.8e-03 docs=48 
+huginn   sol  l2q10_sol      a     F=10.00 KL=8.09e-03 [6.4e-03,1.0e-02] PPL=0.9928 top1=0.982 hid=0.106 klm=1.0e-02 map=2.8e-03 docs=48 
+huginn   sol  r10_sol        lxe   F=10.00 KL=9.67e-03 [7.6e-03,1.2e-02] PPL=0.9929 top1=0.980 hid=0.120 klm=1.2e-02 map=3.0e-03 docs=48 
+huginn   sol  r10_sol        jac   F=10.00 KL=1.03e-02 [8.2e-03,1.3e-02] PPL=0.9928 top1=0.978 hid=0.125 klm=1.3e-02 map=3.0e-03 docs=48 
+huginn   sol  r11_sol        lxe   F=11.00 KL=6.66e-03 [4.9e-03,8.7e-03] PPL=0.9933 top1=0.985 hid=0.095 klm=7.3e-03 map=3.0e-03 docs=48 
+huginn   sol  r11_sol        jac   F=11.00 KL=7.44e-03 [5.5e-03,9.6e-03] PPL=0.9928 top1=0.985 hid=0.100 klm=9.1e-03 map=3.0e-03 docs=48 
+huginn   sol  l2qx12_sol     a     F=12.00 KL=3.95e-03 [3.0e-03,5.1e-03] PPL=0.9931 top1=0.988 hid=0.066 klm=5.3e-03 map=2.8e-03 docs=48 
+huginn   sol  r12_sol        lxe   F=12.00 KL=4.65e-03 [3.5e-03,6.1e-03] PPL=0.9912 top1=0.987 hid=0.077 klm=6.0e-03 map=3.0e-03 docs=48 
+huginn   sol  r12_sol        jac   F=12.00 KL=5.11e-03 [3.7e-03,6.8e-03] PPL=0.9923 top1=0.985 hid=0.080 klm=5.5e-03 map=3.0e-03 docs=48 
+huginn   sol  r13_sol        lxe   F=13.00 KL=3.75e-03 [2.7e-03,5.0e-03] PPL=0.9937 top1=0.989 hid=0.064 klm=4.8e-03 map=3.0e-03 docs=48 
+huginn   sol  r13_sol        jac   F=13.00 KL=3.85e-03 [2.7e-03,5.2e-03] PPL=0.9937 top1=0.989 hid=0.066 klm=5.1e-03 map=3.0e-03 docs=48 
+huginn   sol  r14_sol        lxe   F=14.00 KL=3.03e-03 [2.2e-03,4.3e-03] PPL=0.9947 top1=0.991 hid=0.053 klm=4.1e-03 map=3.0e-03 docs=48 
+huginn   sol  r14_sol        jac   F=14.00 KL=3.39e-03 [2.4e-03,4.6e-03] PPL=0.9961 top1=0.990 hid=0.056 klm=4.5e-03 map=3.0e-03 docs=48 
+huginn   sol  r16_sol        lxe   F=16.00 KL=2.34e-03 [1.5e-03,3.7e-03] PPL=0.9957 top1=0.992 hid=0.042 klm=3.1e-03 map=3.0e-03 docs=48 
+huginn   sol  r16_sol        jac   F=16.00 KL=2.35e-03 [1.4e-03,3.4e-03] PPL=0.9958 top1=0.991 hid=0.043 klm=3.2e-03 map=3.0e-03 docs=48 
+huginn   sol  fullt_sol      jac   F=32.00 KL=3.04e-04 [2.8e-04,3.4e-04] PPL=0.9994 top1=0.997 hid=0.018 klm=0.0e+00 map=3.0e-04 docs=48 
+huginn   sol  seq_sol        lxe   F=32.00 KL=2.83e-03 [1.3e-03,4.7e-03] PPL=1.0007 top1=0.993 hid=0.031 klm=2.8e-04 map=3.0e-03 docs=48 
+huginn   sol  seq_sol        jac   F=32.00 KL=2.95e-03 [1.3e-03,4.7e-03] PPL=0.9999 top1=0.992 hid=0.032 klm=0.0e+00 map=3.0e-03 docs=48 
+ouro14t  nat  v2s13_11_nat   jac   F= 2.00 KL=1.46e-01 [1.3e-01,1.6e-01] PPL=1.1147 top1=0.857 hid=0.349 klm=1.5e-01 map=7.6e-04 docs=48 
+ouro14t  nat  s13_11_nat     jac   F= 2.00 KL=1.47e-01 [1.3e-01,1.6e-01] PPL=1.1151 top1=0.855 hid=0.350 klm=1.4e-01 map=1.1e-02 docs=48 
+ouro14t  nat  v2s13_11_nat   h2    F= 2.00 KL=1.48e-01 [1.3e-01,1.6e-01] PPL=1.1171 top1=0.854 hid=0.349 klm=1.5e-01 map=7.6e-04 docs=48 
+ouro14t  nat  path03_nat     jac   F= 2.00 KL=1.50e-01 [1.4e-01,1.7e-01] PPL=1.1156 top1=0.853 hid=0.354 klm=1.6e-01 map=5.0e-02 docs=48 
+ouro14t  nat  s13_11_nat     h2    F= 2.00 KL=1.51e-01 [1.4e-01,1.6e-01] PPL=1.1194 top1=0.853 hid=0.351 klm=1.5e-01 map=1.1e-02 docs=48 
+ouro14t  nat  v2s13_12_nat   h2    F= 3.00 KL=1.70e-02 [1.6e-02,1.9e-02] PPL=1.0014 top1=0.946 hid=0.140 klm=1.7e-02 map=7.4e-04 docs=48 
+ouro14t  nat  v2s13_12_nat   ret   F= 3.00 KL=1.72e-02 [1.6e-02,1.9e-02] PPL=1.0028 top1=0.943 hid=0.142 klm=1.7e-02 map=7.4e-04 docs=48 
+ouro14t  nat  v2s13_12_nat   jac   F= 3.00 KL=2.18e-02 [2.0e-02,2.5e-02] PPL=1.0044 top1=0.938 hid=0.147 klm=2.2e-02 map=7.4e-04 docs=48 
+ouro14t  nat  path013_nat    jac   F= 3.00 KL=2.58e-02 [2.4e-02,2.8e-02] PPL=1.0070 top1=0.930 hid=0.172 klm=3.4e-02 map=1.1e-02 docs=48 
+ouro14t  nat  s13_12_nat     ret   F= 3.00 KL=2.69e-02 [2.4e-02,3.1e-02] PPL=1.0075 top1=0.930 hid=0.155 klm=2.2e-02 map=1.1e-02 docs=48 
+ouro14t  nat  s13_12_nat     h2    F= 3.00 KL=2.77e-02 [2.5e-02,3.1e-02] PPL=1.0067 top1=0.929 hid=0.159 klm=2.2e-02 map=1.1e-02 docs=48 
+ouro14t  nat  s13_12_nat     jac   F= 3.00 KL=4.03e-02 [3.6e-02,4.6e-02] PPL=1.0177 top1=0.917 hid=0.177 klm=3.2e-02 map=1.1e-02 docs=48 
+ouro14t  nat  fullt_nat      jac   F= 4.00 KL=7.63e-04 [7.0e-04,8.2e-04] PPL=0.9996 top1=0.986 hid=0.024 klm=0.0e+00 map=7.6e-04 docs=48 
+ouro14t  nat  seq_nat        jac   F= 4.00 KL=1.12e-02 [9.9e-03,1.3e-02] PPL=1.0028 top1=0.952 hid=0.097 klm=0.0e+00 map=1.1e-02 docs=48 
+ouro14t  sol  v2s13_11_sol   jac   F= 2.00 KL=3.34e-02 [2.9e-02,3.8e-02] PPL=1.0179 top1=0.954 hid=0.362 klm=3.3e-02 map=4.5e-04 docs=48 
+ouro14t  sol  v2s13_11_sol   h2    F= 2.00 KL=3.37e-02 [2.9e-02,3.8e-02] PPL=1.0200 top1=0.953 hid=0.366 klm=3.3e-02 map=4.5e-04 docs=48 
+ouro14t  sol  s13_11_sol     jac   F= 2.00 KL=3.54e-02 [3.1e-02,3.9e-02] PPL=1.0201 top1=0.951 hid=0.366 klm=3.2e-02 map=5.5e-03 docs=48 
+ouro14t  sol  s13_11_sol     h2    F= 2.00 KL=3.55e-02 [3.1e-02,4.1e-02] PPL=1.0244 top1=0.950 hid=0.370 klm=3.2e-02 map=5.5e-03 docs=48 
+ouro14t  sol  path03_sol     jac   F= 2.00 KL=3.87e-02 [3.4e-02,4.5e-02] PPL=1.0263 top1=0.949 hid=0.372 klm=3.7e-02 map=2.0e-02 docs=48 
+ouro14t  sol  v2s13_12_sol   h2    F= 3.00 KL=4.77e-03 [4.2e-03,5.4e-03] PPL=0.9987 top1=0.982 hid=0.162 klm=4.6e-03 map=4.7e-04 docs=48 
+ouro14t  sol  v2s13_12_sol   ret   F= 3.00 KL=4.87e-03 [4.3e-03,5.4e-03] PPL=0.9980 top1=0.981 hid=0.165 klm=4.8e-03 map=4.7e-04 docs=48 
+ouro14t  sol  v2s13_12_sol   jac   F= 3.00 KL=6.15e-03 [5.3e-03,7.1e-03] PPL=0.9929 top1=0.977 hid=0.172 klm=6.0e-03 map=4.7e-04 docs=48 
+ouro14t  sol  path013_sol    jac   F= 3.00 KL=8.71e-03 [7.5e-03,1.0e-02] PPL=0.9980 top1=0.978 hid=0.194 klm=1.1e-02 map=5.5e-03 docs=48 
+ouro14t  sol  s13_12_sol     ret   F= 3.00 KL=8.94e-03 [7.4e-03,1.1e-02] PPL=0.9962 top1=0.975 hid=0.181 klm=6.3e-03 map=5.5e-03 docs=48 
+ouro14t  sol  s13_12_sol     h2    F= 3.00 KL=9.90e-03 [8.3e-03,1.2e-02] PPL=0.9976 top1=0.972 hid=0.185 klm=6.5e-03 map=5.5e-03 docs=48 
+ouro14t  sol  s13_12_sol     jac   F= 3.00 KL=1.32e-02 [1.1e-02,1.6e-02] PPL=0.9971 top1=0.970 hid=0.204 klm=9.1e-03 map=5.5e-03 docs=48 
+ouro14t  sol  fullt_sol      jac   F= 4.00 KL=4.47e-04 [4.0e-04,5.1e-04] PPL=0.9999 top1=0.995 hid=0.031 klm=0.0e+00 map=4.5e-04 docs=48 
+ouro14t  sol  seq_sol        jac   F= 4.00 KL=5.50e-03 [4.6e-03,6.6e-03] PPL=1.0016 top1=0.978 hid=0.125 klm=0.0e+00 map=5.5e-03 docs=48 
+ouro26t  nat  s13_11_nat     jac   F= 2.00 KL=7.84e-02 [7.2e-02,8.5e-02] PPL=1.0444 top1=0.895 hid=0.272 klm=7.0e-02 map=1.1e-02 docs=48 
+ouro26t  nat  s13_11_nat     h2    F= 2.00 KL=7.85e-02 [7.2e-02,8.4e-02] PPL=1.0445 top1=0.893 hid=0.272 klm=7.0e-02 map=1.1e-02 docs=48 
+ouro26t  nat  path03_nat     jac   F= 2.00 KL=8.04e-02 [7.3e-02,8.6e-02] PPL=1.0458 top1=0.891 hid=0.276 klm=7.7e-02 map=4.1e-02 docs=48 
+ouro26t  nat  v2s13_12_nat   ret   F= 3.00 KL=1.14e-02 [1.0e-02,1.3e-02] PPL=0.9993 top1=0.962 hid=0.121 klm=1.1e-02 map=7.3e-04 docs=48 
+ouro26t  nat  v2s13_12_nat   h2    F= 3.00 KL=1.18e-02 [1.1e-02,1.3e-02] PPL=0.9981 top1=0.960 hid=0.119 klm=1.2e-02 map=7.3e-04 docs=48 
+ouro26t  nat  v2s13_12_nat   jac   F= 3.00 KL=1.59e-02 [1.4e-02,1.8e-02] PPL=0.9998 top1=0.954 hid=0.133 klm=1.6e-02 map=7.3e-04 docs=48 
+ouro26t  nat  path013_nat    jac   F= 3.00 KL=1.80e-02 [1.6e-02,2.0e-02] PPL=1.0030 top1=0.948 hid=0.141 klm=2.1e-02 map=1.1e-02 docs=48 
+ouro26t  nat  s13_12_nat     ret   F= 3.00 KL=2.11e-02 [1.8e-02,2.4e-02] PPL=1.0042 top1=0.947 hid=0.142 klm=1.5e-02 map=1.1e-02 docs=48 
+ouro26t  nat  s13_12_nat     h2    F= 3.00 KL=2.56e-02 [2.3e-02,2.9e-02] PPL=1.0070 top1=0.942 hid=0.152 klm=1.7e-02 map=1.1e-02 docs=48 
+ouro26t  nat  s13_12_nat     jac   F= 3.00 KL=3.79e-02 [3.3e-02,4.3e-02] PPL=1.0164 top1=0.930 hid=0.176 klm=2.6e-02 map=1.1e-02 docs=48 
+ouro26t  nat  fullt_nat      jac   F= 4.00 KL=7.43e-04 [6.9e-04,8.0e-04] PPL=1.0000 top1=0.988 hid=0.026 klm=0.0e+00 map=7.4e-04 docs=48 
+ouro26t  nat  seq_nat        jac   F= 4.00 KL=1.06e-02 [9.5e-03,1.2e-02] PPL=1.0022 top1=0.959 hid=0.101 klm=0.0e+00 map=1.1e-02 docs=48 
+ouro26t  sol  v2s13_11_sol   h2    F= 2.00 KL=2.06e-02 [1.8e-02,2.3e-02] PPL=1.0152 top1=0.964 hid=0.279 klm=2.1e-02 map=4.1e-04 docs=48 
+ouro26t  sol  v2s13_11_sol   jac   F= 2.00 KL=2.11e-02 [1.8e-02,2.4e-02] PPL=1.0134 top1=0.962 hid=0.277 klm=2.1e-02 map=4.1e-04 docs=48 
+ouro26t  sol  s13_11_sol     h2    F= 2.00 KL=2.16e-02 [1.9e-02,2.4e-02] PPL=1.0163 top1=0.963 hid=0.280 klm=1.9e-02 map=3.4e-03 docs=48 
+ouro26t  sol  s13_11_sol     jac   F= 2.00 KL=2.16e-02 [1.8e-02,2.5e-02] PPL=1.0146 top1=0.963 hid=0.279 klm=1.9e-02 map=3.4e-03 docs=48 
+ouro26t  sol  path03_sol     jac   F= 2.00 KL=2.37e-02 [2.1e-02,2.7e-02] PPL=1.0209 top1=0.961 hid=0.286 klm=2.1e-02 map=1.2e-02 docs=48 
+ouro26t  sol  v2s13_12_sol   ret   F= 3.00 KL=2.94e-03 [2.6e-03,3.3e-03] PPL=1.0011 top1=0.986 hid=0.131 klm=3.0e-03 map=3.9e-04 docs=48 
+ouro26t  sol  v2s13_12_sol   h2    F= 3.00 KL=3.03e-03 [2.7e-03,3.4e-03] PPL=1.0001 top1=0.984 hid=0.127 klm=3.0e-03 map=3.9e-04 docs=48 
+ouro26t  sol  path013_sol    jac   F= 3.00 KL=4.88e-03 [4.2e-03,5.6e-03] PPL=1.0002 top1=0.981 hid=0.148 klm=5.2e-03 map=3.4e-03 docs=48 
+ouro26t  sol  v2s13_12_sol   jac   F= 3.00 KL=5.31e-03 [4.4e-03,6.3e-03] PPL=1.0032 top1=0.981 hid=0.148 klm=5.3e-03 map=3.9e-04 docs=48 
+ouro26t  sol  s13_12_sol     ret   F= 3.00 KL=6.12e-03 [5.3e-03,7.1e-03] PPL=1.0048 top1=0.978 hid=0.152 klm=4.0e-03 map=3.4e-03 docs=48 
+ouro26t  sol  s13_12_sol     h2    F= 3.00 KL=7.47e-03 [6.6e-03,8.7e-03] PPL=1.0049 top1=0.975 hid=0.162 klm=4.5e-03 map=3.4e-03 docs=48 
+ouro26t  sol  s13_12_sol     jac   F= 3.00 KL=1.18e-02 [1.0e-02,1.4e-02] PPL=1.0098 top1=0.972 hid=0.189 klm=7.8e-03 map=3.4e-03 docs=48 
+ouro26t  sol  fullt_sol      jac   F= 4.00 KL=4.08e-04 [3.3e-04,5.0e-04] PPL=0.9996 top1=0.994 hid=0.030 klm=0.0e+00 map=4.1e-04 docs=48 
+ouro26t  sol  seq_sol        jac   F= 4.00 KL=3.38e-03 [2.9e-03,4.1e-03] PPL=1.0034 top1=0.980 hid=0.107 klm=0.0e+00 map=3.4e-03 docs=48 
