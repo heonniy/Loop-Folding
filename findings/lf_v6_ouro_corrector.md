@@ -1,6 +1,6 @@
 # LF V6 — Ouro corrector: 2-round로 4-loop 효과를 보존할 수 있는가
 
-상태: dev 결과(2026-12-22). O4(건너뛸 loop 선택)는 실행 중이며 결과는 §4.6에 추가한다.
+상태: dev 결과(2026-12-22). O4(건너뛸 loop 선택) 완료(§4.6).
 
 ## 1. 질문
 
@@ -95,7 +95,23 @@ V5의 Ouro 2-round executor `c`와 V2의 3-round corrector(ret/h2)를 출발점�
 
 ### 4.6 건너뛸 loop의 선택 (O4)
 
-(실행 중: path023 / path012 / path123 / path02 / path01 / path13)
+dev 48, KL(native ‖ arm). 3-loop와 2-loop는 각각 live loop 수가 같으므로 latency가 같다.
+
+| path | 14t nat | 14t sol | 26t nat | 26t sol |
+|---|---|---|---|---|
+| path013 | 2.58e-2 | 8.71e-3 | 1.80e-2 | 4.88e-3 |
+| path023 | 2.57e-2 | 1.02e-2 | 1.94e-2 | 7.41e-3 |
+| path012 | 3.47e-2 | 1.07e-2 | 2.56e-2 | 4.85e-3 |
+| path123 | 0.999 | 0.237 | 0.273 | 8.67e-2 |
+| path03 | 0.150 | 3.88e-2 | 8.04e-2 | 2.37e-2 |
+| path02 | 0.218 | 4.02e-2 | 0.120 | 2.33e-2 |
+| path01 | 0.302 | 6.36e-2 | 0.177 | 2.57e-2 |
+| path13 | 1.37 | 0.337 | 0.380 | 0.121 |
+
+- **loop 0을 빼면 실패한다.** path123은 path013보다 10–40배, path13은 path03보다 2.5–9배 나쁘다. loop 0은 embedding을 recurrent 공간으로 옮기는 단계이고 대체할 수 없다.
+- **마지막 loop(3)를 빼면 손해이다.** 2-loop에서 path03 < path02 < path01. 3-loop에서 path012는 nat에서 path013보다 35–42% 나쁘다(sol은 비슷).
+- **가운데 loop의 선택은 거의 상관없다.** path013과 path023은 nat에서 같고(±8%), sol에서 path013이 15–50% 낫다.
+- 따라서 3-loop는 path013, 2-loop는 path03을 유지한다. 이미 S0 frontier의 선택과 같다.
 
 ## 5. 해석
 
@@ -123,5 +139,5 @@ V5의 Ouro 2-round executor `c`와 V2의 3-round corrector(ret/h2)를 출발점�
 
 ## 7. 미해결
 
-- O4 결과에 따라 3-loop path 선택을 갱신한다.
+- O4로 path 선택은 path013/path03으로 확정했다. test에서 path023과 같이 확인한다.
 - 2.6B B32 ctx4096은 모든 4-loop 방법이 OOM이다(141 GB H200). 여기서는 path03과 nat2만 측정됐다.
