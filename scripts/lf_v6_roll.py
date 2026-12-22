@@ -60,6 +60,7 @@ ap.add_argument("--tag", required=True)
 ap.add_argument("--dtype", default="bf16", choices=["bf16", "fp32"], help="fp32: oracle / mechanism diagnostics only")
 ap.add_argument("--xslots", type=int, default=0, help="extra scratch slots on the last bank (o2 arms)")
 ap.add_argument("--net", default="", help="learned predictor checkpoint (training gate)")
+ap.add_argument("--lx_gain", default="", help="'gK,gV': scale the lx(e) profile coefficients of K and V (H4 sweep)")
 ap.add_argument("--dry-run", action="store_true")
 args = ap.parse_args()
 
@@ -170,6 +171,8 @@ for bi, batch in enumerate(batches):
         q_.zero_()
     rig = Rig4(E, segs, ARMS, profile=PROF, ret=ret)
     rig.D, rig.evin = D, [None] * D
+    if args.lx_gain and rig._lx is not None:
+        rig._lx = rig._lx * torch.tensor([float(g) for g in args.lx_gain.split(",")], device=rig._lx.device)[:, None]
     rig.net = NET
     plen = torch.tensor([len(p) for _, p, _ in batch], device="cuda")
     tgt = torch.zeros(b, n_tok + 1, dtype=torch.long)

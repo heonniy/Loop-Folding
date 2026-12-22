@@ -306,6 +306,19 @@ def waveO4():
     return J
 
 
+def waveH4():
+    """H4: lxe gain on the mixed start (lx_uni coefficients x gK (K), x gV (V)); exact-KV oracles showed lxe recovers
+    only ~1/3 of the exact-KV gain and V carries ~70-76% of it. One arm per job; pairs with h2c_huginn_mix{R}"""
+    J = []
+    for R in (6, 8, 10, 12):
+        for gk, gv in (("0.75", "0.75"), ("1.25", "1.25"), ("1.5", "1.5"), ("1", "1.5"), ("1", "2"), ("1.5", "1")):
+            for p in ("nat", "sol"):
+                j = svjob(f"h4_huginn_mix{R}_g{gk}_{gv}_{p}", f"sv:R={R},st=mix{LX}", p, exp="h2c")
+                j["cmd"] += f" --lx_gain {gk},{gv}"
+                J.append(j)
+    return J
+
+
 if __name__ == "__main__":
     w = sys.argv[1]
     J = globals()[w]()
