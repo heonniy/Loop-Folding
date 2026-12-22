@@ -21,9 +21,9 @@ a = ap.parse_args()
 
 def load(model, panel, role, tag, arm):
     d = f"{a.raw}/lf_v6/{a.exp}/{model}/{panel}_{role}/{tag}"
-    cf = [c for c in glob.glob(f"{d}/config_*.json") if os.path.exists(c.replace("config_", "done_"))]
-    assert cf, f"no finished store in {d}"
-    ch = os.path.basename(cf[0])[7:-5]
+    dn = sorted(glob.glob(f"{d}/done_*.json"), key=os.path.getmtime)  # newest finished store only (code pushes re-hash)
+    assert dn, f"no finished store in {d}"
+    ch = os.path.basename(dn[-1])[5:-5]
     S = {}
     for f in sorted(glob.glob(f"{d}/b*_{ch}.npz")):
         z = np.load(f, allow_pickle=True)
@@ -40,6 +40,8 @@ out = []
 for p in a.pairs.split(";"):
     model, panel, A, Bb = p.split(":")
     role = "test" if a.exp == "test" else "dev"
+    if "_" in panel:  # e.g. nat_long: explicit role
+        panel, role = panel.split("_", 1)
     SA, SB = load(model, panel, role, *A.split("/")), load(model, panel, role, *Bb.split("/"))
     U = sorted(set(SA) & set(SB))
     xa = np.array([SA[u][0] for u in U]); xb = np.array([SB[u][0] for u in U]); n = np.array([SA[u][1] for u in U])

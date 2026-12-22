@@ -28,6 +28,9 @@ rows = []
 for cf in sorted(glob.glob(f"{a.raw}/lf_v6/{a.exp}/*/*/*/config_*.json")):
     d = os.path.dirname(cf)
     ch = os.path.basename(cf)[7:-5]
+    dn = sorted(glob.glob(f"{d}/done_*.json"), key=os.path.getmtime)
+    if dn and os.path.basename(dn[-1])[5:-5] != ch:  # stale duplicate store (re-hashed after a code push): keep newest finished only
+        continue
     cfg = json.load(open(cf))
     fs = sorted(glob.glob(f"{d}/b*_{ch}.npz"))
     if not fs:
