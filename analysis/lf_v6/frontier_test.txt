@@ -1,0 +1,184 @@
+== huginn nat B1 ctx2048
+   r6lxe        10.97 ms  KL 5.402e-02  P  vs serial@ms(interp) 1.000
+   mix6         11.02 ms  KL 4.501e-02  P  vs serial@ms(interp) 0.849
+   r8lxe        13.83 ms  KL 1.957e-02  P  vs serial@ms(interp) 1.000
+   mix8         13.87 ms  KL 1.671e-02  P  vs serial@ms(interp) 0.866
+   l2qx8        14.69 ms  KL 1.631e-02  P  vs serial@ms(interp) 1.086
+   l2mx8        14.72 ms  KL 1.599e-02  P  vs serial@ms(interp) 1.076
+   mix10        16.68 ms  KL 7.592e-03  P  vs serial@ms(interp) 0.931
+   r10lxe       16.70 ms  KL 8.122e-03     vs serial@ms(interp) 1.000
+   mix12        19.49 ms  KL 4.112e-03  P  vs serial@ms(interp) 1.005
+   r12lxe       19.51 ms  KL 4.071e-03  P  vs serial@ms(interp) 1.000
+   nat          59.10 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== huginn nat B8 ctx2048
+   r6lxe        14.97 ms  KL 5.402e-02  P  vs serial@ms(interp) 1.000
+   mix6         15.00 ms  KL 4.501e-02  P  vs serial@ms(interp) 0.841
+   r8lxe        18.89 ms  KL 1.957e-02  P  vs serial@ms(interp) 1.000
+   mix8         18.93 ms  KL 1.671e-02  P  vs serial@ms(interp) 0.862
+   l2mx8        19.45 ms  KL 1.599e-02  P  vs serial@ms(interp) 0.928
+   l2qx8        19.57 ms  KL 1.631e-02     vs serial@ms(interp) 0.973
+   r10lxe       22.76 ms  KL 8.122e-03  P  vs serial@ms(interp) 1.000
+   mix10        22.78 ms  KL 7.592e-03  P  vs serial@ms(interp) 0.938
+   mix12        26.66 ms  KL 4.112e-03  P  vs serial@ms(interp) 1.007
+   r12lxe       26.68 ms  KL 4.071e-03  P  vs serial@ms(interp) 1.000
+   nat          88.27 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== huginn nat B32 ctx2048
+   mix6         25.06 ms  KL 4.501e-02  P  vs serial@ms(interp)   -  
+   r6lxe        25.10 ms  KL 5.402e-02     vs serial@ms(interp) 1.000
+   mix8         31.31 ms  KL 1.671e-02  P  vs serial@ms(interp) 0.851
+   r8lxe        31.33 ms  KL 1.957e-02     vs serial@ms(interp) 1.000
+   l2qx8        32.33 ms  KL 1.631e-02  P  vs serial@ms(interp) 0.958
+   l2mx8        33.20 ms  KL 1.599e-02  P  vs serial@ms(interp) 1.062
+   r10lxe       37.61 ms  KL 8.122e-03  P  vs serial@ms(interp) 1.000
+   mix10        37.61 ms  KL 7.592e-03  P  vs serial@ms(interp) 0.935
+   mix12        43.87 ms  KL 4.112e-03  P  vs serial@ms(interp) 1.004
+   r12lxe       43.93 ms  KL 4.071e-03  P  vs serial@ms(interp) 1.000
+== huginn sol B1 ctx2048
+   r6lxe        10.97 ms  KL 5.506e-02  P  vs serial@ms(interp) 1.000
+   mix6         11.02 ms  KL 4.234e-02  P  vs serial@ms(interp) 0.783
+   r8lxe        13.83 ms  KL 2.088e-02  P  vs serial@ms(interp) 1.000
+   mix8         13.87 ms  KL 1.780e-02  P  vs serial@ms(interp) 0.863
+   l2qx8        14.69 ms  KL 1.680e-02  P  vs serial@ms(interp) 1.033
+   l2mx8        14.72 ms  KL 1.658e-02  P  vs serial@ms(interp) 1.028
+   mix10        16.68 ms  KL 9.457e-03  P  vs serial@ms(interp) 1.032
+   r10lxe       16.70 ms  KL 9.129e-03  P  vs serial@ms(interp) 1.000
+   mix12        19.49 ms  KL 5.751e-03  P  vs serial@ms(interp) 0.993
+   r12lxe       19.51 ms  KL 5.769e-03     vs serial@ms(interp) 1.000
+   nat          59.10 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== huginn sol B8 ctx2048
+   r6lxe        14.97 ms  KL 5.506e-02  P  vs serial@ms(interp) 1.000
+   mix6         15.00 ms  KL 4.234e-02  P  vs serial@ms(interp) 0.776
+   r8lxe        18.89 ms  KL 2.088e-02  P  vs serial@ms(interp) 1.000
+   mix8         18.93 ms  KL 1.780e-02  P  vs serial@ms(interp) 0.860
+   l2mx8        19.45 ms  KL 1.658e-02  P  vs serial@ms(interp) 0.894
+   l2qx8        19.57 ms  KL 1.680e-02     vs serial@ms(interp) 0.931
+   r10lxe       22.76 ms  KL 9.129e-03  P  vs serial@ms(interp) 1.000
+   mix10        22.78 ms  KL 9.457e-03     vs serial@ms(interp) 1.038
+   mix12        26.66 ms  KL 5.751e-03  P  vs serial@ms(interp) 0.995
+   r12lxe       26.68 ms  KL 5.769e-03     vs serial@ms(interp) 1.000
+   nat          88.27 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== huginn sol B32 ctx2048
+   mix6         25.06 ms  KL 4.234e-02  P  vs serial@ms(interp)   -  
+   r6lxe        25.10 ms  KL 5.506e-02     vs serial@ms(interp) 1.000
+   mix8         31.31 ms  KL 1.780e-02  P  vs serial@ms(interp) 0.850
+   r8lxe        31.33 ms  KL 2.088e-02     vs serial@ms(interp) 1.000
+   l2qx8        32.33 ms  KL 1.680e-02  P  vs serial@ms(interp) 0.917
+   l2mx8        33.20 ms  KL 1.658e-02  P  vs serial@ms(interp) 1.015
+   r10lxe       37.61 ms  KL 9.129e-03  P  vs serial@ms(interp) 1.000
+   mix10        37.61 ms  KL 9.457e-03     vs serial@ms(interp) 1.036
+   mix12        43.87 ms  KL 5.751e-03  P  vs serial@ms(interp) 0.993
+   r12lxe       43.93 ms  KL 5.769e-03     vs serial@ms(interp) 1.000
+== ouro14t nat B1 ctx2048
+   path03        8.01 ms  KL 1.400e-01  P  vs serial@ms(interp) 1.000
+   path013      11.94 ms  KL 2.520e-02  P  vs serial@ms(interp) 1.000
+   seq          15.90 ms  KL 1.080e-02  P  vs serial@ms(interp) 14.755
+   fullt        15.92 ms  KL 7.190e-04  P  vs serial@ms(interp) 1.000
+   s13_12       19.85 ms  KL 2.535e-02     vs serial@ms(interp)   -  
+   nat          25.80 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro14t nat B8 ctx2048
+   path03       10.67 ms  KL 1.400e-01  P  vs serial@ms(interp) 1.000
+   path013      15.92 ms  KL 2.520e-02  P  vs serial@ms(interp) 1.000
+   fullt        21.18 ms  KL 7.190e-04  P  vs serial@ms(interp) 1.000
+   seq          21.21 ms  KL 1.080e-02     vs serial@ms(interp)   -  
+   s13_12       26.45 ms  KL 2.535e-02     vs serial@ms(interp)   -  
+   nat          46.82 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro14t nat B32 ctx2048
+   path03       16.25 ms  KL 1.400e-01  P  vs serial@ms(interp) 1.000
+   path013      24.35 ms  KL 2.520e-02  P  vs serial@ms(interp) 1.000
+   seq          32.42 ms  KL 1.080e-02  P  vs serial@ms(interp) 14.817
+   fullt        32.45 ms  KL 7.190e-04  P  vs serial@ms(interp) 1.000
+   s13_12       40.38 ms  KL 2.535e-02     vs serial@ms(interp)   -  
+   nat         119.88 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro14t sol B1 ctx2048
+   path03        8.01 ms  KL 3.713e-02  P  vs serial@ms(interp) 1.000
+   path013      11.94 ms  KL 8.638e-03  P  vs serial@ms(interp) 1.000
+   seq          15.90 ms  KL 5.466e-03  P  vs serial@ms(interp) 11.747
+   fullt        15.92 ms  KL 4.585e-04  P  vs serial@ms(interp) 1.000
+   s13_12       19.85 ms  KL 9.664e-03     vs serial@ms(interp)   -  
+   nat          25.80 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro14t sol B8 ctx2048
+   path03       10.67 ms  KL 3.713e-02  P  vs serial@ms(interp) 1.000
+   path013      15.92 ms  KL 8.638e-03  P  vs serial@ms(interp) 1.000
+   fullt        21.18 ms  KL 4.585e-04  P  vs serial@ms(interp) 1.000
+   seq          21.21 ms  KL 5.466e-03     vs serial@ms(interp)   -  
+   s13_12       26.45 ms  KL 9.664e-03     vs serial@ms(interp)   -  
+   nat          46.82 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro14t sol B32 ctx2048
+   path03       16.25 ms  KL 3.713e-02  P  vs serial@ms(interp) 1.000
+   path013      24.35 ms  KL 8.638e-03  P  vs serial@ms(interp) 1.000
+   seq          32.42 ms  KL 5.466e-03  P  vs serial@ms(interp) 11.788
+   fullt        32.45 ms  KL 4.585e-04  P  vs serial@ms(interp) 1.000
+   s13_12       40.38 ms  KL 9.664e-03     vs serial@ms(interp)   -  
+   nat         119.88 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro26t nat B1 ctx2048
+   path03       15.87 ms  KL 7.581e-02  P  vs serial@ms(interp) 1.000
+   path013      23.69 ms  KL 1.806e-02  P  vs serial@ms(interp) 1.000
+   seq          31.59 ms  KL 1.006e-02  P  vs serial@ms(interp) 13.339
+   fullt        31.61 ms  KL 7.497e-04  P  vs serial@ms(interp) 1.000
+   s13_12       39.40 ms  KL 1.914e-02     vs serial@ms(interp)   -  
+   nat          55.43 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro26t nat B8 ctx2048
+   path03       21.13 ms  KL 7.581e-02  P  vs serial@ms(interp) 1.000
+   path013      31.69 ms  KL 1.806e-02  P  vs serial@ms(interp) 1.000
+   seq          42.18 ms  KL 1.006e-02  P  vs serial@ms(interp) 13.319
+   fullt        42.20 ms  KL 7.497e-04  P  vs serial@ms(interp) 1.000
+   s13_12       52.66 ms  KL 1.914e-02     vs serial@ms(interp)   -  
+   nat          93.59 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro26t nat B32 ctx2048
+   path03       32.28 ms  KL 7.581e-02  P  vs serial@ms(interp) 1.000
+   path013      48.60 ms  KL 1.806e-02  P  vs serial@ms(interp) 1.000
+   seq          64.40 ms  KL 1.006e-02  P  vs serial@ms(interp) 13.206
+   fullt        64.48 ms  KL 7.497e-04  P  vs serial@ms(interp) 1.000
+   s13_12       80.43 ms  KL 1.914e-02     vs serial@ms(interp)   -  
+   nat         239.46 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro26t sol B1 ctx2048
+   path03       15.87 ms  KL 2.429e-02  P  vs serial@ms(interp) 1.000
+   path013      23.69 ms  KL 5.312e-03  P  vs serial@ms(interp) 1.000
+   seq          31.59 ms  KL 3.896e-03  P  vs serial@ms(interp) 10.778
+   fullt        31.61 ms  KL 3.597e-04  P  vs serial@ms(interp) 1.000
+   s13_12       39.40 ms  KL 6.494e-03     vs serial@ms(interp)   -  
+   nat          55.43 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro26t sol B8 ctx2048
+   path03       21.13 ms  KL 2.429e-02  P  vs serial@ms(interp) 1.000
+   path013      31.69 ms  KL 5.312e-03  P  vs serial@ms(interp) 1.000
+   seq          42.18 ms  KL 3.896e-03  P  vs serial@ms(interp) 10.764
+   fullt        42.20 ms  KL 3.597e-04  P  vs serial@ms(interp) 1.000
+   s13_12       52.66 ms  KL 6.494e-03     vs serial@ms(interp)   -  
+   nat          93.59 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== ouro26t sol B32 ctx2048
+   path03       32.28 ms  KL 2.429e-02  P  vs serial@ms(interp) 1.000
+   path013      48.60 ms  KL 5.312e-03  P  vs serial@ms(interp) 1.000
+   seq          64.40 ms  KL 3.896e-03  P  vs serial@ms(interp) 10.686
+   fullt        64.48 ms  KL 3.597e-04  P  vs serial@ms(interp) 1.000
+   s13_12       80.43 ms  KL 6.494e-03     vs serial@ms(interp)   -  
+   nat         239.46 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== dory nat B1 ctx2048
+   r2           19.16 ms  KL 5.864e-03  P  vs serial@ms(interp) 1.000
+   r3           25.26 ms  KL 4.457e-03  P  vs serial@ms(interp) 1.000
+   seq          31.38 ms  KL 4.393e-03  P  vs serial@ms(interp) 1.000
+   nat          36.76 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== dory nat B8 ctx2048
+   r2           21.03 ms  KL 5.864e-03  P  vs serial@ms(interp) 1.000
+   r3           27.64 ms  KL 4.457e-03  P  vs serial@ms(interp) 1.000
+   seq          34.32 ms  KL 4.393e-03  P  vs serial@ms(interp) 1.000
+   nat          44.18 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== dory nat B32 ctx2048
+   r2           23.42 ms  KL 5.864e-03  P  vs serial@ms(interp) 1.000
+   r3           31.09 ms  KL 4.457e-03  P  vs serial@ms(interp) 1.000
+   seq          38.74 ms  KL 4.393e-03  P  vs serial@ms(interp) 1.000
+   nat          46.96 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== dory sol B1 ctx2048
+   r2           19.16 ms  KL 9.767e-03  P  vs serial@ms(interp) 1.000
+   r3           25.26 ms  KL 7.184e-03  P  vs serial@ms(interp) 1.000
+   seq          31.38 ms  KL 6.850e-03  P  vs serial@ms(interp) 1.000
+   nat          36.76 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== dory sol B8 ctx2048
+   r2           21.03 ms  KL 9.767e-03  P  vs serial@ms(interp) 1.000
+   r3           27.64 ms  KL 7.184e-03  P  vs serial@ms(interp) 1.000
+   seq          34.32 ms  KL 6.850e-03  P  vs serial@ms(interp) 1.000
+   nat          44.18 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  
+== dory sol B32 ctx2048
+   r2           23.42 ms  KL 9.767e-03  P  vs serial@ms(interp) 1.000
+   r3           31.09 ms  KL 7.184e-03  P  vs serial@ms(interp) 1.000
+   seq          38.74 ms  KL 6.850e-03  P  vs serial@ms(interp) 1.000
+   nat          46.96 ms  KL 0.000e+00  P  vs serial@ms(interp)   -  

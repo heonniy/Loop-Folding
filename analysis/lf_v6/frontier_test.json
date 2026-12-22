@@ -1,0 +1,8802 @@
+[
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 10.378880023956299,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 10.431536197662354,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix8",
+    "ms": 13.139568328857422,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019858961912116467,
+    "ratio_vs_serial": 0.841470295285945
+   },
+   {
+    "item": "r8lxe",
+    "ms": 13.179600238800049,
+    "kl": 0.01956736482679844,
+    "pareto": false,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2qx8",
+    "ms": 14.067215919494629,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.014690358722600282,
+    "ratio_vs_serial": 1.110144142091926
+   },
+   {
+    "item": "l2mx8",
+    "ms": 14.127391815185547,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.014407609491245045,
+    "ratio_vs_serial": 1.1101483696920407
+   },
+   {
+    "item": "r10lxe",
+    "ms": 15.902095794677734,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 15.922479629516602,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008080326990448403,
+    "ratio_vs_serial": 0.9396187911218643
+   },
+   {
+    "item": "mix12",
+    "ms": 18.625887870788574,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004080709388757599,
+    "ratio_vs_serial": 1.007675036555896
+   },
+   {
+    "item": "r12lxe",
+    "ms": 18.635343551635742,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 50.647056579589844,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 10.972416400909424,
+    "kl": 0.05401736497879028,
+    "pareto": true,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix6",
+    "ms": 11.023663997650146,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": 0.053041076956005344,
+    "ratio_vs_serial": 0.8486602973784986
+   },
+   {
+    "item": "r8lxe",
+    "ms": 13.825600147247314,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 13.869487762451172,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019306227578587836,
+    "ratio_vs_serial": 0.8655614607379084
+   },
+   {
+    "item": "l2qx8",
+    "ms": 14.691295623779297,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.015011942531578384,
+    "ratio_vs_serial": 1.0863627839513874
+   },
+   {
+    "item": "l2mx8",
+    "ms": 14.72329568862915,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.014865599868574457,
+    "ratio_vs_serial": 1.075946098998497
+   },
+   {
+    "item": "mix10",
+    "ms": 16.684064865112305,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008156341073608735,
+    "ratio_vs_serial": 0.930861891394062
+   },
+   {
+    "item": "r10lxe",
+    "ms": 16.697824478149414,
+    "kl": 0.008122056722640991,
+    "pareto": false,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix12",
+    "ms": 19.49289608001709,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004092844578160872,
+    "ratio_vs_serial": 1.0046873034055084
+   },
+   {
+    "item": "r12lxe",
+    "ms": 19.514751434326172,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 59.098337173461914,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 11.346943855285645,
+    "kl": 0.05401736497879028,
+    "pareto": true,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix6",
+    "ms": 11.377343654632568,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": 0.05345045980066346,
+    "ratio_vs_serial": 0.8421603164992901
+   },
+   {
+    "item": "r8lxe",
+    "ms": 14.272847652435303,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 14.327680110931396,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.01924864906316474,
+    "ratio_vs_serial": 0.8681506161510073
+   },
+   {
+    "item": "l2qx8",
+    "ms": 15.066848278045654,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.015426103776197634,
+    "ratio_vs_serial": 1.0571960306845272
+   },
+   {
+    "item": "l2mx8",
+    "ms": 15.221823692321777,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.014726465088169521,
+    "ratio_vs_serial": 1.086111574780731
+   },
+   {
+    "item": "r10lxe",
+    "ms": 17.208687782287598,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 17.29299259185791,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.007964604278756997,
+    "ratio_vs_serial": 0.9532710995930885
+   },
+   {
+    "item": "r12lxe",
+    "ms": 20.183199882507324,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "mix12",
+    "ms": 20.256752014160156,
+    "kl": 0.004112028982490301,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 65.61016082763672,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 11.197711944580078,
+    "kl": 0.05401736497879028,
+    "pareto": true,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix6",
+    "ms": 11.239888191223145,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": 0.053257876893688084,
+    "ratio_vs_serial": 0.845205606536189
+   },
+   {
+    "item": "mix8",
+    "ms": 14.19316816329956,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.01975960258327427,
+    "ratio_vs_serial": 0.8457015506175187
+   },
+   {
+    "item": "r8lxe",
+    "ms": 14.222288131713867,
+    "kl": 0.01956736482679844,
+    "pareto": false,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2qx8",
+    "ms": 14.402735710144043,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.018548347659898365,
+    "ratio_vs_serial": 0.8792381930808113
+   },
+   {
+    "item": "l2mx8",
+    "ms": 14.598960399627686,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.017500372440327296,
+    "ratio_vs_serial": 0.9139567881999958
+   },
+   {
+    "item": "mix10",
+    "ms": 17.14236831665039,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008234954375153362,
+    "ratio_vs_serial": 0.9219756094268712
+   },
+   {
+    "item": "r10lxe",
+    "ms": 17.18894386291504,
+    "kl": 0.008122056722640991,
+    "pareto": false,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "r12lxe",
+    "ms": 20.161136627197266,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "mix12",
+    "ms": 20.163935661315918,
+    "kl": 0.004112028982490301,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 54.0335693359375,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 12.020447731018066,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 12.045040130615234,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r8lxe",
+    "ms": 15.105103969573975,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 15.199072360992432,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019074508093916642,
+    "ratio_vs_serial": 0.8760764084705527
+   },
+   {
+    "item": "l2qx8",
+    "ms": 15.5392484664917,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.017391864453504883,
+    "ratio_vs_serial": 0.9377037019074279
+   },
+   {
+    "item": "l2mx8",
+    "ms": 15.579247951507568,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.017204028397581474,
+    "ratio_vs_serial": 0.9296999410971537
+   },
+   {
+    "item": "mix10",
+    "ms": 18.322559356689453,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.00816940019123749,
+    "ratio_vs_serial": 0.9293738708966846
+   },
+   {
+    "item": "r10lxe",
+    "ms": 18.343968391418457,
+    "kl": 0.008122056722640991,
+    "pareto": false,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "r12lxe",
+    "ms": 21.472768783569336,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "mix12",
+    "ms": 21.485615730285645,
+    "kl": 0.004112028982490301,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 61.59646415710449,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 12.513952255249023,
+    "kl": 0.05401736497879028,
+    "pareto": true,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix6",
+    "ms": 12.53980827331543,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": 0.05357754564151413,
+    "ratio_vs_serial": 0.8401627137597116
+   },
+   {
+    "item": "r8lxe",
+    "ms": 15.72540807723999,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 15.78718376159668,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019248956680041715,
+    "ratio_vs_serial": 0.8681367422675692
+   },
+   {
+    "item": "l2qx8",
+    "ms": 16.13800048828125,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.017536557184441363,
+    "ratio_vs_serial": 0.9299667836508269
+   },
+   {
+    "item": "l2mx8",
+    "ms": 16.25704002380371,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.01699082362721223,
+    "ratio_vs_serial": 0.9413660302051862
+   },
+   {
+    "item": "r10lxe",
+    "ms": 19.036224365234375,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 19.049263954162598,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008100012382193628,
+    "ratio_vs_serial": 0.9373352435022249
+   },
+   {
+    "item": "mix12",
+    "ms": 22.330336570739746,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004087756778289765,
+    "ratio_vs_serial": 1.005937780919219
+   },
+   {
+    "item": "r12lxe",
+    "ms": 22.35007953643799,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 68.56270217895508,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 11.818943977355957,
+    "kl": 0.05401736497879028,
+    "pareto": true,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix6",
+    "ms": 11.835984230041504,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": 0.05369939387863138,
+    "ratio_vs_serial": 0.8382563170917224
+   },
+   {
+    "item": "r8lxe",
+    "ms": 14.749808311462402,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 14.847280025482178,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.0190401261969311,
+    "ratio_vs_serial": 0.8776583921462886
+   },
+   {
+    "item": "l2mx8",
+    "ms": 15.335808277130127,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.01660408204472041,
+    "ratio_vs_serial": 0.9632922882931095
+   },
+   {
+    "item": "l2qx8",
+    "ms": 15.435535907745361,
+    "kl": 0.016308415681123734,
+    "pareto": false,
+    "ser_interp": 0.016146477840267064,
+    "ratio_vs_serial": 1.0100292981824692
+   },
+   {
+    "item": "r10lxe",
+    "ms": 17.88751983642578,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 17.993120193481445,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.00793868993381748,
+    "ratio_vs_serial": 0.9563828719764003
+   },
+   {
+    "item": "r12lxe",
+    "ms": 21.081647872924805,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "mix12",
+    "ms": 21.08886432647705,
+    "kl": 0.004112028982490301,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 56.956960678100586,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 12.89463996887207,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 12.905119895935059,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix8",
+    "ms": 16.27680015563965,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019607115688122567,
+    "ratio_vs_serial": 0.8522786732157581
+   },
+   {
+    "item": "r8lxe",
+    "ms": 16.283552169799805,
+    "kl": 0.01956736482679844,
+    "pareto": false,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2mx8",
+    "ms": 16.736239433288574,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.017391777294178595,
+    "ratio_vs_serial": 0.9196635810889202
+   },
+   {
+    "item": "l2qx8",
+    "ms": 16.816351890563965,
+    "kl": 0.016308415681123734,
+    "pareto": false,
+    "ser_interp": 0.01703276341583497,
+    "ratio_vs_serial": 0.957473269778536
+   },
+   {
+    "item": "mix10",
+    "ms": 19.623615264892578,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008200664923977396,
+    "ratio_vs_serial": 0.9258306672713199
+   },
+   {
+    "item": "r10lxe",
+    "ms": 19.660608291625977,
+    "kl": 0.008122056722640991,
+    "pareto": false,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix12",
+    "ms": 23.054335594177246,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004084002078664891,
+    "ratio_vs_serial": 1.0068626076298601
+   },
+   {
+    "item": "r12lxe",
+    "ms": 23.070112228393555,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 67.42044830322266,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 13.749296188354492,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 13.811615943908691,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix8",
+    "ms": 17.345487594604492,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.020175951028811766,
+    "ratio_vs_serial": 0.8282497573669583
+   },
+   {
+    "item": "r8lxe",
+    "ms": 17.455392837524414,
+    "kl": 0.01956736482679844,
+    "pareto": false,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2qx8",
+    "ms": 17.81713581085205,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.017846129988332907,
+    "ratio_vs_serial": 0.9138348589742162
+   },
+   {
+    "item": "l2mx8",
+    "ms": 17.82054328918457,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.01783065831621236,
+    "ratio_vs_serial": 0.8970271262122907
+   },
+   {
+    "item": "mix10",
+    "ms": 20.871439933776855,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008201833633128154,
+    "ratio_vs_serial": 0.9256987422870673
+   },
+   {
+    "item": "r10lxe",
+    "ms": 20.90984058380127,
+    "kl": 0.008122056722640991,
+    "pareto": false,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "r12lxe",
+    "ms": 24.50046443939209,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "mix12",
+    "ms": 24.639583587646484,
+    "kl": 0.004112028982490301,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 76.9524154663086,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 12.588335990905762,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 12.638927936553955,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r8lxe",
+    "ms": 15.899296283721924,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 15.918303966522217,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019468624961047683,
+    "ratio_vs_serial": 0.8583413865999969
+   },
+   {
+    "item": "l2qx8",
+    "ms": 16.53646469116211,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.0165151761851086,
+    "ratio_vs_serial": 0.9874805753406797
+   },
+   {
+    "item": "l2mx8",
+    "ms": 16.543888092041016,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.01648257853830818,
+    "ratio_vs_serial": 0.9703933247271508
+   },
+   {
+    "item": "mix10",
+    "ms": 19.16649627685547,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008201299441123026,
+    "ratio_vs_serial": 0.9257590377159609
+   },
+   {
+    "item": "r10lxe",
+    "ms": 19.20297622680664,
+    "kl": 0.008122056722640991,
+    "pareto": false,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix12",
+    "ms": 22.45088005065918,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004163800186297097,
+    "ratio_vs_serial": 0.9875663572961131
+   },
+   {
+    "item": "r12lxe",
+    "ms": 22.56048011779785,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 66.22499084472656,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 14.965263843536377,
+    "kl": 0.05401736497879028,
+    "pareto": true,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix6",
+    "ms": 15.001440048217773,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": 0.05351442444461152,
+    "ratio_vs_serial": 0.8411537003326934
+   },
+   {
+    "item": "r8lxe",
+    "ms": 18.89230442047119,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 18.93280029296875,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.01938784207214296,
+    "ratio_vs_serial": 0.8619178185008768
+   },
+   {
+    "item": "l2mx8",
+    "ms": 19.447551727294922,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.01724440349760683,
+    "ratio_vs_serial": 0.9275231926743641
+   },
+   {
+    "item": "l2qx8",
+    "ms": 19.574735641479492,
+    "kl": 0.016308415681123734,
+    "pareto": false,
+    "ser_interp": 0.016752379832796652,
+    "ratio_vs_serial": 0.9734984428419086
+   },
+   {
+    "item": "r10lxe",
+    "ms": 22.75553607940674,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 22.775615692138672,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008093381439765342,
+    "ratio_vs_serial": 0.9381032063224533
+   },
+   {
+    "item": "mix12",
+    "ms": 26.661104202270508,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004082308952685815,
+    "ratio_vs_serial": 1.0072802010207809
+   },
+   {
+    "item": "r12lxe",
+    "ms": 26.676895141601562,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 88.26948547363281,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 16.959487915039062,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 16.960351943969727,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix8",
+    "ms": 21.299968719482422,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019601251176992778,
+    "ratio_vs_serial": 0.8525336670281237
+   },
+   {
+    "item": "r8lxe",
+    "ms": 21.30737590789795,
+    "kl": 0.01956736482679844,
+    "pareto": false,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2mx8",
+    "ms": 21.937392234802246,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.017216537832448968,
+    "ratio_vs_serial": 0.9290244266021577
+   },
+   {
+    "item": "l2qx8",
+    "ms": 21.988176345825195,
+    "kl": 0.016308415681123734,
+    "pareto": false,
+    "ser_interp": 0.01703982477849814,
+    "ratio_vs_serial": 0.9570764895248606
+   },
+   {
+    "item": "r10lxe",
+    "ms": 25.6354398727417,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 25.68126392364502,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008063803725279426,
+    "ratio_vs_serial": 0.9415441319377361
+   },
+   {
+    "item": "r12lxe",
+    "ms": 30.032575607299805,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "mix12",
+    "ms": 30.088047981262207,
+    "kl": 0.004112028982490301,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 106.77729415893555,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 14.324608325958252,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 14.331647872924805,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r8lxe",
+    "ms": 18.05667209625244,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2qx8",
+    "ms": 18.126144409179688,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.019251418337796762,
+    "ratio_vs_serial": 0.8471280086987169
+   },
+   {
+    "item": "mix8",
+    "ms": 18.133376121520996,
+    "kl": 0.01671072654426098,
+    "pareto": false,
+    "ser_interp": 0.01921882450640893,
+    "ratio_vs_serial": 0.8694978477319686
+   },
+   {
+    "item": "l2mx8",
+    "ms": 18.660207748413086,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.01698695800145204,
+    "ratio_vs_serial": 0.9415802515375646
+   },
+   {
+    "item": "r10lxe",
+    "ms": 21.809231758117676,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 21.86409568786621,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008039852099801756,
+    "ratio_vs_serial": 0.9443490980165807
+   },
+   {
+    "item": "r12lxe",
+    "ms": 25.53435230255127,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "mix12",
+    "ms": 25.600831985473633,
+    "kl": 0.004112028982490301,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 81.006591796875,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 18.839584350585938,
+    "kl": 0.05401736497879028,
+    "pareto": true,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix6",
+    "ms": 18.904592514038086,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": 0.053295893117107,
+    "ratio_vs_serial": 0.8446027172084429
+   },
+   {
+    "item": "mix8",
+    "ms": 23.747695922851562,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019572224944059375,
+    "ratio_vs_serial": 0.8537980016080426
+   },
+   {
+    "item": "r8lxe",
+    "ms": 23.748896598815918,
+    "kl": 0.01956736482679844,
+    "pareto": false,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2qx8",
+    "ms": 23.87448024749756,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.019127283927948307,
+    "ratio_vs_serial": 0.8526257958295002
+   },
+   {
+    "item": "l2mx8",
+    "ms": 24.42891216278076,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.01729971378731645,
+    "ratio_vs_serial": 0.9245577345673737
+   },
+   {
+    "item": "mix10",
+    "ms": 28.532367706298828,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008226982775184785,
+    "ratio_vs_serial": 0.9228689649789583
+   },
+   {
+    "item": "r10lxe",
+    "ms": 28.603232383728027,
+    "kl": 0.008122056722640991,
+    "pareto": false,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix12",
+    "ms": 33.4366569519043,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004078533190047791,
+    "ratio_vs_serial": 1.008212705617854
+   },
+   {
+    "item": "r12lxe",
+    "ms": 33.44968032836914,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 120.65382385253906,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 22.753119468688965,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 22.758288383483887,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r8lxe",
+    "ms": 28.559760093688965,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 28.563664436340332,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019555759449959263,
+    "ratio_vs_serial": 0.854516879644671
+   },
+   {
+    "item": "l2qx8",
+    "ms": 28.65664005279541,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.019281420585425466,
+    "ratio_vs_serial": 0.8458098618237195
+   },
+   {
+    "item": "l2mx8",
+    "ms": 29.137824058532715,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.01792192571988648,
+    "ratio_vs_serial": 0.8924590157249335
+   },
+   {
+    "item": "r10lxe",
+    "ms": 34.346303939819336,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 34.36003303527832,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.00810881843915452,
+    "ratio_vs_serial": 0.9363173112834103
+   },
+   {
+    "item": "mix12",
+    "ms": 40.139503479003906,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004080640228318796,
+    "ratio_vs_serial": 1.00769211506412
+   },
+   {
+    "item": "r12lxe",
+    "ms": 40.15947151184082,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 16.384431838989258,
+    "kl": 0.05401736497879028,
+    "pareto": true,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix6",
+    "ms": 16.399776458740234,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": 0.05381376357819326,
+    "ratio_vs_serial": 0.8364747817229441
+   },
+   {
+    "item": "r8lxe",
+    "ms": 20.51057529449463,
+    "kl": 0.01956736482679844,
+    "pareto": true,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 20.590543746948242,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019244801420173055,
+    "ratio_vs_serial": 0.8683241868499733
+   },
+   {
+    "item": "l2qx8",
+    "ms": 21.52566432952881,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.015845220046343127,
+    "ratio_vs_serial": 1.0292325151323793
+   },
+   {
+    "item": "l2mx8",
+    "ms": 22.386672019958496,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.013248705018774848,
+    "ratio_vs_serial": 1.2072564197934215
+   },
+   {
+    "item": "r10lxe",
+    "ms": 24.74075222015381,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 24.76763153076172,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008085744346808463,
+    "ratio_vs_serial": 0.9389892572637818
+   },
+   {
+    "item": "mix12",
+    "ms": 28.882736206054688,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.0040718712374323285,
+    "ratio_vs_serial": 1.0098622335325356
+   },
+   {
+    "item": "r12lxe",
+    "ms": 28.884063720703125,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 105.04776000976562,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 25.059887886047363,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 25.09987163543701,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix8",
+    "ms": 31.31424045562744,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.019630087464917668,
+    "ratio_vs_serial": 0.8512813085589105
+   },
+   {
+    "item": "r8lxe",
+    "ms": 31.333888053894043,
+    "kl": 0.01956736482679844,
+    "pareto": false,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2qx8",
+    "ms": 32.326351165771484,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.017025800129157366,
+    "ratio_vs_serial": 0.9578648614108254
+   },
+   {
+    "item": "l2mx8",
+    "ms": 33.19926452636719,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.015064729869612742,
+    "ratio_vs_serial": 1.061723929091363
+   },
+   {
+    "item": "r10lxe",
+    "ms": 37.6059513092041,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 37.608943939208984,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.00811940041924039,
+    "ratio_vs_serial": 0.9350970129078583
+   },
+   {
+    "item": "mix12",
+    "ms": 43.87358283996582,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004093974678827053,
+    "ratio_vs_serial": 1.0044099695478383
+   },
+   {
+    "item": "r12lxe",
+    "ms": 43.92513656616211,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 32.3394718170166,
+    "kl": 0.04501385614275932,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 32.3644962310791,
+    "kl": 0.05401736497879028,
+    "pareto": false,
+    "ser_interp": 0.05401736497879029,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "mix8",
+    "ms": 40.34272003173828,
+    "kl": 0.01671072654426098,
+    "pareto": true,
+    "ser_interp": 0.01964154497007497,
+    "ratio_vs_serial": 0.8507847305148724
+   },
+   {
+    "item": "r8lxe",
+    "ms": 40.37256050109863,
+    "kl": 0.01956736482679844,
+    "pareto": false,
+    "ser_interp": 0.01956736482679844,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "l2qx8",
+    "ms": 41.307247161865234,
+    "kl": 0.016308415681123734,
+    "pareto": true,
+    "ser_interp": 0.017655294553740236,
+    "ratio_vs_serial": 0.9237124666191894
+   },
+   {
+    "item": "l2mx8",
+    "ms": 42.11374282836914,
+    "kl": 0.015994584187865257,
+    "pareto": true,
+    "ser_interp": 0.016156314198606466,
+    "ratio_vs_serial": 0.9899896716074538
+   },
+   {
+    "item": "r10lxe",
+    "ms": 48.365089416503906,
+    "kl": 0.008122056722640991,
+    "pareto": true,
+    "ser_interp": 0.008122056722640995,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "mix10",
+    "ms": 48.39340782165527,
+    "kl": 0.0075924270786345005,
+    "pareto": true,
+    "ser_interp": 0.008102439559699361,
+    "ratio_vs_serial": 0.9370544541175467
+   },
+   {
+    "item": "mix12",
+    "ms": 56.39782524108887,
+    "kl": 0.004112028982490301,
+    "pareto": true,
+    "ser_interp": 0.004090378432429882,
+    "ratio_vs_serial": 1.0052930432765745
+   },
+   {
+    "item": "r12lxe",
+    "ms": 56.453521728515625,
+    "kl": 0.004070970229804516,
+    "pareto": true,
+    "ser_interp": 0.004070970229804514,
+    "ratio_vs_serial": 1.0000000000000004
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 10.378880023956299,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 10.431536197662354,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 13.139568328857422,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.021181707560840004,
+    "ratio_vs_serial": 0.8405832097084075
+   },
+   {
+    "item": "r8lxe",
+    "ms": 13.179600238800049,
+    "kl": 0.020884711295366287,
+    "pareto": false,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2qx8",
+    "ms": 14.067215919494629,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.01594572368295398,
+    "ratio_vs_serial": 1.0537649566670224
+   },
+   {
+    "item": "l2mx8",
+    "ms": 14.127391815185547,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.015656681959382454,
+    "ratio_vs_serial": 1.0590146886715595
+   },
+   {
+    "item": "r10lxe",
+    "ms": 15.902095794677734,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 15.922479629516602,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.009097344742796411,
+    "ratio_vs_serial": 1.0394999570621315
+   },
+   {
+    "item": "mix12",
+    "ms": 18.625887870788574,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.005778361661822731,
+    "ratio_vs_serial": 0.9952779049374053
+   },
+   {
+    "item": "r12lxe",
+    "ms": 18.635343551635742,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "nat",
+    "ms": 50.647056579589844,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 10.972416400909424,
+    "kl": 0.055055998265743256,
+    "pareto": true,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix6",
+    "ms": 11.023663997650146,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": 0.05410572963179927,
+    "ratio_vs_serial": 0.7825288640773757
+   },
+   {
+    "item": "r8lxe",
+    "ms": 13.825600147247314,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 13.869487762451172,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.02062226763625597,
+    "ratio_vs_serial": 0.8633865122229728
+   },
+   {
+    "item": "l2qx8",
+    "ms": 14.691295623779297,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.016274067468474377,
+    "ratio_vs_serial": 1.0325043114355188
+   },
+   {
+    "item": "l2mx8",
+    "ms": 14.72329568862915,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.016124700337332404,
+    "ratio_vs_serial": 1.0282768562499722
+   },
+   {
+    "item": "mix10",
+    "ms": 16.684064865112305,
+    "kl": 0.009456689469516277,
+    "pareto": true,
+    "ser_interp": 0.00916479462362742,
+    "ratio_vs_serial": 1.031849578509521
+   },
+   {
+    "item": "r10lxe",
+    "ms": 16.697824478149414,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix12",
+    "ms": 19.49289608001709,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.005789772036815444,
+    "ratio_vs_serial": 0.9933164297627206
+   },
+   {
+    "item": "r12lxe",
+    "ms": 19.514751434326172,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "nat",
+    "ms": 59.098337173461914,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 11.346943855285645,
+    "kl": 0.055055998265743256,
+    "pareto": true,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix6",
+    "ms": 11.377343654632568,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": 0.054504297735164346,
+    "ratio_vs_serial": 0.7768065438541297
+   },
+   {
+    "item": "r8lxe",
+    "ms": 14.272847652435303,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 14.327680110931396,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020564373094433812,
+    "ratio_vs_serial": 0.865817190090518
+   },
+   {
+    "item": "l2qx8",
+    "ms": 15.066848278045654,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.016696327483224565,
+    "ratio_vs_serial": 1.006391665632755
+   },
+   {
+    "item": "l2mx8",
+    "ms": 15.221823692321777,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.015982609918983166,
+    "ratio_vs_serial": 1.0374185602284858
+   },
+   {
+    "item": "r10lxe",
+    "ms": 17.208687782287598,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 17.29299259185791,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.009010577781046934,
+    "ratio_vs_serial": 1.0495097760997862
+   },
+   {
+    "item": "r12lxe",
+    "ms": 20.183199882507324,
+    "kl": 0.005769195966422558,
+    "pareto": true,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix12",
+    "ms": 20.256752014160156,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 65.61016082763672,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 11.197711944580078,
+    "kl": 0.055055998265743256,
+    "pareto": true,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix6",
+    "ms": 11.239888191223145,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": 0.054316819657303915,
+    "ratio_vs_serial": 0.779487742765075
+   },
+   {
+    "item": "mix8",
+    "ms": 14.19316816329956,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.021080530892967242,
+    "ratio_vs_serial": 0.8446176151349075
+   },
+   {
+    "item": "r8lxe",
+    "ms": 14.222288131713867,
+    "kl": 0.020884711295366287,
+    "pareto": false,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2qx8",
+    "ms": 14.402735710144043,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.019859403596424716,
+    "ratio_vs_serial": 0.8461001733615686
+   },
+   {
+    "item": "l2mx8",
+    "ms": 14.598960399627686,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.018801497399910598,
+    "ratio_vs_serial": 0.8818795555573076
+   },
+   {
+    "item": "mix10",
+    "ms": 17.14236831665039,
+    "kl": 0.009456689469516277,
+    "pareto": true,
+    "ser_interp": 0.009247913732693187,
+    "ratio_vs_serial": 1.0225754416463713
+   },
+   {
+    "item": "r10lxe",
+    "ms": 17.18894386291504,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "r12lxe",
+    "ms": 20.161136627197266,
+    "kl": 0.005769195966422558,
+    "pareto": true,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix12",
+    "ms": 20.163935661315918,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 54.0335693359375,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 12.020447731018066,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 12.045040130615234,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "r8lxe",
+    "ms": 15.105103969573975,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 15.199072360992432,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020389214264201674,
+    "ratio_vs_serial": 0.8732552170907738
+   },
+   {
+    "item": "l2qx8",
+    "ms": 15.5392484664917,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.01869175203111249,
+    "ratio_vs_serial": 0.8989550470080911
+   },
+   {
+    "item": "l2mx8",
+    "ms": 15.579247951507568,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.01850167868886573,
+    "ratio_vs_serial": 0.896170366466435
+   },
+   {
+    "item": "mix10",
+    "ms": 18.322559356689453,
+    "kl": 0.009456689469516277,
+    "pareto": true,
+    "ser_interp": 0.00917860548741371,
+    "ratio_vs_serial": 1.030296975121536
+   },
+   {
+    "item": "r10lxe",
+    "ms": 18.343968391418457,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "r12lxe",
+    "ms": 21.472768783569336,
+    "kl": 0.005769195966422558,
+    "pareto": true,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix12",
+    "ms": 21.485615730285645,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 61.59646415710449,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 12.513952255249023,
+    "kl": 0.055055998265743256,
+    "pareto": true,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix6",
+    "ms": 12.53980827331543,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": 0.05462799808453519,
+    "ratio_vs_serial": 0.7750475330128462
+   },
+   {
+    "item": "r8lxe",
+    "ms": 15.72540807723999,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 15.78718376159668,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.02056468242671382,
+    "ratio_vs_serial": 0.8658041665387838
+   },
+   {
+    "item": "l2qx8",
+    "ms": 16.13800048828125,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.018838085878992605,
+    "ratio_vs_serial": 0.8919719834450017
+   },
+   {
+    "item": "l2mx8",
+    "ms": 16.25704002380371,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.01828578658234726,
+    "ratio_vs_serial": 0.9067510493014106
+   },
+   {
+    "item": "r10lxe",
+    "ms": 19.036224365234375,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 19.049263954162598,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.00911206289156297,
+    "ratio_vs_serial": 1.037820917398672
+   },
+   {
+    "item": "mix12",
+    "ms": 22.330336570739746,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.00578498950696626,
+    "ratio_vs_serial": 0.9941376180240484
+   },
+   {
+    "item": "r12lxe",
+    "ms": 22.35007953643799,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "nat",
+    "ms": 68.56270217895508,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 11.818943977355957,
+    "kl": 0.055055998265743256,
+    "pareto": true,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix6",
+    "ms": 11.835984230041504,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": 0.05474658784598211,
+    "ratio_vs_serial": 0.7733686575675199
+   },
+   {
+    "item": "r8lxe",
+    "ms": 14.749808311462402,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 14.847280025482178,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020354620321719176,
+    "ratio_vs_serial": 0.8747393686138727
+   },
+   {
+    "item": "l2mx8",
+    "ms": 15.335808277130127,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.017893762407839825,
+    "ratio_vs_serial": 0.9266165378154636
+   },
+   {
+    "item": "l2qx8",
+    "ms": 15.435535907745361,
+    "kl": 0.016803044825792313,
+    "pareto": false,
+    "ser_interp": 0.017429213066262637,
+    "ratio_vs_serial": 0.964073636710404
+   },
+   {
+    "item": "r10lxe",
+    "ms": 17.88751983642578,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 17.993120193481445,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.00899108979727453,
+    "ratio_vs_serial": 1.051784564801353
+   },
+   {
+    "item": "r12lxe",
+    "ms": 21.081647872924805,
+    "kl": 0.005769195966422558,
+    "pareto": true,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix12",
+    "ms": 21.08886432647705,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 56.956960678100586,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 12.89463996887207,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 12.905119895935059,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 16.27680015563965,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020925209944934672,
+    "ratio_vs_serial": 0.8508869337727125
+   },
+   {
+    "item": "r8lxe",
+    "ms": 16.283552169799805,
+    "kl": 0.020884711295366287,
+    "pareto": false,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2mx8",
+    "ms": 16.736239433288574,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.01869166386171654,
+    "ratio_vs_serial": 0.8870615421671914
+   },
+   {
+    "item": "l2qx8",
+    "ms": 16.816351890563965,
+    "kl": 0.016803044825792313,
+    "pareto": false,
+    "ser_interp": 0.01832826751574835,
+    "ratio_vs_serial": 0.9167830408059296
+   },
+   {
+    "item": "mix10",
+    "ms": 19.623615264892578,
+    "kl": 0.009456689469516277,
+    "pareto": true,
+    "ser_interp": 0.009211664703541395,
+    "ratio_vs_serial": 1.0265994012874442
+   },
+   {
+    "item": "r10lxe",
+    "ms": 19.660608291625977,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix12",
+    "ms": 23.054335594177246,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.005781458809461335,
+    "ratio_vs_serial": 0.9947447310941554
+   },
+   {
+    "item": "r12lxe",
+    "ms": 23.070112228393555,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "nat",
+    "ms": 67.42044830322266,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 13.749296188354492,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 13.811615943908691,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 17.345487594604492,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.0215043415442863,
+    "ratio_vs_serial": 0.8279717698832083
+   },
+   {
+    "item": "r8lxe",
+    "ms": 17.455392837524414,
+    "kl": 0.020884711295366287,
+    "pareto": false,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2qx8",
+    "ms": 17.81713581085205,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.019150932444110064,
+    "ratio_vs_serial": 0.8774008719852253
+   },
+   {
+    "item": "l2mx8",
+    "ms": 17.82054328918457,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.019135304773150022,
+    "ratio_vs_serial": 0.8664955362566484
+   },
+   {
+    "item": "mix10",
+    "ms": 20.871439933776855,
+    "kl": 0.009456689469516277,
+    "pareto": true,
+    "ser_interp": 0.00921290034863349,
+    "ratio_vs_serial": 1.0264617125614464
+   },
+   {
+    "item": "r10lxe",
+    "ms": 20.90984058380127,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "r12lxe",
+    "ms": 24.50046443939209,
+    "kl": 0.005769195966422558,
+    "pareto": true,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix12",
+    "ms": 24.639583587646484,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 76.9524154663086,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 12.588335990905762,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 12.638927936553955,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "r8lxe",
+    "ms": 15.899296283721924,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 15.918303966522217,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020785501802043645,
+    "ratio_vs_serial": 0.8566061044937167
+   },
+   {
+    "item": "l2qx8",
+    "ms": 16.53646469116211,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.01780356673667565,
+    "ratio_vs_serial": 0.9438021647189242
+   },
+   {
+    "item": "l2mx8",
+    "ms": 16.543888092041016,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.017770489035050435,
+    "ratio_vs_serial": 0.9330444501634939
+   },
+   {
+    "item": "mix10",
+    "ms": 19.16649627685547,
+    "kl": 0.009456689469516277,
+    "pareto": true,
+    "ser_interp": 0.009212335562922235,
+    "ratio_vs_serial": 1.0265246424128878
+   },
+   {
+    "item": "r10lxe",
+    "ms": 19.20297622680664,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix12",
+    "ms": 22.45088005065918,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.0058562638288373855,
+    "ratio_vs_serial": 0.9820383536052685
+   },
+   {
+    "item": "r12lxe",
+    "ms": 22.56048011779785,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "nat",
+    "ms": 66.22499084472656,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 14.965263843536377,
+    "kl": 0.055055998265743256,
+    "pareto": true,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix6",
+    "ms": 15.001440048217773,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": 0.054566560066235274,
+    "ratio_vs_serial": 0.7759201807380968
+   },
+   {
+    "item": "r8lxe",
+    "ms": 18.89230442047119,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 18.93280029296875,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020704312706739957,
+    "ratio_vs_serial": 0.8599651667161888
+   },
+   {
+    "item": "l2mx8",
+    "ms": 19.447551727294922,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.01854254493454897,
+    "ratio_vs_serial": 0.8941952806031229
+   },
+   {
+    "item": "l2qx8",
+    "ms": 19.574735641479492,
+    "kl": 0.016803044825792313,
+    "pareto": false,
+    "ser_interp": 0.01804414858430725,
+    "ratio_vs_serial": 0.9312184915394507
+   },
+   {
+    "item": "r10lxe",
+    "ms": 22.75553607940674,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 22.775615692138672,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.009107106486621065,
+    "ratio_vs_serial": 1.038385735733822
+   },
+   {
+    "item": "mix12",
+    "ms": 26.661104202270508,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.005779866337514377,
+    "ratio_vs_serial": 0.9950188037086672
+   },
+   {
+    "item": "r12lxe",
+    "ms": 26.676895141601562,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "nat",
+    "ms": 88.26948547363281,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 16.959487915039062,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 16.960351943969727,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 21.299968719482422,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020919235345975607,
+    "ratio_vs_serial": 0.8511299497388662
+   },
+   {
+    "item": "r8lxe",
+    "ms": 21.30737590789795,
+    "kl": 0.020884711295366287,
+    "pareto": false,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2mx8",
+    "ms": 21.937392234802246,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.01851434089753396,
+    "ratio_vs_serial": 0.8955574634068401
+   },
+   {
+    "item": "l2qx8",
+    "ms": 21.988176345825195,
+    "kl": 0.016803044825792313,
+    "pareto": false,
+    "ser_interp": 0.018335419385501144,
+    "ratio_vs_serial": 0.9164254426096975
+   },
+   {
+    "item": "r10lxe",
+    "ms": 25.6354398727417,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 25.68126392364502,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.00908498152404242,
+    "ratio_vs_serial": 1.0409145516135805
+   },
+   {
+    "item": "r12lxe",
+    "ms": 30.032575607299805,
+    "kl": 0.005769195966422558,
+    "pareto": true,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix12",
+    "ms": 30.088047981262207,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 106.77729415893555,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 14.324608325958252,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 14.331647872924805,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "r8lxe",
+    "ms": 18.05667209625244,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2qx8",
+    "ms": 18.126144409179688,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.020567157801260817,
+    "ratio_vs_serial": 0.8169842905937272
+   },
+   {
+    "item": "mix8",
+    "ms": 18.133376121520996,
+    "kl": 0.017804987728595734,
+    "pareto": false,
+    "ser_interp": 0.02053438084311414,
+    "ratio_vs_serial": 0.8670817914905059
+   },
+   {
+    "item": "l2mx8",
+    "ms": 18.660207748413086,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.018281870768905924,
+    "ratio_vs_serial": 0.9069452672778793
+   },
+   {
+    "item": "r10lxe",
+    "ms": 21.809231758117676,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 21.86409568786621,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.009067045068505166,
+    "ratio_vs_serial": 1.0429736918772534
+   },
+   {
+    "item": "r12lxe",
+    "ms": 25.53435230255127,
+    "kl": 0.005769195966422558,
+    "pareto": true,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix12",
+    "ms": 25.600831985473633,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 81.006591796875,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 18.839584350585938,
+    "kl": 0.055055998265743256,
+    "pareto": true,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix6",
+    "ms": 18.904592514038086,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": 0.05435383061306872,
+    "ratio_vs_serial": 0.7789569690175528
+   },
+   {
+    "item": "mix8",
+    "ms": 23.747695922851562,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020889663040852987,
+    "ratio_vs_serial": 0.8523348458888642
+   },
+   {
+    "item": "r8lxe",
+    "ms": 23.748896598815918,
+    "kl": 0.020884711295366287,
+    "pareto": false,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2qx8",
+    "ms": 23.87448024749756,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.02044230845976684,
+    "ratio_vs_serial": 0.8219739399228283
+   },
+   {
+    "item": "l2mx8",
+    "ms": 24.42891216278076,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.018598518926807518,
+    "ratio_vs_serial": 0.891504115789888
+   },
+   {
+    "item": "mix10",
+    "ms": 28.532367706298828,
+    "kl": 0.009456689469516277,
+    "pareto": true,
+    "ser_interp": 0.009239487363315974,
+    "ratio_vs_serial": 1.0235080256792897
+   },
+   {
+    "item": "r10lxe",
+    "ms": 28.603232383728027,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix12",
+    "ms": 33.4366569519043,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.005776314240166337,
+    "ratio_vs_serial": 0.9956306824096782
+   },
+   {
+    "item": "r12lxe",
+    "ms": 33.44968032836914,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "nat",
+    "ms": 120.65382385253906,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 22.753119468688965,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 22.758288383483887,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "r8lxe",
+    "ms": 28.559760093688965,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 28.563664436340332,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020873052249308795,
+    "ratio_vs_serial": 0.8530131346356085
+   },
+   {
+    "item": "l2qx8",
+    "ms": 28.65664005279541,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.020597325732747265,
+    "ratio_vs_serial": 0.8157876922380024
+   },
+   {
+    "item": "l2mx8",
+    "ms": 29.137824058532715,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.01922748092455885,
+    "ratio_vs_serial": 0.8623415743279669
+   },
+   {
+    "item": "r10lxe",
+    "ms": 34.346303939819336,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 34.36003303527832,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.009118643016280901,
+    "ratio_vs_serial": 1.0370720130870141
+   },
+   {
+    "item": "mix12",
+    "ms": 40.139503479003906,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.005778296599607849,
+    "ratio_vs_serial": 0.9952891115246413
+   },
+   {
+    "item": "r12lxe",
+    "ms": 40.15947151184082,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r6lxe",
+    "ms": 16.384431838989258,
+    "kl": 0.055055998265743256,
+    "pareto": true,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix6",
+    "ms": 16.399776458740234,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": 0.05485788794469094,
+    "ratio_vs_serial": 0.7717995849846971
+   },
+   {
+    "item": "r8lxe",
+    "ms": 20.51057529449463,
+    "kl": 0.020884711295366287,
+    "pareto": true,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix8",
+    "ms": 20.590543746948242,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020560503970801124,
+    "ratio_vs_serial": 0.8659801215904717
+   },
+   {
+    "item": "l2qx8",
+    "ms": 21.52566432952881,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.017122961779219195,
+    "ratio_vs_serial": 0.9813164943336414
+   },
+   {
+    "item": "l2mx8",
+    "ms": 22.386672019958496,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.014468423315968797,
+    "ratio_vs_serial": 1.145989152290351
+   },
+   {
+    "item": "r10lxe",
+    "ms": 24.74075222015381,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 24.76763153076172,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.009101396329005805,
+    "ratio_vs_serial": 1.0390372122767764
+   },
+   {
+    "item": "mix12",
+    "ms": 28.882736206054688,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.005770044229410104,
+    "ratio_vs_serial": 0.9967125831438399
+   },
+   {
+    "item": "r12lxe",
+    "ms": 28.884063720703125,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "nat",
+    "ms": 105.04776000976562,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 25.059887886047363,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 25.09987163543701,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 31.31424045562744,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020948612163692423,
+    "ratio_vs_serial": 0.8499363866908026
+   },
+   {
+    "item": "r8lxe",
+    "ms": 31.333888053894043,
+    "kl": 0.020884711295366287,
+    "pareto": false,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2qx8",
+    "ms": 32.326351165771484,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.01832121480842982,
+    "ratio_vs_serial": 0.9171359542196418
+   },
+   {
+    "item": "l2mx8",
+    "ms": 33.19926452636719,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.016327924725931954,
+    "ratio_vs_serial": 1.0154784793018852
+   },
+   {
+    "item": "r10lxe",
+    "ms": 37.6059513092041,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 37.608943939208984,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.009126546987019361,
+    "ratio_vs_serial": 1.036173865424292
+   },
+   {
+    "item": "mix12",
+    "ms": 43.87358283996582,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.005790834060090998,
+    "ratio_vs_serial": 0.9931342582210305
+   },
+   {
+    "item": "r12lxe",
+    "ms": 43.92513656616211,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   }
+  ]
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 3328,
+  "points": [
+   {
+    "item": "mix6",
+    "ms": 32.3394718170166,
+    "kl": 0.04233929514884949,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "r6lxe",
+    "ms": 32.3644962310791,
+    "kl": 0.055055998265743256,
+    "pareto": false,
+    "ser_interp": 0.055055998265743256,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "mix8",
+    "ms": 40.34272003173828,
+    "kl": 0.017804987728595734,
+    "pareto": true,
+    "ser_interp": 0.020960283893115047,
+    "ratio_vs_serial": 0.8494630998029682
+   },
+   {
+    "item": "r8lxe",
+    "ms": 40.37256050109863,
+    "kl": 0.020884711295366287,
+    "pareto": false,
+    "ser_interp": 0.020884711295366284,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "l2qx8",
+    "ms": 41.307247161865234,
+    "kl": 0.016803044825792313,
+    "pareto": true,
+    "ser_interp": 0.01895811696355494,
+    "ratio_vs_serial": 0.8863245678932388
+   },
+   {
+    "item": "l2mx8",
+    "ms": 42.11374282836914,
+    "kl": 0.016580656170845032,
+    "pareto": true,
+    "ser_interp": 0.017439206773349376,
+    "ratio_vs_serial": 0.9507689418640082
+   },
+   {
+    "item": "r10lxe",
+    "ms": 48.365089416503906,
+    "kl": 0.009128530509769917,
+    "pareto": true,
+    "ser_interp": 0.009128530509769915,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "mix10",
+    "ms": 48.39340782165527,
+    "kl": 0.009456689469516277,
+    "pareto": false,
+    "ser_interp": 0.009113876784050332,
+    "ratio_vs_serial": 1.037614364730702
+   },
+   {
+    "item": "mix12",
+    "ms": 56.39782524108887,
+    "kl": 0.005751075688749552,
+    "pareto": true,
+    "ser_interp": 0.0057874541101635875,
+    "ratio_vs_serial": 0.9937142617942922
+   },
+   {
+    "item": "r12lxe",
+    "ms": 56.453521728515625,
+    "kl": 0.005769195966422558,
+    "pareto": false,
+    "ser_interp": 0.005769195966422558,
+    "ratio_vs_serial": 1.0
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 7.7248640060424805,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 11.562655925750732,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 15.35591983795166,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 15.37502384185791,
+    "kl": 0.010798864997923374,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 19.206607818603516,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 20.37489604949951,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 8.013840198516846,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 11.940800189971924,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 15.900639533996582,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.0007318958436922219,
+    "ratio_vs_serial": 14.754647250687944
+   },
+   {
+    "item": "fullt",
+    "ms": 15.920575618743896,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 19.851200103759766,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 25.80396842956543,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 8.197343826293945,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 12.295183658599854,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 16.276816368103027,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.0007680225665580974,
+    "ratio_vs_serial": 14.060608982257671
+   },
+   {
+    "item": "fullt",
+    "ms": 16.35209560394287,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 20.40880012512207,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 37.87193489074707,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 8.66867208480835,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 12.944751739501953,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 17.219632148742676,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 17.240639686584473,
+    "kl": 0.010798864997923374,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 21.51747226715088,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 23.16371250152588,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 9.019504070281982,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 13.480128288269043,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 17.926608085632324,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.0007262472275282515,
+    "ratio_vs_serial": 14.86940615894233
+   },
+   {
+    "item": "fullt",
+    "ms": 17.939231872558594,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 22.394768714904785,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 32.417551040649414,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 9.539616107940674,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 14.250671863555908,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 18.957008361816406,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 18.98475170135498,
+    "kl": 0.010798864997923374,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 23.66639995574951,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 44.42856025695801,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 8.892079830169678,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 13.28380823135376,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 17.680352210998535,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 17.69172763824463,
+    "kl": 0.010798864997923374,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 22.08580780029297,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 25.67083168029785,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 9.656463623046875,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 14.376384258270264,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 19.120944023132324,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.000723159006033586,
+    "ratio_vs_serial": 14.932905360818859
+   },
+   {
+    "item": "fullt",
+    "ms": 19.128704071044922,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 23.856687545776367,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 37.18519973754883,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 10.41435194015503,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 15.57203197479248,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 20.646543502807617,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 20.719664573669434,
+    "kl": 0.010798864997923374,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 25.76907253265381,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 52.44601631164551,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 9.38091230392456,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 14.022688388824463,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 18.646160125732422,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.000726448083796245,
+    "ratio_vs_serial": 14.865294903788682
+   },
+   {
+    "item": "fullt",
+    "ms": 18.659647941589355,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 23.2642240524292,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 29.989295959472656,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 10.67296028137207,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 15.920991897583008,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 21.181023597717285,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 21.209952354431152,
+    "kl": 0.010798864997923374,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 26.44660758972168,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 46.82155227661133,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 12.20792007446289,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 18.293312072753906,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 24.288543701171875,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.0007307788561700528,
+    "ratio_vs_serial": 14.77719956830616
+   },
+   {
+    "item": "fullt",
+    "ms": 24.31612777709961,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 30.37990379333496,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 69.04450988769531,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 10.494175910949707,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 15.692319869995117,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 20.929360389709473,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.0007269361016778449,
+    "ratio_vs_serial": 14.855315306253821
+   },
+   {
+    "item": "fullt",
+    "ms": 20.945632934570312,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 26.166336059570312,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 39.58012771606445,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 12.768832206726074,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 19.100239753723145,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 25.404064178466797,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.0007573622744038348,
+    "ratio_vs_serial": 14.258519816588182
+   },
+   {
+    "item": "fullt",
+    "ms": 25.497632026672363,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 31.786288261413574,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 69.50120162963867,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 15.796783924102783,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 23.667088508605957,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 31.462191581726074,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 31.496479988098145,
+    "kl": 0.010798864997923374,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 39.18921661376953,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 109.45345306396484,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 11.639504432678223,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 17.436448097229004,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 23.183584213256836,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 23.247872352600098,
+    "kl": 0.010798864997923374,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 28.88167953491211,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 59.99772834777832,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 16.253392219543457,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 24.3503360748291,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 32.42180633544922,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.00072881461755057,
+    "ratio_vs_serial": 14.81702580858853
+   },
+   {
+    "item": "fullt",
+    "ms": 32.45278358459473,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 40.38126564025879,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 119.88481521606445,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 22.230239868164062,
+    "kl": 0.1400214433670044,
+    "pareto": true,
+    "ser_interp": 0.1400214433670044,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "path013",
+    "ms": 33.27079963684082,
+    "kl": 0.025198502466082573,
+    "pareto": true,
+    "ser_interp": 0.02519850246608257,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 44.168256759643555,
+    "kl": 0.010798864997923374,
+    "pareto": true,
+    "ser_interp": 0.0007465565979726892,
+    "ratio_vs_serial": 14.464897942430914
+   },
+   {
+    "item": "fullt",
+    "ms": 44.284847259521484,
+    "kl": 0.000718971248716116,
+    "pareto": true,
+    "ser_interp": 0.0007189712487161158,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 55.08024024963379,
+    "kl": 0.025345636531710625,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 199.2646255493164,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 7.7248640060424805,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 11.562655925750732,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "fullt",
+    "ms": 15.35591983795166,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 15.37502384185791,
+    "kl": 0.005465598776936531,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 19.206607818603516,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 20.37489604949951,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 8.013840198516846,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 11.940800189971924,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 15.900639533996582,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.0004652590547963305,
+    "ratio_vs_serial": 11.747431287133411
+   },
+   {
+    "item": "fullt",
+    "ms": 15.920575618743896,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 19.851200103759766,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 25.80396842956543,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 8.197343826293945,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 12.295183658599854,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 16.276816368103027,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.0004841363389106968,
+    "ratio_vs_serial": 11.28937932904208
+   },
+   {
+    "item": "fullt",
+    "ms": 16.35209560394287,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 20.40880012512207,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 37.87193489074707,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 8.66867208480835,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 12.944751739501953,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "fullt",
+    "ms": 17.219632148742676,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 17.240639686584473,
+    "kl": 0.005465598776936531,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 21.51747226715088,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 23.16371250152588,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 9.019504070281982,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 13.480128288269043,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 17.926608085632324,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.00046229295615667955,
+    "ratio_vs_serial": 11.822803493212083
+   },
+   {
+    "item": "fullt",
+    "ms": 17.939231872558594,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 22.394768714904785,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 32.417551040649414,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 9.539616107940674,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 14.250671863555908,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "fullt",
+    "ms": 18.957008361816406,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 18.98475170135498,
+    "kl": 0.005465598776936531,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 23.66639995574951,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 44.42856025695801,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 8.892079830169678,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 13.28380823135376,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "fullt",
+    "ms": 17.680352210998535,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 17.69172763824463,
+    "kl": 0.005465598776936531,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 22.08580780029297,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 25.67083168029785,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 9.656463623046875,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 14.376384258270264,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 19.120944023132324,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.00046066962426742495,
+    "ratio_vs_serial": 11.86446531096584
+   },
+   {
+    "item": "fullt",
+    "ms": 19.128704071044922,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 23.856687545776367,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 37.18519973754883,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 10.41435194015503,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 15.57203197479248,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "fullt",
+    "ms": 20.646543502807617,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 20.719664573669434,
+    "kl": 0.005465598776936531,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 25.76907253265381,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 52.44601631164551,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 9.38091230392456,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 14.022688388824463,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 18.646160125732422,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.0004623984950164934,
+    "ratio_vs_serial": 11.820105030276055
+   },
+   {
+    "item": "fullt",
+    "ms": 18.659647941589355,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 23.2642240524292,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 29.989295959472656,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 10.67296028137207,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 15.920991897583008,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "fullt",
+    "ms": 21.181023597717285,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 21.209952354431152,
+    "kl": 0.005465598776936531,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 26.44660758972168,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 46.82155227661133,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 12.20792007446289,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 18.293312072753906,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 24.288543701171875,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.0004646728404494231,
+    "ratio_vs_serial": 11.762251418977497
+   },
+   {
+    "item": "fullt",
+    "ms": 24.31612777709961,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 30.37990379333496,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 69.04450988769531,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 10.494175910949707,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 15.692319869995117,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 20.929360389709473,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.00046265490020677545,
+    "ratio_vs_serial": 11.813554280941968
+   },
+   {
+    "item": "fullt",
+    "ms": 20.945632934570312,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 26.166336059570312,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 39.58012771606445,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 12.768832206726074,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 19.100239753723145,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 25.404064178466797,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.00047858246407643317,
+    "ratio_vs_serial": 11.42039081495396
+   },
+   {
+    "item": "fullt",
+    "ms": 25.497632026672363,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 31.786288261413574,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 69.50120162963867,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 15.796783924102783,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 23.667088508605957,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "fullt",
+    "ms": 31.462191581726074,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 31.496479988098145,
+    "kl": 0.005465598776936531,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 39.18921661376953,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 109.45345306396484,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 11.639504432678223,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 17.436448097229004,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "fullt",
+    "ms": 23.183584213256836,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 23.247872352600098,
+    "kl": 0.005465598776936531,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 28.88167953491211,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 59.99772834777832,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 16.253392219543457,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 24.3503360748291,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 32.42180633544922,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.0004636415945842149,
+    "ratio_vs_serial": 11.788413379601927
+   },
+   {
+    "item": "fullt",
+    "ms": 32.45278358459473,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 40.38126564025879,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 119.88481521606445,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 22.230239868164062,
+    "kl": 0.0371277742087841,
+    "pareto": true,
+    "ser_interp": 0.03712777420878411,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 33.27079963684082,
+    "kl": 0.008637551218271255,
+    "pareto": true,
+    "ser_interp": 0.008637551218271259,
+    "ratio_vs_serial": 0.9999999999999996
+   },
+   {
+    "item": "seq",
+    "ms": 44.168256759643555,
+    "kl": 0.005465598776936531,
+    "pareto": true,
+    "ser_interp": 0.00047293890369215497,
+    "ratio_vs_serial": 11.556669866377062
+   },
+   {
+    "item": "fullt",
+    "ms": 44.284847259521484,
+    "kl": 0.00045846638386137784,
+    "pareto": true,
+    "ser_interp": 0.000458466383861378,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "s13_12",
+    "ms": 55.08024024963379,
+    "kl": 0.00966352317482233,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 199.2646255493164,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 15.303296089172363,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 22.9083833694458,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "fullt",
+    "ms": 30.483280181884766,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 30.49235248565674,
+    "kl": 0.010059500113129616,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 38.08841514587402,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 40.66470527648926,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 15.86726427078247,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 23.688560485839844,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 31.590815544128418,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007541240502872554,
+    "ratio_vs_serial": 13.339317462820375
+   },
+   {
+    "item": "fullt",
+    "ms": 31.605295181274414,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 39.39596939086914,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 55.42643165588379,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 16.328304290771484,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 24.45911979675293,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "fullt",
+    "ms": 32.54977607727051,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 32.585567474365234,
+    "kl": 0.010059500113129616,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 40.684688568115234,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 75.51485061645508,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 17.195823669433594,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 25.85961627960205,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 34.276126861572266,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007521991917885535,
+    "ratio_vs_serial": 13.373452435132881
+   },
+   {
+    "item": "fullt",
+    "ms": 34.28476905822754,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 42.831647872924805,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 46.12705612182617,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 17.842768669128418,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 26.717455863952637,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 35.58334541320801,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007562888104966592,
+    "ratio_vs_serial": 13.301135721581659
+   },
+   {
+    "item": "fullt",
+    "ms": 35.607614517211914,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 44.47644805908203,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 64.5861930847168,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 18.90884780883789,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 28.288384437561035,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 37.678863525390625,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007534219170022632,
+    "ratio_vs_serial": 13.351748716250045
+   },
+   {
+    "item": "fullt",
+    "ms": 37.69331169128418,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 47.05923080444336,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 88.64481735229492,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 17.642864227294922,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 26.412575721740723,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 35.16452980041504,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007526283619237604,
+    "ratio_vs_serial": 13.3658265115295
+   },
+   {
+    "item": "fullt",
+    "ms": 35.17508888244629,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 43.92697715759277,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 50.93918418884277,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 19.06710433959961,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 28.547024726867676,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 38.017215728759766,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007500547573989235,
+    "ratio_vs_serial": 13.411687631999618
+   },
+   {
+    "item": "fullt",
+    "ms": 38.0184326171875,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 47.45576095581055,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 74.17793655395508,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 20.556255340576172,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 30.829456329345703,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "fullt",
+    "ms": 41.03444862365723,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 41.03700828552246,
+    "kl": 0.010059500113129616,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 51.26574516296387,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 104.6719856262207,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 18.591856002807617,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 27.832175254821777,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 37.066017150878906,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007545854704801763,
+    "ratio_vs_serial": 13.331160626149227
+   },
+   {
+    "item": "fullt",
+    "ms": 37.08471870422363,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 46.24515151977539,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 59.78041648864746,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 21.1322078704834,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 31.687183380126953,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 42.17753601074219,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007552567689445587,
+    "ratio_vs_serial": 13.31931142727442
+   },
+   {
+    "item": "fullt",
+    "ms": 42.20172691345215,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 52.659423828125,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 93.59236907958984,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 24.206368446350098,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 36.323856353759766,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 48.33612823486328,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007536344636640893,
+    "ratio_vs_serial": 13.347983137901382
+   },
+   {
+    "item": "fullt",
+    "ms": 48.35567855834961,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 60.37409591674805,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 138.10955047607422,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 20.804368019104004,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 31.16763210296631,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 41.4748477935791,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007597675828578177,
+    "ratio_vs_serial": 13.240233382018541
+   },
+   {
+    "item": "fullt",
+    "ms": 41.51803207397461,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 51.79347229003906,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 78.7791519165039,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 25.30303955078125,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 38.096208572387695,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 50.52337455749512,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007637961523175305,
+    "ratio_vs_serial": 13.170399042475946
+   },
+   {
+    "item": "fullt",
+    "ms": 50.596303939819336,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 63.09267234802246,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 138.7242202758789,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 31.411168098449707,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 47.16494369506836,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 62.692575454711914,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007573186588576249,
+    "ratio_vs_serial": 13.283048021428442
+   },
+   {
+    "item": "fullt",
+    "ms": 62.74176025390625,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 78.1803207397461,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 219.00145721435547,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 23.094207763671875,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 34.73367881774902,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 46.184160232543945,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007714561959583651,
+    "ratio_vs_serial": 13.039625795775603
+   },
+   {
+    "item": "fullt",
+    "ms": 46.28780746459961,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 57.40211296081543,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 119.67772674560547,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 32.27644729614258,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": 0.0758134424686432,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "path013",
+    "ms": 48.59833526611328,
+    "kl": 0.018061259761452675,
+    "pareto": true,
+    "ser_interp": 0.018061259761452682,
+    "ratio_vs_serial": 0.9999999999999997
+   },
+   {
+    "item": "seq",
+    "ms": 64.40129470825195,
+    "kl": 0.010059500113129616,
+    "pareto": true,
+    "ser_interp": 0.0007617566007404656,
+    "ratio_vs_serial": 13.205661891674161
+   },
+   {
+    "item": "fullt",
+    "ms": 64.48060989379883,
+    "kl": 0.0007497482001781464,
+    "pareto": true,
+    "ser_interp": 0.0007497482001781461,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "s13_12",
+    "ms": 80.4347038269043,
+    "kl": 0.01913839392364025,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 239.45796966552734,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 44.36337661743164,
+    "kl": 0.07581344246864319,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 15.303296089172363,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 22.9083833694458,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 30.483280181884766,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "seq",
+    "ms": 30.49235248565674,
+    "kl": 0.003896197536960244,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 38.08841514587402,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 40.66470527648926,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 15.86726427078247,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 23.688560485839844,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 31.590815544128418,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.0003615056559331544,
+    "ratio_vs_serial": 10.777694547829386
+   },
+   {
+    "item": "fullt",
+    "ms": 31.605295181274414,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 39.39596939086914,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 55.42643165588379,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 16.328304290771484,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 24.45911979675293,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 32.54977607727051,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "seq",
+    "ms": 32.585567474365234,
+    "kl": 0.003896197536960244,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 40.684688568115234,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 75.51485061645508,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 17.195823669433594,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 25.85961627960205,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 34.276126861572266,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.00036072473800357837,
+    "ratio_vs_serial": 10.801026728922578
+   },
+   {
+    "item": "fullt",
+    "ms": 34.28476905822754,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 42.831647872924805,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 46.12705612182617,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 17.842768669128418,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 26.717455863952637,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 35.58334541320801,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.00036238353609047483,
+    "ratio_vs_serial": 10.751585403116923
+   },
+   {
+    "item": "fullt",
+    "ms": 35.607614517211914,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 44.47644805908203,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 64.5861930847168,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 18.90884780883789,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 28.288384437561035,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 37.678863525390625,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.00036122083499341007,
+    "ratio_vs_serial": 10.786192709596401
+   },
+   {
+    "item": "fullt",
+    "ms": 37.69331169128418,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 47.05923080444336,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 88.64481735229492,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 17.642864227294922,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 26.412575721740723,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 35.16452980041504,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.0003608988795650816,
+    "ratio_vs_serial": 10.795814998526852
+   },
+   {
+    "item": "fullt",
+    "ms": 35.17508888244629,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 43.92697715759277,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 50.93918418884277,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 19.06710433959961,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 28.547024726867676,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 38.017215728759766,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.00035985437565260885,
+    "ratio_vs_serial": 10.827150649187884
+   },
+   {
+    "item": "fullt",
+    "ms": 38.0184326171875,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 47.45576095581055,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 74.17793655395508,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 20.556255340576172,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 30.829456329345703,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "fullt",
+    "ms": 41.03444862365723,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "seq",
+    "ms": 41.03700828552246,
+    "kl": 0.003896197536960244,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "s13_12",
+    "ms": 51.26574516296387,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 104.6719856262207,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 18.591856002807617,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 27.832175254821777,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 37.066017150878906,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.0003616928091943689,
+    "ratio_vs_serial": 10.7721177693264
+   },
+   {
+    "item": "fullt",
+    "ms": 37.08471870422363,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 46.24515151977539,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 59.78041648864746,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 21.1322078704834,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 31.687183380126953,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 42.17753601074219,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.000361965058206773,
+    "ratio_vs_serial": 10.764015610408826
+   },
+   {
+    "item": "fullt",
+    "ms": 42.20172691345215,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 52.659423828125,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 93.59236907958984,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 24.206368446350098,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 36.323856353759766,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 48.33612823486328,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.0003613070590282354,
+    "ratio_vs_serial": 10.78361864127256
+   },
+   {
+    "item": "fullt",
+    "ms": 48.35567855834961,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 60.37409591674805,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 138.10955047607422,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 20.804368019104004,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 31.16763210296631,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 41.4748477935791,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.00036379348152457456,
+    "ratio_vs_serial": 10.709915748441064
+   },
+   {
+    "item": "fullt",
+    "ms": 41.51803207397461,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 51.79347229003906,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 78.7791519165039,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 25.30303955078125,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 38.096208572387695,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 50.52337455749512,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.0003654250192845964,
+    "ratio_vs_serial": 10.662098464379774
+   },
+   {
+    "item": "fullt",
+    "ms": 50.596303939819336,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 63.09267234802246,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 138.7242202758789,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 31.411168098449707,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 47.16494369506836,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 62.692575454711914,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.00036280103710001154,
+    "ratio_vs_serial": 10.739212787548341
+   },
+   {
+    "item": "fullt",
+    "ms": 62.74176025390625,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 78.1803207397461,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 219.00145721435547,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 23.094207763671875,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 34.73367881774902,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 46.184160232543945,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.0003685236306344111,
+    "ratio_vs_serial": 10.57244966965338
+   },
+   {
+    "item": "fullt",
+    "ms": 46.28780746459961,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 57.40211296081543,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 119.67772674560547,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 32.27644729614258,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": 0.024291966110467914,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "path013",
+    "ms": 48.59833526611328,
+    "kl": 0.005311515647917986,
+    "pareto": true,
+    "ser_interp": 0.005311515647917984,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 64.40129470825195,
+    "kl": 0.003896197536960244,
+    "pareto": true,
+    "ser_interp": 0.00036459918344051756,
+    "ratio_vs_serial": 10.686248664064516
+   },
+   {
+    "item": "fullt",
+    "ms": 64.48060989379883,
+    "kl": 0.0003597299219109118,
+    "pareto": true,
+    "ser_interp": 0.00035972992191091185,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "s13_12",
+    "ms": 80.4347038269043,
+    "kl": 0.006493948865681887,
+    "pareto": false,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   },
+   {
+    "item": "nat",
+    "ms": 239.45796966552734,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "path03",
+    "ms": 44.36337661743164,
+    "kl": 0.02429196611046791,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 16.69271945953369,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 22.332304000854492,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 27.936208724975586,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 31.73355197906494,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 19.156479835510254,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 25.264975547790527,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 31.383024215698242,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 36.75809669494629,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 1,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 22.421968460083008,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 29.23031997680664,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 36.03334426879883,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 51.545631408691406,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 17.509920120239258,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 23.395023345947266,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 29.180272102355957,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 33.021982192993164,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 20.066031455993652,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 26.53547191619873,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 32.99279975891113,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 41.220895767211914,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 2,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 21.778175354003906,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 28.164416313171387,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 34.53753471374512,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 52.568960189819336,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 18.040095329284668,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 24.12171173095703,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 30.33566379547119,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 33.885215759277344,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 19.879599571228027,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 26.155232429504395,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 32.41657638549805,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 42.51748847961426,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 4,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 22.16659164428711,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 28.601743698120117,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 35.0748176574707,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 54.1156005859375,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 19.3602237701416,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 25.971023559570312,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 32.55460739135742,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 35.44908905029297,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 21.033472061157227,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 27.643967628479004,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 34.323713302612305,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 44.1790885925293,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 8,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 23.339632034301758,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 30.215744018554688,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 37.098384857177734,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 55.80643272399902,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 20.659968376159668,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 27.710880279541016,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 34.747535705566406,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 37.90411186218262,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 22.56654453277588,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 29.929455757141113,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 37.30467224121094,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 46.58345603942871,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 16,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 25.01244831085205,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 32.567888259887695,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 40.045583724975586,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 57.64246368408203,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 20.84875202178955,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 27.97147274017334,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 35.11416053771973,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 38.00971221923828,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 23.423280715942383,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 31.090288162231445,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 38.7442569732666,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 46.96307182312012,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "nat",
+  "B": 32,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 26.007391929626465,
+    "kl": 0.005864331964403391,
+    "pareto": true,
+    "ser_interp": 0.005864331964403392,
+    "ratio_vs_serial": 0.9999999999999999
+   },
+   {
+    "item": "r3",
+    "ms": 33.94870567321777,
+    "kl": 0.004456545691937208,
+    "pareto": true,
+    "ser_interp": 0.004456545691937208,
+    "ratio_vs_serial": 1.0
+   },
+   {
+    "item": "seq",
+    "ms": 41.93491172790527,
+    "kl": 0.004393237642943859,
+    "pareto": true,
+    "ser_interp": 0.00439323764294386,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "nat",
+    "ms": 58.521583557128906,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 16.69271945953369,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 22.332304000854492,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 27.936208724975586,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 31.73355197906494,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 19.156479835510254,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 25.264975547790527,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 31.383024215698242,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 36.75809669494629,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 1,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 22.421968460083008,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 29.23031997680664,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 36.03334426879883,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 51.545631408691406,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 17.509920120239258,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 23.395023345947266,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 29.180272102355957,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 33.021982192993164,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 20.066031455993652,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 26.53547191619873,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 32.99279975891113,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 41.220895767211914,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 2,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 21.778175354003906,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 28.164416313171387,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 34.53753471374512,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 52.568960189819336,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 18.040095329284668,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 24.12171173095703,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 30.33566379547119,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 33.885215759277344,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 19.879599571228027,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 26.155232429504395,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 32.41657638549805,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 42.51748847961426,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 4,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 22.16659164428711,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 28.601743698120117,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 35.0748176574707,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 54.1156005859375,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 19.3602237701416,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 25.971023559570312,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 32.55460739135742,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 35.44908905029297,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 21.033472061157227,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 27.643967628479004,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 34.323713302612305,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 44.1790885925293,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 8,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 23.339632034301758,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 30.215744018554688,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 37.098384857177734,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 55.80643272399902,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 20.659968376159668,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 27.710880279541016,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 34.747535705566406,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 37.90411186218262,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 22.56654453277588,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 29.929455757141113,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 37.30467224121094,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 46.58345603942871,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 16,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 25.01244831085205,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 32.567888259887695,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 40.045583724975586,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 57.64246368408203,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 512,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 20.84875202178955,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 27.97147274017334,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 35.11416053771973,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 38.00971221923828,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 2048,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 23.423280715942383,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 31.090288162231445,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 38.7442569732666,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 46.96307182312012,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ },
+ {
+  "model": "dory",
+  "panel": "sol",
+  "B": 32,
+  "ctx": 4096,
+  "points": [
+   {
+    "item": "r2",
+    "ms": 26.007391929626465,
+    "kl": 0.009766804054379463,
+    "pareto": true,
+    "ser_interp": 0.009766804054379465,
+    "ratio_vs_serial": 0.9999999999999998
+   },
+   {
+    "item": "r3",
+    "ms": 33.94870567321777,
+    "kl": 0.007184462621808052,
+    "pareto": true,
+    "ser_interp": 0.00718446262180805,
+    "ratio_vs_serial": 1.0000000000000002
+   },
+   {
+    "item": "seq",
+    "ms": 41.93491172790527,
+    "kl": 0.006850166711956263,
+    "pareto": true,
+    "ser_interp": 0.00685016671195626,
+    "ratio_vs_serial": 1.0000000000000004
+   },
+   {
+    "item": "nat",
+    "ms": 58.521583557128906,
+    "kl": 0.0,
+    "pareto": true,
+    "ser_interp": null,
+    "ratio_vs_serial": null
+   }
+  ]
+ }
+]
