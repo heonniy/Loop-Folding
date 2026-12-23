@@ -1,4 +1,5 @@
 """lf_v7 arms and job lists. python scripts/lf_v7_jobs.py <wave> -> c1f_queue job lines (json per line) on stdout"""
+import json
 import sys
 KV = "$LF_PY_KVP"; M = ["ouro14t", "ouro26t", "huginn", "dory"]
 P = lambda *d: "path:" + ",".join(map(str, d))  # noqa
@@ -32,19 +33,34 @@ def e2(s, base_c, dep):
     return out
 
 
+# dev expansion (documents 16..47), fixed after the 16-document E1 pilot and before any test document is read
+EXP = {"o": ["seq", "d2", "d3", "p03", "p013", "O13j", "O13r", "O23j", "O23r", "O33r", "O122j", "O122r", "O122r_cold", "O122r_noA3", "O121r"],
+       "d": ["seq", "d2", "d3", "p03", "p013", "O13j", "O13r", "O13j_lin", "O23j", "O33j", "O122j", "O121j"],
+       "h": ["seq", "w4s1", "w4s2", "w4s4", "w8s4", "w8s4_cold", "last8", "last16", "mix8", "mix16", "w8s4_mix"]}
+E1H_C = ["seq=" + P(*range(32)), "w8s4=w8s4|jac|c", "w4s2=w4s2|jac|c", f"last7={R(7)}", f"last15={R(15)}", f"mix7={R(7)}|jac|c|mix.5", f"mix15={R(15)}|jac|c|mix.8", "w4s2_mix=w4s2|jac|c|mix.8", "w4s4_mix=w4s4|jac|c|mix.5"]
+pick = lambda L, k: [x for x in L if x.split("=")[0] in k]  # noqa
+
+
 def lines(w):
     J = []
 
     def add(n, m, cmd): J.append((n, m, cmd))
     for m in M:
         for p in ("nat", "sol"):
-            def r(t, arms, x=""):
-                sh = [(k, 4) for k in range(0, 16, 4)] if m == "huginn" else [(0, 16)]  # 32 banks per engine: 4-document shards
+            def r(t, arms, x="", lo=0, hi=16):
+                sh = [(k, 4) for k in range(lo, hi, 4)] if m == "huginn" else [(k, 16) for k in range(lo, hi, 16)]  # 32 banks per engine: 4-document shards
                 for k, n in sh:
                     add(f"{t}_{m}_{p}" + (f"_{k}" if len(sh) > 1 else ""), m, f"scripts/lf_v7_roll.py --model {m} --panel {p} --tag {t} --arms '{';'.join(arms)}' {'--bd 4 ' if m == 'huginn' and '--bd' not in x else ''}--skip_docs {k} --n_docs {n} {x}")
             if w == "e1":
                 if m == "huginn": r("e1A", E1H_A); r("e1B", E1H_B)
                 else: r("e1", E1D4, f"--bd {4 if m == 'ouro26t' else 8}")
+            if w == "d48":
+                if m == "huginn": r("d48", pick(E1H_A + E1H_B, EXP["h"]), lo=16, hi=48); r("d48C", E1H_C, lo=0, hi=48)
+                else: r("d48", pick(E1D4, EXP[m[0]]), f"--bd {4 if m == 'ouro26t' else 8}", lo=16, hi=48)
+            if w == "test":
+                F = json.load(open("configs/lf_v7/freeze.json"))["models"][m]
+                arms = pick(E1H_A + E1H_B + E1H_C if m == "huginn" else E1D4, F["candidates"] + F["controls"] + F["diagnostic"]); arms = list(dict.fromkeys(arms))
+                for k in range(0, 96, 16): add(f"test_{m}_{p}_{k}", m, f"scripts/lf_v7_roll.py --model {m} --panel {p} --role test --N 256 --tag test --arms '{';'.join(arms)}' --skip_docs {k} --n_docs 16 --bd {4 if m in ('huginn', 'ouro26t') else 8}")
             if w == "e2":
                 if m == "huginn":
                     z = e2("w8s4", "jac", "A"); own = [x for x in z if "@" not in x]; r("e2o", own, "--exp e2 --bd 4"); r("e2f", ["base=w8s4|jac|c"] + [x for x in z if "@" in x], "--exp e2 --bd 4")
@@ -59,7 +75,13 @@ def lines(w):
     return J
 
 
+def bench(m):
+    """latency arms = exactly the frozen test arms, plus the original engine"""
+    F = json.load(open("configs/lf_v7/freeze.json"))["models"][m]
+    return ";".join(["nat"] + list(dict.fromkeys(pick(E1H_A + E1H_B + E1H_C if m == "huginn" else E1D4, F["candidates"] + F["controls"] + F["diagnostic"]))))
+
+
 if __name__ == "__main__":
-    import json
+    if sys.argv[1] == "bench": print(bench(sys.argv[2])); sys.exit()
     for n, m, c in lines(sys.argv[1]):
         print(json.dumps({"name": n, "cmd": f"{'$LF_PY_LF' if m == 'dory' else KV} {c}"}))

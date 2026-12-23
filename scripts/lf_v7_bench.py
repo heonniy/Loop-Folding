@@ -11,6 +11,10 @@ a = ap.parse_args(); spec, model, tok = setup(a.model, "bf16"); D, fam = spec.d_
 ret = load_prior(a.model, fam)[0]; out = []
 
 
+def spec_dim(E):
+    p = E.pos.clone(); return Rig7(E, Arm7("x=" + ",".join(["path:0"]), D)).begin(torch.zeros(E.B, dtype=torch.long, device="cuda"), p, int(p.max()) + 1)[0].shape[-1]
+
+
 def step(s, B, T, kb, ctx):
     nat = s.startswith("nat"); R = int(s[3:] or D) if nat else D
     E = Engine(spec, model, B=B, T=T, D=R) if nat else PhysEngine4(spec, model, B=B, T=T, D=D, bank_map=list(range(D)), impl="triton")
@@ -22,6 +26,7 @@ def step(s, B, T, kb, ctx):
     if nat: return E, None, lambda: E.decode(tok_, R, static_kmax=kb)
     arm = Arm7(s, D); assert arm.online, s
     r = Rig7(E, arm, ret)
+    if arm.mix is not None: r.prevf = torch.zeros(B, spec_dim(E), device="cuda")  # previous final state, so the blend is really timed
 
     def f():
         pos = E.pos.clone(); h0, e, c = r.begin(tok_, pos, kb); q = r.run7(h0, e, pos, kb); lg = r.readout(q["final"], c); E.commit(pos=pos); E.pos += 1

@@ -1,0 +1,74 @@
+{
+ "frozen": "2026-12-23, before any test-role document was evaluated",
+ "basis": "dev 48 documents x <=128 tokens per panel (analysis/lf_v7/d48_dev.txt)",
+ "selection": "lowest token-mean KL vs native among training-free or already existing ret arms that need no oracle, within the round budget; at most 2 per model. Ouro 3-round arms are diagnostic only (plan), never candidates.",
+ "primary": "own-history teacher-forced PPL ratio vs native, paired document bootstrap 95% CI, per panel (nat, sol), 96 documents x <=256 tokens",
+ "comparison": "each candidate against the sequential control with the SAME number of recurrent calls: p03 (Ouro/Dory 2 calls), p013 (3), last7/mix7 (Huginn 7), last15/mix15 (Huginn 15)",
+ "notes": {
+  "ouro": "O13j is not better than p03 on dev (KL ratio 1.00); it is kept as the uncorrected 2-round slide, O13r as the only corrected 2-round arm that beat O13j on any dev panel (2.6B sol). ret uses the previously fitted profile, so O13r is a calibrated arm, not training-free.",
+  "dory": "O33j uses 2 recurrent calls (3-lane window, then a second 3-lane window); it has the lowest dev KL among 2-call arms on both panels"
+ },
+ "models": {
+  "ouro14t": {
+   "candidates": [
+    "O13j",
+    "O13r"
+   ],
+   "controls": [
+    "seq",
+    "p03",
+    "p013"
+   ],
+   "diagnostic": [
+    "O122j",
+    "O122r"
+   ]
+  },
+  "ouro26t": {
+   "candidates": [
+    "O13j",
+    "O13r"
+   ],
+   "controls": [
+    "seq",
+    "p03",
+    "p013"
+   ],
+   "diagnostic": [
+    "O122j",
+    "O122r"
+   ]
+  },
+  "huginn": {
+   "candidates": [
+    "w4s2_mix",
+    "w8s4_mix"
+   ],
+   "controls": [
+    "seq",
+    "last7",
+    "mix7",
+    "last15",
+    "mix15"
+   ],
+   "diagnostic": [
+    "w4s2",
+    "w8s4"
+   ]
+  },
+  "dory": {
+   "candidates": [
+    "O13j",
+    "O33j"
+   ],
+   "controls": [
+    "seq",
+    "p03",
+    "p013"
+   ],
+   "diagnostic": [
+    "O122j"
+   ]
+  }
+ }
+}
