@@ -57,7 +57,7 @@ def table(exp, tags, ctrl):
 
 def c1(n, L):
     if n.endswith("_cold"): return None
-    for c in (n + "_cold" if n[0] != "w" else "", n.split("_")[0] if n[0] != "w" else "", n[:-1] + "j" if n.endswith("r") else "", "p03", {"w8s4": "last7", "w4s4": "last8", "w4s2": "last15", "w8s4_mix": "mix7", "w4s4_mix": "mix8", "w4s2_mix": "mix15", "w4s1": "seq"}.get(n, "")):
+    for c in (n + "_cold" if n[0] != "w" else "", n.split("_")[0] if n[0] != "w" else "", n[:-1] + "j" if n.endswith("r") else "", "p03", {"w8s4": "last8", "w4s2": "last16", "w8s4_mix": "mix8", "w4s2_mix": "mix16", "w4s1": "seq"}.get(n, "")):  # same number of recurrent calls (w8s4 8, w4s2 16)
         if c in L and c != n: return c
 
 
@@ -111,5 +111,5 @@ def kv():
 
 
 for e in a.exps.split(","):
-    J, T = {"e1": lambda: table(a.e1dir, ["e1", "e1A", "e1B", "test"], c1), "d48": lambda: table("e1", ["e1+e1A+e1B+d48+d48C"], c1), "e2": lambda: table("e2", ["e2o", "e2f"], c2), "e3": e3, "kv": kv}[e]()
+    J, T = {"e1": lambda: table(a.e1dir, ["e1", "e1A", "e1B", "test+testX"], c1), "d48": lambda: table("e1", ["e1+e1A+e1B+d48+d48C"], c1), "e2": lambda: table("e2", ["e2o", "e2f"], c2), "e3": e3, "kv": kv}[e]()
     json.dump(J, open(f"analysis/lf_v7/{e}_{a.role}.json", "w"), indent=1); open(f"analysis/lf_v7/{e}_{a.role}.txt", "w").write("\n".join(T) + "\n"); print(e, len(T), "lines")

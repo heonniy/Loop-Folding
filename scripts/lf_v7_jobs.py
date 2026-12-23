@@ -38,6 +38,9 @@ EXP = {"o": ["seq", "d2", "d3", "p03", "p013", "O13j", "O13r", "O23j", "O23r", "
        "d": ["seq", "d2", "d3", "p03", "p013", "O13j", "O13r", "O13j_lin", "O23j", "O33j", "O122j", "O121j"],
        "h": ["seq", "w4s1", "w4s2", "w4s4", "w8s4", "w8s4_cold", "last8", "last16", "mix8", "mix16", "w8s4_mix"]}
 E1H_C = ["seq=" + P(*range(32)), "w8s4=w8s4|jac|c", "w4s2=w4s2|jac|c", f"last7={R(7)}", f"last15={R(15)}", f"mix7={R(7)}|jac|c|mix.5", f"mix15={R(15)}|jac|c|mix.8", "w4s2_mix=w4s2|jac|c|mix.8", "w4s4_mix=w4s4|jac|c|mix.5"]
+# post-freeze amendment (2026-12-23): w8s4 = 8 calls and w4s2 = 16 (round 0 is separate), so last7/mix7/last15/mix15 have ONE CALL FEWER.
+# These add sequential controls at the same call count (8, 16) and near the same B1 latency (12, 20). Candidates are unchanged.
+E1H_X = [f"last{n}={R(n)}" for n in (8, 12, 16, 20)] + [f"mix{n}{t}={R(n)}|jac|c|mix{w}" for n, w, t in ((8, .5, ""), (12, .5, ""), (12, .8, "b"), (16, .8, ""), (20, .8, ""))]
 pick = lambda L, k: [x for x in L if x.split("=")[0] in k]  # noqa
 
 
@@ -61,6 +64,8 @@ def lines(w):
                 F = json.load(open("configs/lf_v7/freeze.json"))["models"][m]
                 arms = pick(E1H_A + E1H_B + E1H_C if m == "huginn" else E1D4, F["candidates"] + F["controls"] + F["diagnostic"]); arms = list(dict.fromkeys(arms))
                 for k in range(0, 96, 16): add(f"test_{m}_{p}_{k}", m, f"scripts/lf_v7_roll.py --model {m} --panel {p} --role test --N 256 --tag test --arms '{';'.join(arms)}' --skip_docs {k} --n_docs 16 --bd {4 if m in ('huginn', 'ouro26t') else 8}")
+            if w == "testX" and m == "huginn":
+                for k in range(0, 96, 16): add(f"testX_{m}_{p}_{k}", m, f"scripts/lf_v7_roll.py --model {m} --panel {p} --role test --N 256 --tag testX --arms '{';'.join(E1H_X)}' --skip_docs {k} --n_docs 16 --bd 4")
             if w == "e2":
                 if m == "huginn":
                     z = e2("w8s4", "jac", "A"); own = [x for x in z if "@" not in x]; r("e2o", own, "--exp e2 --bd 4"); r("e2f", ["base=w8s4|jac|c"] + [x for x in z if "@" in x], "--exp e2 --bd 4")
@@ -82,6 +87,7 @@ def bench(m):
 
 
 if __name__ == "__main__":
+    if sys.argv[1] == "benchX": print(";".join(["nat"] + pick(E1H_A + E1H_B + E1H_C, ["seq"])[:1] + pick(E1H_B, ["w8s4_mix"]) + pick(E1H_C, ["w4s2_mix"]) + E1H_X)); sys.exit()
     if sys.argv[1] == "bench": print(bench(sys.argv[2])); sys.exit()
     for n, m, c in lines(sys.argv[1]):
         print(json.dumps({"name": n, "cmd": f"{'$LF_PY_LF' if m == 'dory' else KV} {c}"}))
