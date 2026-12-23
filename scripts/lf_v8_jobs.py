@@ -110,7 +110,7 @@ def lines(w):
             F = json.load(open("configs/lf_v8/select.json" if w != "test" else "configs/lf_v8/freeze.json"))["models"][m]
             A = [f"{n}={b}" for n, b in F["arms"].items()]
             if w == "C8": r("C8", A, shards=[(0, 16), (16, 16), (32, 16)] if o else [(k, 4) for k in range(0, 48, 4)])   # all 8 combinations on the 48-document set
-            if w == "test": r("test", A, "--role test --split lf_v8 --N 256", shards=[(k, 16) for k in range(0, 96, 16)])
+            if w == "test": r("test", A, "--role test --split lf_v8 --N 256", shards=[(k, 16) for k in range(0, 96, 16)], bd=bd if o else 2)   # 14 Huginn arms x 4 documents x 256 tokens do not fit on one GPU
     return J
 
 

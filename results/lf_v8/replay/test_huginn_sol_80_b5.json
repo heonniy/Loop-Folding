@@ -1,0 +1,26 @@
+{
+ "job": "test_huginn_sol_80",
+ "batch": 5,
+ "uids": [
+  "gsm8ktr/5155",
+  "gsm8ktr/2503"
+ ],
+ "arms": 14,
+ "equal": {
+  "kl": true,
+  "nll": true,
+  "agree": true,
+  "bad": true,
+  "hid": true,
+  "perr": true,
+  "nat_nll": true,
+  "valid": true,
+  "uids": true,
+  "arms": true
+ },
+ "max_abs": {
+  "kl": 0.0,
+  "nll": 0.0,
+  "nat_nll": 0.0
+ }
+}

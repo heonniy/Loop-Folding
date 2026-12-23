@@ -194,6 +194,7 @@ def graph():
     n = 32
     arms = [f"{SC}||||{MX}", f"{SC}|a:.5||l0|{MX}", f"{SC}|pp:c:.5:0|pt:.5|dl:.5|{MX}", f"{SC}||ptn:1||{MX}", f"{SEQ}||||{MX}"] + (["O13|ret|||", "O13||at:.5||", "path:0,3||||"] if O else ["w8s4||ex:.5||mix.5", "w4s2||||mix.8", "w8s4||||"])
     if os.path.exists("configs/lf_v8/select.json"): arms += [b for k, b in json.load(open("configs/lf_v8/select.json"))["models"][a.model]["arms"].items() if k[0] == "x"]   # every selected combination
+    if os.path.exists("configs/lf_v8/freeze.json"): arms += [b for k, b in json.load(open("configs/lf_v8/freeze.json"))["models"][a.model]["arms"].items() if k.startswith("t4x")]   # frozen transfer arm
     for arm in arms:
         kb = ((max(len(p) for _, p, _ in docs) + n + 15) // 16) * 16 + 16; e, g, d = S(arm, pad=kb + 8), S(arm, pad=kb + 8), S(arm, pad=kb + 8)
         assert e.r.arm.online

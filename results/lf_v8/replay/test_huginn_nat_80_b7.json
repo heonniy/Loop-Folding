@@ -1,0 +1,26 @@
+{
+ "job": "test_huginn_nat_80",
+ "batch": 7,
+ "uids": [
+  "hotpot/5a843f305542996488c2e51d",
+  "hotpot/5ab96ab755429970cfb8eacd"
+ ],
+ "arms": 14,
+ "equal": {
+  "kl": true,
+  "nll": true,
+  "agree": true,
+  "bad": true,
+  "hid": true,
+  "perr": true,
+  "nat_nll": true,
+  "valid": true,
+  "uids": true,
+  "arms": true
+ },
+ "max_abs": {
+  "kl": 0.0,
+  "nll": 0.0,
+  "nat_nll": 0.0
+ }
+}

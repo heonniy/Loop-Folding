@@ -1,0 +1,85 @@
+{
+ "wave": "test",
+ "model": "ouro26t",
+ "jobs": 12,
+ "fail": [],
+ "arms": [
+  {
+   "job": "test_ouro26t_nat_0",
+   "arm": "seq_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 4,
+   "lanes": 4,
+   "extra": 0,
+   "online": true,
+   "body": "path:0,1,2,3||||"
+  },
+  {
+   "job": "test_ouro26t_nat_0",
+   "arm": "p03_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 2,
+   "lanes": 2,
+   "extra": 0,
+   "online": true,
+   "body": "path:0,3||||"
+  },
+  {
+   "job": "test_ouro26t_nat_0",
+   "arm": "p013_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 3,
+   "lanes": 3,
+   "extra": 0,
+   "online": true,
+   "body": "path:0,1,3||||"
+  },
+  {
+   "job": "test_ouro26t_nat_0",
+   "arm": "O13r_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "online": true,
+   "body": "O13|ret|||"
+  },
+  {
+   "job": "test_ouro26t_nat_0",
+   "arm": "base_own",
+   "control": "p03_own",
+   "kind": "skip",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "online": true,
+   "body": "O13||||"
+  },
+  {
+   "job": "test_ouro26t_nat_0",
+   "arm": "x101_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "online": true,
+   "body": "O13|pp:c:0:.5||dl:.25|"
+  },
+  {
+   "job": "test_ouro26t_nat_0",
+   "arm": "x100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "online": true,
+   "body": "O13|pp:c:0:.5|||"
+  }
+ ]
+}
