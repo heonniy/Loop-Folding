@@ -1,0 +1,35 @@
+{
+ "fail": [],
+ "checks": {
+  "noleak va:.5": 0.0,
+  "noleak vn:1": 0.0,
+  "noleak pt:1": 0.0,
+  "noleak ptn:1": 0.0,
+  "noleak ptx:1": 0.0,
+  "noleak pw:.5": 0.0,
+  "noleak ex:.5": 0.0,
+  "noleak ptc:1": 0.0,
+  "noleak ptxc:1": 0.0,
+  "formula va:.5": 0.0,
+  "formula pt:1": 4.9828944526097985e-08,
+  "formula pw:.25": 0.0,
+  "formula ptx:1": 0.0,
+  "formula vn:1": 4.96252425818966e-08,
+  "formula ptn:1": 4.780404694315621e-08,
+  "mask other depths constant": true,
+  "fallback on zero past update": 1.0,
+  "carried tail is kept": [
+   "commit",
+   "carry r1",
+   "carry r1",
+   "carry r1",
+   "carry r1",
+   "pred ex:.5",
+   "pred ex:.5",
+   "pred ex:.5"
+  ],
+  "exact inputs == sequential": 1.9244309896748746e-06,
+  "projection residual orthogonal": 2.384185791015625e-06,
+  "zero source ignored": 0.0
+ }
+}

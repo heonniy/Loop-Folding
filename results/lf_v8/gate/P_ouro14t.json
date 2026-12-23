@@ -1,0 +1,26 @@
+{
+ "fail": [],
+ "checks": {
+  "noleak va:.5": 0.0,
+  "noleak vn:1": 0.0,
+  "noleak pt:1": 0.0,
+  "noleak ptn:1": 0.0,
+  "noleak ptx:1": 0.0,
+  "noleak pw:.5": 0.0,
+  "noleak at:.5": 0.0,
+  "noleak ml:.5": 0.0,
+  "formula va:.5": 0.0,
+  "formula pt:1": 5.6431812112123225e-08,
+  "formula pw:.25": 0.0,
+  "formula ptx:1": 0.0,
+  "formula vn:1": 3.761513767130964e-08,
+  "formula ptn:1": 3.528172243250083e-08,
+  "mask other depths constant": true,
+  "fallback on zero past update": 1.0,
+  "loop-1 residuals rebuild h1": 1.3522131325771625e-07,
+  "p2-only leaves logits unchanged (Jacobi)": true,
+  "exact inputs == sequential": 5.614152769339853e-07,
+  "projection residual orthogonal": 2.1457672119140625e-06,
+  "zero source ignored": 0.0
+ }
+}

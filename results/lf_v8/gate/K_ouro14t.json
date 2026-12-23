@@ -1,0 +1,35 @@
+{
+ "fail": [],
+ "checks": {
+  "stale depths": [
+   2,
+   3
+  ],
+  "l0 K: layer 0 == re-evaluation": 2.2113155750957958e-07,
+  "latest K: layer 0 really stale": 1.1025774478912354,
+  "l0 K: other layers and fresh depths untouched": true,
+  "l0/K: V untouched": true,
+  "depth mask K": 0.0,
+  "dl:0 K == l0": 2.21131585931289e-07,
+  "info dl:1 K err by layer half": [
+   1.2465113401412964,
+   0.6936959028244019
+  ],
+  "l0 V: layer 0 == re-evaluation": 2.2083369799474895e-07,
+  "latest V: layer 0 really stale": 1.2512081861495972,
+  "l0 V: other layers and fresh depths untouched": true,
+  "l0/V: K untouched": true,
+  "depth mask V": 0.0,
+  "dl:0 V == l0": 2.208337406273131e-07,
+  "info dl:1 V err by layer half": [
+   2.235949754714966,
+   1.282300353050232
+  ],
+  "l0: current logits and states unchanged": true,
+  "dl:.5: current logits and states unchanged": true,
+  "cond: current logits and states unchanged": true,
+  "no stale depth: no-op, no projection": true,
+  "d=0 no-op K": 6.425796641451598e-07,
+  "d=0 no-op V": 6.324734727058967e-07
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "fail": [],
+ "checks": {
+  "a:0 == Jacobi": 0.0,
+  "pp:c:0:0 == Jacobi": 0.0,
+  "formula a:.5": 0.0,
+  "norm kept a:.5": 1.1920928955078125e-07,
+  "formula a:-.5": 0.0,
+  "norm kept a:-.5": 1.1920928955078125e-07,
+  "formula pp:c:.5:.25": 2.237019032236276e-07,
+  "norm kept pp:c:.5:.25": 1.1920928955078125e-07,
+  "formula pp:p:.5:0": 3.7124726759429905e-07,
+  "norm kept pp:p:.5:0": 1.1920928955078125e-07,
+  "masked T (all) == sequential": 7.830353752069641e-07,
+  "T is not online": true,
+  "A2 only: z3 moves, logits do not (a:.5/d2)": true,
+  "A2 only: z3 moves, logits do not (pp:c:.5:0/d2)": true,
+  "A2 only: z3 moves, logits do not (T/d2)": true,
+  "A3 only: z3 fixed, logits move": true
+ }
+}

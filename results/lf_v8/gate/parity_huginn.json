@@ -1,0 +1,17 @@
+{
+ "fail": [],
+ "checks": {
+  "parity w8s4|jac|c ": 0.0,
+  "parity w8s4|jac|c mix.5": 0.0,
+  "parity w8s4|ret|c ": 0.0,
+  "parity w8s4|ret|c mix.5": 0.0,
+  "parity w8s4|jac|geo ": 0.0,
+  "parity w8s4|jac|geo mix.5": 0.0,
+  "parity w8s4|jac|lin ": 0.0,
+  "parity w8s4|jac|lin mix.5": 0.0,
+  "parity w8s4|jac|cl ": 0.0,
+  "parity w8s4|jac|cl mix.5": 0.0,
+  "parity w4s2|jac|c ": 0.0,
+  "parity w4s2|jac|c mix.5": 0.0
+ }
+}

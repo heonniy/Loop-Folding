@@ -1,0 +1,47 @@
+{
+ "fail": [],
+ "checks": {
+  "seq K: max error vs native, tokens 1-8 / 41-48": [
+   1.128991243604105e-06,
+   1.014102508634096e-06
+  ],
+  "seq K: prefix never rewritten": true,
+  "seq V: max error vs native, tokens 1-8 / 41-48": [
+   1.795307184693229e-06,
+   2.7608471100393217e-06
+  ],
+  "seq V: prefix never rewritten": true,
+  "T+cond K: max error vs native, tokens 1-8 / 41-48": [
+   2.474695293130935e-06,
+   2.527227934479015e-06
+  ],
+  "T+cond K: prefix never rewritten": true,
+  "T+cond V: max error vs native, tokens 1-8 / 41-48": [
+   3.564664439181797e-06,
+   3.811639771811315e-06
+  ],
+  "T+cond V: prefix never rewritten": true,
+  "exact inputs K: max error vs native, tokens 1-8 / 41-48": [
+   2.7539397251530318e-06,
+   3.2733235002524452e-06
+  ],
+  "exact inputs K: prefix never rewritten": true,
+  "exact inputs V: max error vs native, tokens 1-8 / 41-48": [
+   4.926365363644436e-06,
+   4.68265079689445e-06
+  ],
+  "exact inputs V: prefix never rewritten": true,
+  "16 tokens '' K: history == per-token writes": true,
+  "'' K: nothing written ahead": 0.0,
+  "16 tokens '' V: history == per-token writes": true,
+  "'' V: nothing written ahead": 0.0,
+  "16 tokens 'l0' K: history == per-token writes": true,
+  "'l0' K: nothing written ahead": 0.0,
+  "16 tokens 'l0' V: history == per-token writes": true,
+  "'l0' V: nothing written ahead": 0.0,
+  "16 tokens 'dl:.5' K: history == per-token writes": true,
+  "'dl:.5' K: nothing written ahead": 0.0,
+  "16 tokens 'dl:.5' V: history == per-token writes": true,
+  "'dl:.5' V: nothing written ahead": 0.0
+ }
+}

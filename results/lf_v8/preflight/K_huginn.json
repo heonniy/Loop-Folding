@@ -1,0 +1,217 @@
+{
+ "wave": "K",
+ "model": "huginn",
+ "jobs": 16,
+ "fail": [],
+ "arms": [
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "seq_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 32,
+   "lanes": 32,
+   "extra": 0,
+   "online": true,
+   "body": "path:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "nomix_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4||||"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "base_own",
+   "control": "mix8_own",
+   "kind": "skip",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4||||mix0.5"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "mix8_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 8,
+   "lanes": 8,
+   "extra": 0,
+   "online": true,
+   "body": "path:24,25,26,27,28,29,30,31||||mix.5"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "l0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4|||l0|mix0.5"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "l0V_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4|||l0/V|mix0.5"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "l0K_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4|||l0/K|mix0.5"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "dl25_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4|||dl:.25|mix0.5"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "dl50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4|||dl:.5|mix0.5"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "dl100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4|||dl:1|mix0.5"
+  },
+  {
+   "job": "Kd_huginn_nat_0",
+   "arm": "dl50V_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "online": true,
+   "body": "w8s4|||dl:.5/V|mix0.5"
+  },
+  {
+   "job": "Ko_huginn_nat_0",
+   "arm": "cond_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "online": false,
+   "body": "w8s4|||cond|mix0.5"
+  },
+  {
+   "job": "Ko_huginn_nat_0",
+   "arm": "condV_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "online": false,
+   "body": "w8s4|||cond/V|mix0.5"
+  },
+  {
+   "job": "Ko_huginn_nat_0",
+   "arm": "condK_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "online": false,
+   "body": "w8s4|||cond/K|mix0.5"
+  },
+  {
+   "job": "Ko_huginn_nat_0",
+   "arm": "condE_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "online": false,
+   "body": "w8s4|||cond/d0-7|mix0.5"
+  },
+  {
+   "job": "Ko_huginn_nat_0",
+   "arm": "condM_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "online": false,
+   "body": "w8s4|||cond/d8-23|mix0.5"
+  },
+  {
+   "job": "Ko_huginn_nat_0",
+   "arm": "condL_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "online": false,
+   "body": "w8s4|||cond/d24-31|mix0.5"
+  },
+  {
+   "job": "Ko_huginn_nat_0",
+   "arm": "condl0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "online": false,
+   "body": "w8s4|||cond/l0|mix0.5"
+  },
+  {
+   "job": "Ko_huginn_nat_0",
+   "arm": "condlp_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "online": false,
+   "body": "w8s4|||cond/l+|mix0.5"
+  }
+ ]
+}

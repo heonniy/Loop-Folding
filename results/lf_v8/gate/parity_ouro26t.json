@@ -1,0 +1,13 @@
+{
+ "fail": [],
+ "checks": {
+  "parity O13|jac|c ": 0.0,
+  "parity O13|ret|c ": 0.0,
+  "parity O13|jac|geo ": 0.0,
+  "parity O13|jac|lin ": 0.0,
+  "parity O33|ret|c ": 0.0,
+  "parity O122|ret|c ": 0.0,
+  "parity path:0,1,2,3|| ": 0.0,
+  "parity path:0,3|| ": 0.0
+ }
+}

@@ -1,0 +1,21 @@
+{
+ "fail": [],
+ "checks": {
+  "graph == eager, 32 tokens: O13||||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13||||": 0.0,
+  "graph == eager, 32 tokens: O13|a:.5||l0|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13|a:.5||l0|": 0.0,
+  "graph == eager, 32 tokens: O13|pp:c:.5:0|pt:.5|dl:.5|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13|pp:c:.5:0|pt:.5|dl:.5|": 0.0,
+  "graph == eager, 32 tokens: O13||ptn:1||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13||ptn:1||": 0.0,
+  "graph == eager, 32 tokens: path:0,1,2,3||||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: path:0,1,2,3||||": 0.0,
+  "graph == eager, 32 tokens: O13|ret|||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13|ret|||": 0.0,
+  "graph == eager, 32 tokens: O13||at:.5||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13||at:.5||": 0.0,
+  "graph == eager, 32 tokens: path:0,3||||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: path:0,3||||": 0.0
+ }
+}
