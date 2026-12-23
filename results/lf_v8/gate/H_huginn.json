@@ -7,14 +7,19 @@
   "norm kept a:.5": 1.1920928955078125e-07,
   "formula a:-.5": 0.0,
   "norm kept a:-.5": 1.1920928955078125e-07,
-  "formula pp:c:.5:.25": 1.9274422413673165e-07,
+  "formula pp:c:.5:.25": 2.0538028877581382e-07,
   "norm kept pp:c:.5:.25": 1.1920928955078125e-07,
-  "formula pp:p:.5:0": 3.760461027013662e-07,
+  "formula pp:p:.5:0": 3.4033590168291994e-07,
   "norm kept pp:p:.5:0": 5.960464477539063e-08,
+  "formula pp:c:0:.5": 4.928746193400002e-07,
+  "norm kept pp:c:0:.5": 1.1920928955078125e-07,
+  "pp:c closed form == linear solver (one zero row)": 2.369385043721195e-08,
+  "pp:p closed form == linear solver (one zero row)": 3.048372221314821e-08,
   "masked T (all) == sequential": 1.4465398407992325e-06,
   "T is not online": true,
   "tail-only: round-1 commits fixed, later states move": true,
   "commit-only == both on round-1 commits": true,
-  "last round only": true
+  "last round only": true,
+  "info non-finite values in uninitialised native caches (max over sessions)": 0
  }
 }

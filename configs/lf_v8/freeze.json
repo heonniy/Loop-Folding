@@ -1,0 +1,72 @@
+{
+ "stage": "frozen before the test split was opened",
+ "dev": "C8: 48 documents per panel, 128 tokens",
+ "test": {
+  "split": "lf_v8 / test",
+  "docs_per_panel": 96,
+  "tokens": 256,
+  "history": "own",
+  "seed": 0
+ },
+ "selection_rule": "at most two combinations per model; primary = lowest mean over panels of paired dNLL vs base on dev 48 among combinations whose dNLL vs base is not significantly positive on either panel; secondary = next best simpler combination",
+ "decision": {
+  "unit": "document, paired bootstrap 2000, 95% CI, per panel; primary only, secondary is descriptive",
+  "D1_improves_base": "CI upper bound of dNLL(primary - base) < 0 on BOTH panels",
+  "D2_beats_sequential": "CI upper bound of dNLL(primary - time-matched sequential) < 0 on BOTH panels, separately for B1 and B8. LOSES if the lower bound is > 0 on any panel, otherwise INCONCLUSIVE",
+  "time_matched": "sequential arm of the same job with the largest median p50 <= 1.02 x the candidate's median p50 at the same batch size, context 2048",
+  "ouro": "D2 is evaluated against path03 (faster, 2 calls) and the loss vs sequential D4 is reported next to it",
+  "transfer": "t4* (W4/S2, mix 0.8) applies the Huginn primary unchanged; reported, not used for any choice"
+ },
+ "latency": "3 independent processes, shuffled arm order, one exclusive GPU per model; median of the three p50 values, range reported; arm_id join only",
+ "models": {
+  "ouro14t": {
+   "primary": "x001_own",
+   "secondary": [],
+   "arms": {
+    "seq_own": "path:0,1,2,3||||",
+    "p03_own": "path:0,3||||",
+    "p013_own": "path:0,1,3||||",
+    "O13r_own": "O13|ret|||",
+    "base_own": "O13||||",
+    "x001_own": "O13|||l0/V|"
+   }
+  },
+  "ouro26t": {
+   "primary": "x101_own",
+   "secondary": [
+    "x100_own"
+   ],
+   "arms": {
+    "seq_own": "path:0,1,2,3||||",
+    "p03_own": "path:0,3||||",
+    "p013_own": "path:0,1,3||||",
+    "O13r_own": "O13|ret|||",
+    "base_own": "O13||||",
+    "x101_own": "O13|pp:c:0:.5||dl:.25|",
+    "x100_own": "O13|pp:c:0:.5|||"
+   }
+  },
+  "huginn": {
+   "primary": "x011_own",
+   "secondary": [
+    "x001_own"
+   ],
+   "arms": {
+    "seq_own": "path:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||",
+    "mix8_own": "path:24,25,26,27,28,29,30,31||||mix.5",
+    "mix12_own": "path:20,21,22,23,24,25,26,27,28,29,30,31||||mix.5",
+    "mix13_own": "path:19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.5",
+    "mix16_own": "path:16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.5",
+    "mix20_own": "path:12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.5",
+    "base_own": "w8s4||||mix0.5",
+    "x011_own": "w8s4||ex:.25|dl:.5|mix0.5",
+    "x001_own": "w8s4|||dl:.5|mix0.5",
+    "t4base_own": "w4s2||||mix0.8",
+    "t4x011_own": "w4s2||ex:.25|dl:.5|mix0.8",
+    "t4s16_own": "path:16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.8",
+    "t4s20_own": "path:12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.8",
+    "t4s24_own": "path:8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.8"
+   }
+  }
+ }
+}

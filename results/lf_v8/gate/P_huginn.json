@@ -29,7 +29,8 @@
    "pred ex:.5"
   ],
   "exact inputs == sequential": 1.9244309896748746e-06,
-  "projection residual orthogonal": 2.384185791015625e-06,
-  "zero source ignored": 0.0
+  "projection residual orthogonal": 2.5779008865356445e-06,
+  "zero source ignored": 0.0,
+  "info non-finite values in uninitialised native caches (max over sessions)": 0
  }
 }

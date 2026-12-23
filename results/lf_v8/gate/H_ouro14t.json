@@ -7,15 +7,20 @@
   "norm kept a:.5": 0.0,
   "formula a:-.5": 0.0,
   "norm kept a:-.5": 1.1920928955078125e-07,
-  "formula pp:c:.5:.25": 1.4551255844708066e-07,
+  "formula pp:c:.5:.25": 1.452838489512942e-07,
   "norm kept pp:c:.5:.25": 0.0,
-  "formula pp:p:.5:0": 3.149251597278635e-07,
+  "formula pp:p:.5:0": 2.826004958933481e-07,
   "norm kept pp:p:.5:0": 5.960464477539063e-08,
+  "formula pp:c:0:.5": 4.000567628281715e-07,
+  "norm kept pp:c:0:.5": 1.1920928955078125e-07,
+  "pp:c closed form == linear solver (one zero row)": 2.369385043721195e-08,
+  "pp:p closed form == linear solver (one zero row)": 3.048372221314821e-08,
   "masked T (all) == sequential": 5.772749318566639e-07,
   "T is not online": true,
   "A2 only: z3 moves, logits do not (a:.5/d2)": true,
   "A2 only: z3 moves, logits do not (pp:c:.5:0/d2)": true,
   "A2 only: z3 moves, logits do not (T/d2)": true,
-  "A3 only: z3 fixed, logits move": true
+  "A3 only: z3 fixed, logits move": true,
+  "info non-finite values in uninitialised native caches (max over sessions)": 0
  }
 }

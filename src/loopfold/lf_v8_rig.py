@@ -127,7 +127,11 @@ def project_on(t, S, ridge=1e-6):
 
 def pp_response(d, u, up, which, g1, g2):
     """parallel / orthogonal damping of d relative to observed updates"""
-    P = project_on(d, [u] if which == "c" else ([up] if which == "p" else [u, up]))
+    if which == "b":
+        P = project_on(d, [u, up])
+    else:                                  # one direction: closed form of the same ridge solution, no linear solver per lane
+        s = unit(u if which == "c" else up)
+        P = s * ((s * d).sum(-1, keepdim=True) / (1 + 1e-6))
     return g1 * P + g2 * (d - P)
 
 

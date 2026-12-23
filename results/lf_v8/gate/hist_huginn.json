@@ -42,6 +42,7 @@
   "16 tokens 'dl:.5' K: history == per-token writes": true,
   "'dl:.5' K: nothing written ahead": 0.0,
   "16 tokens 'dl:.5' V: history == per-token writes": true,
-  "'dl:.5' V: nothing written ahead": 0.0
+  "'dl:.5' V: nothing written ahead": 0.0,
+  "info non-finite values in uninitialised native caches (max over sessions)": 0
  }
 }

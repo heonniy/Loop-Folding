@@ -17,6 +17,20 @@
   "static == dynamic kmax: O13||at:.5||": 0.0,
   "graph == eager, 32 tokens: path:0,3||||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
   "static == dynamic kmax: path:0,3||||": 0.0,
+  "graph == eager, 32 tokens: O13|||l0/V|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13|||l0/V|": 0.0,
+  "graph == eager, 32 tokens: O13||pt:.5/d3||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13||pt:.5/d3||": 0.0,
+  "graph == eager, 32 tokens: O13||pt:.5/d3|l0/V|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13||pt:.5/d3|l0/V|": 0.0,
+  "graph == eager, 32 tokens: O13|pp:c:0:.5|||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13|pp:c:0:.5|||": 0.0,
+  "graph == eager, 32 tokens: O13|pp:c:0:.5||l0/V|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13|pp:c:0:.5||l0/V|": 0.0,
+  "graph == eager, 32 tokens: O13|pp:c:0:.5|pt:.5/d3||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13|pp:c:0:.5|pt:.5/d3||": 0.0,
+  "graph == eager, 32 tokens: O13|pp:c:0:.5|pt:.5/d3|l0/V|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "static == dynamic kmax: O13|pp:c:0:.5|pt:.5/d3|l0/V|": 0.0,
   "info non-finite values in uninitialised native caches (max over sessions)": 0
  }
 }

@@ -92,5 +92,5 @@ def kvf():
 
 if __name__ == "__main__":
     for e in sys.argv[1].split(","):
-        J, T = {"kvf": kvf, "dg": dg}.get(e, lambda: table({"d48": "C8"}.get(e, e), "test" if e.startswith("test") else "dev"))()
+        J, T = {"kvf": kvf, "dg": dg}.get(e, lambda: table(e, "test" if e.startswith("test") else "dev"))()
         json.dump(J, open(f"analysis/lf_v8/{e}.json", "w"), indent=1); open(f"analysis/lf_v8/{e}.txt", "w").write("\n".join(T) + "\n"); print(e, len(T), "lines")

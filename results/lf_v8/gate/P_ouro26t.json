@@ -20,7 +20,8 @@
   "loop-1 residuals rebuild h1": 1.6897151056127768e-07,
   "p2-only leaves logits unchanged (Jacobi)": true,
   "exact inputs == sequential": 6.937655143701704e-07,
-  "projection residual orthogonal": 1.9669532775878906e-06,
-  "zero source ignored": 0.0
+  "projection residual orthogonal": 2.339482307434082e-06,
+  "zero source ignored": 0.0,
+  "info non-finite values in uninitialised native caches (max over sessions)": 0
  }
 }

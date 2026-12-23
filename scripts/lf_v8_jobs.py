@@ -62,8 +62,10 @@ def control(n, names):
         if h == "fk":
             return "base_own", "calls"
         return next(((x, "skip") for x in (f"p03_{h}", f"mix8_{h}") if x in names), None)
-    if b in ("seq", "p03", "p013", "mix8", "mix12", "mix16", "mix20", "last8", "last12"):
+    if b in ("seq", "p03", "p013", "mix8", "mix12", "mix13", "mix16", "mix20", "last8", "last12"):
         return (f"base_{h}", "ref")
+    if b.startswith("t4"):                 # W4/S2 transfer family
+        return (f"t4s16_{h}", "skip") if b == "t4base" else ((f"t4base_{h}", "ref") if b.startswith("t4s") else (f"t4base_{h}", "calls"))
     c = f"base_{h}"
     return (c, "calls") if c in names else None
 
@@ -104,11 +106,10 @@ def lines(w):
                 B = arms(m, "H", {k: H_H[k] for k in ("ret", "a50", "am50", *GR)}, ("own",))
             for t, z in (("dgP", A), ("dgH", B)):
                 r(t, z, f"--diag --N {96 if o else 48} " + ("--dtype fp32" if o else ""), bd=min(bd, 4))
-        if w in ("C8", "d48", "test"):
+        if w in ("C8", "test"):
             F = json.load(open("configs/lf_v8/select.json" if w != "test" else "configs/lf_v8/freeze.json"))["models"][m]
             A = [f"{n}={b}" for n, b in F["arms"].items()]
-            if w == "C8": r("C8", A)
-            if w == "d48": r("C8", A, shards=[(16 + k, n) for k, n in ([(0, 32)] if o else [(j, 4) for j in range(0, 32, 4)])])
+            if w == "C8": r("C8", A, shards=[(0, 16), (16, 16), (32, 16)] if o else [(k, 4) for k in range(0, 48, 4)])   # all 8 combinations on the 48-document set
             if w == "test": r("test", A, "--role test --split lf_v8 --N 256", shards=[(k, 16) for k in range(0, 96, 16)])
     return J
 

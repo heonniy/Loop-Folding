@@ -121,7 +121,7 @@ def H():
     for z0 in ("a:0", "pp:c:0:0"):
         s = one(f"{SC}|{z0}|||{MX}"); d = max(rel(s.xc, base.xc), rel(s.lg, base.lg)); check(f"{z0} == Jacobi", d, d < 2e-5)
     # formulas on the first folded round, rebuilt from the evaluated inputs / outputs
-    for h, f in (("a:.5", lambda d, u, up: .5 * d), ("a:-.5", lambda d, u, up: -.5 * d), ("pp:c:.5:.25", lambda d, u, up: .5 * (P1(d, u)) + .25 * (d - P1(d, u))), ("pp:p:.5:0", lambda d, u, up: .5 * P1(d, up))):
+    for h, f in (("a:.5", lambda d, u, up: .5 * d), ("a:-.5", lambda d, u, up: -.5 * d), ("pp:c:.5:.25", lambda d, u, up: .5 * (P1(d, u)) + .25 * (d - P1(d, u))), ("pp:p:.5:0", lambda d, u, up: .5 * P1(d, up)), ("pp:c:0:.5", lambda d, u, up: .5 * (d - P1(d, u)))):
         s = S(f"{SC}|{h}|||{MX}"); rec = []; g0 = s.r.group
         s.r.group = lambda i, X, *r, **k: (rec.append((i, X.clone(), g0(i, X, *r, **k))), rec[-1][2])[1]
         P1 = lambda x, y: (x * unit(y)).sum(-1, keepdim=True) * unit(y)  # noqa
@@ -130,6 +130,10 @@ def H():
             y = Y[j]; q = y + f(z[j] - X[j], y - X[j], Y[j - 1] - X[j - 1]); z.append(V.retract(q, y) if V.NORM["on"] else q)
         S_ = w[1][2]; d = max(rel(s.xc[a_ + j], z[j]) for j in range(1, S_ + 1)); check(f"formula {h}", d, d < 1e-4)
         nd = max(abs(float((V.rms_g(z[j + 1]) / V.rms_g(Y[j]) - 1).abs().max())) for j in range(1, X.shape[0])); check(f"norm kept {h}", nd, nd < 1e-4); s.close()
+    from loopfold.lf_v8_rig import pp_response, project_on
+    g = torch.Generator(device="cuda").manual_seed(1); d_, u_, w_ = (torch.randn(4, 5280, device="cuda", generator=g) for _ in range(3)); u_[3] = 0
+    for c_, z_ in (("c", u_), ("p", w_)):
+        old = project_on(d_, [z_]); e_ = rel(pp_response(d_, u_, w_, c_, .5, .25), .5 * old + .25 * (d_ - old)); check(f"pp:{c_} closed form == linear solver (one zero row)", e_, e_ < 1e-5)
     t = one(f"{SC}|T/r0-99|||{MX}"); q = one(f"{SEQ}||||{MX}"); d = rel(t.xc, q.xc); check("masked T (all) == sequential", d, d < 2e-3); check("T is not online", not t.r.arm.online, not t.r.arm.online)
     if O:
         for h in ("a:.5/d2", "pp:c:.5:0/d2", "T/d2"):
@@ -189,6 +193,7 @@ def hist():
 def graph():
     n = 32
     arms = [f"{SC}||||{MX}", f"{SC}|a:.5||l0|{MX}", f"{SC}|pp:c:.5:0|pt:.5|dl:.5|{MX}", f"{SC}||ptn:1||{MX}", f"{SEQ}||||{MX}"] + (["O13|ret|||", "O13||at:.5||", "path:0,3||||"] if O else ["w8s4||ex:.5||mix.5", "w4s2||||mix.8", "w8s4||||"])
+    if os.path.exists("configs/lf_v8/select.json"): arms += [b for k, b in json.load(open("configs/lf_v8/select.json"))["models"][a.model]["arms"].items() if k[0] == "x"]   # every selected combination
     for arm in arms:
         kb = ((max(len(p) for _, p, _ in docs) + n + 15) // 16) * 16 + 16; e, g, d = S(arm, pad=kb + 8), S(arm, pad=kb + 8), S(arm, pad=kb + 8)
         assert e.r.arm.online

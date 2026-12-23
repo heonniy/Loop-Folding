@@ -30,6 +30,7 @@
   "cond: current logits and states unchanged": true,
   "no stale depth: no-op, no projection": true,
   "d=0 no-op K": 5.57965790903836e-07,
-  "d=0 no-op V": 8.514591627317714e-07
+  "d=0 no-op V": 8.514591627317714e-07,
+  "info non-finite values in uninitialised native caches (max over sessions)": 0
  }
 }

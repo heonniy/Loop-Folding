@@ -8,6 +8,7 @@
   "parity O33|ret|c ": 0.0,
   "parity O122|ret|c ": 0.0,
   "parity path:0,1,2,3|| ": 0.0,
-  "parity path:0,3|| ": 0.0
+  "parity path:0,3|| ": 0.0,
+  "info non-finite values in uninitialised native caches (max over sessions)": 0
  }
 }
