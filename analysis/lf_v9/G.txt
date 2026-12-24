@@ -1,0 +1,102 @@
+
+## ouro14t nat: docs 16 tokens 2048
+base_nat     PPLx 1.0560 [1.0346,1.0796] KL 8.83e-02 top1 0.877 hD 0.270 | vs p03_nat: dNLL +0.0001 [-0.0001,+0.0002]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+seq_nat      PPLx 0.9996 [0.9980,1.0011] KL 5.44e-04 top1 0.989 hD 0.016 | vs base_nat: dNLL -0.0549 [-0.0777,-0.0326]* KLx 0.01 [0.01,0.01]
+p03_nat      PPLx 1.0559 [1.0350,1.0793] KL 8.83e-02 top1 0.877 hD 0.270 | vs base_nat: dNLL -0.0001 [-0.0002,+0.0000]  KLx 1.00 [1.00,1.00]
+p013_nat     PPLx 1.0090 [1.0006,1.0162] KL 2.02e-02 top1 0.941 hD 0.138 | vs base_nat: dNLL -0.0455 [-0.0638,-0.0272]* KLx 0.23 [0.21,0.25]
+v8_nat       PPLx 1.0560 [1.0337,1.0796] KL 8.83e-02 top1 0.877 hD 0.270 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n0_nat       PPLx 1.0560 [1.0331,1.0798] KL 8.83e-02 top1 0.877 hD 0.270 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] fb 0.008 pres1 0.68 plen 0.59 psim 0.63 cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n12_nat      PPLx 1.0537 [1.0316,1.0763] KL 8.49e-02 top1 0.879 hD 0.265 | vs base_nat: dNLL -0.0022 [-0.0048,+0.0004]  KLx 0.96 [0.93,0.99] fb 0.008 pres1 0.68 plen 0.59 psim 0.63 cos_h2 0.44 rat_h2 0.09 cos_y3 0.44 rat_y3 0.07
+n25_nat      PPLx 1.0536 [1.0320,1.0757] KL 8.48e-02 top1 0.880 hD 0.262 | vs base_nat: dNLL -0.0023 [-0.0065,+0.0019]  KLx 0.96 [0.90,1.01] fb 0.008 pres1 0.68 plen 0.59 psim 0.63 cos_h2 0.44 rat_h2 0.17 cos_y3 0.44 rat_y3 0.15
+n50_nat      PPLx 1.0619 [1.0347,1.0935] KL 9.42e-02 top1 0.879 hD 0.266 | vs base_nat: dNLL +0.0056 [-0.0048,+0.0176]  KLx 1.07 [0.95,1.18] fb 0.008 pres1 0.68 plen 0.59 psim 0.63 cos_h2 0.44 rat_h2 0.35 cos_y3 0.44 rat_y3 0.29
+n100_nat     PPLx 1.1255 [1.0759,1.1985] KL 1.57e-01 top1 0.857 hD 0.302 | vs base_nat: dNLL +0.0637 [+0.0271,+0.1103]* KLx 1.77 [1.41,2.14] fb 0.008 pres1 0.68 plen 0.59 psim 0.63 cos_h2 0.44 rat_h2 0.69 cos_y3 0.44 rat_y3 0.59
+x0_nat       PPLx 1.0560 [1.0342,1.0783] KL 8.83e-02 top1 0.877 hD 0.270 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+x12_nat      PPLx 1.0593 [1.0368,1.0827] KL 9.03e-02 top1 0.873 hD 0.274 | vs base_nat: dNLL +0.0031 [-0.0002,+0.0065]  KLx 1.02 [1.00,1.04] cos_h2 0.09 rat_h2 0.08 cos_y3 0.10 rat_y3 0.07
+x25_nat      PPLx 1.0654 [1.0432,1.0890] KL 9.56e-02 top1 0.868 hD 0.280 | vs base_nat: dNLL +0.0089 [+0.0030,+0.0159]* KLx 1.08 [1.04,1.13] cos_h2 0.09 rat_h2 0.16 cos_y3 0.10 rat_y3 0.13
+x50_nat      PPLx 1.0844 [1.0604,1.1068] KL 1.10e-01 top1 0.862 hD 0.299 | vs base_nat: dNLL +0.0265 [+0.0162,+0.0372]* KLx 1.25 [1.18,1.33] cos_h2 0.09 rat_h2 0.32 cos_y3 0.10 rat_y3 0.27
+x100_nat     PPLx 1.1620 [1.1298,1.1961] KL 1.74e-01 top1 0.832 hD 0.382 | vs base_nat: dNLL +0.0957 [+0.0718,+0.1181]* KLx 1.97 [1.81,2.18] cos_h2 0.09 rat_h2 0.63 cos_y3 0.10 rat_y3 0.54
+
+## ouro14t sol: docs 16 tokens 1452
+base_nat     PPLx 1.0071 [0.9942,1.0205] KL 1.97e-02 top1 0.966 hD 0.255 | vs p03_nat: dNLL -0.0000 [-0.0002,+0.0001]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+seq_nat      PPLx 0.9994 [0.9981,1.0008] KL 2.74e-04 top1 0.997 hD 0.016 | vs base_nat: dNLL -0.0076 [-0.0214,+0.0050]  KLx 0.01 [0.01,0.02]
+p03_nat      PPLx 1.0071 [0.9936,1.0205] KL 1.97e-02 top1 0.966 hD 0.255 | vs base_nat: dNLL +0.0000 [-0.0001,+0.0002]  KLx 1.00 [1.00,1.00]
+p013_nat     PPLx 1.0005 [0.9935,1.0077] KL 5.88e-03 top1 0.977 hD 0.137 | vs base_nat: dNLL -0.0065 [-0.0148,+0.0022]  KLx 0.30 [0.26,0.33]
+v8_nat       PPLx 1.0071 [0.9944,1.0207] KL 1.97e-02 top1 0.966 hD 0.255 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n0_nat       PPLx 1.0071 [0.9945,1.0207] KL 1.97e-02 top1 0.966 hD 0.255 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] fb 0.011 pres1 0.64 plen 0.38 psim 0.67 cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n12_nat      PPLx 1.0069 [0.9933,1.0205] KL 1.91e-02 top1 0.969 hD 0.251 | vs base_nat: dNLL -0.0002 [-0.0015,+0.0014]  KLx 0.97 [0.96,0.98] fb 0.011 pres1 0.64 plen 0.38 psim 0.67 cos_h2 0.42 rat_h2 0.08 cos_y3 0.43 rat_y3 0.07
+n25_nat      PPLx 1.0067 [0.9937,1.0198] KL 1.88e-02 top1 0.970 hD 0.247 | vs base_nat: dNLL -0.0004 [-0.0028,+0.0020]  KLx 0.95 [0.93,0.97] fb 0.011 pres1 0.64 plen 0.38 psim 0.67 cos_h2 0.42 rat_h2 0.17 cos_y3 0.43 rat_y3 0.15
+n50_nat      PPLx 1.0077 [0.9941,1.0223] KL 1.89e-02 top1 0.969 hD 0.243 | vs base_nat: dNLL +0.0007 [-0.0030,+0.0046]  KLx 0.96 [0.93,0.99] fb 0.011 pres1 0.64 plen 0.38 psim 0.67 cos_h2 0.42 rat_h2 0.34 cos_y3 0.43 rat_y3 0.30
+n100_nat     PPLx 1.0130 [0.9955,1.0306] KL 2.43e-02 top1 0.965 hD 0.253 | vs base_nat: dNLL +0.0059 [-0.0025,+0.0141]  KLx 1.23 [1.13,1.33] fb 0.011 pres1 0.64 plen 0.38 psim 0.67 cos_h2 0.42 rat_h2 0.67 cos_y3 0.43 rat_y3 0.59
+x0_nat       PPLx 1.0071 [0.9946,1.0208] KL 1.97e-02 top1 0.966 hD 0.255 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+x12_nat      PPLx 1.0089 [0.9963,1.0232] KL 1.95e-02 top1 0.964 hD 0.256 | vs base_nat: dNLL +0.0018 [+0.0005,+0.0031]* KLx 0.99 [0.97,1.01] cos_h2 -0.10 rat_h2 0.08 cos_y3 -0.11 rat_y3 0.07
+x25_nat      PPLx 1.0109 [0.9988,1.0249] KL 2.00e-02 top1 0.965 hD 0.258 | vs base_nat: dNLL +0.0038 [+0.0017,+0.0063]* KLx 1.02 [0.99,1.04] cos_h2 -0.10 rat_h2 0.17 cos_y3 -0.11 rat_y3 0.15
+x50_nat      PPLx 1.0191 [1.0057,1.0324] KL 2.30e-02 top1 0.961 hD 0.269 | vs base_nat: dNLL +0.0119 [+0.0075,+0.0163]* KLx 1.17 [1.11,1.22] cos_h2 -0.10 rat_h2 0.34 cos_y3 -0.11 rat_y3 0.30
+x100_nat     PPLx 1.0549 [1.0345,1.0749] KL 5.06e-02 top1 0.934 hD 0.347 | vs base_nat: dNLL +0.0464 [+0.0329,+0.0616]* KLx 2.56 [2.32,2.82] cos_h2 -0.10 rat_h2 0.68 cos_y3 -0.11 rat_y3 0.60
+
+## ouro26t nat: docs 16 tokens 2048
+base_nat     PPLx 1.0122 [0.9924,1.0343] KL 5.63e-02 top1 0.916 hD 0.219 | vs p03_nat: dNLL -0.0001 [-0.0004,+0.0002]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+seq_nat      PPLx 1.0002 [0.9987,1.0017] KL 4.94e-04 top1 0.987 hD 0.017 | vs base_nat: dNLL -0.0120 [-0.0325,+0.0074]  KLx 0.01 [0.01,0.01]
+p03_nat      PPLx 1.0124 [0.9925,1.0342] KL 5.63e-02 top1 0.916 hD 0.219 | vs base_nat: dNLL +0.0001 [-0.0002,+0.0004]  KLx 1.00 [1.00,1.00]
+p013_nat     PPLx 0.9957 [0.9873,1.0044] KL 1.26e-02 top1 0.957 hD 0.111 | vs base_nat: dNLL -0.0164 [-0.0358,+0.0007]  KLx 0.22 [0.20,0.25]
+v8_nat       PPLx 1.0062 [0.9884,1.0244] KL 5.12e-02 top1 0.917 hD 0.225 | vs base_nat: dNLL -0.0060 [-0.0121,+0.0007]  KLx 0.91 [0.86,0.96] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n0_nat       PPLx 1.0122 [0.9921,1.0341] KL 5.63e-02 top1 0.916 hD 0.219 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] fb 0.008 pres1 0.69 plen 0.49 psim 0.62 cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n12_nat      PPLx 1.0104 [0.9916,1.0314] KL 5.69e-02 top1 0.915 hD 0.217 | vs base_nat: dNLL -0.0018 [-0.0056,+0.0012]  KLx 1.01 [0.96,1.05] fb 0.008 pres1 0.69 plen 0.49 psim 0.62 cos_h2 0.49 rat_h2 0.09 cos_y3 0.51 rat_y3 0.07
+n25_nat      PPLx 1.0140 [0.9943,1.0358] KL 6.17e-02 top1 0.918 hD 0.217 | vs base_nat: dNLL +0.0017 [-0.0021,+0.0054]  KLx 1.10 [1.00,1.19] fb 0.008 pres1 0.69 plen 0.49 psim 0.62 cos_h2 0.49 rat_h2 0.18 cos_y3 0.51 rat_y3 0.15
+n50_nat      PPLx 1.0297 [1.0051,1.0619] KL 7.76e-02 top1 0.910 hD 0.222 | vs base_nat: dNLL +0.0171 [+0.0056,+0.0302]* KLx 1.38 [1.14,1.58] fb 0.008 pres1 0.69 plen 0.49 psim 0.62 cos_h2 0.49 rat_h2 0.35 cos_y3 0.51 rat_y3 0.30
+n100_nat     PPLx 1.0653 [1.0280,1.1084] KL 1.14e-01 top1 0.893 hD 0.249 | vs base_nat: dNLL +0.0511 [+0.0265,+0.0786]* KLx 2.03 [1.68,2.37] fb 0.008 pres1 0.69 plen 0.49 psim 0.62 cos_h2 0.49 rat_h2 0.70 cos_y3 0.51 rat_y3 0.59
+x0_nat       PPLx 1.0122 [0.9921,1.0340] KL 5.63e-02 top1 0.916 hD 0.219 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+x12_nat      PPLx 1.0132 [0.9952,1.0344] KL 5.54e-02 top1 0.910 hD 0.225 | vs base_nat: dNLL +0.0010 [-0.0025,+0.0042]  KLx 0.98 [0.96,1.00] cos_h2 0.05 rat_h2 0.10 cos_y3 0.03 rat_y3 0.09
+x25_nat      PPLx 1.0187 [0.9988,1.0419] KL 5.68e-02 top1 0.912 hD 0.234 | vs base_nat: dNLL +0.0064 [+0.0002,+0.0130]* KLx 1.01 [0.96,1.05] cos_h2 0.05 rat_h2 0.20 cos_y3 0.03 rat_y3 0.17
+x50_nat      PPLx 1.0298 [1.0061,1.0564] KL 6.60e-02 top1 0.906 hD 0.259 | vs base_nat: dNLL +0.0172 [+0.0055,+0.0279]* KLx 1.17 [1.10,1.25] cos_h2 0.05 rat_h2 0.41 cos_y3 0.03 rat_y3 0.34
+x100_nat     PPLx 1.1530 [1.1096,1.2063] KL 1.76e-01 top1 0.825 hD 0.419 | vs base_nat: dNLL +0.1302 [+0.1052,+0.1599]* KLx 3.12 [2.72,3.65] cos_h2 0.05 rat_h2 0.82 cos_y3 0.03 rat_y3 0.68
+
+## ouro26t sol: docs 16 tokens 1452
+base_nat     PPLx 1.0021 [0.9908,1.0117] KL 1.26e-02 top1 0.972 hD 0.203 | vs p03_nat: dNLL +0.0000 [-0.0001,+0.0001]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+seq_nat      PPLx 1.0010 [0.9998,1.0023] KL 2.50e-04 top1 0.995 hD 0.017 | vs base_nat: dNLL -0.0011 [-0.0108,+0.0100]  KLx 0.02 [0.02,0.02]
+p03_nat      PPLx 1.0021 [0.9906,1.0117] KL 1.26e-02 top1 0.972 hD 0.203 | vs base_nat: dNLL -0.0000 [-0.0001,+0.0001]  KLx 1.00 [1.00,1.00]
+p013_nat     PPLx 1.0017 [0.9980,1.0057] KL 2.84e-03 top1 0.990 hD 0.106 | vs base_nat: dNLL -0.0005 [-0.0091,+0.0094]  KLx 0.23 [0.19,0.27]
+v8_nat       PPLx 0.9930 [0.9811,1.0026] KL 1.20e-02 top1 0.977 hD 0.204 | vs base_nat: dNLL -0.0092 [-0.0152,-0.0041]* KLx 0.95 [0.87,1.05] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n0_nat       PPLx 1.0021 [0.9914,1.0121] KL 1.26e-02 top1 0.972 hD 0.203 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] fb 0.011 pres1 0.64 plen 0.41 psim 0.67 cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n12_nat      PPLx 1.0013 [0.9898,1.0109] KL 1.22e-02 top1 0.975 hD 0.200 | vs base_nat: dNLL -0.0008 [-0.0030,+0.0013]  KLx 0.97 [0.94,0.99] fb 0.011 pres1 0.64 plen 0.41 psim 0.67 cos_h2 0.60 rat_h2 0.09 cos_y3 0.64 rat_y3 0.08
+n25_nat      PPLx 1.0009 [0.9906,1.0102] KL 1.21e-02 top1 0.977 hD 0.197 | vs base_nat: dNLL -0.0012 [-0.0036,+0.0012]  KLx 0.96 [0.92,0.99] fb 0.011 pres1 0.64 plen 0.41 psim 0.67 cos_h2 0.60 rat_h2 0.19 cos_y3 0.64 rat_y3 0.16
+n50_nat      PPLx 1.0007 [0.9894,1.0108] KL 1.24e-02 top1 0.978 hD 0.195 | vs base_nat: dNLL -0.0014 [-0.0045,+0.0018]  KLx 0.99 [0.92,1.04] fb 0.011 pres1 0.64 plen 0.41 psim 0.67 cos_h2 0.60 rat_h2 0.37 cos_y3 0.64 rat_y3 0.31
+n100_nat     PPLx 1.0020 [0.9907,1.0131] KL 1.56e-02 top1 0.971 hD 0.203 | vs base_nat: dNLL -0.0001 [-0.0054,+0.0054]  KLx 1.24 [1.11,1.35] fb 0.011 pres1 0.64 plen 0.41 psim 0.67 cos_h2 0.60 rat_h2 0.74 cos_y3 0.64 rat_y3 0.62
+x0_nat       PPLx 1.0021 [0.9910,1.0118] KL 1.26e-02 top1 0.972 hD 0.203 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+x12_nat      PPLx 1.0023 [0.9909,1.0118] KL 1.30e-02 top1 0.973 hD 0.210 | vs base_nat: dNLL +0.0002 [-0.0025,+0.0027]  KLx 1.03 [1.00,1.05] cos_h2 -0.15 rat_h2 0.11 cos_y3 -0.16 rat_y3 0.09
+x25_nat      PPLx 1.0029 [0.9916,1.0120] KL 1.43e-02 top1 0.972 hD 0.224 | vs base_nat: dNLL +0.0008 [-0.0028,+0.0040]  KLx 1.14 [1.07,1.20] cos_h2 -0.15 rat_h2 0.21 cos_y3 -0.16 rat_y3 0.18
+x50_nat      PPLx 1.0063 [0.9921,1.0164] KL 1.95e-02 top1 0.961 hD 0.257 | vs base_nat: dNLL +0.0042 [-0.0027,+0.0105]  KLx 1.55 [1.40,1.74] cos_h2 -0.15 rat_h2 0.42 cos_y3 -0.16 rat_y3 0.36
+x100_nat     PPLx 1.0868 [1.0526,1.1243] KL 7.89e-02 top1 0.925 hD 0.463 | vs base_nat: dNLL +0.0811 [+0.0538,+0.1115]* KLx 6.26 [5.37,7.18] cos_h2 -0.15 rat_h2 0.85 cos_y3 -0.16 rat_y3 0.71
+
+## huginn nat: docs 16 tokens 2048
+base_nat     PPLx 1.0085 [1.0016,1.0155] KL 1.27e-02 top1 0.953 hD 0.144 | vs mix8_nat: dNLL +0.0008 [-0.0034,+0.0046]  KLx 1.25 [1.14,1.39] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+seq_nat      PPLx 1.0002 [0.9988,1.0016] KL 3.13e-04 top1 0.991 hD 0.013 | vs base_nat: dNLL -0.0083 [-0.0153,-0.0004]* KLx 0.02 [0.02,0.03]
+mix8_nat     PPLx 1.0077 [0.9997,1.0156] KL 1.02e-02 top1 0.958 hD 0.120 | vs base_nat: dNLL -0.0008 [-0.0048,+0.0033]  KLx 0.80 [0.72,0.88]
+mix13_nat    PPLx 0.9986 [0.9959,1.0010] KL 1.39e-03 top1 0.984 hD 0.034 | vs base_nat: dNLL -0.0098 [-0.0159,-0.0031]* KLx 0.11 [0.09,0.13]
+plain_nat    PPLx 1.0107 [1.0024,1.0184] KL 1.29e-02 top1 0.950 hD 0.146 | vs base_nat: dNLL +0.0022 [+0.0000,+0.0045]* KLx 1.01 [0.96,1.05] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n0_nat       PPLx 1.0085 [1.0011,1.0153] KL 1.27e-02 top1 0.953 hD 0.144 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] fb 0.062 pres1 0.86 plen 0.45 psim 0.40 cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n12_nat      PPLx 1.0084 [1.0015,1.0159] KL 1.25e-02 top1 0.955 hD 0.143 | vs base_nat: dNLL -0.0001 [-0.0015,+0.0014]  KLx 0.98 [0.97,0.99] fb 0.062 pres1 0.86 plen 0.45 psim 0.40 cos_h2 0.52 rat_h2 0.06 cos_y3 0.45 rat_y3 0.06
+n25_nat      PPLx 1.0087 [1.0013,1.0161] KL 1.25e-02 top1 0.954 hD 0.142 | vs base_nat: dNLL +0.0002 [-0.0015,+0.0018]  KLx 0.98 [0.96,1.00] fb 0.062 pres1 0.86 plen 0.45 psim 0.40 cos_h2 0.52 rat_h2 0.12 cos_y3 0.45 rat_y3 0.12
+n50_nat      PPLx 1.0085 [1.0012,1.0160] KL 1.22e-02 top1 0.954 hD 0.141 | vs base_nat: dNLL -0.0000 [-0.0016,+0.0016]  KLx 0.96 [0.91,0.99] fb 0.062 pres1 0.86 plen 0.45 psim 0.40 cos_h2 0.52 rat_h2 0.25 cos_y3 0.44 rat_y3 0.24
+n100_nat     PPLx 1.0102 [1.0027,1.0172] KL 1.21e-02 top1 0.958 hD 0.141 | vs base_nat: dNLL +0.0017 [+0.0000,+0.0035]* KLx 0.95 [0.87,1.00] fb 0.062 pres1 0.86 plen 0.45 psim 0.40 cos_h2 0.52 rat_h2 0.49 cos_y3 0.41 rat_y3 0.47
+x0_nat       PPLx 1.0085 [1.0015,1.0155] KL 1.27e-02 top1 0.953 hD 0.144 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+x12_nat      PPLx 1.0082 [1.0013,1.0155] KL 1.28e-02 top1 0.958 hD 0.145 | vs base_nat: dNLL -0.0003 [-0.0017,+0.0009]  KLx 1.00 [0.99,1.02] cos_h2 0.48 rat_h2 0.08 cos_y3 0.45 rat_y3 0.08
+x25_nat      PPLx 1.0086 [1.0013,1.0157] KL 1.29e-02 top1 0.953 hD 0.145 | vs base_nat: dNLL +0.0001 [-0.0017,+0.0016]  KLx 1.01 [1.00,1.03] cos_h2 0.48 rat_h2 0.16 cos_y3 0.45 rat_y3 0.15
+x50_nat      PPLx 1.0094 [1.0020,1.0165] KL 1.33e-02 top1 0.952 hD 0.148 | vs base_nat: dNLL +0.0009 [-0.0013,+0.0031]  KLx 1.05 [1.02,1.07] cos_h2 0.48 rat_h2 0.31 cos_y3 0.45 rat_y3 0.28
+x100_nat     PPLx 1.0128 [1.0048,1.0208] KL 1.50e-02 top1 0.948 hD 0.158 | vs base_nat: dNLL +0.0042 [+0.0009,+0.0073]* KLx 1.18 [1.12,1.24] cos_h2 0.48 rat_h2 0.63 cos_y3 0.45 rat_y3 0.52
+
+## huginn sol: docs 12 tokens 915
+base_nat     PPLx 0.9946 [0.9815,1.0056] KL 1.41e-02 top1 0.958 hD 0.187 | vs mix8_nat: dNLL +0.0034 [-0.0010,+0.0074]  KLx 1.60 [1.49,1.72] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+seq_nat      PPLx 1.0001 [0.9989,1.0014] KL 2.31e-04 top1 0.993 hD 0.014 | vs base_nat: dNLL +0.0055 [-0.0051,+0.0186]  KLx 0.02 [0.01,0.02]
+mix8_nat     PPLx 0.9912 [0.9805,1.0003] KL 8.79e-03 top1 0.967 hD 0.143 | vs base_nat: dNLL -0.0034 [-0.0075,+0.0012]  KLx 0.63 [0.58,0.67]
+mix13_nat    PPLx 0.9936 [0.9876,0.9985] KL 1.08e-03 top1 0.986 hD 0.043 | vs base_nat: dNLL -0.0009 [-0.0082,+0.0081]  KLx 0.08 [0.06,0.10]
+plain_nat    PPLx 0.9926 [0.9781,1.0049] KL 1.53e-02 top1 0.958 hD 0.193 | vs base_nat: dNLL -0.0020 [-0.0065,+0.0015]  KLx 1.08 [1.04,1.12] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n0_nat       PPLx 0.9946 [0.9820,1.0056] KL 1.41e-02 top1 0.958 hD 0.187 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] fb 0.099 pres1 0.79 plen 0.56 psim 0.49 cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+n12_nat      PPLx 0.9953 [0.9829,1.0065] KL 1.39e-02 top1 0.960 hD 0.185 | vs base_nat: dNLL +0.0007 [-0.0010,+0.0025]  KLx 0.99 [0.96,1.01] fb 0.099 pres1 0.79 plen 0.56 psim 0.49 cos_h2 0.62 rat_h2 0.07 cos_y3 0.52 rat_y3 0.07
+n25_nat      PPLx 0.9962 [0.9831,1.0081] KL 1.40e-02 top1 0.963 hD 0.184 | vs base_nat: dNLL +0.0016 [-0.0005,+0.0036]  KLx 0.99 [0.97,1.02] fb 0.099 pres1 0.79 plen 0.56 psim 0.49 cos_h2 0.62 rat_h2 0.15 cos_y3 0.52 rat_y3 0.15
+n50_nat      PPLx 0.9943 [0.9819,1.0053] KL 1.36e-02 top1 0.961 hD 0.182 | vs base_nat: dNLL -0.0003 [-0.0021,+0.0017]  KLx 0.97 [0.94,1.01] fb 0.099 pres1 0.79 plen 0.56 psim 0.49 cos_h2 0.62 rat_h2 0.29 cos_y3 0.50 rat_y3 0.29
+n100_nat     PPLx 0.9972 [0.9847,1.0074] KL 1.38e-02 top1 0.962 hD 0.182 | vs base_nat: dNLL +0.0027 [+0.0003,+0.0053]* KLx 0.98 [0.93,1.04] fb 0.099 pres1 0.79 plen 0.56 psim 0.49 cos_h2 0.62 rat_h2 0.59 cos_y3 0.46 rat_y3 0.56
+x0_nat       PPLx 0.9946 [0.9822,1.0055] KL 1.41e-02 top1 0.958 hD 0.187 | vs base_nat: dNLL +0.0000 [+0.0000,+0.0000]  KLx 1.00 [1.00,1.00] cos_h2 0.00 rat_h2 0.00 cos_y3 0.00 rat_y3 0.00
+x12_nat      PPLx 0.9949 [0.9819,1.0058] KL 1.42e-02 top1 0.961 hD 0.187 | vs base_nat: dNLL +0.0004 [-0.0019,+0.0022]  KLx 1.01 [1.00,1.03] cos_h2 0.46 rat_h2 0.07 cos_y3 0.43 rat_y3 0.07
+x25_nat      PPLx 0.9933 [0.9801,1.0043] KL 1.42e-02 top1 0.957 hD 0.188 | vs base_nat: dNLL -0.0013 [-0.0036,+0.0003]  KLx 1.01 [0.99,1.04] cos_h2 0.46 rat_h2 0.15 cos_y3 0.43 rat_y3 0.14
+x50_nat      PPLx 0.9938 [0.9795,1.0069] KL 1.46e-02 top1 0.955 hD 0.190 | vs base_nat: dNLL -0.0007 [-0.0051,+0.0023]  KLx 1.04 [1.01,1.07] cos_h2 0.46 rat_h2 0.30 cos_y3 0.44 rat_y3 0.28
+x100_nat     PPLx 0.9943 [0.9781,1.0075] KL 1.61e-02 top1 0.956 hD 0.198 | vs base_nat: dNLL -0.0003 [-0.0059,+0.0043]  KLx 1.14 [1.10,1.20] cos_h2 0.46 rat_h2 0.60 cos_y3 0.45 rat_y3 0.51

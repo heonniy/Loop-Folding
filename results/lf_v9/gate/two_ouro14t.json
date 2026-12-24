@@ -1,0 +1,30 @@
+{
+ "fail": [],
+ "checks": {
+  "coefficient: s = d": 0.0,
+  "coefficient: s = -d": 0.0,
+  "coefficient: s = d/4 raw": 0.0,
+  "coefficient: s = d/4 clip": 0.0,
+  "coefficient: d = 0": 0.0,
+  "coefficient: s orthogonal": 2.659265341264927e-08,
+  "coefficient: s = 0": 0.0,
+  "coefficient: cos guard rejects": 0.0,
+  "coefficient: cos guard keeps": 0.0,
+  "s = 0 marks the pair invalid": false,
+  "probe s = d, L=0: H == exact response": 2.9568604986707214e-07,
+  "probe s = d, L=0: K == re-evaluation": 6.92669672730517e-08,
+  "probe s = d, L=0: V == re-evaluation": 1.1764912244416337e-07,
+  "probe s = d, L=fx: H == exact response": 6.091932505114528e-07,
+  "probe s = d, L=fx: K == re-evaluation": 8.429003628407372e-07,
+  "probe s = d, L=fx: V == re-evaluation": 1.6507092368556187e-06,
+  "probe s = d, L=sk: H == exact response": 1.1467020613054046e-06,
+  "probe s = d, L=sk: K == re-evaluation": 3.2416573958471417e-06,
+  "probe s = d, L=sk: V == re-evaluation": 9.267103450838476e-06,
+  "s = 0 -> baseline logits and K/V": 8.279841381408914e-07,
+  "5-lane round is one call": "(2, 5)",
+  "ignored probe: main outputs, K, V unchanged": 8.279841381408914e-07,
+  "probe K/V == evaluation at the probe input, separate buffer": 0.0,
+  "pr2 == probe output": 2.974610140427103e-07,
+  "random probe: same length, orthogonal": 1.1175870895385742e-08
+ }
+}

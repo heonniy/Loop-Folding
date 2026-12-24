@@ -1,0 +1,24 @@
+{
+ "fail": [],
+ "checks": {
+  "partial attention == recorded, layer 0": 6.057449581930996e-07,
+  "partial MLP == recorded, layer 0": 1.6367459920729743e-06,
+  "partial attention == recorded, layer 2": 7.603762810504122e-07,
+  "partial MLP == recorded, layer 2": 1.8678570086194668e-06,
+  "partial attention == recorded, layer 3": 7.572103299935407e-07,
+  "partial MLP == recorded, layer 3": 1.2162938674009638e-06,
+  "transport at the recorded input == recorded output": 4.934150297231099e-07,
+  "all branches refreshed == exact response (relative to the response)": 4.536683775313577e-07,
+  "partial evaluations write no scratch": true,
+  "info fixed-branch residual": [
+   0.891,
+   0.92,
+   0.887,
+   0.903
+  ],
+  "derivative == central difference (output)": 9.936655987985432e-05,
+  "derivative == central difference (layer 2 input)": 8.738418546272442e-05,
+  "F1 with bank 2 == F2 (no other depth argument)": 0.0,
+  "info |F2 - F1| at one input": 0.3389320969581604
+ }
+}

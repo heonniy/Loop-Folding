@@ -1,0 +1,248 @@
+{
+ "wave": "C8",
+ "model": "ouro14t",
+ "jobs": 6,
+ "fail": [],
+ "arms": [
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "seq_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 4,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:0,1,2,3||||"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "p03_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 2,
+   "lanes": 2,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:0,3||||"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "p013_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 3,
+   "lanes": 3,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:0,1,3||||"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "v8_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13|||l0/V|"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "base_own",
+   "control": "p03_own",
+   "kind": "ref",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||||"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "x001_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13|||l0/V|"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "x010_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13|pp:c:0:.5/d3|||"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "x011_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13|pp:c:0:.5/d3||l0/V|"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "x100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:e:32:nn:y/d3||"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "x101_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:e:32:nn:y/d3|l0/V|"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "x110_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13|pp:c:0:.5/d3|p1:e:32:nn:y/d3||"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "x111_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13|pp:c:0:.5/d3|p1:e:32:nn:y/d3|l0/V|"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "p2nd_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:e:32:nn/d3||"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "w5_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 2,
+   "lanes": 5,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||||pb=va:.5"
+  },
+  {
+   "job": "C8_ouro14t_nat_0",
+   "arm": "wprobe_own",
+   "control": "w5_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 5,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    1
+   ],
+   "online": true,
+   "body": "O13|pr:1:0:clip/d3/zh||pr:1:0:clip/d3/zh|pb=p1:.5:32:nn"
+  }
+ ]
+}

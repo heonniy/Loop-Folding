@@ -1,0 +1,47 @@
+{
+ "fail": [],
+ "checks": {
+  "4x4 solver": 0.0,
+  "empty memory: no prediction": false,
+  "nn formula after overflow, row 0": 1.7343555782645126e-06,
+  "explained-fraction gain, row 0": 1.735625914989214e-06,
+  "mean, row 0": 0.0,
+  "last, row 0": 0.0,
+  "nn formula after overflow, row 1": 8.819369554657897e-07,
+  "explained-fraction gain, row 1": 8.827804549582652e-07,
+  "mean, row 1": 0.0,
+  "last, row 1": 0.0,
+  "nn formula after overflow, row 2": 3.809152246958547e-07,
+  "explained-fraction gain, row 2": 3.797325121013273e-07,
+  "mean, row 2": 0.0,
+  "last, row 2": 0.0,
+  "broken pairing changes the prediction": 1.1016755104064941,
+  "info rows predicted for an opposite change": 0,
+  "reorder follows the rows": 0.0,
+  "finished request forgets only its row": "[True, False, True]",
+  "zero change is never stored as a pair": false,
+  "no leak p1:1:8:nn/d3": true,
+  "prediction active p1:1:8:nn/d3": [
+   3
+  ],
+  "no leak p1:1:8:nn:y/d3": true,
+  "prediction active p1:1:8:nn:y/d3": [
+   3
+  ],
+  "no leak p2:1:xb2/d3": true,
+  "prediction active p2:1:xb2/d3": [
+   3
+  ],
+  "no leak p2:1:r2/d3": true,
+  "prediction active p2:1:r2/d3": [
+   3
+  ],
+  "stored v == h1 - h0 of each token": 0.0,
+  "stored w == the really returned F1(h1) - h1": 8.83001860074728e-07,
+  "same bank on both sides -> no bank term": 0.0,
+  "xb0 == x": 0.0,
+  "r0 with every other branch fixed != x (attention responds)": 0.0487457811832428,
+  "identity: (F0(h1)-F0(h0)) + (F1(h1)-F0(h1)) == h2-h1": 3.8169751803707186e-08,
+  "F0(h1) through refreshed branches": 0.0
+ }
+}

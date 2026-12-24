@@ -1,0 +1,29 @@
+{
+ "fail": [],
+ "checks": {
+  "lf_v8 == lf_v9 path:20,21,22,23,24,25,26,27,28,29,30,31||||mix.5": 0.0,
+  "online flag path:20,21,22,23,24,25,26,27,28,29,30,31||||mix.5": true,
+  "lf_v8 == lf_v9 w8s4||||mix0.5": 0.0,
+  "online flag w8s4||||mix0.5": true,
+  "lf_v8 == lf_v9 w8s4||ex:.25|dl:.5|mix0.5": 0.0,
+  "online flag w8s4||ex:.25|dl:.5|mix0.5": true,
+  "lf_v8 == lf_v9 w8s4|||dl:.5|mix0.5": 0.0,
+  "online flag w8s4|||dl:.5|mix0.5": true,
+  "lf_v8 == lf_v9 w4s2||ex:.25|dl:.5|mix0.8": 0.0,
+  "online flag w4s2||ex:.25|dl:.5|mix0.8": true,
+  "lf_v8 == lf_v9 w8s4|a:.5|||mix.5": 0.0,
+  "online flag w8s4|a:.5|||mix.5": true,
+  "lf_v8 == lf_v9 w8s4||ptn:1||mix.5": 0.0,
+  "online flag w8s4||ptn:1||mix.5": true,
+  "lf_v8 == lf_v9 w8s4|||dl:1/V|mix.5": 0.0,
+  "online flag w8s4|||dl:1/V|mix.5": true,
+  "lf_v8 == lf_v9 w8s4|T/r1|||mix.5": 0.0,
+  "online flag w8s4|T/r1|||mix.5": true,
+  "lf_v8 == lf_v9 w8s4|||cond|mix.5": 0.0,
+  "online flag w8s4|||cond|mix.5": true,
+  "lf_v8 == lf_v9 w8s4||or:h||mix.5": 0.0,
+  "online flag w8s4||or:h||mix.5": true,
+  "lf_v8 == lf_v9 w8s4||ptc:1||mix.5": 0.0,
+  "online flag w8s4||ptc:1||mix.5": true
+ }
+}

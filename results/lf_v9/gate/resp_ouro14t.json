@@ -1,0 +1,25 @@
+{
+ "fail": [],
+ "checks": {
+  "partial attention == recorded, layer 0": 0.0,
+  "partial MLP == recorded, layer 0": 0.0,
+  "partial attention == recorded, layer 12": 0.0,
+  "partial MLP == recorded, layer 12": 0.0,
+  "partial attention == recorded, layer 23": 0.0,
+  "partial MLP == recorded, layer 23": 0.0,
+  "transport at the recorded input == recorded output": 0.0,
+  "all branches refreshed == exact response (relative to the response)": 2.274795861012535e-06,
+  "partial evaluations write no scratch": true,
+  "info fixed-branch residual": [
+   3.561,
+   4.437,
+   4.405,
+   5.281
+  ],
+  "derivative == central difference (output)": 0.00025985250249505043,
+  "derivative == central difference (layer 12 input)": 2.7022692847822327e-06,
+  "Ouro: fixed-branch shift == d at every layer": 1.5510518380779104e-07,
+  "F1 with bank 2 == F2 (no other depth argument)": 0.0,
+  "info |F2 - F1| at one input": 0.2211667150259018
+ }
+}

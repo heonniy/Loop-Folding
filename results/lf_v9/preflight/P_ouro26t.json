@@ -1,0 +1,632 @@
+{
+ "wave": "P",
+ "model": "ouro26t",
+ "jobs": 6,
+ "fail": [],
+ "arms": [
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "base_own",
+   "control": "p03_own",
+   "kind": "ref",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "seq_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 4,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:0,1,2,3||||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "p03_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 2,
+   "lanes": 2,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:0,3||||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "p013_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 3,
+   "lanes": 3,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:0,1,3||||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "v8_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13|pp:c:0:.5||dl:.25|"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "n8g25_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.25:8:nn/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "n8g50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.5:8:nn/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "n8g100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:1:8:nn/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "n8ge_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:e:8:nn/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "n32g25_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.25:32:nn/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "n32g50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.5:32:nn/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "n32g100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:1:32:nn/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "n32ge_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:e:32:nn/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "y8g50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.5:8:nn:y/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "y8ge_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:e:8:nn:y/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "y32g50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.5:32:nn:y/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "y32ge_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:e:32:nn:y/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "mean50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.5:32:mean/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "last50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.5:32:last/d3||"
+  },
+  {
+   "job": "P1_ouro26t_nat_0",
+   "arm": "shuf50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p1:.5:32:shuf/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "x25_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.25:x/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "x50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.5:x/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "x100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:1:x/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "xb125_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    2,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.25:xb1/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "xb150_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    2,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.5:xb1/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "xb1100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    2,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:1:xb1/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "xb225_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    2,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.25:xb2/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "xb250_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    2,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.5:xb2/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "xb2100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    2,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:1:xb2/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "r225_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    1,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.25:r2/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "r250_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    1,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.5:r2/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "r2100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    1,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:1:r2/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "b250_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    2,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||p2:.5:b2/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "va50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||va:.5/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "at50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||at:.5/d3||"
+  },
+  {
+   "job": "P2_ouro26t_nat_0",
+   "arm": "pt50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "O13||pt:.5/d3||"
+  },
+  {
+   "job": "Po_ouro26t_nat_0",
+   "arm": "oh2_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 4,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "O13||or:h2/d3||"
+  },
+  {
+   "job": "Po_ouro26t_nat_0",
+   "arm": "oF2_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 5,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "O13||or:F2/d3||"
+  },
+  {
+   "job": "Po_ouro26t_nat_0",
+   "arm": "oh3_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 2,
+   "lanes": 4,
+   "extra": 4,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "O13||or:h/d3||"
+  }
+ ]
+}
