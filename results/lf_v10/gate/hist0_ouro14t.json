@@ -1,0 +1,9 @@
+{
+ "fail": [],
+ "checks": {
+  "48 tokens K: history == per-token writes [O13||m:g=.5|kx:rs=both:gk=0:gv=0:rk=1:rv=1|pb=ext:]": true,
+  "48 tokens K: prefix never rewritten [O13||m:g=.5|kx:rs=both:gk=0:gv=0:rk=1:rv=1|pb=ext:]": true,
+  "48 tokens V: history == per-token writes [O13||m:g=.5|kx:rs=both:gk=0:gv=0:rk=1:rv=1|pb=ext:]": true,
+  "48 tokens V: prefix never rewritten [O13||m:g=.5|kx:rs=both:gk=0:gv=0:rk=1:rv=1|pb=ext:]": true
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "fail": [],
+ "checks": {
+  "lf_v9 == lf_v10 path:24,25,26,27,28,29,30,31||||mix.5": 0.0,
+  "online flag path:24,25,26,27,28,29,30,31||||mix.5": true,
+  "lf_v9 == lf_v10 w8s4||ex:.25&p1:.25:8:nn|dl:.5|mix0.5": 0.0,
+  "online flag w8s4||ex:.25&p1:.25:8:nn|dl:.5|mix0.5": true,
+  "lf_v9 == lf_v10 w8s4|sc:.5:0:clip|ex:.25&p1:.25:8:nn|dl:.5|mix0.5": 0.0,
+  "online flag w8s4|sc:.5:0:clip|ex:.25&p1:.25:8:nn|dl:.5|mix0.5": true,
+  "lf_v9 == lf_v10 w8s4|sk:.5/cb|va:.25|sk:1|mix.5": 0.0,
+  "online flag w8s4|sk:.5/cb|va:.25|sk:1|mix.5": true,
+  "same numbers w8s4|hx:A=ab:b=.5|||mix.5": 0.0,
+  "same numbers w8s4|||kx:gk=0:gv=0|mix.5": 0.0,
+  "same numbers w8s4|hx:A=T|||mix.5": 1.7759235788616934e-06
+ }
+}

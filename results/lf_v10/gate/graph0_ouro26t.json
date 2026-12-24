@@ -1,0 +1,14 @@
+{
+ "fail": [],
+ "checks": {
+  "graph == eager, 32 tokens: O13||m:t=tr:g=e:M=32||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|hx:pm=1|m:t=tc:sep=1:f=e0|kx:pm=1|pb=anc": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13||||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|hx:A=ab:a=.125:b=.5/d3|p1:e:32:nn/d3|dl:.25|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|hx:A=ab:a=.125:b=.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5/d3|dl:.25|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|hx:A=ab:b=.5:z=hm/d3|p1:e:32:nn/d3|dl:.25|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13||m:M=32:g=e:f=kv:b=.5||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|hx:A=ab:a=0:b=0.5|m:M=32:g=e:f=kv:b=.5|kx:gk=0:gv=.25|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|pp:c:0:.5/d3|p1:e:32:nn/d3|kx:gk=.75:gv=.75|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}"
+ }
+}

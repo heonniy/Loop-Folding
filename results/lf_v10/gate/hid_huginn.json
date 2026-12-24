@@ -1,0 +1,33 @@
+{
+ "fail": [],
+ "checks": {
+  "linear model F(x) = Mx + b: response inside the observed span == M d": 0.00990231428295374,
+  "explained fraction inside the span": 0.9999046921730042,
+  "orthogonal change: no response borrowed": 1.1920928955078125e-07,
+  "no observed pair: flagged, weights zero": false,
+  "no-op hx:A=ab": 0.0,
+  "no-op hx:u=la:gm=0": 0.0,
+  "no-op hx:A=T:g=0": 0.0,
+  "no-op hx:A=ab:b=.5:rho=0": 0.0,
+  "chain and no-chain corrections differ": 0.08205337822437286,
+  "hx sw=b == exact response": 1.6190116411962663e-06,
+  "direction dp: active share": 0.8541666865348816,
+  "direction dd: active share": 0.9791666865348816,
+  "direction la: active share": 1.0,
+  "direction lm: active share": 1.0,
+  "direction rn: active share": 1.0,
+  "direction ad: active share": 1.0,
+  "direction cy: active share": 0.375,
+  "direction re: active share": 0.375,
+  "no finished token: pairs leave the first token unchanged": 0.0,
+  "stored s == difference of the two real inputs": true,
+  "stored q == difference of the two real outputs": true,
+  "second token uses pairs": 1.0,
+  "depth 6: one-pair secant of its two real evaluations": 2.7279773107125038e-08,
+  "ignored probe anc: outputs, K, V unchanged": 5.806562057841802e-06,
+  "probe anc: calls, lanes": "(8, 57)",
+  "ignored probe ext:.5: outputs, K, V unchanged": 5.806562057841802e-06,
+  "probe ext:.5: calls, lanes": "(8, 57)",
+  "probe output == evaluation at the probe input": 1.3648946151079144e-06
+ }
+}

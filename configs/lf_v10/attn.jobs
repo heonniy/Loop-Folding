@@ -1,0 +1,12 @@
+{"name": "attn_ouro14t_nat_0", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model ouro14t --panel nat --skip_docs 0 --n_docs 8"}
+{"name": "attn_ouro14t_nat_8", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model ouro14t --panel nat --skip_docs 8 --n_docs 8"}
+{"name": "attn_ouro14t_sol_0", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model ouro14t --panel sol --skip_docs 0 --n_docs 8"}
+{"name": "attn_ouro14t_sol_8", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model ouro14t --panel sol --skip_docs 8 --n_docs 8"}
+{"name": "attn_ouro26t_nat_0", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model ouro26t --panel nat --skip_docs 0 --n_docs 8"}
+{"name": "attn_ouro26t_nat_8", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model ouro26t --panel nat --skip_docs 8 --n_docs 8"}
+{"name": "attn_ouro26t_sol_0", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model ouro26t --panel sol --skip_docs 0 --n_docs 8"}
+{"name": "attn_ouro26t_sol_8", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model ouro26t --panel sol --skip_docs 8 --n_docs 8"}
+{"name": "attn_huginn_nat_0", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model huginn --panel nat --skip_docs 0 --n_docs 8"}
+{"name": "attn_huginn_nat_8", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model huginn --panel nat --skip_docs 8 --n_docs 8"}
+{"name": "attn_huginn_sol_0", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model huginn --panel sol --skip_docs 0 --n_docs 8"}
+{"name": "attn_huginn_sol_8", "cmd": "PYTHONPATH=src:scripts $LF_PY_KVP scripts/lf_v10_attn.py --model huginn --panel sol --skip_docs 8 --n_docs 8"}

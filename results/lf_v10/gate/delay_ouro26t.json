@@ -1,0 +1,27 @@
+{
+ "fail": [],
+ "checks": {
+  "exact memory target differs from the parallel one": 0.020046193152666092,
+  "src=z stores (z - x, F(z) - F(x))": 0.0,
+  "dx=0 changes nothing ": 1.2007170653305366e-06,
+  "dx=k == exact K, V at z ": 1.2007170653305366e-06,
+  "dx=0 changes nothing p1:e:32:nn:y/d3": 1.2007170653305366e-06,
+  "dx=k == exact K, V at z p1:e:32:nn:y/d3": 1.2007170653305366e-06,
+  "dx=h == pairs at z hx:rs=tok:M=8:cap=1": 1.2007170653305366e-06,
+  "dx=kh hx:rs=tok:M=8:cap=1": 1.2007170653305366e-06,
+  "dx=h == pairs at z hx:A=ab:b=.25:rs=tok:M=8": 1.2007170653305366e-06,
+  "dx=kh hx:A=ab:b=.25:rs=tok:M=8": 1.2007170653305366e-06,
+  "dx=k is not a no-op": 0.2366761565208435,
+  "dx=h is not a no-op": 0.09040804952383041,
+  "dx=kh against dx=h is not a no-op": 0.2357349991798401,
+  "first token leaves the native prefill K, V": 0.0,
+  "2 calls, 5 lanes": [
+   2,
+   5
+  ],
+  "finished request forgets its pending token": [
+   false,
+   true
+  ]
+ }
+}

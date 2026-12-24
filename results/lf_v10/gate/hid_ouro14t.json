@@ -1,0 +1,26 @@
+{
+ "fail": [],
+ "checks": {
+  "linear model F(x) = Mx + b: response inside the observed span == M d": 0.00990231428295374,
+  "explained fraction inside the span": 0.9999046921730042,
+  "orthogonal change: no response borrowed": 1.1920928955078125e-07,
+  "no observed pair: flagged, weights zero": false,
+  "no-op hx:A=ab": 0.0,
+  "no-op hx:u=la:gm=0": 0.0,
+  "no-op hx:A=T:g=0": 0.0,
+  "no-op hx:A=ab:b=.5:rho=0": 0.0,
+  "no-op hx:rs=cur": 0.0,
+  "chain and no-chain corrections differ": 0.08083616197109222,
+  "hx sw=b == exact response": 9.08070376226533e-07,
+  "direction dp: active share (Ouro, constant P: the previous update IS d, so no new direction)": 0.0,
+  "direction dd: active share": 0.5,
+  "direction la: active share": 1.0,
+  "direction lm: active share": 1.0,
+  "direction rn: active share": 1.0,
+  "ignored probe anc: outputs, K, V unchanged": 8.628275622868387e-07,
+  "probe anc: calls, lanes": "(2, 5)",
+  "ignored probe ext:.5: outputs, K, V unchanged": 8.628275622868387e-07,
+  "probe ext:.5: calls, lanes": "(2, 5)",
+  "probe output == evaluation at the probe input": 3.8270755453595484e-07
+ }
+}

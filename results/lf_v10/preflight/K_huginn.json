@@ -1,0 +1,1192 @@
+{
+ "wave": "K",
+ "model": "huginn",
+ "jobs": 16,
+ "fail": [],
+ "arms": [
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "base_own",
+   "control": "off_own",
+   "kind": "ref",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|dl:.5|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "off_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "w8s4||||mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "v8_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25|dl:.5|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "seq_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 32,
+   "lanes": 32,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "none_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn||mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "k0v100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=1|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "k25v100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=.25:gv=1|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "k50v100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=.5:gv=1|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "k100v100_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=1:gv=1|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "l0K_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    24
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0/K|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "tfm_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    24,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:tr=fx+m0|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "tfxV_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:tr=fx:gk=0|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "gt1v_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0:LG=2-2:g2v=.5:g2k=0|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "gt2k_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0:LG=3-3:g2k=.5:g2v=0|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "exKd_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:sw=bK|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "hs_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 32,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=hs|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "swm_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:sw=m|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "ex_t2_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z/L3-3|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "exxt2_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z:LX=3-3|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "rtd_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    360
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:rs=tok|mix0.5"
+  },
+  {
+   "job": "K0_huginn_nat_0",
+   "arm": "rcsh_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    360
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:rs=tok:sh=1|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "mix8_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 8,
+   "lanes": 8,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:24,25,26,27,28,29,30,31||||mix.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "k0v0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    24
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "k25v0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=.25:gv=0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "k50v0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=.5:gv=0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "k100v0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=1:gv=0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "n0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    192
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:l0=0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "tin_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:tr=in|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "tfa_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    24,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:tr=fx+a0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "zr_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:zk=r|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "gt2v_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0:LG=3-3:g2v=.5:g2k=0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "ex_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "exVd_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:sw=bV|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "hsK_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 32,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=hs/K|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "ex_l0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z/L0-0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "exxl0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z:LX=0-0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "rc_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:rs=cur:gk=0:gv=0|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "rb_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    360
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:rs=both|mix0.5"
+  },
+  {
+   "job": "K1_huginn_nat_0",
+   "arm": "rtid_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    360
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&m:t=o|kx:rs=tok:id=1|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "mix13_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 13,
+   "lanes": 13,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "k0v25_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=.25|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "k25v25_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=.25:gv=.25|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "k50v25_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=.5:gv=.25|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "k100v25_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=1:gv=.25|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "n0z_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:l0=0:gk=0:gv=0|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "tsk_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    96
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:tr=sk|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "tinV_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:tr=in:gk=0|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "zh_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:zk=h|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "gt0k_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0:LG=1-1:g2k=.5:g2v=0|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "exK_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z/K|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "exr_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z:zk=r|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "hsV_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 32,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=hs/V|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "ex_t0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z/L1-1|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "exxt0_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z:LX=1-1|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "rcd_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    312
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:rs=cur|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "rcV_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    312
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:rs=cur:rk=0|mix0.5"
+  },
+  {
+   "job": "K2_huginn_nat_0",
+   "arm": "ag_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&m:t=o|kx:ag=1|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "mix20_own",
+   "control": "base_own",
+   "kind": "ref",
+   "calls": 20,
+   "lanes": 20,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": true,
+   "body": "path:12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "k0v50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=.5|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "k25v50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=.25:gv=.5|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "k50v50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=.5:gv=.5|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "k100v50_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=1:gv=.5|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "l0V_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    24
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0/V|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "tfx_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:tr=fx|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "tskV_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    96
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:tr=sk:gk=0|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "gt0v_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0:LG=1-1:g2v=.5:g2k=0|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "gt1k_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0:LG=2-2:g2k=.5:g2v=0|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "exV_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z/V|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "exh_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z:zk=h|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "swd_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    168
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:sw=d|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "ex_t1_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z/L2-2|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "exxt1_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 1,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    0
+   ],
+   "online": false,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:ex=z:LX=2-2|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "rt_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    216
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:rs=tok:gk=0:gv=0|mix0.5"
+  },
+  {
+   "job": "K3_huginn_nat_0",
+   "arm": "rcK_own",
+   "control": "base_own",
+   "kind": "calls",
+   "calls": 8,
+   "lanes": 56,
+   "extra": 0,
+   "partial_att_mlp_proj": [
+    0,
+    0,
+    312
+   ],
+   "online": true,
+   "body": "w8s4||ex:.25&p1:.25:8:nn|kx:rs=cur:rv=0|mix0.5"
+  }
+ ]
+}

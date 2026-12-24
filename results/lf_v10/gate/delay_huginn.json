@@ -1,0 +1,7 @@
+{
+ "fail": [],
+ "checks": {
+  "exact memory target differs from the parallel one": 0.05048533156514168,
+  "src=z stores (z - x, F(z) - F(x))": 0.0
+ }
+}

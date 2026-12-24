@@ -1,0 +1,17 @@
+{
+ "fail": [],
+ "checks": {
+  "lf_v9 == lf_v10 path:0,1,2,3||||": 0.0,
+  "online flag path:0,1,2,3||||": true,
+  "lf_v9 == lf_v10 path:0,1,3||||": 0.0,
+  "online flag path:0,1,3||||": true,
+  "lf_v9 == lf_v10 O13||||pb=va:.5": 0.0,
+  "online flag O13||||pb=va:.5": true,
+  "lf_v9 == lf_v10 O13|pr:1:fx/d3|p1:.5:32:nn/d3|pr:1:fx/d3|pb=h1": 0.0,
+  "online flag O13|pr:1:fx/d3|p1:.5:32:nn/d3|pr:1:fx/d3|pb=h1": true,
+  "same numbers O13||m:M=32:g=e:t=tr/d3||": 1.0471096629771637e-06,
+  "same numbers O13|hx:A=ab:b=.5|||": 0.0,
+  "same numbers O13|||kx:gk=0:gv=0|": 0.0,
+  "same numbers O13|hx:A=T|||": 9.08070376226533e-07
+ }
+}

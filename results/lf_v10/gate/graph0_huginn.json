@@ -1,0 +1,14 @@
+{
+ "fail": [],
+ "checks": {
+  "graph == eager, 32 tokens: w8s4||m:t=tr:g=e:M=32||mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|hx:pm=1|m:t=tc:sep=1:f=e0|kx:pm=1|mix.5,pb=anc": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4||ex:.25&p1:.25:8:nn|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|hx:u=la:gm=.125|ex:.25&p1:.25:8:nn|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|hx:u=la:gm=.125|ex:.25&m:M=8|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|hx:u=la:gm=.06|ex:.25&p1:.25:8:nn|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4||m:M=32:g=e:f=kv:b=.5||mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|hx:A=ab:a=0:b=0.25|m:M=32:g=e:f=kv:b=.5|kx:gk=1:gv=1|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4||ex:.25&p1:.25:8:nn|kx:gk=0:gv=0:LG=1-8:g2v=.5:g2k=0|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}"
+ }
+}
