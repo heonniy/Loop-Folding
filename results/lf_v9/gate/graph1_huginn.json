@@ -2,8 +2,9 @@
  "fail": [],
  "checks": {
   "graph == eager, 32 tokens: w8s4||c&p1:.5:32:nn||mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
-  "graph == eager, 32 tokens: w8s4|fx:.5/r1||fx:.5|mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
-  "graph == eager, 32 tokens: w8s4|ad:.5/tl||l0/V|mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
-  "graph == eager, 32 tokens: w8s4||||mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}"
+  "graph == eager, 32 tokens: w8s4|fx:.5:m0/nc||fx:1:a0+m0|mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|sc:.5:fx:cos|p1:.5:32:nn&ex:.25|sc:1:fx*.5:cos|mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|sc:.5:0:clip|ex:.25|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|sc:.5:0:clip|ex:.25&p1:.25:8:nn|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}"
  }
 }

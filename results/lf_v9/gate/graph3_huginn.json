@@ -1,0 +1,10 @@
+{
+ "fail": [],
+ "checks": {
+  "graph == eager, 32 tokens: w8s4||p2:.5:xb1&ex:.25||mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4|ad:.5/tl||l0/V|mix.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4||ex:.25|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4||ex:.25&p1:.25:8:nn|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: w8s4||ex:.25&p1:.25:32:nn|dl:.5|mix0.5": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}"
+ }
+}

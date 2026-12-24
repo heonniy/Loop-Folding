@@ -1,0 +1,11 @@
+{
+ "fail": [],
+ "checks": {
+  "graph == eager, 32 tokens: O13||p1:.5:32:last/d3||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|fx:.5/d3||fx:1/d3|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|pr:1:0:cos/d3||pr:1:dl:clip/d3|pb=p1:.5:32:nn": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13||||": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|pp:c:0:.5/d3||dl:.25|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}",
+  "graph == eager, 32 tokens: O13|pp:c:0:.5/d3|p1:e:32:nn/d3|dl:.25|": "{\"logit\": 0.0, \"K\": 0.0, \"V\": 0.0, \"state\": 0.0}"
+ }
+}
