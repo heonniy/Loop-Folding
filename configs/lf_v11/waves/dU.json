@@ -1,0 +1,14 @@
+{
+ "role": "ext",
+ "n_docs": 128,
+ "models": {
+  "huginn": {
+   "d_none": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=0&m:M=8|dl:.5|mix0.5",
+   "d_near": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5+.5+.5+0+0+0+0&m:M=8|dl:.5|mix0.5",
+   "d_far": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=0+0+0+.5+.5+.5+.5&m:M=8|dl:.5|mix0.5",
+   "d_all": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "R": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "R_K0": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8||mix0.5"
+  }
+ }
+}

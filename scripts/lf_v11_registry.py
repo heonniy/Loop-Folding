@@ -20,6 +20,7 @@ Q = {  # wave: (axis, question, refuted if, decision)
  "q14": ("S6 2x2x2", "p2 x p3 x H, 1.4B", "no interaction", "findings/lf_v11_joint.md"), "q26": ("S6 2x2x2", "p2 x p3 x H, 2.6B", "no interaction", "findings/lf_v11_joint.md"), "qU": ("S6 2x2x2", "first-window P x later-window P x H, Huginn", "no interaction", "findings/lf_v11_joint.md"),
  "r14": ("S6 refit", "H refitted for every P condition, 1.4B", "refit changes the ordering", "findings/lf_v11_joint.md"), "r26": ("S6 refit", "same, 2.6B", "same", "findings/lf_v11_joint.md"),
  "kvx": ("S6 KV", "base lanes, computed and dropped, delayed write, response memory, both", "-", "separate table"), "lg2048": ("long", "prefix 2048, composites", "-", "report"), "lg512": ("long", "same scored tokens, prefix 512", "-", "report"),
+ "rU": ("S6 refit", "same, Huginn", "same", "findings/lf_v11_joint.md"), "dU": ("S6 Huginn", "calibrated step at near / far distances of the first window; K off for the frozen R (after the freeze, not used for selection)", "-", "findings/lf_v11_joint.md"),
  "val": ("validation", "one pass, rule of scripts/lf_v11_select.py", "-", "configs/lf_v11/freeze.json"), "test": ("test", "frozen", "-", "RESULTS_LF_V11.md")}
 R = {}
 for f in sorted(glob.glob("configs/lf_v11/waves/*.json")):

@@ -1,0 +1,33 @@
+
+## ouro14t  documents {'nat': 32}  tokens {'nat': 4096}   dNLL vs base: nat | sol, PPL / Full PPL, KL, final-state error, fallback
+seq              -0.0706*[-0.0885,-0.0536]  max -0.0706  PPLx 1.0002  KL 0.0006  err 0.020
+p013             -0.0658*[-0.0846,-0.0476]  max -0.0658  PPLx 1.0050  KL 0.0251  err 0.160
+P0               -0.0201*[-0.0323,-0.0098]  max -0.0201  PPLx 1.0520  KL 0.1030  err 0.283  fb 0.01
+O2d.5            -0.0199*[-0.0293,-0.0111]  max -0.0199  PPLx 1.0523  KL 0.1011  err 0.283  fb 0.02
+o2               -0.0193*[-0.0285,-0.0108]  max -0.0193  PPLx 1.0529  KL 0.1023  err 0.285  fb 0.02
+on_fv            -0.0093*[-0.0144,-0.0044]  max -0.0093  PPLx 1.0635  KL 0.1070  err 0.300  fb 0.01
+base             +0.0000 [+0.0000,+0.0000]  max +0.0000  PPLx 1.0734  KL 0.1126  err 0.307  fb 0.01
+p03              +0.0238*[+0.0116,+0.0353]  max +0.0238  PPLx 1.0993  KL 0.1350  err 0.331
+off              +0.0239*[+0.0116,+0.0355]  max +0.0239  PPLx 1.0994  KL 0.1348  err 0.331
+
+## ouro26t  documents {'nat': 32}  tokens {'nat': 4096}   dNLL vs base: nat | sol, PPL / Full PPL, KL, final-state error, fallback
+seq              -0.0284*[-0.0432,-0.0143]  max -0.0284  PPLx 1.0013  KL 0.0007  err 0.023
+p013             -0.0245*[-0.0339,-0.0152]  max -0.0245  PPLx 1.0052  KL 0.0159  err 0.126
+P0pp             -0.0045*[-0.0081,-0.0010]  max -0.0045  PPLx 1.0255  KL 0.0618  err 0.242  fb 0.01
+t_O5d            -0.0038 [-0.0088,+0.0012]  max -0.0038  PPLx 1.0263  KL 0.0629  err 0.239  fb 0.02
+t_pp             -0.0038 [-0.0089,+0.0012]  max -0.0038  PPLx 1.0263  KL 0.0640  err 0.242  fb 0.02
+on_fr            -0.0019 [-0.0041,+0.0001]  max -0.0019  PPLx 1.0282  KL 0.0625  err 0.249  fb 0.01
+base             +0.0000 [+0.0000,+0.0000]  max +0.0000  PPLx 1.0301  KL 0.0638  err 0.252  fb 0.01
+p03              +0.0022 [-0.0038,+0.0084]  max +0.0022  PPLx 1.0324  KL 0.0671  err 0.251
+off              +0.0026 [-0.0035,+0.0087]  max +0.0026  PPLx 1.0328  KL 0.0671  err 0.251
+
+## huginn  documents {'nat': 32}  tokens {'nat': 4096}   dNLL vs base: nat | sol, PPL / Full PPL, KL, final-state error, fallback
+seq              -0.0128*[-0.0234,-0.0025]  max -0.0128  PPLx 0.9998  KL 0.0004  err 0.015
+mix20            -0.0111*[-0.0192,-0.0026]  max -0.0111  PPLx 1.0015  KL 0.0031  err 0.032
+mix13            -0.0073*[-0.0142,-0.0007]  max -0.0073  PPLx 1.0054  KL 0.0084  err 0.083
+m_Uc.5la.1       -0.0018 [-0.0045,+0.0010]  max -0.0018  PPLx 1.0109  KL 0.0205  err 0.140  fb 0.19
+mP               -0.0012 [-0.0041,+0.0018]  max -0.0012  PPLx 1.0115  KL 0.0217  err 0.153  fb 0.19
+m_Uu.5la.15      -0.0008 [-0.0040,+0.0023]  max -0.0008  PPLx 1.0118  KL 0.0213  err 0.143  fb 0.20
+base             +0.0000 [+0.0000,+0.0000]  max +0.0000  PPLx 1.0127  KL 0.0242  err 0.168  fb 0.13
+onR              +0.0010 [-0.0009,+0.0029]  max +0.0010  PPLx 1.0137  KL 0.0241  err 0.166  fb 0.19
+off              +0.0127*[+0.0074,+0.0179]  max +0.0127  PPLx 1.0256  KL 0.0354  err 0.206

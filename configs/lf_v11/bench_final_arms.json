@@ -1,0 +1,41 @@
+{
+ "models": {
+  "ouro14t": {
+   "arms": {
+    "o2": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+    "P0": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3||",
+    "cP": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+    "BH": "O13|hx:A=ab:a=0:b=.25/d3|p1:e:32:nn:y/d3||",
+    "v10": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5/d3||",
+    "onR": "O13|hx:A=ab:b=.125/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1||",
+    "seq": "path:0,1,2,3||||",
+    "p013": "path:0,1,3||||"
+   }
+  },
+  "ouro26t": {
+   "arms": {
+    "t_O5d": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+    "P0_O5d": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3|dl:.25|",
+    "tP": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+    "BH": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|p1:e:32:nn/d3|dl:.25|",
+    "v10": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5/d3|dl:.25|",
+    "onR": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1|dl:.25|",
+    "seq": "path:0,1,2,3||||",
+    "p013": "path:0,1,3||||"
+   }
+  },
+  "huginn": {
+   "arms": {
+    "m_Uu.25la.1": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+    "m_Uc.5la.1": "w8s4|hx:u=la:gm=.1:cal=Uc:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+    "mP": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+    "BH": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|ex:.25&p1:.25:8:nn|dl:.5|mix0.5",
+    "v10": "w8s4|hx:u=la:gm=.125|ex:.25&m:M=8|dl:.5|mix0.5",
+    "onR": "w8s4|hx:u=la:gm=.0625|m:M=32:n=8:g=e:t=tr:f=kv:b=.25&m:M=8|dl:.5|mix0.5",
+    "seq": "path:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||",
+    "mix13": "path:19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.5",
+    "mix20": "path:12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.5"
+   }
+  }
+ }
+}
