@@ -1,0 +1,20 @@
+{
+ "role": "ext",
+ "n_docs": 128,
+ "models": {
+  "huginn": {
+   "r00h": "w8s4|hx:u=la:gm=.1:cal=V00:cg=.5|cl&cl|dl:.5|mix0.5",
+   "r00c": "w8s4|hx:cal=V00:cg=.5|cl&cl|dl:.5|mix0.5",
+   "q000": "w8s4||cl&cl|dl:.5|mix0.5",
+   "r01h": "w8s4|hx:u=la:gm=.1:cal=V01:cg=.5|cl&m:M=8|dl:.5|mix0.5",
+   "r01c": "w8s4|hx:cal=V01:cg=.5|cl&m:M=8|dl:.5|mix0.5",
+   "q010": "w8s4||cl&m:M=8|dl:.5|mix0.5",
+   "r10h": "w8s4|hx:u=la:gm=.1:cal=V10:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&cl|dl:.5|mix0.5",
+   "r10c": "w8s4|hx:cal=V10:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&cl|dl:.5|mix0.5",
+   "q100": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&cl|dl:.5|mix0.5",
+   "r11h": "w8s4|hx:u=la:gm=.1:cal=V11:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "r11c": "w8s4|hx:cal=V11:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "q110": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5"
+  }
+ }
+}

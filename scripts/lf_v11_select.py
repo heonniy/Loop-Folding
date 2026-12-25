@@ -28,6 +28,6 @@ for m, C in V["models"].items():
         if len(tie2) > 1 and sys.argv[1] == "freeze": assert all(n in t for n in tie2), ("timing incomplete", m, k, tie2); q = [n for n in tie2 if t[n][0] <= 1.02 * min(t[x][0] for x in tie2)]; pick = min(q, key=lambda n: (t[n][1], n))
         else: pick = min(tie2, key=mean.get)
         res[k] = dict(pick=pick, tie_worst=tie, tie_mean=tie2, better_than_B=all(X[p][pick][2] < 0 for p in X))
-    out[m] = dict(**{k: v for k, v in C.items() if k != "arms"}, arms=dict(C["arms"], base=C["arms"].get("base")), selected=res, validation={n: dict(nat=X["nat"][n], sol=X["sol"][n], worst=worst[n], mean=mean[n], ms=t.get(n, [None])[0]) for n in sorted(worst, key=worst.get)})
+    out[m] = dict(**{k: v for k, v in C.items() if k != "arms"}, arms=dict(C["arms"], base=json.load(open("configs/lf_v10/freeze.json"))["models"][m]["arms"]["base"]), selected=res, validation={n: dict(nat=X["nat"][n], sol=X["sol"][n], worst=worst[n], mean=mean[n], ms=t.get(n, [None])[0]) for n in sorted(worst, key=worst.get)})
     print("\n##", m, json.dumps(res)); [print(f"  {n:14s} " + " | ".join(f"{X[p][n][0]:+.4f}[{X[p][n][1]:+.4f},{X[p][n][2]:+.4f}]" for p in X) + f" worst {worst[n]:+.4f} mean {mean[n]:+.4f} ms {t.get(n, [0])[0]:.2f}" + (" R" if n in C["R"] else "")) for n in sorted(worst, key=worst.get)]
 if sys.argv[1] == "freeze": json.dump(dict(stage="frozen before any model evaluation on the lf_v11 test split", rule=__doc__, models=out), open("configs/lf_v11/freeze.json", "w"), indent=1)

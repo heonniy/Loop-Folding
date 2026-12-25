@@ -1,0 +1,72 @@
+
+## ouro14t
+R - base           nat  se 0.00119  power(.001) 0.13  power(.002) 0.39  80% at 0.0033
+R - base           sol  se 0.00079  power(.001) 0.24  power(.002) 0.71  80% at 0.0022
+E - base           nat  se 0.00113  power(.001) 0.14  power(.002) 0.42  80% at 0.0032
+E - base           sol  se 0.00078  power(.001) 0.25  power(.002) 0.73  80% at 0.0022
+R - v10            nat  se 0.00117  power(.001) 0.14  power(.002) 0.40  80% at 0.0033
+R - v10            sol  se 0.00077  power(.001) 0.26  power(.002) 0.74  80% at 0.0021
+cP - base          nat  se 0.00119  power(.001) 0.13  power(.002) 0.39  80% at 0.0033
+cP - base          sol  se 0.00078  power(.001) 0.25  power(.002) 0.73  80% at 0.0022
+BH - base          nat  se 0.00039  power(.001) 0.72  power(.002) 1.00  80% at 0.0011
+BH - base          sol  se 0.00040  power(.001) 0.70  power(.002) 1.00  80% at 0.0011
+R - cP             nat  se 0.00025  power(.001) 0.98  power(.002) 1.00  80% at 0.0007
+R - cP             sol  se 0.00032  power(.001) 0.87  power(.002) 1.00  80% at 0.0009
+R - BH             nat  se 0.00120  power(.001) 0.13  power(.002) 0.39  80% at 0.0034
+R - BH             sol  se 0.00082  power(.001) 0.23  power(.002) 0.68  80% at 0.0023
+R - E              nat  se 0.00057  power(.001) 0.42  power(.002) 0.94  80% at 0.0016
+R - E              sol  se 0.00050  power(.001) 0.52  power(.002) 0.98  80% at 0.0014
+onR - base         nat  se 0.00065  power(.001) 0.34  power(.002) 0.87  80% at 0.0018
+onR - base         sol  se 0.00056  power(.001) 0.43  power(.002) 0.95  80% at 0.0016
+R - p013           nat  se 0.00240  power(.001) 0.07  power(.002) 0.13  80% at 0.0067
+R - p013           sol  se 0.00183  power(.001) 0.08  power(.002) 0.19  80% at 0.0051
+seq - base         nat  se 0.00268  power(.001) 0.07  power(.002) 0.12  80% at 0.0075
+seq - base         sol  se 0.00237  power(.001) 0.07  power(.002) 0.13  80% at 0.0066
+
+## ouro26t
+R - base           nat  se 0.00079  power(.001) 0.24  power(.002) 0.72  80% at 0.0022
+R - base           sol  se 0.00056  power(.001) 0.43  power(.002) 0.94  80% at 0.0016
+E - base           nat  se 0.00063  power(.001) 0.35  power(.002) 0.89  80% at 0.0018
+E - base           sol  se 0.00049  power(.001) 0.54  power(.002) 0.98  80% at 0.0014
+R - v10            nat  se 0.00082  power(.001) 0.23  power(.002) 0.68  80% at 0.0023
+R - v10            sol  se 0.00052  power(.001) 0.48  power(.002) 0.97  80% at 0.0015
+tP - base          nat  se 0.00114  power(.001) 0.14  power(.002) 0.42  80% at 0.0032
+tP - base          sol  se 0.00083  power(.001) 0.22  power(.002) 0.67  80% at 0.0023
+BH - base          nat  se 0.00023  power(.001) 0.99  power(.002) 1.00  80% at 0.0006
+BH - base          sol  se 0.00023  power(.001) 0.99  power(.002) 1.00  80% at 0.0007
+R - tP             nat  se 0.00060  power(.001) 0.38  power(.002) 0.91  80% at 0.0017
+R - tP             sol  se 0.00052  power(.001) 0.49  power(.002) 0.97  80% at 0.0015
+R - BH             nat  se 0.00076  power(.001) 0.26  power(.002) 0.75  80% at 0.0021
+R - BH             sol  se 0.00053  power(.001) 0.48  power(.002) 0.97  80% at 0.0015
+R - E              nat  se 0.00044  power(.001) 0.63  power(.002) 1.00  80% at 0.0012
+R - E              sol  se 0.00039  power(.001) 0.72  power(.002) 1.00  80% at 0.0011
+onR - base         nat  se 0.00060  power(.001) 0.39  power(.002) 0.92  80% at 0.0017
+onR - base         sol  se 0.00051  power(.001) 0.51  power(.002) 0.98  80% at 0.0014
+R - p013           nat  se 0.00183  power(.001) 0.08  power(.002) 0.19  80% at 0.0051
+R - p013           sol  se 0.00145  power(.001) 0.11  power(.002) 0.28  80% at 0.0040
+seq - base         nat  se 0.00190  power(.001) 0.08  power(.002) 0.18  80% at 0.0053
+seq - base         sol  se 0.00174  power(.001) 0.09  power(.002) 0.21  80% at 0.0049
+
+## huginn
+R - base           nat  se 0.00046  power(.001) 0.59  power(.002) 0.99  80% at 0.0013
+R - base           sol  se 0.00104  power(.001) 0.16  power(.002) 0.49  80% at 0.0029
+E - base           nat  se 0.00048  power(.001) 0.55  power(.002) 0.99  80% at 0.0013
+E - base           sol  se 0.00110  power(.001) 0.15  power(.002) 0.44  80% at 0.0031
+R - v10            nat  se 0.00041  power(.001) 0.68  power(.002) 1.00  80% at 0.0012
+R - v10            sol  se 0.00106  power(.001) 0.16  power(.002) 0.47  80% at 0.0030
+mP - base          nat  se 0.00032  power(.001) 0.87  power(.002) 1.00  80% at 0.0009
+mP - base          sol  se 0.00091  power(.001) 0.20  power(.002) 0.60  80% at 0.0025
+BH - base          nat  se 0.00039  power(.001) 0.74  power(.002) 1.00  80% at 0.0011
+BH - base          sol  se 0.00076  power(.001) 0.26  power(.002) 0.75  80% at 0.0021
+R - mP             nat  se 0.00031  power(.001) 0.89  power(.002) 1.00  80% at 0.0009
+R - mP             sol  se 0.00061  power(.001) 0.38  power(.002) 0.91  80% at 0.0017
+R - BH             nat  se 0.00033  power(.001) 0.86  power(.002) 1.00  80% at 0.0009
+R - BH             sol  se 0.00078  power(.001) 0.25  power(.002) 0.73  80% at 0.0022
+R - E              nat  se 0.00018  power(.001) 1.00  power(.002) 1.00  80% at 0.0005
+R - E              sol  se 0.00031  power(.001) 0.90  power(.002) 1.00  80% at 0.0009
+onR - base         nat  se 0.00027  power(.001) 0.96  power(.002) 1.00  80% at 0.0007
+onR - base         sol  se 0.00050  power(.001) 0.51  power(.002) 0.98  80% at 0.0014
+R - mix13          nat  se 0.00070  power(.001) 0.30  power(.002) 0.81  80% at 0.0020
+R - mix13          sol  se 0.00134  power(.001) 0.12  power(.002) 0.32  80% at 0.0038
+seq - base         nat  se 0.00110  power(.001) 0.15  power(.002) 0.44  80% at 0.0031
+seq - base         sol  se 0.00202  power(.001) 0.08  power(.002) 0.17  80% at 0.0057
