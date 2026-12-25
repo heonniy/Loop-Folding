@@ -1,0 +1,28 @@
+{
+ "model": "huginn",
+ "part": "v12",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "SHARED: executed term == normal equations in FP64 from the raw states": 1.531979137325834e-06,
+  "eta 0 == H off": 0.0,
+  "every term changes the logits": [
+   0.12201261520385742,
+   0.4836069345474243,
+   0.46608245372772217,
+   0.9482190608978271,
+   0.9774913787841797
+  ],
+  "correspondence control differs": 0.1495838165283203,
+  "H never changes the inputs of the same call": 0.0,
+  "no extra backbone call": [
+   8,
+   8,
+   8,
+   8,
+   8,
+   8
+  ]
+ },
+ "sec": 73.30675911903381
+}

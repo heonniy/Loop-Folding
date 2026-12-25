@@ -1,0 +1,10 @@
+{
+ "model": "huginn",
+ "part": "parity",
+ "sub": "3/6",
+ "fail": [],
+ "checks": {
+  "lf_v11 == lf_v12 BH": 0.0
+ },
+ "sec": 25.430089235305786
+}

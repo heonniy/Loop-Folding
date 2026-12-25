@@ -1,0 +1,24 @@
+{
+ "model": "ouro14t",
+ "part": "path",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "H off, p3 fixed: p2 leaves the logits bitwise unchanged": 0.0,
+  "p2 changes bank 2 only": [
+   false,
+   false,
+   true,
+   false
+  ],
+  "p3 changes the logits": 0.5033292770385742,
+  "H on: p2 changes the logits": 0.023270606994628906,
+  "K write leaves the logits unchanged, changes K, V": 0.0,
+  "H gain 0 == OFF": 0.0,
+  "H on changes the logits": 0.722949743270874,
+  "P gain 0 == copy of the last available state": 0.0,
+  "online arm never touches teacher / F_diag": 0,
+  "the fence detects an oracle arm": 1
+ },
+ "sec": 13.91796875
+}

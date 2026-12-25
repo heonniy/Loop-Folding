@@ -1,0 +1,28 @@
+{
+ "model": "ouro14t",
+ "part": "v12",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "SHARED: executed term == normal equations in FP64 from the raw states": 1.1683495131364907e-06,
+  "eta 0 == H off": 0.0,
+  "every term changes the logits": [
+   0.12932634353637695,
+   1.904043197631836,
+   1.994009017944336,
+   2.5869216918945312,
+   2.5761795043945312
+  ],
+  "correspondence control differs": 1.5931205749511719,
+  "H never changes the inputs of the same call": 0.0,
+  "no extra backbone call": [
+   2,
+   2,
+   2,
+   2,
+   2,
+   2
+  ]
+ },
+ "sec": 15.600140571594238
+}

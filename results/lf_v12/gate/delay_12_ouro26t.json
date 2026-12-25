@@ -1,0 +1,20 @@
+{
+ "model": "ouro26t",
+ "part": "delay",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "delayed K, V == separate evaluation at the adopted input, previous position": 4.375779099063948e-07,
+  "computed and dropped lane == no lane (logits, K, recorded internals)": 5.430723604149534e-07,
+  "pending reset per request": [
+   false,
+   true
+  ],
+  "a reset request's previous position is not overwritten": 0.0,
+  "calls and lanes": [
+   26,
+   65
+  ]
+ },
+ "sec": 26.352930068969727
+}

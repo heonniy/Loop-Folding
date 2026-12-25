@@ -1,0 +1,15 @@
+{
+ "model": "huginn",
+ "part": "path",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "K write leaves the logits unchanged, changes K, V": 0.0,
+  "H gain 0 == OFF": 0.0,
+  "H on changes the logits": 0.3470580577850342,
+  "P gain 0 == copy of the last available state": 0.0,
+  "online arm never touches teacher / F_diag": 0,
+  "the fence detects an oracle arm": 1
+ },
+ "sec": 20.87881565093994
+}

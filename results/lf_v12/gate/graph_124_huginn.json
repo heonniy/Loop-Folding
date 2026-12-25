@@ -1,0 +1,16 @@
+{
+ "model": "huginn",
+ "part": "graph",
+ "sub": "4/5",
+ "fail": [],
+ "checks": {
+  "graph == eager, 60 tokens x 2: w8s4||m:M=1:off=1:fx=.25&m:M=8:cal=syn|dl:.5|mix.5": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "sec": 27.330108642578125
+}

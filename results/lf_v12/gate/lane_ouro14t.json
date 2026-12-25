@@ -1,0 +1,21 @@
+{
+ "model": "ouro14t",
+ "part": "lane",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "chain: grouped lanes == lanes alone": 3.9431012055501924e-07,
+  "chain: P inputs == dense recomputation": 3.939860704349485e-08,
+  "chain: H outputs == dense recomputation": 3.183482277790972e-08,
+  "base p: grouped lanes == lanes alone": 3.9431012055501924e-07,
+  "base p: P inputs == dense recomputation": 3.819548410888274e-08,
+  "base p: H outputs == dense recomputation": 3.846464480261602e-08,
+  "bounds + norm, orth + cal: grouped lanes == lanes alone": 3.9431012055501924e-07,
+  "bounds + norm, orth + cal: P inputs == dense recomputation": 6.544648556428001e-08,
+  "bounds + norm, orth + cal: H outputs == dense recomputation": 2.0447915005661343e-07,
+  "direction + cal: grouped lanes == lanes alone": 3.9431012055501924e-07,
+  "direction + cal: P inputs == dense recomputation": 3.7019908916136046e-08,
+  "direction + cal: H outputs == dense recomputation": 3.593664033019195e-08
+ },
+ "sec": 12.791414976119995
+}
