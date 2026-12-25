@@ -1,0 +1,20 @@
+{
+ "role": "dev",
+ "n_docs": 32,
+ "shard": 16,
+ "chunk": 16,
+ "models": {
+  "ouro14t": {
+   "Hag1": "O13|hx:cal=Ha:cg=1|p1:e:32:nn:y/d3||",
+   "Hag.5": "O13|hx:cal=Ha:cg=.5|p1:e:32:nn:y/d3||",
+   "Hbg1": "O13|hx:cal=Hb:cg=1|p1:e:32:nn:y/d3||",
+   "Hbg.5": "O13|hx:cal=Hb:cg=.5|p1:e:32:nn:y/d3||",
+   "Hcg1": "O13|hx:cal=Hc:cg=1|p1:e:32:nn:y/d3||",
+   "Hcg.5": "O13|hx:cal=Hc:cg=.5|p1:e:32:nn:y/d3||",
+   "Haon": "O13|hx:cal=Ha/d2|p1:e:32:nn:y/d3||",
+   "Ha3": "O13|hx:cal=Ha/d3|p1:e:32:nn:y/d3||",
+   "mix": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:cal=P1:cg=1+0:gs=0+1||",
+   "mixid": "O13|hx:A=ab:b=.125|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:cal=P1:cg=1+0:gs=0+1||"
+  }
+ }
+}

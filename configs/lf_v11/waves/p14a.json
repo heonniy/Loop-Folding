@@ -1,0 +1,23 @@
+{
+ "role": "dev",
+ "n_docs": 32,
+ "shard": 16,
+ "chunk": 16,
+ "models": {
+  "ouro14t": {
+   "off": "O13||||",
+   "x110": "O13|hx:A=ab:b=.125/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5/d3||",
+   "x100": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5/d3||",
+   "p013": "path:0,1,3||||",
+   "P23g1": "O13||m:M=1:off=1:cal=P1:cg=1||",
+   "P23g.75": "O13||m:M=1:off=1:cal=P1:cg=.75||",
+   "P23g.5": "O13||m:M=1:off=1:cal=P1:cg=.5||",
+   "P2": "O13||m:M=1:off=1:cal=P1/d2||",
+   "P3": "O13||m:M=1:off=1:cal=P1/d3||",
+   "P23nr": "O13||m:M=1:off=1:cal=P1:nr=1||",
+   "P23r256": "O13||m:M=1:off=1:cal=P1:cr=256||",
+   "P23on": "O13||m:M=32:n=8:g=e:f=kv:b=.5:cal=P1||",
+   "P23onm": "O13||m:M=32:g=.5:m=mean:cal=P1||"
+  }
+ }
+}

@@ -1,0 +1,31 @@
+{
+ "role": "dev",
+ "n_docs": 48,
+ "models": {
+  "ouro26t": {
+   "onc.25cp.15": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.25:cp=.15/d3|dl:.25|",
+   "onc.5cp.1": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=.1/d3|dl:.25|",
+   "onc.5cp.15": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=.15/d3|dl:.25|",
+   "onc.5cp.25": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=.25/d3|dl:.25|",
+   "onc1cp.1": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+1:cp=.1/d3|dl:.25|",
+   "onc1cp.2": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+1:cp=.2/d3|dl:.25|",
+   "tp.5": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=.2:tp=.5/d3|dl:.25|",
+   "tp.7": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=.2:tp=.7/d3|dl:.25|",
+   "on8": "O13|pp:c:0:.5/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=.2/d3|dl:.25|",
+   "M128": "O13|pp:c:0:.5/d3|m:M=128:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=.2/d3|dl:.25|"
+  },
+  "huginn": {
+   "b.25g.75": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.75&p1:.25:8:nn|dl:.5|mix0.5",
+   "b.25g1": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=1&p1:.25:8:nn|dl:.5|mix0.5",
+   "b.25g.75cp.5": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.75:cp=.5&p1:.25:8:nn|dl:.5|mix0.5",
+   "b.25g1cp.7": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=1:cp=.7&p1:.25:8:nn|dl:.5|mix0.5",
+   "b.5g.5": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5&p1:.25:8:nn|dl:.5|mix0.5",
+   "b.25g.75_.5": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.75+.5&p1:.25:8:nn|dl:.5|mix0.5",
+   "b.25g.75_.5_.25": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.75+.5+.25&p1:.25:8:nn|dl:.5|mix0.5",
+   "lcp": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.25:cp=.5|dl:.5|mix0.5",
+   "lon": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1|dl:.5|mix0.5",
+   "lcl": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&cl|dl:.5|mix0.5",
+   "fon.5": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&p1:.25:8:nn|dl:.5|mix0.5"
+  }
+ }
+}

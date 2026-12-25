@@ -1,0 +1,19 @@
+{
+ "role": "dev",
+ "n_docs": 48,
+ "models": {
+  "ouro26t": {
+   "aP": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2|dl:.25|",
+   "a_Sgd_w": "O13|hx:cal=Sgd_w|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2|dl:.25|",
+   "a_Sgd_l2": "O13|hx:cal=Sgd_l2|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2|dl:.25|",
+   "a_Sge_w": "O13|hx:cal=Sge_w|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2|dl:.25|",
+   "a_pp": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2|dl:.25|",
+   "dP": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=.1+.2|dl:.25|",
+   "d_Sgd_w": "O13|hx:cal=Sgd_w|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=.1+.2|dl:.25|",
+   "d_Sgd_l2": "O13|hx:cal=Sgd_l2|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=.1+.2|dl:.25|",
+   "d_Sge_w": "O13|hx:cal=Sge_w|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=.1+.2|dl:.25|",
+   "d_pp": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=.1+.2|dl:.25|",
+   "P0": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3|dl:.25|"
+  }
+ }
+}

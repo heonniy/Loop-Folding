@@ -1,0 +1,30 @@
+{
+ "role": "dev",
+ "n_docs": 32,
+ "shard": 16,
+ "chunk": 10,
+ "refs": [],
+ "models": {
+  "ouro14t": {
+   "off": "O13||||",
+   "n.125": "O13||m:M=1:off=1:cal=P1:cg=0+.125:nr=1||",
+   "n.25": "O13||m:M=1:off=1:cal=P1:cg=0+.25:nr=1||",
+   "n.5": "O13||m:M=1:off=1:cal=P1:cg=0+.5:nr=1||",
+   "n1": "O13||m:M=1:off=1:cal=P1:cg=0+1:nr=1||",
+   "r.125": "O13||m:M=1:off=1:cal=P1:cg=0+.125||",
+   "r.25": "O13||m:M=1:off=1:cal=P1:cg=0+.25||",
+   "Pv.25": "O13||m:M=1:off=1:cal=Pv:cg=0+.25:nr=1||",
+   "Pv.5": "O13||m:M=1:off=1:cal=Pv:cg=0+.5:nr=1||",
+   "Pvb.25": "O13||m:M=1:off=1:cal=Pvb:cg=0+.25:nr=1||",
+   "Pvb.5": "O13||m:M=1:off=1:cal=Pvb:cg=0+.5:nr=1||",
+   "Ppm.25": "O13||m:M=1:off=1:cal=Ppm:cg=0+.25:nr=1||",
+   "Ppm.5": "O13||m:M=1:off=1:cal=Ppm:cg=0+.5:nr=1||",
+   "Plr.25": "O13||m:M=1:off=1:cal=Plr:cg=0+.25:nr=1||",
+   "Plr.5": "O13||m:M=1:off=1:cal=Plr:cg=0+.5:nr=1||",
+   "on": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5/d3||",
+   "onnr": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1/d3||",
+   "onc.125": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.125||",
+   "onc.25": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.25||"
+  }
+ }
+}

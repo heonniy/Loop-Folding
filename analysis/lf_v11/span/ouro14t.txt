@@ -1,0 +1,275 @@
+ouro14t: 1 - |err|^2/|w*|^2, mean cosine, norm ratio (nat | sol). window, k, bank, M, n, rule
+w1 k1 -        M0    n0   copy                                        +0.000 nan 0.00 | +0.000 nan 0.00
+w1 k1 -        M0    n0   damped .25                                  -0.069 0.092 0.35 | -0.349 -0.190 0.45
+w1 k1 -        M0    n0   linear k v                                  -1.497 0.092 1.41 | -3.521 -0.190 1.78
+w1 k1 adopted  M32   n1   a retrieval + ridge + explained gain        +0.133 0.371 0.33 | +0.112 0.363 0.40
+w1 k1 adopted  M32   n1   a1 retrieval, mean g .5                     +0.130 0.371 0.52 | +0.105 0.363 0.50
+w1 k1 adopted  M32   n1   b best single, L2                           +0.264 0.445 0.45 | +0.196 0.427 0.43
+w1 k1 adopted  M32   n1   b best single, direction (true length)      -0.046 0.445 1.00 | -0.154 0.427 1.00
+w1 k1 adopted  M32   n1   c oracle coefficients, retrieved            +0.206 0.374 0.37 | +0.153 0.365 0.36
+w1 k1 adopted  M32   n1   c oracle nonneg, retrieved                  +0.206 0.382 0.37 | +0.153 0.368 0.36
+w1 k1 adopted  M32   n1   last token g .25                            +0.080 0.287 0.27 | +0.089 0.325 0.26
+w1 k1 adopted  M32   n1   random past tokens, mean g .5               -0.116 0.131 0.54 | -0.096 0.171 0.52
+w1 k1 adopted  M32   n32  d oracle coefficients, whole memory         +0.388 0.568 0.56 | +0.331 0.567 0.56
+w1 k1 adopted  M32   n32  mean of memory g .5                         +0.089 0.305 0.23 | +0.106 0.365 0.24
+w1 k1 adopted  M32   n4   a retrieval + ridge + explained gain        +0.177 0.432 0.39 | +0.179 0.444 0.44
+w1 k1 adopted  M32   n4   a1 retrieval, mean g .5                     +0.170 0.405 0.35 | +0.165 0.428 0.34
+w1 k1 adopted  M32   n4   c oracle coefficients, retrieved            +0.302 0.483 0.48 | +0.250 0.488 0.48
+w1 k1 adopted  M32   n4   c oracle nonneg, retrieved                  +0.298 0.479 0.48 | +0.247 0.485 0.49
+w1 k1 adopted  M32   n4   random past tokens, mean g .5               +0.044 0.215 0.33 | +0.063 0.268 0.32
+w1 k1 adopted  M32   n8   a retrieval + ridge + explained gain        +0.186 0.442 0.41 | +0.189 0.456 0.46
+w1 k1 adopted  M32   n8   a1 retrieval, mean g .5                     +0.152 0.392 0.31 | +0.153 0.425 0.29
+w1 k1 adopted  M32   n8   c oracle coefficients, retrieved            +0.337 0.518 0.51 | +0.283 0.523 0.52
+w1 k1 adopted  M32   n8   c oracle nonneg, retrieved                  +0.328 0.508 0.51 | +0.276 0.516 0.52
+w1 k1 adopted  M32   n8   random past tokens, mean g .5               +0.069 0.254 0.28 | +0.088 0.314 0.28
+w1 k1 oracle   M32   n1   a retrieval + ridge + explained gain        +0.133 0.371 0.33 | +0.112 0.363 0.40
+w1 k1 oracle   M32   n1   a1 retrieval, mean g .5                     +0.130 0.371 0.52 | +0.105 0.363 0.50
+w1 k1 oracle   M32   n1   b best single, L2                           +0.264 0.445 0.45 | +0.196 0.427 0.43
+w1 k1 oracle   M32   n1   b best single, direction (true length)      -0.046 0.445 1.00 | -0.154 0.427 1.00
+w1 k1 oracle   M32   n1   c oracle coefficients, retrieved            +0.206 0.374 0.37 | +0.153 0.365 0.36
+w1 k1 oracle   M32   n1   c oracle nonneg, retrieved                  +0.206 0.382 0.37 | +0.153 0.368 0.36
+w1 k1 oracle   M32   n1   last token g .25                            +0.080 0.287 0.27 | +0.089 0.325 0.26
+w1 k1 oracle   M32   n1   random past tokens, mean g .5               -0.119 0.129 0.54 | -0.087 0.176 0.52
+w1 k1 oracle   M32   n32  d oracle coefficients, whole memory         +0.388 0.568 0.56 | +0.331 0.567 0.56
+w1 k1 oracle   M32   n32  mean of memory g .5                         +0.089 0.305 0.23 | +0.106 0.365 0.24
+w1 k1 oracle   M32   n4   a retrieval + ridge + explained gain        +0.177 0.432 0.39 | +0.179 0.444 0.44
+w1 k1 oracle   M32   n4   a1 retrieval, mean g .5                     +0.170 0.405 0.35 | +0.165 0.428 0.34
+w1 k1 oracle   M32   n4   c oracle coefficients, retrieved            +0.302 0.483 0.48 | +0.250 0.488 0.48
+w1 k1 oracle   M32   n4   c oracle nonneg, retrieved                  +0.298 0.479 0.48 | +0.247 0.485 0.49
+w1 k1 oracle   M32   n4   random past tokens, mean g .5               +0.042 0.212 0.33 | +0.063 0.270 0.32
+w1 k1 oracle   M32   n8   a retrieval + ridge + explained gain        +0.186 0.442 0.41 | +0.189 0.456 0.46
+w1 k1 oracle   M32   n8   a1 retrieval, mean g .5                     +0.152 0.392 0.31 | +0.153 0.425 0.29
+w1 k1 oracle   M32   n8   c oracle coefficients, retrieved            +0.337 0.518 0.51 | +0.283 0.523 0.52
+w1 k1 oracle   M32   n8   c oracle nonneg, retrieved                  +0.328 0.508 0.51 | +0.276 0.516 0.52
+w1 k1 oracle   M32   n8   random past tokens, mean g .5               +0.071 0.256 0.28 | +0.088 0.313 0.28
+w1 k1 raw      M128  n1   a retrieval + ridge + explained gain        +0.149 0.396 0.38 | +0.118 0.374 0.43
+w1 k1 raw      M128  n1   a1 retrieval, mean g .5                     +0.155 0.396 0.52 | +0.115 0.374 0.50
+w1 k1 raw      M128  n1   b best single, L2                           +0.293 0.474 0.47 | +0.209 0.441 0.44
+w1 k1 raw      M128  n1   b best single, direction (true length)      +0.014 0.474 1.00 | -0.124 0.441 1.00
+w1 k1 raw      M128  n1   c oracle coefficients, retrieved            +0.228 0.398 0.39 | +0.162 0.375 0.37
+w1 k1 raw      M128  n1   c oracle nonneg, retrieved                  +0.228 0.406 0.40 | +0.162 0.378 0.37
+w1 k1 raw      M128  n1   last token g .25                            +0.080 0.287 0.27 | +0.089 0.325 0.26
+w1 k1 raw      M128  n1   random past tokens, mean g .5               -0.143 0.104 0.55 | -0.104 0.162 0.52
+w1 k1 raw      M128  n128 d control: another request                  +0.223 0.434 0.43 | +0.216 0.444 0.44
+w1 k1 raw      M128  n128 d control: isotropic, same norms            +0.048 0.212 0.21 | +0.029 0.159 0.16
+w1 k1 raw      M128  n128 d oracle coefficients, whole memory         +0.476 0.645 0.64 | +0.382 0.608 0.60
+w1 k1 raw      M128  n128 mean of memory g .5                         +0.077 0.288 0.20 | +0.100 0.358 0.22
+w1 k1 raw      M128  n4   a retrieval + ridge + explained gain        +0.206 0.465 0.44 | +0.192 0.456 0.46
+w1 k1 raw      M128  n4   a1 retrieval, mean g .5                     +0.193 0.436 0.36 | +0.175 0.439 0.34
+w1 k1 raw      M128  n4   c oracle coefficients, retrieved            +0.334 0.513 0.51 | +0.263 0.499 0.50
+w1 k1 raw      M128  n4   c oracle nonneg, retrieved                  +0.331 0.509 0.51 | +0.261 0.496 0.50
+w1 k1 raw      M128  n4   random past tokens, mean g .5               +0.024 0.180 0.32 | +0.053 0.252 0.32
+w1 k1 raw      M128  n8   a retrieval + ridge + explained gain        +0.218 0.476 0.46 | +0.205 0.471 0.48
+w1 k1 raw      M128  n8   a1 retrieval, mean g .5                     +0.175 0.427 0.31 | +0.163 0.439 0.30
+w1 k1 raw      M128  n8   c oracle coefficients, retrieved            +0.370 0.548 0.54 | +0.300 0.536 0.53
+w1 k1 raw      M128  n8   c oracle nonneg, retrieved                  +0.362 0.539 0.54 | +0.292 0.530 0.53
+w1 k1 raw      M128  n8   random past tokens, mean g .5               +0.052 0.219 0.27 | +0.078 0.294 0.27
+w1 k1 raw      M32   n1   a retrieval + ridge + explained gain        +0.133 0.371 0.33 | +0.112 0.363 0.40
+w1 k1 raw      M32   n1   a1 retrieval, mean g .5                     +0.130 0.371 0.52 | +0.105 0.363 0.50
+w1 k1 raw      M32   n1   b best single, L2                           +0.264 0.445 0.45 | +0.196 0.427 0.43
+w1 k1 raw      M32   n1   b best single, direction (true length)      -0.046 0.445 1.00 | -0.154 0.427 1.00
+w1 k1 raw      M32   n1   c oracle coefficients, retrieved            +0.206 0.374 0.37 | +0.153 0.365 0.36
+w1 k1 raw      M32   n1   c oracle nonneg, retrieved                  +0.206 0.382 0.37 | +0.153 0.368 0.36
+w1 k1 raw      M32   n1   last token g .25                            +0.080 0.287 0.27 | +0.089 0.325 0.26
+w1 k1 raw      M32   n1   random past tokens, mean g .5               -0.117 0.128 0.54 | -0.090 0.176 0.52
+w1 k1 raw      M32   n32  d control: another request                  +0.138 0.330 0.33 | +0.173 0.397 0.39
+w1 k1 raw      M32   n32  d control: isotropic, same norms            +0.015 0.121 0.12 | +0.014 0.115 0.11
+w1 k1 raw      M32   n32  d oracle coefficients, whole memory         +0.388 0.568 0.56 | +0.331 0.567 0.56
+w1 k1 raw      M32   n32  mean of memory g .5                         +0.089 0.305 0.23 | +0.106 0.365 0.24
+w1 k1 raw      M32   n4   a retrieval + ridge + explained gain        +0.177 0.432 0.39 | +0.179 0.444 0.44
+w1 k1 raw      M32   n4   a1 retrieval, mean g .5                     +0.170 0.405 0.35 | +0.165 0.428 0.34
+w1 k1 raw      M32   n4   c oracle coefficients, retrieved            +0.302 0.483 0.48 | +0.250 0.488 0.48
+w1 k1 raw      M32   n4   c oracle nonneg, retrieved                  +0.298 0.479 0.48 | +0.247 0.485 0.49
+w1 k1 raw      M32   n4   random past tokens, mean g .5               +0.042 0.213 0.33 | +0.063 0.269 0.32
+w1 k1 raw      M32   n8   a retrieval + ridge + explained gain        +0.186 0.442 0.41 | +0.189 0.456 0.46
+w1 k1 raw      M32   n8   a1 retrieval, mean g .5                     +0.152 0.392 0.31 | +0.153 0.425 0.29
+w1 k1 raw      M32   n8   c oracle coefficients, retrieved            +0.337 0.518 0.51 | +0.283 0.523 0.52
+w1 k1 raw      M32   n8   c oracle nonneg, retrieved                  +0.328 0.508 0.51 | +0.276 0.516 0.52
+w1 k1 raw      M32   n8   random past tokens, mean g .5               +0.069 0.253 0.28 | +0.087 0.312 0.28
+w1 k1 raw      M8    n1   a retrieval + ridge + explained gain        +0.114 0.345 0.28 | +0.099 0.346 0.31
+w1 k1 raw      M8    n1   a1 retrieval, mean g .5                     +0.104 0.345 0.52 | +0.082 0.346 0.51
+w1 k1 raw      M8    n1   b best single, L2                           +0.227 0.404 0.40 | +0.159 0.388 0.39
+w1 k1 raw      M8    n1   b best single, direction (true length)      -0.130 0.403 1.00 | -0.243 0.388 1.00
+w1 k1 raw      M8    n1   c oracle coefficients, retrieved            +0.184 0.348 0.34 | +0.135 0.347 0.34
+w1 k1 raw      M8    n1   c oracle nonneg, retrieved                  +0.184 0.356 0.35 | +0.135 0.350 0.35
+w1 k1 raw      M8    n1   last token g .25                            +0.080 0.287 0.27 | +0.089 0.325 0.26
+w1 k1 raw      M8    n1   random past tokens, mean g .5               -0.067 0.177 0.53 | -0.064 0.205 0.52
+w1 k1 raw      M8    n4   a retrieval + ridge + explained gain        +0.145 0.392 0.33 | +0.138 0.401 0.35
+w1 k1 raw      M8    n4   a1 retrieval, mean g .5                     +0.136 0.358 0.36 | +0.132 0.380 0.35
+w1 k1 raw      M8    n4   c oracle coefficients, retrieved            +0.264 0.445 0.44 | +0.203 0.442 0.44
+w1 k1 raw      M8    n4   c oracle nonneg, retrieved                  +0.260 0.440 0.44 | +0.200 0.440 0.44
+w1 k1 raw      M8    n4   random past tokens, mean g .5               +0.081 0.277 0.35 | +0.083 0.305 0.34
+w1 k1 raw      M8    n8   a retrieval + ridge + explained gain        +0.148 0.396 0.35 | +0.140 0.403 0.36
+w1 k1 raw      M8    n8   a1 retrieval, mean g .5                     +0.104 0.317 0.30 | +0.110 0.352 0.30
+w1 k1 raw      M8    n8   c oracle coefficients, retrieved            +0.289 0.472 0.47 | +0.222 0.466 0.46
+w1 k1 raw      M8    n8   c oracle nonneg, retrieved                  +0.278 0.459 0.46 | +0.215 0.458 0.46
+w1 k1 raw      M8    n8   d control: another request                  +0.069 0.219 0.22 | +0.103 0.296 0.29
+w1 k1 raw      M8    n8   d control: isotropic, same norms            +0.004 0.061 0.06 | +0.004 0.061 0.06
+w1 k1 raw      M8    n8   d oracle coefficients, whole memory         +0.289 0.472 0.47 | +0.222 0.466 0.46
+w1 k1 raw      M8    n8   mean of memory g .5                         +0.104 0.317 0.30 | +0.110 0.352 0.30
+w1 k1 raw      M8    n8   random past tokens, mean g .5               +0.104 0.317 0.30 | +0.110 0.352 0.30
+w1 k2 -        M0    n0   copy                                        +0.000 nan 0.00 | +0.000 nan 0.00
+w1 k2 -        M0    n0   damped .25                                  -0.093 0.069 0.38 | -0.455 -0.243 0.49
+w1 k2 -        M0    n0   linear k v                                  -4.503 0.069 2.41 | -10.421 -0.243 3.14
+w1 k2 adopted  M32   n1   a retrieval + ridge + explained gain        +0.132 0.394 0.30 | +0.151 0.419 0.38
+w1 k2 adopted  M32   n1   a1 retrieval, mean g .5                     +0.151 0.394 0.47 | +0.159 0.419 0.48
+w1 k2 adopted  M32   n1   b best single, L2                           +0.270 0.471 0.47 | +0.233 0.477 0.48
+w1 k2 adopted  M32   n1   b best single, direction (true length)      -0.027 0.471 1.00 | -0.066 0.477 1.00
+w1 k2 adopted  M32   n1   c oracle coefficients, retrieved            +0.207 0.396 0.39 | +0.189 0.420 0.42
+w1 k2 adopted  M32   n1   c oracle nonneg, retrieved                  +0.207 0.403 0.39 | +0.189 0.421 0.42
+w1 k2 adopted  M32   n1   last token g .25                            +0.083 0.304 0.24 | +0.107 0.369 0.25
+w1 k2 adopted  M32   n1   random past tokens, mean g .5               -0.066 0.156 0.49 | -0.018 0.236 0.49
+w1 k2 adopted  M32   n32  d oracle coefficients, whole memory         +0.397 0.597 0.59 | +0.380 0.617 0.61
+w1 k2 adopted  M32   n32  mean of memory g .5                         +0.099 0.342 0.22 | +0.147 0.444 0.25
+w1 k2 adopted  M32   n4   a retrieval + ridge + explained gain        +0.177 0.458 0.36 | +0.223 0.502 0.44
+w1 k2 adopted  M32   n4   a1 retrieval, mean g .5                     +0.181 0.438 0.32 | +0.204 0.492 0.34
+w1 k2 adopted  M32   n4   c oracle coefficients, retrieved            +0.309 0.512 0.51 | +0.297 0.543 0.54
+w1 k2 adopted  M32   n4   c oracle nonneg, retrieved                  +0.307 0.508 0.51 | +0.294 0.540 0.54
+w1 k2 adopted  M32   n4   random past tokens, mean g .5               +0.063 0.250 0.31 | +0.109 0.347 0.32
+w1 k2 adopted  M32   n8   a retrieval + ridge + explained gain        +0.187 0.467 0.38 | +0.234 0.513 0.45
+w1 k2 adopted  M32   n8   a1 retrieval, mean g .5                     +0.163 0.429 0.28 | +0.192 0.494 0.30
+w1 k2 adopted  M32   n8   c oracle coefficients, retrieved            +0.346 0.548 0.54 | +0.331 0.576 0.57
+w1 k2 adopted  M32   n8   c oracle nonneg, retrieved                  +0.338 0.539 0.54 | +0.324 0.570 0.57
+w1 k2 adopted  M32   n8   random past tokens, mean g .5               +0.083 0.292 0.26 | +0.132 0.396 0.28
+w1 k2 oracle   M32   n1   a retrieval + ridge + explained gain        +0.146 0.406 0.33 | +0.163 0.437 0.40
+w1 k2 oracle   M32   n1   a1 retrieval, mean g .5                     +0.159 0.406 0.51 | +0.170 0.437 0.51
+w1 k2 oracle   M32   n1   b best single, L2                           +0.287 0.485 0.48 | +0.251 0.493 0.49
+w1 k2 oracle   M32   n1   b best single, direction (true length)      +0.003 0.485 1.00 | -0.030 0.493 1.00
+w1 k2 oracle   M32   n1   c oracle coefficients, retrieved            +0.222 0.409 0.40 | +0.205 0.438 0.43
+w1 k2 oracle   M32   n1   c oracle nonneg, retrieved                  +0.222 0.415 0.41 | +0.205 0.439 0.44
+w1 k2 oracle   M32   n1   last token g .25                            +0.090 0.312 0.26 | +0.115 0.380 0.26
+w1 k2 oracle   M32   n1   random past tokens, mean g .5               -0.090 0.161 0.53 | -0.023 0.247 0.52
+w1 k2 oracle   M32   n32  d oracle coefficients, whole memory         +0.411 0.607 0.60 | +0.397 0.629 0.62
+w1 k2 oracle   M32   n32  mean of memory g .5                         +0.107 0.349 0.25 | +0.160 0.456 0.27
+w1 k2 oracle   M32   n4   a retrieval + ridge + explained gain        +0.195 0.471 0.39 | +0.241 0.521 0.46
+w1 k2 oracle   M32   n4   a1 retrieval, mean g .5                     +0.195 0.448 0.35 | +0.222 0.509 0.36
+w1 k2 oracle   M32   n4   c oracle coefficients, retrieved            +0.325 0.524 0.52 | +0.316 0.559 0.56
+w1 k2 oracle   M32   n4   c oracle nonneg, retrieved                  +0.322 0.521 0.52 | +0.314 0.557 0.56
+w1 k2 oracle   M32   n4   random past tokens, mean g .5               +0.062 0.255 0.34 | +0.119 0.363 0.34
+w1 k2 oracle   M32   n8   a retrieval + ridge + explained gain        +0.205 0.480 0.41 | +0.252 0.532 0.48
+w1 k2 oracle   M32   n8   a1 retrieval, mean g .5                     +0.176 0.438 0.30 | +0.209 0.508 0.33
+w1 k2 oracle   M32   n8   c oracle coefficients, retrieved            +0.360 0.559 0.56 | +0.351 0.590 0.59
+w1 k2 oracle   M32   n8   c oracle nonneg, retrieved                  +0.352 0.550 0.55 | +0.344 0.585 0.59
+w1 k2 oracle   M32   n8   random past tokens, mean g .5               +0.089 0.299 0.29 | +0.143 0.409 0.30
+w1 k2 raw      M128  n1   a retrieval + ridge + explained gain        +0.149 0.419 0.36 | +0.159 0.430 0.41
+w1 k2 raw      M128  n1   a1 retrieval, mean g .5                     +0.173 0.419 0.47 | +0.169 0.430 0.48
+w1 k2 raw      M128  n1   b best single, L2                           +0.298 0.500 0.50 | +0.247 0.490 0.49
+w1 k2 raw      M128  n1   b best single, direction (true length)      +0.030 0.500 1.00 | -0.037 0.490 1.00
+w1 k2 raw      M128  n1   c oracle coefficients, retrieved            +0.227 0.420 0.42 | +0.199 0.431 0.43
+w1 k2 raw      M128  n1   c oracle nonneg, retrieved                  +0.227 0.427 0.42 | +0.199 0.431 0.43
+w1 k2 raw      M128  n1   last token g .25                            +0.083 0.304 0.24 | +0.107 0.369 0.25
+w1 k2 raw      M128  n1   random past tokens, mean g .5               -0.089 0.134 0.49 | -0.029 0.224 0.49
+w1 k2 raw      M128  n128 d control: another request                  +0.229 0.467 0.46 | +0.267 0.511 0.51
+w1 k2 raw      M128  n128 d control: isotropic, same norms            +0.048 0.212 0.21 | +0.028 0.159 0.16
+w1 k2 raw      M128  n128 d oracle coefficients, whole memory         +0.483 0.671 0.67 | +0.430 0.654 0.65
+w1 k2 raw      M128  n128 mean of memory g .5                         +0.087 0.328 0.20 | +0.141 0.438 0.25
+w1 k2 raw      M128  n4   a retrieval + ridge + explained gain        +0.205 0.490 0.41 | +0.237 0.514 0.46
+w1 k2 raw      M128  n4   a1 retrieval, mean g .5                     +0.202 0.470 0.33 | +0.214 0.503 0.34
+w1 k2 raw      M128  n4   c oracle coefficients, retrieved            +0.338 0.541 0.54 | +0.310 0.553 0.55
+w1 k2 raw      M128  n4   c oracle nonneg, retrieved                  +0.336 0.538 0.54 | +0.307 0.551 0.55
+w1 k2 raw      M128  n4   random past tokens, mean g .5               +0.045 0.217 0.30 | +0.103 0.335 0.32
+w1 k2 raw      M128  n8   a retrieval + ridge + explained gain        +0.217 0.502 0.43 | +0.251 0.527 0.47
+w1 k2 raw      M128  n8   a1 retrieval, mean g .5                     +0.185 0.466 0.28 | +0.202 0.507 0.31
+w1 k2 raw      M128  n8   c oracle coefficients, retrieved            +0.376 0.577 0.57 | +0.347 0.588 0.58
+w1 k2 raw      M128  n8   c oracle nonneg, retrieved                  +0.369 0.569 0.57 | +0.340 0.582 0.58
+w1 k2 raw      M128  n8   random past tokens, mean g .5               +0.066 0.257 0.25 | +0.125 0.382 0.28
+w1 k2 raw      M32   n1   a retrieval + ridge + explained gain        +0.132 0.394 0.30 | +0.151 0.419 0.38
+w1 k2 raw      M32   n1   a1 retrieval, mean g .5                     +0.151 0.394 0.47 | +0.159 0.419 0.48
+w1 k2 raw      M32   n1   b best single, L2                           +0.270 0.471 0.47 | +0.233 0.477 0.48
+w1 k2 raw      M32   n1   b best single, direction (true length)      -0.027 0.471 1.00 | -0.066 0.477 1.00
+w1 k2 raw      M32   n1   c oracle coefficients, retrieved            +0.207 0.396 0.39 | +0.189 0.420 0.42
+w1 k2 raw      M32   n1   c oracle nonneg, retrieved                  +0.207 0.403 0.39 | +0.189 0.421 0.42
+w1 k2 raw      M32   n1   last token g .25                            +0.083 0.304 0.24 | +0.107 0.369 0.25
+w1 k2 raw      M32   n1   random past tokens, mean g .5               -0.062 0.160 0.49 | -0.011 0.241 0.49
+w1 k2 raw      M32   n32  d control: another request                  +0.142 0.364 0.36 | +0.222 0.468 0.47
+w1 k2 raw      M32   n32  d control: isotropic, same norms            +0.015 0.121 0.12 | +0.014 0.116 0.11
+w1 k2 raw      M32   n32  d oracle coefficients, whole memory         +0.397 0.597 0.59 | +0.380 0.617 0.61
+w1 k2 raw      M32   n32  mean of memory g .5                         +0.099 0.342 0.22 | +0.147 0.444 0.25
+w1 k2 raw      M32   n4   a retrieval + ridge + explained gain        +0.177 0.458 0.36 | +0.223 0.502 0.44
+w1 k2 raw      M32   n4   a1 retrieval, mean g .5                     +0.181 0.438 0.32 | +0.204 0.492 0.34
+w1 k2 raw      M32   n4   c oracle coefficients, retrieved            +0.309 0.512 0.51 | +0.297 0.543 0.54
+w1 k2 raw      M32   n4   c oracle nonneg, retrieved                  +0.307 0.508 0.51 | +0.294 0.540 0.54
+w1 k2 raw      M32   n4   random past tokens, mean g .5               +0.063 0.250 0.31 | +0.111 0.351 0.32
+w1 k2 raw      M32   n8   a retrieval + ridge + explained gain        +0.187 0.467 0.38 | +0.234 0.513 0.45
+w1 k2 raw      M32   n8   a1 retrieval, mean g .5                     +0.163 0.429 0.28 | +0.192 0.494 0.30
+w1 k2 raw      M32   n8   c oracle coefficients, retrieved            +0.346 0.548 0.54 | +0.331 0.576 0.57
+w1 k2 raw      M32   n8   c oracle nonneg, retrieved                  +0.338 0.539 0.54 | +0.324 0.570 0.57
+w1 k2 raw      M32   n8   random past tokens, mean g .5               +0.084 0.293 0.26 | +0.133 0.398 0.28
+w1 k2 raw      M8    n1   a retrieval + ridge + explained gain        +0.112 0.367 0.26 | +0.124 0.395 0.29
+w1 k2 raw      M8    n1   a1 retrieval, mean g .5                     +0.128 0.367 0.47 | +0.132 0.395 0.48
+w1 k2 raw      M8    n1   b best single, L2                           +0.233 0.429 0.43 | +0.192 0.436 0.44
+w1 k2 raw      M8    n1   b best single, direction (true length)      -0.110 0.428 1.00 | -0.159 0.436 1.00
+w1 k2 raw      M8    n1   c oracle coefficients, retrieved            +0.187 0.369 0.37 | +0.166 0.395 0.39
+w1 k2 raw      M8    n1   c oracle nonneg, retrieved                  +0.187 0.376 0.37 | +0.166 0.396 0.40
+w1 k2 raw      M8    n1   last token g .25                            +0.083 0.304 0.24 | +0.107 0.369 0.25
+w1 k2 raw      M8    n1   random past tokens, mean g .5               -0.024 0.203 0.48 | +0.008 0.266 0.49
+w1 k2 raw      M8    n4   a retrieval + ridge + explained gain        +0.144 0.415 0.31 | +0.171 0.455 0.34
+w1 k2 raw      M8    n4   a1 retrieval, mean g .5                     +0.147 0.387 0.33 | +0.171 0.444 0.34
+w1 k2 raw      M8    n4   c oracle coefficients, retrieved            +0.272 0.473 0.47 | +0.244 0.496 0.49
+w1 k2 raw      M8    n4   c oracle nonneg, retrieved                  +0.269 0.468 0.47 | +0.242 0.494 0.49
+w1 k2 raw      M8    n4   random past tokens, mean g .5               +0.095 0.307 0.32 | +0.129 0.379 0.33
+w1 k2 raw      M8    n8   a retrieval + ridge + explained gain        +0.148 0.419 0.32 | +0.174 0.457 0.35
+w1 k2 raw      M8    n8   a1 retrieval, mean g .5                     +0.115 0.350 0.28 | +0.150 0.423 0.30
+w1 k2 raw      M8    n8   c oracle coefficients, retrieved            +0.297 0.500 0.50 | +0.267 0.520 0.52
+w1 k2 raw      M8    n8   c oracle nonneg, retrieved                  +0.288 0.488 0.49 | +0.260 0.513 0.51
+w1 k2 raw      M8    n8   d control: another request                  +0.071 0.248 0.25 | +0.144 0.372 0.37
+w1 k2 raw      M8    n8   d control: isotropic, same norms            +0.004 0.061 0.06 | +0.004 0.061 0.06
+w1 k2 raw      M8    n8   d oracle coefficients, whole memory         +0.297 0.500 0.50 | +0.267 0.520 0.52
+w1 k2 raw      M8    n8   mean of memory g .5                         +0.115 0.350 0.28 | +0.150 0.423 0.30
+w1 k2 raw      M8    n8   random past tokens, mean g .5               +0.115 0.350 0.28 | +0.150 0.423 0.30
+info (1, 1, 'adopted', 32, 0): effective rank 13.2, |c|_1 1.74
+info (1, 1, 'adopted', 32, 1): effective rank 11.9, |c|_1 1.68
+info (1, 1, 'oracle', 32, 0): effective rank 13.2, |c|_1 1.74
+info (1, 1, 'oracle', 32, 1): effective rank 11.9, |c|_1 1.68
+info (1, 1, 'raw', 128, 0): effective rank 23.0, |c|_1 3.62
+info (1, 1, 'raw', 128, 1): effective rank 16.1, |c|_1 2.62
+info (1, 1, 'raw', 32, 0): effective rank 13.2, |c|_1 1.74
+info (1, 1, 'raw', 32, 1): effective rank 11.9, |c|_1 1.68
+info (1, 1, 'raw', 8, 0): effective rank 5.4, |c|_1 0.86
+info (1, 1, 'raw', 8, 1): effective rank 5.3, |c|_1 0.82
+info (1, 1, 'recall', 128, 0, 1): recall 0.479
+info (1, 1, 'recall', 128, 0, 4): recall 0.753
+info (1, 1, 'recall', 128, 0, 8): recall 0.846
+info (1, 1, 'recall', 128, 1, 1): recall 0.452
+info (1, 1, 'recall', 128, 1, 4): recall 0.790
+info (1, 1, 'recall', 128, 1, 8): recall 0.904
+info (1, 1, 'recall', 32, 0, 1): recall 0.492
+info (1, 1, 'recall', 32, 0, 4): recall 0.785
+info (1, 1, 'recall', 32, 0, 8): recall 0.895
+info (1, 1, 'recall', 32, 1, 1): recall 0.460
+info (1, 1, 'recall', 32, 1, 4): recall 0.816
+info (1, 1, 'recall', 32, 1, 8): recall 0.937
+info (1, 1, 'recall', 8, 0, 1): recall 0.572
+info (1, 1, 'recall', 8, 0, 4): recall 0.901
+info (1, 1, 'recall', 8, 0, 8): recall 1.000
+info (1, 1, 'recall', 8, 1, 1): recall 0.577
+info (1, 1, 'recall', 8, 1, 4): recall 0.930
+info (1, 1, 'recall', 8, 1, 8): recall 1.000
+info (1, 2, 'adopted', 32, 0): effective rank 11.8, |c|_1 1.95
+info (1, 2, 'adopted', 32, 1): effective rank 9.1, |c|_1 1.81
+info (1, 2, 'oracle', 32, 0): effective rank 11.5, |c|_1 1.79
+info (1, 2, 'oracle', 32, 1): effective rank 8.6, |c|_1 1.72
+info (1, 2, 'raw', 128, 0): effective rank 19.6, |c|_1 4.02
+info (1, 2, 'raw', 128, 1): effective rank 11.2, |c|_1 2.80
+info (1, 2, 'raw', 32, 0): effective rank 11.8, |c|_1 1.95
+info (1, 2, 'raw', 32, 1): effective rank 9.1, |c|_1 1.81
+info (1, 2, 'raw', 8, 0): effective rank 5.1, |c|_1 0.97
+info (1, 2, 'raw', 8, 1): effective rank 4.7, |c|_1 0.92
+info (1, 2, 'recall', 128, 0, 1): recall 0.467
+info (1, 2, 'recall', 128, 0, 4): recall 0.741
+info (1, 2, 'recall', 128, 0, 8): recall 0.839
+info (1, 2, 'recall', 128, 1, 1): recall 0.454
+info (1, 2, 'recall', 128, 1, 4): recall 0.779
+info (1, 2, 'recall', 128, 1, 8): recall 0.895
+info (1, 2, 'recall', 32, 0, 1): recall 0.483
+info (1, 2, 'recall', 32, 0, 4): recall 0.779
+info (1, 2, 'recall', 32, 0, 8): recall 0.893
+info (1, 2, 'recall', 32, 1, 1): recall 0.466
+info (1, 2, 'recall', 32, 1, 4): recall 0.806
+info (1, 2, 'recall', 32, 1, 8): recall 0.932
+info (1, 2, 'recall', 8, 0, 1): recall 0.554
+info (1, 2, 'recall', 8, 0, 4): recall 0.901
+info (1, 2, 'recall', 8, 0, 8): recall 1.000
+info (1, 2, 'recall', 8, 1, 1): recall 0.557
+info (1, 2, 'recall', 8, 1, 4): recall 0.923
+info (1, 2, 'recall', 8, 1, 8): recall 1.000
