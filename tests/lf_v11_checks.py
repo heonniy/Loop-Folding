@@ -1,0 +1,194 @@
+"""lf_v11 gate on the real models. python tests/lf_v11_checks.py --model M --part P [--sub q/n]     (FP32 fused, graph: BF16 triton)
+  parity  every frozen lf_v10 arm: lf_v10 executor == lf_v11 executor, bitwise
+  lane    one snapshot: every lane of the grouped call evaluated alone; calibrated P and H recomputed from the raw states with dense matrices
+  path    p2 / p3 / K / gain-0 invariances of the plan (2.2-2), forbidden oracle calls raise in an online arm
+  causal  changed future tokens leave everything up to the change identical; own requests are independent of batch size, order, padding, slot reset
+  delay   dx=k|0 with recorded internals: lane 0 of the first call unchanged, delayed K, V == separate evaluation, drop == no lane, pending reset
+  graph   eager vs replayed CUDA graph, 64 tokens: logits, NLL, K, V, every carried state
+The coefficient file 'syn' holds random small factors for every feature, so all code paths are exercised before any fit exists."""
+import argparse, json, os, sys, time
+import torch
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "scripts"))
+from lf_v7_roll import setup, get_docs, load_prior, copy_prefix, Engine, stable_int  # noqa
+from loopfold import lf_v11_rig as R  # noqa
+from loopfold.lf_v10_rig import Arm10, Rig10  # noqa
+from loopfold.lf_v11_rig import ALLOW, Arm11, Eng10, Rig11  # noqa
+ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True, choices=ALLOW); ap.add_argument("--part", required=True); ap.add_argument("--tag", default=""); ap.add_argument("--sub", default="0/1"); ap.add_argument("--arms", default=""); a = ap.parse_args(); T0 = time.time()
+G = a.part == "graph"; spec, model, tok = setup(a.model, "bf16" if G else "fp32"); D, fam = spec.d_ref, spec.family; O = fam == "ouro"; ret, _ = load_prior(a.model, fam)
+docs, _ = get_docs(tok, "sol", "cal", 6, 0, fam, 256, 80, "lf_v11"); rep, bad = {}, []; q_, n_ = map(int, a.sub.split("/")); H = Eng10 and None
+SC, MX, KB = ("O13", "", "") if O else ("w8s4", "mix.5", "dl:.5"); LY = [len(model.model.layers if O else model.transformer.core_block) // 2]
+A = lambda P="", Hh="", K=KB, X="": f"{SC}|{Hh}|{P}|{K}|{','.join(t for t in (MX, X) if t)}"  # noqa
+
+
+def syn():
+    f = f"{R.COEF}/{a.model}/syn.pt"; os.makedirs(os.path.dirname(f), exist_ok=True); h = model.config.hidden_size if O else model.config.n_embd; g = torch.Generator().manual_seed(1); rn = lambda *s: torch.randn(*s, generator=g)  # noqa
+    ent = lambda fs, s, mean=True: dict(feats=fs, U=rn(h, 8) * s, V=rn(len(fs) * h, 8) / (len(fs) * h) ** .5, **(dict(mu=rn(h) * s, m=rn(len(fs), h) * .01) if mean else {}))  # noqa
+    PF = ["v", "b", "x0", f"r{LY[0]}"] + (["pm3", "pm4"] if O else ["e", f"pm{D}"]); d = {"P": {f"{w}.{k}": ent(PF, .02) for w in "fl" for k in range(1, 8)}, "H": {f"{w}.{j}": ent(["d"] if j == 1 else ["d", "dr", "e1", "u"], .05, False) for w in "flc" for j in range(1, 8)}}
+    d2 = {"H": {**{k: v for k, v in d["H"].items()}, "f.1": {**ent(["e1", "v", "b"], .05), "base": "p"}}}
+    for n, x in (("syn", d), ("synp", d2)):
+        q = f"{R.COEF}/{a.model}/{n}.pt"; t = f"{q}.{os.getpid()}"; torch.save(x, t); os.replace(t, q)
+
+
+def check(n, v, ok=None, tol=None):
+    if tol is not None: ok = v <= tol
+    rep[n] = v if isinstance(v, (bool, int, str, list)) else float(v); print("ok  " if ok else "FAIL", n, rep[n], flush=True)
+    if not ok: bad.append(n)
+
+
+mx = lambda x, y: float((x.float() - y.float()).abs().max())  # noqa
+rl = lambda x, y: float(((x.float() - y.float()).norm() / y.float().norm().clamp_min(1e-30)))  # noqa
+
+
+class S:
+    def __init__(s, arm, order=(0, 1), v10=False, pad=100, toks=None):
+        s.docs = [docs[i] for i in order]; s.t = [list(t) for _, _, t in s.docs] if toks is None else toks; b = len(s.docs); T = max(len(p) for _, p, _ in s.docs) + pad; s.N = Engine(spec, model, B=b, T=T, D=D)
+        for q in (s.N.Kpre, s.N.Vpre, s.N.Kcore, s.N.Vcore, s.N.Kpost, s.N.Vpost): q.zero_()
+        s.E = Eng10(spec, model, B=b, T=T, D=D, bank_map=list(range(D)), impl="triton" if G else "fused"); st = []
+        for d, (u, p, t) in enumerate(s.docs): s.N.set_s0(d, stable_int(f"pv1seed|{u}") % (2 ** 31)); st.append(s.N.prefill(d, torch.tensor(p), capture_pos=[len(p) - 1])["states"][:, 0].float())
+        s.pl = torch.tensor([len(p) for _, p, _ in s.docs], device="cuda"); copy_prefix(s.E, s.N, slice(0, b), int(s.pl.max())); s.st = torch.stack(st, 1)
+        if not O: s.E.s0.copy_(s.N.s0)
+        s.r = Rig10(s.E, Arm10("x=" + arm, D), ret, mem=s.st.clone()) if v10 else Rig11(s.E, Arm11("x=" + arm, D, a.model), ret, mem=s.st.clone()); s.k = 0
+
+    def step(s, commit=True, km=None):
+        ids = torch.tensor([t[s.k] for t in s.t], device="cuda"); pos = s.pl + s.k; km = km or int(pos.max()) + 1; s.h0, s.e, c = s.r.begin(ids, pos, km); s.pos, s.km = pos, km; q = s.r.run9(s.h0, s.e, pos, km); s.xc, s.pin = q["xc"], q["pin"]
+        s.lg = s.r.readout(q["final"], c); assert torch.isfinite(s.lg).all(); s.Ks, s.Vs = s.E.Ks.clone(), s.E.Vs.clone()
+        if commit: s.E.commit(pos=pos)
+        s.k += 1; return s
+
+    def run(s, n):
+        for _ in range(n): s.step()
+        return s
+
+    def close(s): s.r.close(); s.E.close(); return s
+
+
+FULLP, FULLH = "m:M=8:n=4:g=e:f=kv:b=.5:cal=syn", "hx:cal=syn"
+
+
+@torch.no_grad()
+def parity():
+    X = list(json.load(open("configs/lf_v10/freeze.json"))["models"][a.model]["arms"].items())
+    for n, x in X[q_::n_]:
+        if n in ("seq", "p03", "p013"): continue
+        p, q = S(x, v10=True), S(x); d = 0.
+        for _ in range(5): p.step(); q.step(); d = max(d, mx(p.lg, q.lg), mx(p.Ks, q.Ks), mx(p.Vs, q.Vs), mx(p.xc, q.xc))
+        check(f"lf_v10 == lf_v11 {n}", d, d == 0 and p.r.arm.online == q.r.arm.online); p.close(); q.close(); del p, q; torch.cuda.empty_cache()
+
+
+@torch.no_grad()
+def lane():
+    N_ = R.V.NORM; rms = lambda t: (t.float() / torch.where(N_["g"].abs() > 1e-6 * N_["g"].abs().max(), N_["g"], 1e-6 * N_["g"].abs().max()) if N_["on"] else t).pow(2).mean(-1, keepdim=True).sqrt() if N_["on"] else t.norm(dim=-1, keepdim=True)  # noqa
+    for tag, arm in (("chain", A(FULLP, FULLH)), ("base p", A(FULLP, "hx:cal=synp")), ("bounds + norm, orth + cal", A(FULLP + ":cg=.5+1:cp=.02+.03:gs=.5+1:tp=.05+.3:nr=1", "hx:A=ab:a=0:b=.5:cal=syn:cg=.7")), ("direction + cal", A(FULLP, "hx:u=dp:gm=.1:cal=syn"))):
+        s = S(arm); s.run(3); r = s.r; W = []; r.tap = lambda c: W.append({k: (v.clone() if torch.is_tensor(v) else dict(v) if isinstance(v, dict) else v) for k, v in c.items()}); k = s.k; memk = {si: [t.clone() for t in m[0].state()] for si, m in r.mems.items()}; pm = r.mem.clone(); kv = r.kvf.clone(); s.step(); r.tap = None; C, CH = r.arm.cP[0]["P"], r.arm.cH["H"]; e1 = e2 = e3 = 0.
+        for c in W:
+            si, a_, w = c["si"], c["a"], c["W"]; X, Y, Z = c["X"], c["Y"], c["Z"]
+            for j in range(w):
+                keep = r._keep(); y = r.group(a_ + j, X[j][None], s.e, s.pos, s.km, oracle=True)[0]; r._put(keep); e1 = max(e1, rl(y, Y[j]))
+            if si in r.arm.win:
+                av, K = r.arm.win[si]; t = "f" if si == min(r.arm.win) else "l"; st = {**c["com"], **c["tail"]}; ph = {"v": st[av] - st[av - 1], "b": st[av], "x0": c["h0"], "e": None if O else s.e[:, 0].float(), "kv": kv}
+                for i in range(D + 1): ph[f"pm{i}"] = pm[i]
+                for l in LY: ph[f"r{l}"] = r.rec0.r[l][:len(s.docs), 0].float()
+                m = r.mems[si][0]; now = m.state(); on = None
+                for x, y in zip(now, memk[si]): x_ = x.clone(); x.copy_(y); y.copy_(x_)        # memory as it was before this token
+                J, ok = m.predict(ph["v"], ph["kv"], r.arm.p9[0 if t == "f" else 1])
+                for x, y in zip(now, memk[si]): x.copy_(y)
+                for q in range(K):
+                    cc = C[f"{t}.{q + 1}"]; M = cc["U"] @ cc["V"].T; c1 = cc["mu"] + (torch.cat([ph[f] for f in cc["feats"]], -1) - cc["m"].flatten()) @ M.T; j1 = torch.where(ok[q][:, None], J[q], 0.); nv = ph["v"].norm(dim=-1, keepdim=True)
+                    if "bounds" in tag: z_ = min(q, 1); sh = lambda x, m_: torch.where(x.norm(dim=-1, keepdim=True) > m_, x / x.norm(dim=-1, keepdim=True) * m_, x); c1 = sh((.5, 1.)[z_] * c1, (.02, .03)[z_] * nv) + (.5, 1.)[z_] * j1; j1 = 0.; c1 = sh(c1, (.05, .3)[z_] * nv); w_ = st[av] + c1; c1 = w_ * rms(st[av]) / rms(w_) - st[av]  # noqa
+                    want = st[av] + c1 + j1; e2 = max(e2, rl(X[av + q + 1 - a_], want))
+            t = "c" if si not in r.arm.win else "f" if si == min(r.arm.win) else "l"; Zn = {1: Y[0]}
+            for j in range(1, w):
+                cc = CH[f"{t}.{j}"]; F = {"d": Zn[j] - X[j], "dr": Y[j - 1] - X[j], "e1": Y[0] - X[1], "u": Y[j] - X[j]}
+                if cc.get("base") == "p" or "v" in cc["feats"]: F.update(v=ph["v"], b=ph["b"])
+                f = torch.cat([F[q] for q in cc["feats"]], -1); f = f - cc["m"].flatten() if "m" in cc else f; U_ = f @ (cc["U"] @ cc["V"].T).T + cc.get("mu", 0.); dd_, uu_ = Zn[j] - X[j], Y[j] - X[j]
+                if "orth" in tag: U_ = .7 * U_ + .5 * (dd_ - (dd_ * uu_).sum(-1, keepdim=True) / uu_.pow(2).sum(-1, keepdim=True) * uu_)
+                if "direction" in tag: Q_ = torch.linalg.qr(torch.stack([dd_, uu_], -1).double())[0]; w_ = (Y[j - 1] - X[j - 1]).double(); w_ = w_ - (Q_ @ (Q_.transpose(1, 2) @ w_[..., None]))[..., 0]; U_ = U_ + (.1 * dd_.norm(dim=-1, keepdim=True) * w_ / w_.norm(dim=-1, keepdim=True)).float()
+                Zn[j + 1] = (X[j + 1] if cc.get("base") == "p" else Y[j]) + U_; e3 = max(e3, rl(Z[j + 1], Zn[j + 1]))
+        check(f"{tag}: grouped lanes == lanes alone", e1, tol=2e-4); check(f"{tag}: P inputs == dense recomputation", e2, tol=2e-5); check(f"{tag}: H outputs == dense recomputation", e3, tol=2e-5); s.close(); del s, r; torch.cuda.empty_cache()
+
+
+@torch.no_grad()
+def path():
+    def st(arm, n=1, warm=2):
+        s = S(arm); return s.run(warm + n).close()
+    def snap(arms):
+        """every arm evaluated on ONE token of one shared snapshot (history of arm 0)"""
+        s = S(arms[0]).run(3); out = []; base = [t.clone() for t in s.r.states()]; mem = s.r.mem.clone()
+        for x in arms:
+            r = Rig11(s.E, Arm11("x=" + x, D, a.model), ret, mem=mem.clone())
+            if [t.shape for t in r.states()[1:]] == [t.shape for t in base[1:]]:
+                for u, v in zip(r.states(), base): u.copy_(v)
+            ids = torch.tensor([t[s.k] for t in s.t], device="cuda"); pos = s.pl + s.k; km = int(pos.max()) + 1; h0, e, c = r.begin(ids, pos, km); q = r.run9(h0, e, pos, km); out.append((r.readout(q["final"], c), s.E.Ks.clone(), s.E.Vs.clone(), q["xc"])); r.close()
+        s.close(); return out
+    off = "m:M=1:off=1:cal=syn"
+    if O:
+        b, p2, p3, p23 = snap([A(off + ":cg=0"), A(off + "/d2"), A(off + "/d3"), A(off + "/d2,3")]); check("H off, p3 fixed: p2 leaves the logits bitwise unchanged", mx(b[0], p2[0]) + mx(p3[0], p23[0]), mx(b[0], p2[0]) + mx(p3[0], p23[0]) == 0); check("p2 changes bank 2 only", [mx(b[1][:, i], p2[1][:, i]) > 0 for i in range(4)], [mx(b[1][:, i], p2[1][:, i]) > 0 for i in range(4)] == [False, False, True, False])
+        check("p3 changes the logits", mx(b[0], p3[0]), mx(b[0], p3[0]) > 0); h1, h2 = snap([A(off + "/d3", FULLH), A(off + "/d2,3", FULLH)]); check("H on: p2 changes the logits", mx(h1[0], h2[0]), mx(h1[0], h2[0]) > 0)
+    x = snap([A(off, FULLH, ""), A(off, FULLH, "dl:.5"), A(off, FULLH + ":cg=0", ""), A(off, "", ""), A(off + ":cg=0", "", ""), A("cl", "", "")]); check("K write leaves the logits unchanged, changes K, V", mx(x[0][0], x[1][0]), mx(x[0][0], x[1][0]) == 0 and mx(x[0][1], x[1][1]) > 0); check("H gain 0 == OFF", mx(x[2][0], x[3][0]), mx(x[2][0], x[3][0]) == 0); check("H on changes the logits", mx(x[0][0], x[3][0]), mx(x[0][0], x[3][0]) > 0); check("P gain 0 == copy of the last available state", mx(x[4][0], x[5][0]), mx(x[4][0], x[5][0]) == 0)
+    s = S(A(FULLP, FULLH)); raised = []
+    for nm in ("teacher", "F_diag"):
+        def boom(*z, **k): raise RuntimeError("oracle access")
+        setattr(s.r, nm, boom)
+    s.run(3); check("online arm never touches teacher / F_diag", s.r.nF_oracle, s.r.nF_oracle == 0 and s.r.arm.online); s.close(); s = S(A("or:h")); s.r.teacher = boom
+    try: s.step()
+    except RuntimeError: raised.append(1)
+    check("the fence detects an oracle arm", len(raised), len(raised) == 1 and not s.r.arm.online); s.close()
+
+
+@torch.no_grad()
+def causal():
+    arm = A(FULLP, FULLH); n = 14; s = S(arm); L = [s.step().lg.clone() for _ in range(n)]; s.close(); t2 = [t[:8] + [(x + 17) % 5000 for x in t[8:]] for t in s.t]; q = S(arm, toks=t2); M = [q.step().lg.clone() for _ in range(n)]; q.close()
+    check("future tokens: earlier logits identical, later ones differ", [i for i in range(n) if mx(L[i], M[i]) > 0][:1], [i for i in range(n) if mx(L[i], M[i]) > 0][:1] == [8])
+    for order, tag in (((0,), "B=1"), ((1, 0), "swapped"), ((0, 3, 4), "B=3, other padding")):
+        q = S(arm, order=order); c = order.index(0); e = 0.
+        for i in range(n): q.step(); e = max(e, mx(torch.log_softmax(q.lg[c], -1).exp(), torch.log_softmax(L[i][0], -1).exp()))
+        check(f"request 0 alone == in the batch: {tag}", e, tol=2e-3); q.close()
+    p = S(arm).run(10); r = p.r; keep = [t.clone() for t in r.states()]; perm = torch.tensor([1, 0], device="cuda"); r.reorder(perm); ok = all(torch.equal(x, y) if x.numel() == 1 else (torch.equal(x[:, perm], y) if x.shape[0] == D + 1 else torch.equal(x[perm], y)) for x, y in zip(r.states(), keep)); check("reorder moves every carried state", ok, ok)
+    r.reset([0]); v = [m[0].ok.sum(1).tolist() for m in r.mems.values()]; check("partial reset clears one request only", v, all(x[0] == 0 and x[1] > 0 for x in v)); J, k = r.mems[min(r.mems)][0].predict(torch.randn(2, r.H, device="cuda"), torch.randn(2, 64, device="cuda"), r.arm.p9[0]); check("a reset request has no neighbours", k[:, 0].any().item(), not k[:, 0].any()); p.close()
+
+
+@torch.no_grad()
+def delay():
+    if not O: return check("delay is an Ouro path", True, True)
+    P = "m:M=8:n=4:g=e:f=kv:b=.5:cal=syn"; w, d0, no = S(A(P, FULLH, X="dx=k")), S(A(P, FULLH, X="dx=0")), S(A(P, FULLH)); e = f = 0.; prev = None
+    for k in range(12):
+        no.step(); d0.step(); f = max(f, rl(d0.lg, no.lg), rl(d0.Ks, no.Ks)); rr = [x.r.rec0.r[LY[0]][:2] for x in (d0, no)]; f = max(f, rl(*rr))
+        w.step()
+        if prev is not None:      # what the lane wrote == F_3 at the previous token's adopted input, evaluated alone at its own position on the history before it
+            x, pos, km, bk = prev; g = S.__new__(S); E = w.E; cur = (E.Kb.clone(), E.Vb.clone()); ar = torch.arange(2, device="cuda"); got = E.Kb[:, 3, ar, :, pos].clone(), E.Vb[:, 3, ar, :, pos].clone(); keep = w.r._keep(); w.r.group(3, x[None], None, pos, km, oracle=True); new = E.Ks[:, 3].permute(1, 0, 2, 3).clone(), E.Vs[:, 3].permute(1, 0, 2, 3).clone(); w.r._put(keep); e = max(e, rl(got[0], new[0]), rl(got[1], new[1]))
+        prev = (w.xc[3].clone(), w.pos.clone(), w.km, None)
+    check("delayed K, V == separate evaluation at the adopted input, previous position", e, tol=3e-4); check("computed and dropped lane == no lane (logits, K, recorded internals)", f, tol=3e-4)
+    w.r.reset([0]); check("pending reset per request", w.r.dst[3].tolist(), w.r.dst[3].tolist() == [False, True]); bk = w.E.Kb[:, 3, 0].clone(); w.step(commit=False); check("a reset request's previous position is not overwritten", mx(bk, w.E.Kb[:, 3, 0]), mx(bk, w.E.Kb[:, 3, 0]) == 0); check("calls and lanes", [w.r.nF, w.r.lane_evals], w.r.nF == 2 * w.k and w.r.lane_evals == 5 * w.k); [x.close() for x in (w, d0, no)]
+
+
+@torch.no_grad()
+def graph():
+    X = [x for x in a.arms.split(";") if x] or [A(FULLP, FULLH), A("m:M=1:off=1:cal=syn", "hx:cal=synp", KB), A("m:M=8:sv=1:f=pv:b=.25", ""), A(f"m:M=8:t=tc:cal=syn:gs=.5+1:f=r{LY[0]}", "hx:A=ab:b=.25:cal=syn:cc=.5")] + ([A("m:M=8:cal=syn", FULLH, X="dx=k")] if O else [A("m:M=1:off=1:fx=.25&m:M=8:cal=syn")])
+    for x in X[q_::n_]:
+        n, W = 64, 6; p, q = S(x, pad=n + W + 272), S(x, pad=n + W + 272); kb = ((int(p.pl.max()) + n + W + 1 + 255) // 256) * 256; assert kb <= p.E.Kb.shape[-2] and kb <= p.N.Kpre.shape[-2], (kb, p.E.Kb.shape)      # the static length must fit the caches
+        for s in (p, q): s.r.static = True; [s.step(km=kb) for _ in range(W)]
+        E, r = q.E, q.r; tk, ps, k0 = torch.zeros(2, dtype=torch.long, device="cuda"), torch.zeros(2, dtype=torch.long, device="cuda"), q.k; sv = [t.clone() for t in r.states()] + [E.Kb.clone(), E.Vb.clone(), E.Kpost.clone(), E.Vpost.clone()]
+        def f(): h0, e, c = r.begin(tk, ps, kb); z = r.run9(h0, e, ps, kb); lg = r.readout(z["final"], c); E.commit(pos=ps); return lg  # noqa
+        def back(): [t.copy_(v) for t, v in zip(r.states() + [E.Kb, E.Vb, E.Kpost, E.Vpost], sv)]  # noqa
+        tk.copy_(torch.tensor([t[k0] for t in q.t])), ps.copy_(q.pl + k0); f(); back(); g = torch.cuda.CUDAGraph()
+        with torch.cuda.graph(g): lg = f()
+        back(); d = [0.] * 5; m = 0
+        while m < n and all(p.k + 1 < len(t) for t in p.t):
+            tk.copy_(torch.tensor([t[p.k] for t in p.t])), ps.copy_(p.pl + p.k); nx = torch.tensor([t[p.k + 1] for t in p.t], device="cuda")[:, None]; g.replay(); torch.cuda.synchronize(); p.step(km=kb); nl = lambda z: torch.log_softmax(z.float(), -1).gather(-1, nx)  # noqa
+            d = [max(u, v) for u, v in zip(d, (mx(lg, p.lg), mx(nl(lg), nl(p.lg)), mx(E.Ks, p.Ks), mx(E.Vs, p.Vs), max(mx(u, v) for u, v in zip(r.states(), p.r.states()))))]; m += 1
+        check(f"graph == eager, {m} tokens x 2: {x[:110]}", d, m * 2 >= 64 and max(d) == 0); p.close(); q.close(); del p, q, g, E, r; torch.cuda.empty_cache()
+
+
+def bank():
+    """audit A4 (information, no pass / fail): what dl:.25 really leaves in each bank, with and without the delayed write. First position (identical history) and mean over 16 own-history positions"""
+    PP, n, S_ = {"ouro14t": "p1:e:32:nn:y/d3", "ouro26t": "p1:e:32:nn/d3"}[a.model], 17, {}
+    for k in ("", "dl:.25"):
+        for x in ("", "dx=0", "dx=k"):
+            s = S(f"O13||{PP}|{k}|{x}"); [s.step() for _ in range(n)]; f = lambda T: torch.stack([T[:, :, b, :, s.pl[b]:s.pl[b] + n - 1] for b in range(2)], 2).float().transpose(0, 1).cpu(); S_[k, x] = (f(s.E.Kb), f(s.E.Vb)); s.close()  # noqa   [bank, layer, B, heads, token, dim]
+    r = lambda u, v, t: [round(float(((u[b][:, :, :, t] - v[b][:, :, :, t]).norm() / v[b][:, :, :, t].norm())), 4) for b in range(D)]  # noqa
+    for nm, u, v in (("dl vs none, no delay", ("dl:.25", ""), ("", "")), ("dl vs none, delayed write", ("dl:.25", "dx=k"), ("", "dx=k")), ("delayed write vs none, K none", ("", "dx=k"), ("", "")), ("computed and dropped vs none", ("", "dx=0"), ("", ""))):
+        for q, kv in enumerate("KV"): print(f"{nm:32s} {kv} banks 0-3: first token {r(S_[u][q], S_[v][q], slice(0, 1))}  own history {r(S_[u][q], S_[v][q], slice(0, n - 1))}", flush=True); rep[f"{nm} {kv}"] = [r(S_[u][q], S_[v][q], slice(0, 1)), r(S_[u][q], S_[v][q], slice(0, n - 1))]
+
+
+syn(); globals()[a.part](); os.makedirs("results/lf_v11/gate", exist_ok=True); json.dump(dict(model=a.model, part=a.part, sub=a.sub, fail=bad, checks=rep, sec=time.time() - T0), open(f"results/lf_v11/gate/{a.part}{a.tag}{q_ if n_ > 1 else ''}_{a.model}.json", "w"), indent=1)
+print("ALL OK" if not bad else f"FAILED {bad}", round(time.time() - T0))

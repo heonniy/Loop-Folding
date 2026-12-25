@@ -1,0 +1,10 @@
+{
+ "model": "huginn",
+ "part": "delay",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "delay is an Ouro path": true
+ },
+ "sec": 13.973105192184448
+}

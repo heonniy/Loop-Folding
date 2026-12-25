@@ -1,0 +1,16 @@
+{
+ "model": "huginn",
+ "part": "parity",
+ "sub": "3/4",
+ "fail": [],
+ "checks": {
+  "lf_v10 == lf_v11 mix13": 0.0,
+  "lf_v10 == lf_v11 x001": 0.0,
+  "lf_v10 == lf_v11 x101": 0.0,
+  "lf_v10 == lf_v11 cH": 0.0,
+  "lf_v10 == lf_v11 kH": 0.0,
+  "lf_v10 == lf_v11 kPHK": 0.0,
+  "lf_v10 == lf_v11 tK": 0.0
+ },
+ "sec": 34.618457078933716
+}

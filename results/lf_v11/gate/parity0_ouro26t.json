@@ -1,0 +1,19 @@
+{
+ "model": "ouro26t",
+ "part": "parity",
+ "sub": "0/3",
+ "fail": [],
+ "checks": {
+  "lf_v10 == lf_v11 base": 0.0,
+  "lf_v10 == lf_v11 v9ph": 0.0,
+  "lf_v10 == lf_v11 x011": 0.0,
+  "lf_v10 == lf_v11 x110": 0.0,
+  "lf_v10 == lf_v11 cH": 0.0,
+  "lf_v10 == lf_v11 oP": 0.0,
+  "lf_v10 == lf_v11 kK": 0.0,
+  "lf_v10 == lf_v11 oPHK": 0.0,
+  "lf_v10 == lf_v11 tK": 0.0,
+  "lf_v10 == lf_v11 wB": 0.0
+ },
+ "sec": 35.366671323776245
+}

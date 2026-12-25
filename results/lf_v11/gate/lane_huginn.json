@@ -1,0 +1,21 @@
+{
+ "model": "huginn",
+ "part": "lane",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "chain: grouped lanes == lanes alone": 1.4782630159970722e-06,
+  "chain: P inputs == dense recomputation": 3.751440758037461e-08,
+  "chain: H outputs == dense recomputation": 5.2310692666424075e-08,
+  "base p: grouped lanes == lanes alone": 1.459200689168938e-06,
+  "base p: P inputs == dense recomputation": 3.842215079430389e-08,
+  "base p: H outputs == dense recomputation": 4.770808814669181e-08,
+  "bounds + norm, orth + cal: grouped lanes == lanes alone": 1.4390946034836816e-06,
+  "bounds + norm, orth + cal: P inputs == dense recomputation": 8.021827113680047e-08,
+  "bounds + norm, orth + cal: H outputs == dense recomputation": 4.284875672055932e-07,
+  "direction + cal: grouped lanes == lanes alone": 1.4527852272294695e-06,
+  "direction + cal: P inputs == dense recomputation": 3.680952076479116e-08,
+  "direction + cal: H outputs == dense recomputation": 7.533301271678283e-08
+ },
+ "sec": 19.972845792770386
+}

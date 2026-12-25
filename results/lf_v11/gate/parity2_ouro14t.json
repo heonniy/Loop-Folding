@@ -1,0 +1,18 @@
+{
+ "model": "ouro14t",
+ "part": "parity",
+ "sub": "2/3",
+ "fail": [],
+ "checks": {
+  "lf_v10 == lf_v11 v8": 0.0,
+  "lf_v10 == lf_v11 x011": 0.0,
+  "lf_v10 == lf_v11 x110": 0.0,
+  "lf_v10 == lf_v11 cH": 0.0,
+  "lf_v10 == lf_v11 oP": 0.0,
+  "lf_v10 == lf_v11 kK": 0.0,
+  "lf_v10 == lf_v11 oPHK": 0.0,
+  "lf_v10 == lf_v11 tK": 0.0,
+  "lf_v10 == lf_v11 wK": 0.0
+ },
+ "sec": 19.399565935134888
+}
