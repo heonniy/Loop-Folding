@@ -1,0 +1,58 @@
+{
+ "role": "test",
+ "n_docs": 256,
+ "question": "configs/lf_v13/freeze.json (picks) + configs/lf_v13/controls.json -> waves/test.json, test2.json, lg512.json, lg2048.json and bench.json, written once and committed before the test split is opened.   python scripts/lf_v13_testset.py\ntest   512 documents per panel, own history: base, N, N_P (H off), the lf_v12 S pick, Full on the same engine (seq), the sequential alternatives, the primary arm.\ntest2  the first 256 of them: the controls of controls.json (paired with N and the pick of test on the same documents;\n       state dependence, structure, map, transfer of the corrected middle state, L2 instead of KL, correct-token fit, sign, other token, predictor x corrector cells). Controls are descriptive.\nlong   nat, 48 composites, the same 128 scored tokens after 512 / 2048 tokens of prefix.      bench  every arm that carries a quality-time claim; off (no P, no H) and N_P give the time of the backbone, of P and of H by difference.",
+ "falsify": "descriptive",
+ "chunk": {
+  "ouro14t": 11,
+  "ouro26t": 5,
+  "huginn": 6
+ },
+ "shard": {
+  "ouro14t": 64,
+  "ouro26t": 32,
+  "huginn": 16
+ },
+ "bd": {
+  "ouro14t": 8,
+  "ouro26t": 8,
+  "huginn": 4
+ },
+ "models": {
+  "ouro14t": {
+   "arms": {
+    "c_x": "O13|hx:A=ab:a=0:b=.25/d3~fl=G1x|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_ch": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_y": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=GY|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_l2": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=GL2|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_nll": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=GNL|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_fz": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:fz=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_bh": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:fm=0|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_neg": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:ct=neg|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_tok": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:ct=tok|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_seq": "O13|hx:A=ab:a=0:b=.25/d3~fl=G1d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||"
+   }
+  },
+  "huginn": {
+   "arms": {
+    "c_ru_s": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~ru=s|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "c_l23_h": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=l23+0.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "c_g3d_4": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=g3d+0.4|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "c_n10_4": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=n10+0.4|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "c_neg": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=n100+-0.4|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5"
+   }
+  },
+  "ouro26t": {
+   "arms": {
+    "c_ch": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "c_y": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=GY|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "c_l2": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=GL2|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "c_nll": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=GNL|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "c_fz": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:fz=1|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "c_bh": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:fm=0|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "c_neg": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:ct=neg|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "c_tok": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:ct=tok|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|"
+   }
+  }
+ }
+}
