@@ -1,0 +1,29 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "chunk": {
+  "ouro14t": 9,
+  "ouro26t": 9
+ },
+ "shard": {
+  "ouro14t": 32,
+  "ouro26t": 32
+ },
+ "bd": {
+  "ouro14t": 16,
+  "ouro26t": 8
+ },
+ "models": {
+  "ouro14t": {
+   "arms": {
+    "N": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "F3": "O13|hx:A=ab:a=0:b=.25/d3~md=C2+1:fl=F3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "F11": "O13|hx:A=ab:a=0:b=.25/d3~md=C2+1:fl=F11|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "F3_m": "O13|hx:A=ab:a=0:b=.25/d3~md=C2+1:fl=F3:fz=1.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "F3_b": "O13|hx:A=ab:a=0:b=.25/d3~md=C2+1:fl=F3:fm=0|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "F3_raw": "O13|hx:A=ab:a=0:b=.25/d3~fl=F3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "F3_mw": "O13|hx:A=ab:a=0:b=.25/d3~md=C2+1:mw=1:fl=F3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||"
+   }
+  }
+ }
+}
