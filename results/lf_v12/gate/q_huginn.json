@@ -1,0 +1,12 @@
+{
+ "model": "huginn",
+ "part": "q",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "Qox: executed input == FP64 formula": 3.1058465310707106e-07,
+  "Qrx: executed input == FP64 formula": 4.095620340649475e-07,
+  "QAx: executed input == FP64 formula": 6.716524012517766e-07
+ },
+ "sec": 57.46255946159363
+}

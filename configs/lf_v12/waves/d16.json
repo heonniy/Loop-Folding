@@ -1,0 +1,47 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "question": "S5: P fitted on one panel only and on fewer documents (Ouro: no gate, gain .75, against Pall); Ouro delayed KV: 4 lanes / fifth computed and dropped / previous token's bank 3 rewritten",
+ "falsify": "transfer costs nothing; dxk not below dx0",
+ "models": {
+  "ouro14t": {
+   "N": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+   "Pall": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrx:cg=.75:cp=9+.3:tp=9+.45||",
+   "Pnat": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qnatrx:cg=.75:cp=9+.3:tp=9+.45||",
+   "Psol": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qsolrx:cg=.75:cp=9+.3:tp=9+.45||",
+   "P768": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qr768:cg=.75:cp=9+.3:tp=9+.45||",
+   "P2816": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qr2816:cg=.75:cp=9+.3:tp=9+.45||",
+   "R11": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "R11_dx0": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||dx=0",
+   "R11_dxk": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||dx=k",
+   "E11": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3||",
+   "E11_dx0": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3||dx=0",
+   "E11_dxk": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3||dx=k",
+   "N_dx0": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||dx=0",
+   "N_dxk": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||dx=k"
+  },
+  "ouro26t": {
+   "N": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "Pall": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrx:cg=.75:cp=9+.2:tp=9+.3|dl:.25|",
+   "Pnat": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qnatrx:cg=.75:cp=9+.2:tp=9+.3|dl:.25|",
+   "Psol": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qsolrx:cg=.75:cp=9+.2:tp=9+.3|dl:.25|",
+   "P768": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qr768:cg=.75:cp=9+.2:tp=9+.3|dl:.25|",
+   "P2816": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qr2816:cg=.75:cp=9+.2:tp=9+.3|dl:.25|",
+   "R11": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "R11_dx0": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|dx=0",
+   "R11_dxk": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|dx=k",
+   "E11": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3|dl:.25|",
+   "E11_dx0": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3|dl:.25|dx=0",
+   "E11_dxk": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3|dl:.25|dx=k",
+   "N_dx0": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|dx=0",
+   "N_dxk": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|dx=k"
+  },
+  "huginn": {
+   "N": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "Pnat": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qnatax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "Psol": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qsolax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "P768": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qa768:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "P2816": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qa2816:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5"
+  }
+ }
+}

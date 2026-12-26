@@ -1,0 +1,26 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "question": "Huginn: what is left after the refitted first-window P? later-window oracle (Nlow, Nlod: ORACLE), first-window oracle (Nfow, Nfod: ORACLE), H terms, online memory",
+ "falsify": "later-window oracle gives no more than .001",
+ "models": {
+  "huginn": {
+   "R11": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "N": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8|dl:.5|mix0.5",
+   "N_P": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8|dl:.5|mix0.5",
+   "N_la": "w8s4|hx:u=la:gm=.1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8|dl:.5|mix0.5",
+   "N_E": "w8s4|hx:u=la:gm=.1:cal=Uc:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8|dl:.5|mix0.5",
+   "N_Uu.5": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8|dl:.5|mix0.5",
+   "Noff": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75:off=1&m:M=8|dl:.5|mix0.5",
+   "NAoff": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=QAx:cg=.75:off=1&m:M=8|dl:.5|mix0.5",
+   "Nb.5": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qax:cg=.75&m:M=8|dl:.5|mix0.5",
+   "N_1c": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=1+.75&m:M=8|dl:.5|mix0.5",
+   "N_c1": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75+1&m:M=8|dl:.5|mix0.5",
+   "Nl0": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5",
+   "Nlow": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8:ow=b|dl:.5|mix0.5",
+   "Nlod": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8:ow=d|dl:.5|mix0.5",
+   "Nfow": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75:ow=b&m:M=8|dl:.5|mix0.5",
+   "Nfod": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75:ow=d&m:M=8|dl:.5|mix0.5"
+  }
+ }
+}

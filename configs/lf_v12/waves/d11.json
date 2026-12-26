@@ -1,0 +1,25 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "question": "2.6B: SHARED / RELAXED / IND fitted on what the frozen V11 H leaves, added to it (one stacked low-rank map)",
+ "falsify": "no arm beats N on both panels",
+ "models": {
+  "ouro26t": {
+   "N": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "uS32": "O13|hx:A=ab:a=0:b=.5:cal=nt_32S:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "uS128": "O13|hx:A=ab:a=0:b=.5:cal=nt_128S:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "eS32": "O13|hx:A=ab:a=0:b=.5:cal=ne_32S:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "eS128": "O13|hx:A=ab:a=0:b=.5:cal=ne_128S:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "uC128": "O13|hx:A=ab:a=0:b=.5:cal=nt_128C:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "uC128h": "O13|hx:A=ab:a=0:b=.5:cal=nt_128Ch:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "eC32h": "O13|hx:A=ab:a=0:b=.5:cal=ne_32Ch:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "eC128h": "O13|hx:A=ab:a=0:b=.5:cal=ne_128Ch:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "uI128h": "O13|hx:A=ab:a=0:b=.5:cal=nt_128Ih:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "eI32h": "O13|hx:A=ab:a=0:b=.5:cal=ne_32Ih:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "eI128h": "O13|hx:A=ab:a=0:b=.5:cal=ne_128Ih:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "eI128": "O13|hx:A=ab:a=0:b=.5:cal=ne_128I:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "eX128": "O13|hx:A=ab:a=0:b=.5:cal=ne_128X:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "uD32h": "O13|hx:A=ab:a=0:b=.5:cal=nt_32Dh:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|"
+  }
+ }
+}

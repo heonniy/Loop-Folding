@@ -1,0 +1,22 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "question": "Huginn later-window P: gain per window (GA..GD), first-window gain under it, E11's H",
+ "falsify": "nothing beats L.5",
+ "models": {
+  "huginn": {
+   "R11": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "L.5": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "L.35": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.35|dl:.5|mix0.5",
+   "GA": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLgA:cg=1|dl:.5|mix0.5",
+   "GB": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLgB:cg=1|dl:.5|mix0.5",
+   "GC": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLgC:cg=1|dl:.5|mix0.5",
+   "GD": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLgD:cg=1|dl:.5|mix0.5",
+   "L.5f.5": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.5&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "L.5f1": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=1&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "L768.5": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QL768:cg=.5|dl:.5|mix0.5",
+   "L.5E": "w8s4|hx:u=la:gm=.1:cal=Uc:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "L.5A": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=QAx:cg=.75:off=1&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5"
+  }
+ }
+}

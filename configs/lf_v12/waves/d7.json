@@ -1,0 +1,22 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "question": "Huginn: closed-form P for the LATER windows (QL*), gain, memory on top, fit size, H terms; Lod = ORACLE direction",
+ "falsify": "no arm beats N by .001 on both panels",
+ "models": {
+  "huginn": {
+   "R11": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "N": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8|dl:.5|mix0.5",
+   "L.75": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.75|dl:.5|mix0.5",
+   "L.5": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "L1": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=1|dl:.5|mix0.5",
+   "LM.75": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=8:cal=QLx:cg=.75|dl:.5|mix0.5",
+   "L768": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QL768:cg=.75|dl:.5|mix0.5",
+   "L256": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QL256:cg=.75|dl:.5|mix0.5",
+   "AL.75": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=QAx:cg=.75:off=1&m:M=1:off=1:cal=QLx:cg=.75|dl:.5|mix0.5",
+   "LE.75": "w8s4|hx:u=la:gm=.1:cal=Uc:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.75|dl:.5|mix0.5",
+   "LP.75": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.75|dl:.5|mix0.5",
+   "Lod": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.75:ow=d|dl:.5|mix0.5"
+  }
+ }
+}

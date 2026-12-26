@@ -1,0 +1,16 @@
+{
+ "model": "huginn",
+ "part": "ql",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "QLx window 2: executed input == FP64 formula": 1.2110176328405942e-07,
+  "QLx window 3: executed input == FP64 formula": 9.430868885829113e-08,
+  "QLx window 4: executed input == FP64 formula": 7.296377901866435e-08,
+  "QLx window 5: executed input == FP64 formula": 5.985164364119555e-08,
+  "QLx window 6: executed input == FP64 formula": 4.8432703181333636e-08,
+  "QLx window 7: executed input == FP64 formula": 2.869966841956284e-08,
+  "QLx: every later window was compared": 17.0
+ },
+ "sec": 34.46882891654968
+}

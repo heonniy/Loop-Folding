@@ -1,0 +1,12 @@
+{
+ "model": "ouro14t",
+ "part": "q",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "Qox: executed input == FP64 formula": 7.268386639225355e-07,
+  "Qrx: executed input == FP64 formula": 6.792125191168452e-07,
+  "Qrxg: executed input == FP64 formula": 1.5069426808622666e-06
+ },
+ "sec": 14.706852436065674
+}

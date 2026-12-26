@@ -3,12 +3,14 @@
 Coefficient files (lf_v12/coef/<model>/<key>.pt, looked up before lf_v11's): P as lf_v11; T {window: feats, m, V, mu [K',H], D [K',H,r], G [r,H]} prior q_k = b + mu_k + D_k V'(phi - m);
 H {window.lane: feats, U, V}, a low-rank map of the innovation nu, U = eta D_k (SHARED), C_k (RELAXED) or free (IND).
 new features of H   nu = first new output - q_1     n3 = second new output - q_2 (evaluated at the PREDICTED input: a proxy, not a state); o2 = second new output - second new input     qm = q_k - y_k (prior mix)
+rf = fixed random ReLU features of (v, b, previous token's final state)
 new keys of hx      cl=<j+j..> only these lanes get the calibrated term   ad=<depth> the A= term only at this depth   cw=1 calibrated term in the first window only
                     fr=1  gain times the fraction of nu that the shared columns explain (observable)
                     mq=<g>:mw=o|p  z = y + g (q - y), q prior (o) or updated (p) trajectory, added to the other terms
                     on=<eta>[:ol=<lam>:oc=<cap>:op=1:oi=1]  ONLINE dictionary: the columns are the displacements of the neighbours P selected, one coefficient vector for all distances, solved from nu;
                       |term| <= cap |nu|;  op=1 neighbour order rolled for the corrected distances (correspondence broken);  oi=1 coefficients solved per output from its own y_k - q_k (not shared)
 new keys of m       ow=d|m|b|c   ORACLE direction / length / both / best coefficients on the selected neighbours, against the sequential state of the same history
+                    sg=<r0>+<w>[+<f>][_..]  calibrated step times f + (1 - f) clip((rho - r0) / w, 0, 1), rho = |c|^2 / (|c|^2 + s^2(phi)): expected share of the step that is right; log s^2 is a closed-form regression on observable scalars (entry SG of the coefficient file)
                     ga=1  calibrated step times (1 + cos(calibrated, online step)) / 2, both known before the call
 """
 from __future__ import annotations
@@ -25,7 +27,7 @@ from .lf_v11_rig import ALLOW, Arm11, Eng10, Rig11, arm_id11, low  # noqa: F401
 from .lf_v8_rig import EPS, cos, unit
 
 COEF12 = os.path.join(os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw")), "lf_v12/coef")
-PX12, HX12 = ("ow", "ga"), ("cl", "ad", "cw", "fr", "mq", "mw", "on", "ol", "oc", "op", "oi")
+PX12, HX12 = ("ow", "ga", "sg"), ("cl", "ad", "cw", "fr", "mq", "mw", "on", "ol", "oc", "op", "oi")
 _coef11 = R11.coef
 
 
@@ -39,6 +41,54 @@ def coef(model, key):
         R11.COEF = keep
 
 
+RF, _G = 8192, {}
+
+
+def rf(v, b, pm):
+    """fixed random features (seeded, never trained): |v| relu(G' [v^, b^, pm^]), G ~ N(0, 1), x^ = x / |x|"""
+    H = v.shape[-1]
+    if (H, v.device) not in _G:
+        _G[(H, v.device)] = torch.randn(3 * H, RF, generator=torch.Generator().manual_seed(12)).to(v.device) / 3 ** .5
+    return v.norm(dim=-1, keepdim=True) * torch.relu(torch.cat([unit(v), unit(b), unit(pm)], -1) @ _G[(H, v.device)])
+
+
+SGN = ["|c|/|v|", "cos(c,v)", "cos(c,b)", "cos(c,pm-b)", "log|v|/|b|", "cos(v,b)", "cos(b,pm)", "log|pm-b|/|b|"]
+
+
+def sgu(c, v, b, pm):
+    """observable scalars of a predicted step (one more argument of the shrinkage, no state is added)"""
+    n, g = (lambda x: x.norm(dim=-1).clamp_min(EPS)), pm - b
+    return torch.stack([n(c) / n(v), cos(c, v), cos(c, b), cos(c, g), (n(v) / n(b)).log(), cos(v, b), cos(b, pm), (n(g) / n(b)).log()], -1).float()
+
+
+_low11 = R11.low
+
+
+def low12(c, phi, r=None):
+    out = _low(c, phi, r)
+    if "sg" not in c:
+        return out
+    k, q, iv, ib, ip = c["sg"]
+    z = torch.cat([(sgu(out, phi[iv], phi[ib], phi[ip]) - q["m"]) / q["sd"], torch.ones_like(out[:, :1])], -1)
+    v2 = phi[iv].pow(2).sum(-1).clamp_min(EPS)
+    e = out.pow(2).sum(-1) / v2
+    rho = e / (e + (z @ q["lognoise"]).clamp(-20, 20).exp())
+    return out * (k[2] + (1 - k[2]) * ((rho - k[0]) / k[1]).clamp(0, 1))[:, None]
+
+
+def _low(c, phi, r=None):
+    """lf_v11's map; blocks may have different widths when 'rf' is a feature (then m is one flat vector)"""
+    if c.get("m") is None or c["m"].dim() == 2:
+        return _low11(c, phi, r)
+    A, U = (c["V"], c["U"]) if r is None else (c["V"][:, :r], c["U"][:, :r])
+    out, i = 0.0, 0
+    for f in phi:
+        n = f.shape[-1]
+        out, i = out + (f - c["m"][i:i + n]) @ A[i:i + n], i + n
+    return out @ U.T + c["mu"]
+
+
+R11.low = low12
 R11.coef = coef                                                    # the only hook into lf_v11: where a key is looked up
 
 
@@ -49,6 +99,13 @@ def strip(s, names):
         return s, {}
     ex = dict(t.split("=") for t in kv if t.split("=")[0] in names)
     return "/".join([":".join([k] + [t for t in kv if t.split("=")[0] not in names])] + mask), ex
+
+
+def gate(s, k):
+    """'<r0>+<w>[+<f>]', one per distance separated by '_' (last one repeated); '1' = no gate"""
+    t = s.split("_")
+    t = t[min(k, len(t)) - 1]
+    return (-9.0, 1.0, 0.0) if t == "1" else tuple(map(float, (t + "+0").split("+")[:3]))
 
 
 class Arm12(Arm11):
@@ -69,6 +126,13 @@ class Arm12(Arm11):
             self.layers |= {int(f[1:]) for f in fs if R11.lf(f)}
             self.need_rec |= bool(self.layers)
             self.need_mem |= any(f[:2] == "pm" for f in fs)
+        self.need_mem |= any("rf" in w["feats"] for c in self.cP if c for w in c["P"].values())
+        for n, y in enumerate(self.y9):
+            if "sg" in y and self.cP[n]:
+                C = self.cP[n]
+                pm = f"pm{D}"
+                self.cP = list(self.cP)
+                self.cP[n] = dict(C, P={k: dict(w, sg=(gate(y["sg"], int(k.split(".")[1])), C["SG"][k], w["feats"].index("v"), w["feats"].index("b"), w["feats"].index(pm))) for k, w in C["P"].items()})
         self.lanes_c = {int(t) for t in self.yh["cl"].split("+")} if "cl" in self.yh else None
         if any("ow" in y for y in self.y9):
             self.exact_hs, self.online = True, False
@@ -140,6 +204,8 @@ class Rig12(Rig11):
             b, d = self.prior(si, e)
             n = 0 if f == "nu" else 1
             return Y[av - a + n] - b - d[n]
+        if f == "rf":
+            return rf(st[av] - st[av - 1], st[av], self.mem[self.D])
         if f == "o2":
             return self._xy[1][1] - self._xy[0][2]
         return super().phi(f, si, st, av, e)

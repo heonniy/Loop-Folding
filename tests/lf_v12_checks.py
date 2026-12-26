@@ -219,5 +219,44 @@ def v12():
     d = [mx(x[0], X[0][0]) for x in X[1:]]; check("every term changes the logits", d, all(v > 0 for v in d)); check("correspondence control differs", mx(X[2][0], X[3][0]), mx(X[2][0], X[3][0]) > 0); check("H never changes the inputs of the same call", max(mx(x[2][i], X[0][2][i]) for x in X for i in (x[2] if O else (2, 3))), all(mx(x[2][i], X[0][2][i]) == 0 for x in X for i in (x[2] if O else (2, 3)))); check("no extra backbone call", [x[3] for x in X], len({x[3] for x in X}) == 1)
 
 
+@torch.no_grad()
+def q():
+    """large-sample P (rf / wide feature sets): the inputs handed to the backbone == b + mu + U V'(phi - m) in FP64 from the raw states of that token; the random map is reproduced from its seed"""
+    from loopfold.lf_v11_rig import coef
+    from loopfold.lf_v12_rig import COEF12, RF, SGN
+    for key in ("Qox", "Qrx") + (() if O else ("QAx",)) + tuple(k for k in ("Qrxg", "QAxg") if os.path.exists(f"{COEF12}/{a.model}/{k}.pt")):
+        p_ = f"m:M=32:n=8:g=e:t=tr:f=kv:b=.5:cal={key}:cg=1:off=1" + (":sg=.3+.3+.2" if key[-1] == "g" else ""); s = S(("O13||" + p_ + "||") if O else f"w8s4||{p_}&m:M=8|dl:.5|mix0.5").run(4); W = []
+        s.r.tap = lambda c: W.append({k: (v.clone() if torch.is_tensor(v) else dict(v) if isinstance(v, dict) else v) for k, v in c.items()}); pm = s.r.mem.clone(); s.step(); r = s.r; r.tap = None; si = min(r.arm.win); av, K = r.arm.win[si]; c = [c for c in W if c["si"] == si][0]; C = coef(a.model, key)[0]["P"]; st = {**c["com"], **c["tail"]}
+        v, b = (st[av] - st[av - 1]).double(), st[av].double(); u = torch.cat([z / z.norm(dim=-1, keepdim=True) for z in (v, b, pm[D].double())], -1); M = torch.randn(u.shape[1], RF, generator=torch.Generator().manual_seed(12)).cuda().double() / 3 ** .5
+        ph = {"v": v, "b": b, "e": None if O else s.e[:, 0].double(), "rf": v.norm(dim=-1, keepdim=True) * (u @ M).clamp_min(0), **{f"pm{i}": pm[i].double() for i in range(D + 1)}, **{f"r{l}": r.rec0.r[l][:len(s.docs), 0].double() for l in C["1.1"]["feats"] and [int(f[1:]) for f in C["1.1"]["feats"] if f[0] == "r" and f != "rf"]}}; e = 0.
+        for k in range(1, K + 1):
+            j = av + k - c["a"] - 0
+            if j >= len(c["X"]): continue
+            w = C[f"1.{k}"]; x = b + (torch.cat([ph[f] for f in w["feats"]], -1) - w["m"].double()) @ w["V"].double() @ w["U"].double().T + w["mu"].double()
+            if key[-1] == "g":      # the gate, written out: .2 + .8 clip((rho - .3) / .3)
+                z, g = x - b, pm[D].double() - b; n = lambda t: t.norm(dim=-1); cs = lambda s_, t: (s_ * t).sum(-1) / n(s_) / n(t); q_ = coef(a.model, key)[0]["SG"][f"1.{k}"]; u_ = torch.stack([n(z) / n(v), cs(z, v), cs(z, b), cs(z, g), (n(v) / n(b)).log(), cs(v, b), cs(b, pm[D].double()), (n(g) / n(b)).log()], -1); assert len(SGN) == u_.shape[1]  # noqa
+                ns = torch.exp((u_ - q_["m"].double()) / q_["sd"].double() @ q_["lognoise"][:-1].double() + q_["lognoise"][-1]); sn = (n(z) / n(v)) ** 2; x = b + z * (.2 + .8 * ((sn / (sn + ns) - .3) / .3).clamp(0, 1))[:, None]
+            e = max(e, rl(c["X"][j], x))
+        check(f"{key}: executed input == FP64 formula", e, tol=1e-3); s.close(); del s, r; torch.cuda.empty_cache()
+
+
+def ql():
+    """large-sample P of Huginn's LATER windows: every executed input of every later window == b + g (mu + U V'(phi - m)) in FP64 from the raw states of that token"""
+    from loopfold.lf_v11_rig import coef
+    assert not O; C = coef(a.model, "QLx")[0]["P"]
+    s = S("w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:cal=Qax:cg=.75:off=1&m:M=1:off=1:cal=QLx:cg=.75|dl:.5|mix0.5").run(4); W = []; r = s.r
+    r.tap = lambda c: W.append({k: (v.clone() if torch.is_tensor(v) else dict(v) if isinstance(v, dict) else v) for k, v in c.items()}); pm = r.mem.clone(); s.step(); r.tap = None; w1 = min(r.arm.win); seen = 0
+    for si, (av, K) in sorted(r.arm.win.items()):
+        if si == w1: continue
+        c = [c for c in W if c["si"] == si][0]; st = {**c["com"], **c["tail"]}; b = st[av].double(); e = 0.
+        ph = {"v": b - st[av - 1].double(), "v2": st[av - 1].double() - st[av - 2].double(), "b": b, "e": s.e[:, 0].double(), f"pm{D}": pm[D].double()}
+        for k in range(1, K + 1):
+            j = av + k - c["a"]
+            if j >= len(c["X"]): continue
+            w = C[f"{si}.{k}"]; x = b + .75 * ((torch.cat([ph[f] for f in w["feats"]], -1) - w["m"].double().reshape(-1)) @ w["V"].double() @ w["U"].double().T + w["mu"].double()); e = max(e, rl(c["X"][j], x)); seen += 1
+        check(f"QLx window {si}: executed input == FP64 formula", e, tol=1e-3)
+    check("QLx: every later window was compared", float(seen), ok=seen >= 2 * (len(r.arm.win) - 1)); s.close()
+
+
 syn(); globals()[a.part](); os.makedirs("results/lf_v12/gate", exist_ok=True); json.dump(dict(model=a.model, part=a.part, sub=a.sub, fail=bad, checks=rep, sec=time.time() - T0), open(f"results/lf_v12/gate/{a.part}{a.tag}{q_ if n_ > 1 else ''}_{a.model}.json", "w"), indent=1)
 print("ALL OK" if not bad else f"FAILED {bad}", round(time.time() - T0))

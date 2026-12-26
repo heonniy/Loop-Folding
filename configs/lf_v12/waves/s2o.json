@@ -1,0 +1,55 @@
+{
+ "role": "dev",
+ "n_docs": 32,
+ "question": "S2: which part of P limits it: direction, length, coefficients on the chosen neighbours (ORACLE replacements against the sequential state of the same history), caps, norm restoration, agreement gain; alone and under the V11 H",
+ "falsify": "replacing one factor by its oracle does not improve NLL",
+ "models": {
+  "ouro14t": {
+   "R11": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "owd": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ow=d||",
+   "owdH": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ow=d||",
+   "owm": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ow=m||",
+   "owmH": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ow=m||",
+   "owb": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ow=b||",
+   "owbH": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ow=b||",
+   "owc": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ow=c||",
+   "owcH": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ow=c||",
+   "nocap": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5||",
+   "nonr": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "ga": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ga=1||",
+   "gaH": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3:ga=1||",
+   "cap.3": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.3:tp=9+.45||",
+   "cap.1": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.13:tp=9+.2||"
+  },
+  "ouro26t": {
+   "R11": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "owd": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ow=d|dl:.25|",
+   "owdH": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ow=d|dl:.25|",
+   "owm": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ow=m|dl:.25|",
+   "owmH": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ow=m|dl:.25|",
+   "owb": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ow=b|dl:.25|",
+   "owbH": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ow=b|dl:.25|",
+   "owc": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ow=c|dl:.25|",
+   "owcH": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ow=c|dl:.25|",
+   "nocap": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5|dl:.25|",
+   "nonr": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "ga": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ga=1|dl:.25|",
+   "gaH": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3:ga=1|dl:.25|",
+   "cap.3": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.3:tp=9+.45|dl:.25|",
+   "cap.1": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.13:tp=9+.2|dl:.25|"
+  },
+  "huginn": {
+   "R11": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "owd": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5:ow=d&m:M=8|dl:.5|mix0.5",
+   "owm": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5:ow=m&m:M=8|dl:.5|mix0.5",
+   "owb": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5:ow=b&m:M=8|dl:.5|mix0.5",
+   "owc": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5:ow=c&m:M=8|dl:.5|mix0.5",
+   "owbH": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5:ow=b&m:M=8|dl:.5|mix0.5",
+   "owbl": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8:ow=b|dl:.5|mix0.5",
+   "owball": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5:ow=b&m:M=8:ow=b|dl:.5|mix0.5",
+   "nonr": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "ga": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5:ga=1&m:M=8|dl:.5|mix0.5",
+   "cap": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5:cp=.5+.7:tp=.7+.9&m:M=8|dl:.5|mix0.5"
+  }
+ }
+}

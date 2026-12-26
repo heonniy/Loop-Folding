@@ -1,0 +1,33 @@
+{
+ "role": "test",
+ "n_docs": 256,
+ "split": "lf_v11",
+ "question": "S0 audit: replay of the frozen V11 test arms on the V12 executor; V10's primary and the string V11 called v10, as separate ids. Exposed documents: no selection.",
+ "falsify": "any arm differs from the stored V11 numbers",
+ "models": {
+  "ouro14t": {
+   "R11": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "E11": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3||",
+   "v10used": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5/d3||",
+   "v10prim": "O13|hx:A=ab:b=.125/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5/d3||",
+   "onP11": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=0:nr=1/d3||",
+   "onR11": "O13|hx:A=ab:b=.125/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1||"
+  },
+  "ouro26t": {
+   "R11": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "E11": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3|dl:.25|",
+   "v10used": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5/d3|dl:.25|",
+   "v10prim": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5/d3|dl:.25|",
+   "onP11": "O13|pp:c:0:.5/d3|m:M=32:n=8:g=e:t=tr:f=r24:b=.5:nr=1/d3|dl:.25|",
+   "onR11": "O13|pp:c:0:.5/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1|dl:.25|"
+  },
+  "huginn": {
+   "R11": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "E11": "w8s4|hx:u=la:gm=.1:cal=Uc:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "v10used": "w8s4|hx:u=la:gm=.125|ex:.25&m:M=8|dl:.5|mix0.5",
+   "v10prim": "w8s4||ex:.25&m:M=8|dl:.5|mix0.5",
+   "onP11": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25&m:M=8|dl:.5|mix0.5",
+   "onR11": "w8s4|hx:u=la:gm=.0625|m:M=32:n=8:g=e:t=tr:f=kv:b=.25&m:M=8|dl:.5|mix0.5"
+  }
+ }
+}

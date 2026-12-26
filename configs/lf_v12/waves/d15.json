@@ -1,0 +1,29 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "question": "S4 2^3 on Huginn: first-window P x later-window P x H. HV frozen V11 H, HSf SHARED (on top of HV) fitted at 11 and kept, HS / HI refitted on the traces of each P (11HV = L.5, 11HS = 11HSf)",
+ "falsify": "the later-window P gives nothing with H on",
+ "models": {
+  "huginn": {
+   "L.5": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "00H0": "w8s4||cl&cl|dl:.5|mix0.5",
+   "00HV": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|cl&cl|dl:.5|mix0.5",
+   "00HSf": "w8s4|hx:u=la:gm=.1:cal=ne_128S:cg=1|cl&cl|dl:.5|mix0.5",
+   "00HS": "w8s4|hx:u=la:gm=.1:cal=ne00_128S:cg=1|cl&cl|dl:.5|mix0.5",
+   "00HI": "w8s4|hx:u=la:gm=.1:cal=ne00_128Ih:cg=1|cl&cl|dl:.5|mix0.5",
+   "01H0": "w8s4||cl&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "01HV": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|cl&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "01HSf": "w8s4|hx:u=la:gm=.1:cal=ne_128S:cg=1|cl&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "01HS": "w8s4|hx:u=la:gm=.1:cal=ne01_128S:cg=1|cl&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "01HI": "w8s4|hx:u=la:gm=.1:cal=ne01_128Ih:cg=1|cl&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "10H0": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5",
+   "10HV": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5",
+   "10HSf": "w8s4|hx:u=la:gm=.1:cal=ne_128S:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5",
+   "10HS": "w8s4|hx:u=la:gm=.1:cal=ne10_128S:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5",
+   "10HI": "w8s4|hx:u=la:gm=.1:cal=ne10_128Ih:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5",
+   "11H0": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "11HSf": "w8s4|hx:u=la:gm=.1:cal=ne_128S:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "11HI": "w8s4|hx:u=la:gm=.1:cal=ne_128Ih:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5"
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "question": "S3 follow-up: output-metric weights, a second (proxy) observation with fitted bias and noise, rank 128, gain; Huginn: trajectory prior mixed into y (no update) against the update",
+ "falsify": "the added observation or the metric does not lower NLL at the same rank; updated mix not better than prior mix",
+ "models": {
+  "ouro14t": {
+   "erw_32C": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=erw_32C:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "erw_32I": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=erw_32I:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "erw_128C": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=erw_128C:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "erw_128I": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=erw_128I:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "er2_128C": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=er2_128C:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "er2_128I": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=er2_128I:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "er2w_32C": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=er2w_32C:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "er2w_32I": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=er2w_32I:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "er2w_128C": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=er2w_128C:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "er2w_128I": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=er2w_128I:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "tr2w_32D": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=tr2w_32D:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "tr2w_32C": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=tr2w_32C:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "er2w_128I_.25": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=er2w_128I:cl=2:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "erw_128C_.25": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=erw_128C:cl=2:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "er2w_128I_1": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=er2w_128I:cl=2:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "erw_128C_1": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=erw_128C:cl=2:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||"
+  },
+  "ouro26t": {
+   "erw_32C": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=erw_32C:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "erw_32I": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=erw_32I:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "erw_128C": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=erw_128C:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "erw_128I": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=erw_128I:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "er2_128C": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=er2_128C:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "er2_128I": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=er2_128I:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "er2w_32C": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=er2w_32C:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "er2w_32I": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=er2w_32I:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "er2w_128C": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=er2w_128C:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "er2w_128I": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=er2w_128I:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "tr2w_32D": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=tr2w_32D:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "tr2w_32C": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=tr2w_32C:cl=2:cg=.5|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "er2w_128I_.25": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=er2w_128I:cl=2:cg=.25|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "erw_128C_.25": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=erw_128C:cl=2:cg=.25|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "er2w_128I_1": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=er2w_128I:cl=2:cg=1|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "erw_128C_1": "O13|hx:A=ab:a=0:b=.5:ad=3:cal=erw_128C:cl=2:cg=1|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|"
+  },
+  "huginn": {
+   "mq.05": "w8s4|hx:cal=tr128D:cg=0:mq=.05:mw=o|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "mq.1": "w8s4|hx:cal=tr128D:cg=0:mq=.1:mw=o|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "mq.2": "w8s4|hx:cal=tr128D:cg=0:mq=.2:mw=o|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "mq.3": "w8s4|hx:cal=tr128D:cg=0:mq=.3:mw=o|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "mqp.2": "w8s4|hx:cal=tr128D:cg=0:mq=.2:mw=p|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "mq.2la": "w8s4|hx:u=la:gm=.1:cal=tr128D:cg=0:mq=.2:mw=o|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "mq.2er": "w8s4|hx:cal=te128I:cg=.5:mq=.2:mw=o|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "mq.2erw2": "w8s4|hx:cal=te128C:cg=.5:mq=.2:mw=o|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "er128I1": "w8s4|hx:cal=er128I:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "er256I": "w8s4|hx:cal=er256I:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "er128Ila": "w8s4|hx:u=la:gm=.1:cal=er128I:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "er128I.25la": "w8s4|hx:u=la:gm=.1:cal=er128I:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5"
+  }
+ }
+}

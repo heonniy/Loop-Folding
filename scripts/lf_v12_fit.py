@@ -5,9 +5,11 @@ kind err   W_k = h*_{a+k} - x_{a+k} (error of the ACTUAL input; for the last out
 One truncated SVD of the block-RMS-normalised joint rows gives D (coordinates have unit variance).  delta a = G nu, G = (L'L / s2 + lam I)^-1 L' / s2, L = D_1, s2 = residual variance of the observed block.
 Correctors for output k, target R_k = h*_k - y_k - B_k:   SHARED eta D_k G nu | RELAXED C_k G nu | IND reduced-rank ridge of the same nu, same rank | PERM (X) SHARED with D of another output | D the shared columns with eta 1
 python scripts/lf_v12_fit.py --model M --tag T --kind traj --rank 32 [--beta .25] [--save key] [--n 256]"""
-import argparse, glob, json, os
+import argparse, glob, json, os, sys
 import torch
-RAW = os.environ["LF_RAW"]
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "src"))
+from loopfold.lf_v11_rig import coef  # noqa
+RAW = os.environ["LF_RAW"]; PROF = lambda m, t: next(d for d in (f"{RAW}/lf_v12/prof/{m}/{t}", f"{RAW}/lf_v11/prof/{m}/{t}") if os.path.isdir(d))  # noqa
 LAM = [1e-4, 1e-3, 1e-2, 1e-1, 1.]
 
 
@@ -18,13 +20,14 @@ def ridge(XX, XT, H, lams=LAM):
 
 class Data:
     """one role of one trace, one window; everything indexed by token rows"""
-    def __init__(s, model, tag, role, si, panels=("nat", "sol"), nfit=None, dev="cuda"):
-        s.O = model[0] == "o"; s.cfg = c = json.load(open(sorted(glob.glob(f"{RAW}/lf_v11/prof/{model}/{tag}/config_*fit*.json"))[0])); s.segs = c["segs"]; s.win = {int(k): v for k, v in c["win"].items()}; s.si = si; s.LY = c["layers"]; s.a, s.w, _ = s.segs[si]; s.av, s.K = s.win[si]; s.w1 = min(s.win)
+    def __init__(s, model, tag, role, si, panels=("nat", "sol"), nfit=None, dev="cuda", onz=False):
+        s.O = model[0] == "o"; s.cfg = c = json.load(open(sorted(glob.glob(f"{PROF(model, tag)}/config_*fit*.json"))[0])); s.segs = c["segs"]; s.win = {int(k): v for k, v in c["win"].items()}; s.si = si; s.LY = c["layers"]; s.a, s.w, _ = s.segs[si]; s.av, s.K = s.win[si]; s.w1 = min(s.win)
         R = [f"r{l}" for l in s.LY]
         keys = ["x0", "h1", "p2", "p3", "h2", "y3", "y4", "hs3", "hs4", "F3z", "pm1", "pm2", "pm3", "pm4"] + R if s.O else ["x0", "Y0", "hs", f"X{si}", f"Y{si}"] + ([f"Z{si - 1}"] if si != s.w1 else [])
+        s.onz = onz; keys += (["z3", "z4"] if s.O else [f"Z{si}"]) if onz else []
         out, P, U = {k: [] for k in keys}, [], []
         for pi, p in enumerate(panels):
-            for f in sorted(glob.glob(f"{RAW}/lf_v11/prof/{model}/{tag}/{p}_{role}_*.pt")):
+            for f in sorted(glob.glob(f"{PROF(model, tag)}/{p}_{role}_*.pt")):
                 sk = int(f.split("_")[-2])
                 d = torch.load(f, map_location="cpu", mmap=True); ix = d["ix"]; g = slice(None) if nfit is None else (sk + ix[:, 0] < nfit).nonzero()[:, 0]
                 if nfit is not None and len(g) == 0: continue
@@ -39,6 +42,10 @@ class Data:
 
     def x(s, j): return ([s.d["h1"], s.d["p2"], s.d["p3"]][j] if s.O else s.d[f"X{s.si}"][:, j])
     def y(s, i): return ({2: s.d["h2"], 3: s.d["y3"], 4: s.d["y4"]}[i] if s.O else s.d[f"Y{s.si}"][:, i - s.a - 1])
+    def z(s, i):
+        """the output the correction is added to: the raw one, or (--onto) the one this trace adopted after its own frozen H"""
+        return s.y(i) if not s.onz or i == s.a + 1 else s.d[f"z{i}"] if s.O else s.d[f"Z{s.si}"][:, i - s.a]
+
     def hs(s, i): return ({2: s.d["h2"], 3: s.d["hs3"], 4: s.d["hs4"]}[i] if s.O else s.d["hs"][:, i])
 
     def phi(s, k, sl):
@@ -115,16 +122,34 @@ def toks(model, D, beta):
     o = torch.cat(o).clamp_min(0); o = o.clamp(max=float(o.kthvalue(int(.99 * len(o))).values)); w = D.wt0 * o; return w / w.sum()
 
 
+def stack(b, gb, n, gn):
+    """gb * (frozen map b) + gn * (new map n) as one low-rank map over the union of their features"""
+    if n is None: return dict(b, U=b["U"] * gb, **({"mu": b["mu"] * gb} if b.get("mu") is not None else {}))
+    if b is None: return dict(n, U=n["U"] * gn, **({"mu": n["mu"] * gn} if n.get("mu") is not None else {}))
+    H = b["U"].shape[0]; fe = list(b["feats"]) + [f for f in n["feats"] if f not in b["feats"]]; r0, r1 = b["V"].shape[1], n["V"].shape[1]; V, m, mu = torch.zeros(len(fe) * H, r0 + r1), torch.zeros(len(fe), H), torch.zeros(H); V[:len(b["feats"]) * H, :r0] = b["V"]
+    for i, f in enumerate(n["feats"]): j = fe.index(f); V[j * H:(j + 1) * H, r0:] = n["V"][i * H:(i + 1) * H]
+    for w, g, c in ((b, gb, slice(0, r0)), (n, gn, slice(r0, None))):      # the means are folded into the constant: m differs between the two maps
+        if w.get("mu") is not None: mu = mu + g * w["mu"].float()
+        if w.get("m") is not None:
+            for i, f in enumerate(w["feats"]): j = fe.index(f); mu = mu - g * ((w["m"][i].float() @ V[j * H:(j + 1) * H, c].float()) @ w["U"].float().T)
+    return dict(feats=fe, V=V, U=torch.cat([gb * b["U"].float(), gn * n["U"].float()], 1), mu=mu)
+
+
 def main():
-    ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--kind", default="traj"); ap.add_argument("--rank", default="32"); ap.add_argument("--beta", type=float, default=0.); ap.add_argument("--save", default=""); ap.add_argument("--n", type=int, default=256); ap.add_argument("--wins", default=""); ap.add_argument("--panels", default="nat,sol"); ap.add_argument("--lam", type=float, default=.01); ap.add_argument("--out", default=""); ap.add_argument("--obs2", action="store_true"); ap.add_argument("--metric", default="l2"); a = ap.parse_args()
-    O = a.model[0] == "o"; RK = [int(x) for x in a.rank.split(",")]; rep, files = {}, {r: dict(P={}, T={}, S={}, I={}, C={}, X={}, D={}) for r in RK}; pan = a.panels.split(","); J = json.load(open(sorted(glob.glob(f"{RAW}/lf_v11/prof/{a.model}/{a.tag}/config_*fit*.json"))[0])); wins = [int(x) for x in a.wins.split(",")] if a.wins else sorted(map(int, J["win"]))
+    ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", required=True); ap.add_argument("--kind", default="traj"); ap.add_argument("--rank", default="32"); ap.add_argument("--beta", type=float, default=0.); ap.add_argument("--save", default=""); ap.add_argument("--n", type=int, default=256); ap.add_argument("--wins", default=""); ap.add_argument("--panels", default="nat,sol"); ap.add_argument("--lam", type=float, default=.01); ap.add_argument("--out", default=""); ap.add_argument("--obs2", action="store_true"); ap.add_argument("--metric", default="l2"); ap.add_argument("--oof", type=int, default=1, help="fit rows get their a- from a prior fitted on the other half of the documents, as every later document does"); ap.add_argument("--which", default="SIXCD"); ap.add_argument("--onto", default="", help="<coef key>:<gain>: fit what the frozen H of this trace leaves and store both as one map"); a = ap.parse_args(); assert not (a.onto and a.beta)
+    O = a.model[0] == "o"; RK = [int(x) for x in a.rank.split(",")]; rep, files = {}, {r: dict(P={}, T={}, S={}, I={}, C={}, X={}, D={}) for r in RK}; pan = a.panels.split(","); J = json.load(open(sorted(glob.glob(f"{PROF(a.model, a.tag)}/config_*fit*.json"))[0])); wins = [int(x) for x in a.wins.split(",")] if a.wins else sorted(map(int, J["win"]))
     for si in wins:
-        F, C = Traj(Data(a.model, a.tag, "fit", si, pan, a.n), a.kind), Traj(Data(a.model, a.tag, "cal", si), a.kind); D, H, al = F.D, F.D.H, slice(None); P = C.D.P; cs = chunks(D.N); D.wt0 = D.wt; feats = FE(a.model, D); Bm = basis(F, max(RK)); WC = C.W(al).view(C.D.N, len(F.ks), H)
-        PR = prior(F, Bm, feats, C) if a.kind == "traj" else None; print(f"\n== {a.model} {a.tag} {a.kind} window {si} fit rows {D.N} cal {C.D.N} outputs k={F.outs}", flush=True)
+        F, C = Traj(Data(a.model, a.tag, "fit", si, pan, a.n, onz=bool(a.onto)), a.kind), Traj(Data(a.model, a.tag, "cal", si, onz=bool(a.onto)), a.kind); D, H, al = F.D, F.D.H, slice(None); P = C.D.P; cs = chunks(D.N); D.wt0 = D.wt; feats = FE(a.model, D); Bm = basis(F, max(RK)); WC = C.W(al).view(C.D.N, len(F.ks), H)
+        PR = prior(F, Bm, feats, C) if a.kind == "traj" else None; PF = None
+        if PR and a.oof:
+            fo = (D.U * 2654435761 % 997) % 2; w0 = D.wt; PF = []
+            for h in (0, 1): D.wt = w0 * (fo != h) * 2; PF.append(prior(F, Bm, feats, C))      # PF[h]: never saw fold h
+            D.wt = w0
+        print(f"\n== {a.model} {a.tag} {a.kind} window {si} fit rows {D.N} cal {C.D.N} outputs k={F.outs}", flush=True)
         for r in RK:
             mu, Dk = Bm[0], Bm[1][:, :, :r]; B = (mu, Dk, Bm[2], Bm[3][:, :r]); g = torch.Generator(device="cuda").manual_seed(1); s2 = 0.
             for c in cs: q = F.W(c).view(-1, len(F.ks), H)[:, 0] - mu[0] - enc(F, c, B) @ Dk[0].T; s2 += float((D.wt[c, None] * q ** 2).sum()) / H
-            G = solveG(Dk[0], s2, a.lam, r); am = (lambda t, c: (torch.cat([t.D.phi(k, c) for k in feats], -1) - PR["m"].view(-1)) @ PR["V"][:, :r]) if PR else (lambda t, c: torch.zeros(t.obs(c).shape[0], r, device="cuda")); m0 = mu[0] if PR else 0 * mu[0]
+            G = solveG(Dk[0], s2, a.lam, r); ap_ = lambda q, x: (x - q["m"].view(-1)) @ q["V"][:, :r]; am = (lambda t, c: (lambda x: ap_(PR, x) if t is not F or PF is None else torch.where(fo[c][:, None] == 0, ap_(PF[0], x), ap_(PF[1], x)))(torch.cat([t.D.phi(k, c) for k in feats], -1))) if PR else (lambda t, c: torch.zeros(t.obs(c).shape[0], r, device="cuda")); m0 = mu[0] if PR else 0 * mu[0]
             nu = lambda t, c: t.obs(c) - m0 - am(t, c) @ Dk[0].T; line = {}  # noqa
             if PR:
                 aC = am(C, al); line["prior"] = {k: expl(mu[i] + aC @ Dk[i].T, WC[:, i], P) for i, k in enumerate(F.ks)}; files[r]["T"][str(si)] = dict(feats=feats, m=PR["m"].cpu(), V=PR["V"][:, :r].cpu().clone(), mu=mu.cpu(), D=Dk.cpu().clone(), ks=F.ks, lam=PR["lam"], G=G.cpu())
@@ -142,8 +167,8 @@ def main():
                 nF = torch.cat([nF1, nF2], 1) if two else nF1; nC = torch.cat([nC1, nC2], 1) if two else nC1; G_ = G2 if two else G; dF = torch.cat([nF[c].float() @ G_.T for c in cs]); pack[two] = (nF, nC, G_, dF, nC @ G_.T, sum(((nF[c].float() * sw[c] * 1e2).T @ (nF[c].float() * sw[c] * 1e2)).double() for c in cs), ((dF * sw).T @ (dF * sw)).double())
             for k in F.outs:
                 two = a.obs2 and k >= 3; nF, nC, G_, dF, dC, NN, CC = pack[two]; fe = (["nu"] if a.kind == "traj" else ["e1"]) + ((["n3"] if a.kind == "traj" else ["o2"]) if two else []); ce = dict(m=torch.stack([m0 * 0, b2]).cpu(), mu=torch.zeros(H)) if two else {}
-                i, o = F.ks.index(k), F.base + k; bt = a.beta if (O and k == 3) else 0.; tg = lambda t, c: t.D.hs(o)[c].float() - t.D.y(o)[c].float() - (bt * t.D.perp(o, c) if bt else 0.)  # noqa
-                RC = tg(C, al); E = C.D.hs(o).float() - C.D.y(o).float(); NT = CT = 0; num = den = pn = pd = 0.; ip = F.ks.index(F.outs[(F.outs.index(k) + 1) % len(F.outs)]) if len(F.outs) > 1 else 0; TT = 0
+                i, o = F.ks.index(k), F.base + k; bt = a.beta if (O and k == 3) else 0.; tg = lambda t, c: t.D.hs(o)[c].float() - t.D.z(o)[c].float() - (bt * t.D.perp(o, c) if bt else 0.)  # noqa
+                RC = tg(C, al); E = C.D.hs(o).float() - C.D.z(o).float(); NT = CT = 0; num = den = pn = pd = 0.; ip = F.ks.index(F.outs[(F.outs.index(k) + 1) % len(F.outs)]) if len(F.outs) > 1 else 0; TT = 0
                 for c in cs:
                     t = tg(F, c); NT = NT + ((nF[c].float() * sw[c] * 1e2).T @ (t * sw[c] * 1e2)).double(); CT = CT + ((dF[c] * sw[c]).T @ (t * sw[c])).double(); s_ = dF[c] @ Dk[i].T; num += float((D.wt[c, None] * s_ * t).sum()); den += float((D.wt[c, None] * s_ * s_).sum()); s_ = dF[c] @ Dk[ip].T; pn += float((D.wt[c, None] * s_ * t).sum()); pd += float((D.wt[c, None] * s_ * s_).sum())
                     if D.N > 40000 and c.start > 40000: continue
@@ -167,7 +192,11 @@ def main():
         os.makedirs(f"{RAW}/lf_v12/coef/{a.model}", exist_ok=True)
         for r in RK:
             f = files[r]
-            for w in "SIXCD": torch.save(dict(P=f["P"], T=f["T"], H=f[w], meta=dict(vars(a), r=r, H=w, split=J["split"], profile_id=J["arm_id"])), f"{RAW}/lf_v12/coef/{a.model}/{a.save}{r}{w}.pt")
+            for w in a.which:
+                sv = lambda H, x: torch.save(dict(P=f["P"], T=f["T"], H=H, meta=dict(vars(a), r=r, H=w, split=J["split"], profile_id=J["arm_id"])), f"{RAW}/lf_v12/coef/{a.model}/{a.save}{r}{w}{x}.pt")  # noqa
+                if not a.onto: sv(f[w], ""); continue
+                k0, g0 = a.onto.split(":"); B0 = {k: {x: (y.float().cpu() if torch.is_tensor(y) else y) for x, y in v.items()} for k, v in coef(a.model, k0)[0]["H"].items()}
+                for x, g in (("", 1.), ("h", .5)): sv({k: stack(B0.get(k), float(g0), f[w].get(k), g) for k in {*B0, *f[w]}}, x)
     print("ALLDONE")
 
 
