@@ -1,5 +1,5 @@
 {
- "role": "val",
+ "role": "validation",
  "n_docs": 128,
  "chunk": {
   "ouro14t": 12,
@@ -39,6 +39,24 @@
     "G1b",
     "G1x",
     "F3"
+   ]
+  },
+  "huginn": {
+   "arms": {
+    "N": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "N_P": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "ru_s": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~ru=s|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "l23_h": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=l23+0.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "l23_s": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=l23+0.5:ru=s|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "g3d_4": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=g3d+0.4|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+    "n10_4": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=n10+0.4|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5"
+   },
+   "cand": [
+    "ru_s",
+    "l23_h",
+    "l23_s",
+    "g3d_4",
+    "n10_4"
    ]
   }
  }
