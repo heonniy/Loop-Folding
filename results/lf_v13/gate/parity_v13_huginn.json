@@ -1,0 +1,18 @@
+{
+ "model": "huginn",
+ "part": "parity",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "lf_v12 == lf_v13 R11": 0.0,
+  "lf_v12 == lf_v13 E11": 0.0,
+  "lf_v12 == lf_v13 S_ot32": 0.0,
+  "lf_v12 == lf_v13 I_ne32h": 0.0,
+  "lf_v12 == lf_v13 C_ne128h": 0.0,
+  "lf_v12 == lf_v13 N": 0.0,
+  "lf_v12 == lf_v13 N_P": 0.0,
+  "lf_v12 == lf_v13 c10S": 0.0,
+  "lf_v12 == lf_v13 c10V": 0.0
+ },
+ "sec": 98.38477921485901
+}

@@ -1,0 +1,46 @@
+{
+ "role": "dev",
+ "n_docs": 64,
+ "chunk": {
+  "ouro14t": 12,
+  "ouro26t": 12
+ },
+ "shard": {
+  "ouro14t": 32,
+  "ouro26t": 16
+ },
+ "bd": {
+  "ouro14t": 8,
+  "ouro26t": 8
+ },
+ "models": {
+  "ouro14t": {
+   "arms": {
+    "N": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "H": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P_M64": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=64:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P_M16": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=16:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P_c75": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=.75+.75:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P_c125": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1.25+1.25:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P_nogate": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:cp=9+.3:tp=9+.45||",
+    "P_tp": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+9||",
+    "P_b1": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=32:n=8:g=e:t=tr:f=kv:b=1:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P_n16": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1|m:M=32:n=16:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||"
+   }
+  },
+  "ouro26t": {
+   "arms": {
+    "N": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "H": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "P_M64": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=64:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "P_M16": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=16:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "P_c75": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=.75+.75:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "P_c125": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1.25+1.25:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "P_nogate": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:cp=9+.2:tp=9+.3|dl:.25|",
+    "P_tp": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+9|dl:.25|",
+    "P_b1": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=1:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "P_n16": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|"
+   }
+  }
+ }
+}

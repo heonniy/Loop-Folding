@@ -6,7 +6,7 @@ from lf_v7_roll import setup, get_docs, RAW
 from loopfold import lf_v13_docs, corrop_v3 as V
 from loopfold.lf_v13_rig import coef, scalars, SCAL
 from loopfold.lf_v11_rig import low
-ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", default="N"); ap.add_argument("--n", type=int, default=512); ap.add_argument("--parts", default="path,dir,obj,info,state"); ap.add_argument("--save", default=""); [ap.add_argument("--" + k, type=type(d), default=d) for k, d in (("iters", 40), ("rf", 0), ("gate", 0), ("repl", 0), ("loss", "kl"), ("eta", 1.), ("mom", .8), ("sub", 2), ("terms", "bm"), ("lam", "1."))]; ap.add_argument("--conf", type=int, default=0); ap.add_argument("--feats", default="d+e1+u"); ap.add_argument("--obj", default="nll,64,.1"); ap.add_argument("--out", default=""); a = ap.parse_args(); parts = a.parts.split(",")
+ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", default="N"); ap.add_argument("--n", type=int, default=512); ap.add_argument("--parts", default="path,dir,obj,info,state"); ap.add_argument("--save", default=""); [ap.add_argument("--" + k, type=type(d), default=d) for k, d in (("iters", 40), ("rf", 0), ("gate", 0), ("repl", 0), ("direct", 0), ("loss", "kl"), ("eta", 1.), ("mom", .8), ("sub", 2), ("terms", "bm"), ("map", "G1"), ("lam", "1."))]; ap.add_argument("--conf", type=int, default=0); ap.add_argument("--feats", default="d+e1+u"); ap.add_argument("--obj", default="nll,64,.1"); ap.add_argument("--out", default=""); a = ap.parse_args(); parts = a.parts.split(",")
 lf_v13_docs.install(); spec, md, tok = setup(a.model, "bf16"); LM = md.lm_head.weight.detach().float(); del md.model.layers; torch.cuda.empty_cache(); PR = f"{RAW}/lf_v13/prof/{a.model}/{a.tag}"; rep = {}; t0 = time.time(); BETA = dict(ouro14t=.25, ouro26t=.5)[a.model]
 KEYS = ["x0", "h1", "p2", "p3", "h2", "y3", "y4", "z4", "hs3", "hs4", "a2", "a3", "m2", "m3", "pm3", "pm4"]
 
@@ -253,7 +253,8 @@ def oofz3(kw=dict(lam=.3), sfx=""):      # out-of-fold z3 for fit, z3 of the sto
     for keep in (half, ~half):
         F.wf = w0_ * keep; F.wf *= F.N / F.wf.sum(); m_ = C2map(FE2, **kw)
         for s in idx[~keep].split(4096): zo[s] = z3of(F, s, m_).half()
-    F.wf = w0_; m_ = C2map(FE2, **kw); store(f"C2{sfx}{a.save}", "1.1", exmap(m_.w, geo=m_.c)); zc = torch.cat([z3of(C, s, m_).half() for s in ch(C.N)]); os.makedirs(os.path.dirname(fn), exist_ok=True); torch.save((zo, zc), fn); return zo, zc
+    F.wf = w0_; m_ = C2map(FE2, **kw); store(f"C2{sfx}{a.save}", "1.1", exmap(m_.w, geo=m_.c)); nm_ = f"{RAW}/lf_v13/coef/{a.model}/C2{sfx}{a.save}.pt"; os.replace(nm_, f"{RAW}/lf_v13/coef/{a.model}/C2_{a.tag}{a.n}{sfx}.pt") if a.tag != "N" else None      # one name per (history, documents)
+    zc = torch.cat([z3of(C, s, m_).half() for s in ch(C.N)]); os.makedirs(os.path.dirname(fn), exist_ok=True); torch.save((zo, zc), fn + f".{os.getpid()}"); os.replace(fn + f".{os.getpid()}", fn); q = lambda e: 1 - float(((C.hs3.float() - e).pow(2).sum(-1) * C.w).sum() / ((C.hs3.float() - C.y3.float()).pow(2).sum(-1) * C.w).sum()); print("C2 R2 on cal", round(q(zc.float()), 4)); return zo, zc
 
 
 def scalL(o, s, z3):      # observable scalars of the last lane, the same list in the executor (lf_v13_rig.scal_last)
@@ -263,7 +264,7 @@ def scalL(o, s, z3):      # observable scalars of the last lane, the same list i
 
 if "klf" in parts:      # z4 = y4 + b(s) BETA orth(z3 - p3) + M phi, b = B [1, s~, cos(O s~ + o)]; all linear parameters, preconditioned descent on KL(Full || .) with early stopping on the held-out 1/8 of the fit documents (labels are not used)
     # loss tl2: least squares response to the exact middle state
-    zo, zc = oofz3(); zo = F.hs3 if a.loss == "tl2" else zo; MID = {id(F): zo, id(C): zc}; fe = a.feats.split("+"); S0 = [scalL(o, s, MID[id(o)][s].float()) for o in (F,) for s in ch(F.N)]; SF = torch.cat(S0); SCc = torch.cat([scalL(C, s, zc[s].float()) for s in ch(C.N)]); sm, ss = SF.mean(0), SF.std(0).clamp_min(1e-6); gen = torch.Generator("cuda").manual_seed(0); nR = a.rf; Om = torch.randn(SF.shape[1], nR, device="cuda", generator=gen) * .25; ph_ = torch.rand(nR, device="cuda", generator=gen) * 6.283
+    zo, zc = oofz3(); zo = F.hs3 if a.loss == "tl2" else zo; zo, zc = (F.y3, C.y3) if a.direct else (zo, zc); MID = {id(F): zo, id(C): zc}; fe = a.feats.split("+"); S0 = [scalL(o, s, MID[id(o)][s].float()) for o in (F,) for s in ch(F.N)]; SF = torch.cat(S0); SCc = torch.cat([scalL(C, s, zc[s].float()) for s in ch(C.N)]); sm, ss = SF.mean(0), SF.std(0).clamp_min(1e-6); gen = torch.Generator("cuda").manual_seed(0); nR = a.rf; Om = torch.randn(SF.shape[1], nR, device="cuda", generator=gen) * .25; ph_ = torch.rand(nR, device="cuda", generator=gen) * 6.283
     def bas(x): t = ((x - sm) / ss).clamp(-3, 3); return torch.cat([torch.ones_like(t[:, :1]), t] + ([torch.cos(t @ Om + ph_)] if nR else []), -1)  # noqa
     BF, BC = bas(SF), bas(SCc); BB = {id(F): BF, id(C): BC}; yb_ = y4 if a.repl else y4b; use_b, use_m = "b" in a.terms, "m" in a.terms; Q = lambda o, s: orth(MID[id(o)][s].float() - o.p3[s].float(), y4(o, s) - o.p3[s].float()) * BETA  # noqa
     b_ = torch.zeros(BF.shape[1], device="cuda"); b_[0] = 1.; f = Fit(fe, (zo, zc)) if use_m else None; M_ = torch.zeros(len(fe) * H, H, device="cuda") if use_m else None; mu_ = torch.zeros(H, device="cuda"); lam = float(a.lam)
@@ -331,6 +332,23 @@ if "klf" in parts:      # z4 = y4 + b(s) BETA orth(z3 - p3) + M phi, b = B [1, s
                 elif it - bG[1] > 6: break
         GT = dict(L=L_.cpu(), G=bG[2].cpu()); show("klf", nm + f" + gate {a.gate}", lambda s: predg(C, s, bG[2]), dict(it=bG[1], hold=[round(k0g, 5), round(bG[0], 5)]))
     if a.save: torch.save(dict(b=P[0].cpu(), sm=sm.cpu(), ss=ss.cpu(), Om=Om.cpu(), ph=ph_.cpu(), beta=BETA, repl=a.repl, map=None if not use_m else dict(feats=[REN.get(q, q) for q in fe], m=f.m.view(-1, H).cpu(), V=P[1].cpu(), U=None, mu=P[2].cpu()), gate=GT), f"{RAW}/lf_v13/coef/{a.model}/{a.save}.pt"); print("saved", a.save)
+
+
+if "rec" in parts:      # S4: same directions and inputs; what does knowledge about recovery (size of the output change per unit of a direction, measured on fit documents) add?
+    zo, zc = oofz3(); W_ = torch.load(f"{RAW}/lf_v13/coef/{a.model}/{a.map}.pt", map_location="cuda"); MID = {id(F): zo, id(C): zc}; fe = a.feats.split("+"); f = Fit(fe, (zo, zc)); m_ = W_["map"]; XX = f.XX.float(); f.XX = None
+    K_ = 64; U_ = torch.linalg.eigh((m_["V"].T @ XX @ m_["V"]).double())[1].float().flip(1)[:, :K_]; V_ = m_["V"] @ U_; phi = lambda o, s: torch.cat([feat(o, k, s, zo if o is F else zc) for k in fe], -1) - m_["m"].flatten(); co = lambda o, s: phi(o, s) @ V_  # noqa
+    q_ = lambda o, s: orth(MID[id(o)][s].float() - o.p3[s].float(), y4(o, s) - o.p3[s].float()) * BETA; bas = lambda o, s: (lambda t: torch.cat([torch.ones_like(t[:, :1]), t], -1) @ W_["b"])(((scalL(o, s, MID[id(o)][s].float()) - W_["sm"]) / W_["ss"]).clamp(-3, 3))[:, None]  # noqa
+    y0 = y4 if W_.get("repl") else y4b; UL = U_.T @ LM.T; num = torch.zeros(K_, device="cuda"); amp = torch.zeros(K_, device="cuda"); w = 0.      # sensitivity of component r: variance of its logit change under the model's own distribution
+    for s in HS: p_ = torch.softmax(y4(F, s) @ LM.T, -1); w_ = F.w[s]; mu_ = p_ @ UL.T; num += ((p_ @ UL.pow(2).T - mu_.pow(2)) * w_[:, None]).sum(0); amp += (co(F, s).pow(2) * w_[:, None]).sum(0); w += float(w_.sum())
+    sens, amp = num / w, amp / w; z_ = lambda o, s, gb, g: rt(y0(o, s) + gb * q_(o, s) + (co(o, s) * g) @ U_.T + m_["mu"] * g.mean(), y4(o, s))  # noqa
+    kl_h = lambda gb, g: sum(float((klv_(F, s, z_(F, s, gb(F, s), g)) * F.w[s]).sum()) for s in HS) / w; klv_ = lambda o, s, z: (lambda q, lp: (q.exp() * (q - lp)).sum(-1))(torch.log_softmax(o.hs4[s].float() @ LM.T, -1), torch.log_softmax(z @ LM.T, -1))  # noqa
+    one = torch.ones(K_, device="cuda"); gen = torch.Generator("cuda").manual_seed(5); rk = lambda v: v / v.mean(); b0 = lambda o, s: float(W_["b"][0]) * torch.ones(1, 1, device="cuda"); cand = {}  # noqa
+    pw = lambda v, e: rk(v.clamp_min(1e-12)) ** (-e)  # noqa
+    grid = [(g, e) for g in (.5, .75, 1., 1.25, 1.5) for e in (-.5, -.25, 0., .25, .5)]
+    cand["fixed gains"] = (b0, [g * one for g in (0., .25, .5, .75, 1., 1.25, 1.5)]); cand["observation"] = (bas, [g * one for g in (0., .25, .5, .75, 1., 1.25, 1.5)]); cand["fixed + recovery"] = (b0, [g * pw(sens, e) for g, e in grid]); cand["observation + recovery"] = (bas, [g * pw(sens, e) for g, e in grid])
+    for i in range(3): sh = sens[torch.randperm(K_, device="cuda", generator=gen)]; cand[f"observation + shuffled recovery {i}"] = (bas, [g * pw(sh, e) for g, e in grid])
+    for n_, (gb, Gs) in cand.items(): v = [kl_h(gb, g) for g in Gs]; i = int(np.argmin(v)); g = Gs[i]; show("rec", n_, lambda s: z_(C, s, gb(C, s), g), dict(hold=round(v[i], 5), pick=i, span=[round(float(g.min()), 2), round(float(g.max()), 2)]))
+    print("sens top", sens[:8].tolist(), "corr(sens, amp)", float(torch.corrcoef(torch.stack([sens.log(), amp.log()]))[0, 1]))
 
 
 if "save" in parts:      # C2 and the KL map fitted on the states the chain really produces: C2 is cross-fitted (two document folds), C3 / the KL map see only out-of-fold z3

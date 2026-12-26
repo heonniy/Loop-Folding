@@ -2,7 +2,7 @@
  "role": "dev",
  "n_docs": 64,
  "chunk": {
-  "huginn": 20
+  "huginn": 18
  },
  "shard": {
   "huginn": 16

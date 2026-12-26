@@ -12,7 +12,7 @@ New keys are appended to the H field after '~':   [hx:...]~k=v:k=v..      (the p
    hb=<g>           gain on the whole lf_v12 term (Z - Y): 0 removes it, 1 = unchanged, -1 flips its sign
    pl=<key>         per token policy: scales of the available directions chosen from observables (coefficient file {"L": ...}, see policy())
    fl=<key>         Ouro last lane, replaces the lf_v12 orthogonal gain:  z4 = base + b(s) q + M phi,  q = beta orth(z3 - p3, y4 - p3), b = B [1, s~ (, cos(O s~ + o))], s = scal_last (coefficient file {"F": ..});
-                    base = y4 + the calibrated part of N;  fz=<b> fixes b(s) to a constant, fm=0 drops M
+                    base = y4 + the calibrated part of N;  fz=<b> fixes b(s) to a constant, fm=0 drops M, ct = control on (new - N), cn = norm limit of the whole term
    cn=<c>           |new term| <= c |y - x|
  controls and interventions (never deployed)
    ct=neg|rnd|tok|T sign flip / same-norm random direction / direction of another request / exact response with the same d, applied to the new term
@@ -263,6 +263,11 @@ class Rig13(Rig12):
             m, Zc = w["map"], torch.stack([X[0], Y[0], z3])
             v = torch.cat([self.ft13(g, X, Y, Zc, 2, si, e) - m["m"][n] for n, g in enumerate(m["feats"])], -1) @ m["V"]
             z = z + (v @ m["U"].T if m["U"] is not None else v) + m["mu"]
+        if "ct" in self.arm.y3:                                    # negative controls act on the change against N
+            zN = super().corr10(X, Y, a, W, S, si, e, pos, kmax)[3]
+            z = zN + self.control(self.arm.y3["ct"], z - zN, a + 2, x, z3 - x, y, e, pos, kmax)
+        if "cn" in self.arm.y3:                                    # norm limit relative to |y - x|
+            z = y + clipto(z - y, float(self.arm.y3["cn"]) * (y - x).norm(dim=-1))
         return V.retract(z, y) if V.NORM["on"] else z
 
     def policy(self, q, s):

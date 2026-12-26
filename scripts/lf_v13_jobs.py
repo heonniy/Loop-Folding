@@ -4,7 +4,7 @@ wave file: {"role", "n_docs" (per panel), "models": {model: {arm name: body}}, o
 batches: the arms of one process run one after the other, so every extra arm only holds memory."""
 import json, os, sys
 w = sys.argv[1]; c = json.load(open(f"configs/lf_v13/waves/{w}.json")); PY = os.environ.get("LF_PY_KVP", "python"); F = json.load(open("configs/lf_v10/freeze.json"))["models"]; out = []
-CH, SH, BD, GB = dict(ouro14t=6, ouro26t=4, huginn=3), dict(ouro14t=32, ouro26t=24, huginn=16), dict(ouro14t=16, ouro26t=12, huginn=8), dict(ouro14t=.33, ouro26t=.65, huginn=1.4)
+CH, SH, BD, GB = dict(ouro14t=6, ouro26t=4, huginn=3), dict(ouro14t=32, ouro26t=24, huginn=16), dict(ouro14t=16, ouro26t=12, huginn=8), dict(ouro14t=.33, ouro26t=.65, huginn=2.0)
 g = lambda k, m, d: (c[k].get(m, d) if isinstance(c.get(k), dict) else c.get(k, d))  # noqa
 for m, A in c["models"].items():
     A = A.get("arms", A)

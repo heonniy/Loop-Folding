@@ -1,0 +1,23 @@
+{
+ "model": "ouro26t",
+ "part": "causal",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "future tokens: earlier logits identical, later ones differ": [
+   8
+  ],
+  "request 0 alone == in the batch: B=1": 0.00010693073272705078,
+  "request 0 alone == in the batch: swapped": 0.0,
+  "request 0 alone == in the batch: B=3, other padding": 8.034706115722656e-05,
+  "reorder moves every carried state": true,
+  "partial reset clears one request only": [
+   [
+    0,
+    10
+   ]
+  ],
+  "a reset request has no neighbours": false
+ },
+ "sec": 31.646020889282227
+}
