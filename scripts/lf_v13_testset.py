@@ -5,7 +5,7 @@ long   nat, 48 composites, the same 128 scored tokens after 512 / 2048 tokens of
 import json, os
 Z = json.load(open("configs/lf_v13/freeze.json"))["models"]; C = json.load(open("configs/lf_v13/controls.json")); R = json.load(open("configs/lf_v13/waves/rp.json"))["models"]; W, L, B = {}, {}, {}
 for m, z in Z.items():
-    ref = R[m]["arms"]; pick = {z["pick"]: z["arms"][z["pick"]]}; assert ref["N"] == z["arms"]["N"] and not set(C.get(m, {})) & (set(ref) | set(pick)), m; W[m] = dict(arms={**ref, **pick, **C.get(m, {})}, pick=z["pick"]); L[m] = {**ref, **pick}; B[m] = dict(arms={**ref, **pick})
+    ref = R[m].get("arms", R[m]); pick = {z["pick"]: z["arms"][z["pick"]]}; assert ref["N"] == z["arms"]["N"] and not set(C.get(m, {})) & (set(ref) | set(pick)), m; W[m] = dict(arms={**ref, **pick, **C.get(m, {})}, pick=z["pick"]); L[m] = {**ref, **pick}; B[m] = dict(arms={**ref, **pick})
 CH = dict(ouro14t=13, ouro26t=7, huginn=6)
 def put(f, o): assert not os.path.exists(f), "frozen already"; json.dump(o, open(f, "w"), indent=1)  # noqa
 put("configs/lf_v13/waves/test.json", dict(role="test", n_docs=512, question=__doc__, falsify="see lf_v13_verdict.py", chunk=CH, shard=dict(ouro14t=64, ouro26t=32, huginn=16), bd=dict(ouro14t=8, ouro26t=8, huginn=4), models=W))
