@@ -58,4 +58,8 @@ if w == "p1":      # S6: the predictor changed one setting at a time under one f
         h = new(m, H[m]); V = {"P_M64": (r"m:M=32", "m:M=64"), "P_M16": (r"m:M=32", "m:M=16"), "P_c75": (r"cg=1\+1", "cg=.75+.75"), "P_c125": (r"cg=1\+1", "cg=1.25+1.25"), "P_nogate": (r":sg=[^:|]*", ""), "P_tp": (r"tp=9\+[.0-9]*", "tp=9+9"), "P_b1": (r"f=kv:b=\.5", "f=kv:b=1"), "P_n16": ((r":n=8", ":n=16") if ":n=8" in h else (r"m:M=32", "m:M=32:n=8"))}
         M[m] = dict(arms={"N": T[m]["N"], "H": h, **{k: sw(h, *v) for k, v in V.items()}})
     opt.update(role="dev", n_docs=64, chunk=dict(ouro14t=12, ouro26t=12), shard=dict(ouro14t=32, ouro26t=16), bd=dict(ouro14t=8, ouro26t=8))
+if w == "val":      # validation; candidates = every new H with the V12 predictor fixed that passed the exclusion rules of lf_v13_select.py on dev. A model is added (and committed) before its validation documents are run
+    G = json.load(open("configs/lf_v13/val_cand.json"))
+    for m, c in G.items(): M[m] = dict(arms={"N": T[m]["N"], "N_P": T[m]["N_P"], **{k: new(m, v) for k, v in c.items()}}, cand=list(c))
+    opt.update(role="val", n_docs=128, chunk=dict(ouro14t=12, ouro26t=12, huginn=12), shard=dict(ouro14t=32, ouro26t=16, huginn=8), bd=dict(ouro14t=8, ouro26t=8, huginn=4))
 json.dump({**opt, "models": M}, open(f"configs/lf_v13/waves/{w}.json", "w"), indent=1); print(w, {m: len(v["arms"]) for m, v in M.items()})
