@@ -1,0 +1,37 @@
+{
+ "model": "huginn",
+ "part": "graph",
+ "sub": "3/6",
+ "fail": [],
+ "checks": {
+  "graph == eager, 60 tokens x 2: w8s4|hx:u=la:gm=.1:cal=ne_32Ih:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "graph == eager, 60 tokens x 2: w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "graph == eager, 60 tokens x 2: w8s4|hx:u=la:gm=.1:cal=ot_32S:cg=1|cl&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "graph == eager, 60 tokens x 2: path:19,20,21,22,23,24,25,26,27,28,29,30,31||||mix.5": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "sec": 88.31702280044556
+}

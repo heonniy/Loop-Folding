@@ -1,0 +1,70 @@
+{
+ "role": "test",
+ "n_docs": 512,
+ "question": "configs/lf_v12/freeze.json -> the two frozen test waves (written once, before the test split is opened).   python scripts/lf_v12_testset.py\ntest  (512 documents per panel): the three references, the picks of S / I / C / F, the new P with V11's H (N) and with H off (N_P), Full on the same engine (seq), and the pair that changes one prediction only.\ntest2 (the first 256 of them): 2^3 cells (P1 = p2 on Ouro, first window on Huginn; P2 = p3 / later windows; H off, V11's H, the S pick; coefficients of the S pick kept fixed), V11 P + shared update (H12),\nrequest-only P without and with the online dictionary update, sequential alternatives, no prediction at all, and Ouro's delayed bank 3 with its two controls.",
+ "falsify": "see lf_v12_verdict.py",
+ "map": {
+  "ouro14t": {
+   "S": "S_ne128",
+   "I": "I_ne128h",
+   "C": "C_ne128h",
+   "F": "N",
+   "lone_S": "c01S",
+   "lone_V": "c01V"
+  },
+  "ouro26t": {
+   "S": "S_ne128h",
+   "I": "I_ne128h",
+   "C": "C_ne32h",
+   "F": "N",
+   "lone_S": "c01S",
+   "lone_V": "c01V"
+  },
+  "huginn": {
+   "S": "S_ot32",
+   "I": "I_ne32h",
+   "C": "C_ne128h",
+   "F": "N",
+   "lone_S": "c10S",
+   "lone_V": "c10V"
+  }
+ },
+ "models": {
+  "ouro14t": {
+   "R11": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=.5+.5:cp=9+.2:tp=9+.3||",
+   "E11": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3||",
+   "S_ne128": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=fr_128S:cl=2:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+   "I_ne128h": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=fr_128I:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+   "C_ne128h": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=fr_128C:cl=2:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+   "N": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+   "N_P": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+   "seq": "path:0,1,2,3||||",
+   "c01S": "O13|hx:A=ab:a=0:b=.25:ad=3:cal=fr_128S:cl=2:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45/d3||",
+   "c01V": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45/d3||"
+  },
+  "ouro26t": {
+   "R11": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2:tp=9+.3|dl:.25|",
+   "E11": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=P1:cg=0+.5:cp=9+.2/d3|dl:.25|",
+   "S_ne128h": "O13|hx:A=ab:a=0:b=.5:cal=ne_128Sh:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "I_ne128h": "O13|hx:A=ab:a=0:b=.5:cal=ne_128Ih:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "C_ne32h": "O13|hx:A=ab:a=0:b=.5:cal=ne_32Ch:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "N": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "N_P": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+   "seq": "path:0,1,2,3||||",
+   "c01S": "O13|hx:A=ab:a=0:b=.5:cal=ne_128Sh:cg=1/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3/d3|dl:.25|",
+   "c01V": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3/d3|dl:.25|"
+  },
+  "huginn": {
+   "R11": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "E11": "w8s4|hx:u=la:gm=.1:cal=Uc:cg=.5|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=P1:cg=.5&m:M=8|dl:.5|mix0.5",
+   "S_ot32": "w8s4|hx:u=la:gm=.1:cal=ot_32S:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "I_ne32h": "w8s4|hx:u=la:gm=.1:cal=ne_32Ih:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "C_ne128h": "w8s4|hx:u=la:gm=.1:cal=ne_128Ch:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "N": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "N_P": "w8s4||m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&m:M=1:off=1:cal=QLx:cg=.5|dl:.5|mix0.5",
+   "seq": "path:0,1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16,17,18,19,20,21,22,23,24,25,26,27,28,29,30,31||||",
+   "c10S": "w8s4|hx:u=la:gm=.1:cal=ot_32S:cg=1|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5",
+   "c10V": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25|m:M=32:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Qax:cg=.75&cl|dl:.5|mix0.5"
+  }
+ }
+}
