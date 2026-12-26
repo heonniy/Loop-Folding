@@ -37,7 +37,17 @@ for m, C in Z.items():
 o, c = sorted(PR, key=lambda r: r["p"]), 0.
 for i, r in enumerate(o): c = max(c, min(1., (len(o) - i) * r["p"])); r["holm"] = c
 for r in PR: r["pass"] = bool(r["nat"][2] < 0 and r["sol"][2] < 0 and r["holm"] < .05); print(f"{r['model']:8s} {r['arm']:14s} nat {star(r['nat'])} sol {star(r['sol'])} p {r['p_nat']:.5f} {r['p_sol']:.5f} holm {r['holm']:.5f} {'PASS' if r['pass'] else 'not shown'}")
-json.dump(dict(primary=PR, models=out), open("analysis/lf_v13/test.json", "w"), indent=1)
+C2 = {}      # controls: first 256 documents (test2), each row paired with N and with the pick on exactly those documents; descriptive
+for m, C in Z.items():
+    for p in ("nat", "sol"):
+        A, B = load(["test"], m, p), load(["test2"], m, p); K = [n for n in B if n not in A]
+        if not K: continue
+        us = sorted(set.intersection(*(set(B[n]) for n in K))); g = lambda o: group(np.stack([o[u] for u in us]), us); N_, S_ = g(A["N"]), g(A[C["pick"]]); den = N_[:, 0]  # noqa
+        for n in K + [C["pick"]]:
+            q = S_ if n == C["pick"] else g(B[n]); C2.setdefault(m, {}).setdefault(n, {})[p] = dict(docs=len(us), vsN=boot(q[:, 1] - N_[:, 1], den), vsPick=boot(q[:, 1] - S_[:, 1], den), ratio=boot(q[:, 1] - q[:, 2], den, np.exp), kl_vsN=boot(q[:, 3] - N_[:, 3], den), kl=float(q[:, 3].sum() / den.sum()))
+json.dump(dict(primary=PR, models=out, controls=C2), open("analysis/lf_v13/test.json", "w"), indent=1)
 for m, q in out.items():
     print("\n##", m); [print(f"  {n:14s} " + " | ".join(f"{p} n{r[p]['docs']} PPL {r[p]['ppl']:.4f} Full {r[p]['full']:.4f} x{r[p]['ratio'][0]:.4f} vsN {star(r[p]['vsN'])} KL {r[p]['kl']:.4f}" for p in r)) for n, r in sorted(q["arms"].items(), key=lambda t: t[1]["nat"]["ppl"] if "nat" in t[1] else 9e9)]
 print("\nrequests batched with others:", len(RESIZED))
+for m, q in C2.items():
+    print("\n## controls", m); [print(f"  {n:10s} " + " | ".join(f"{p} n{r[p]['docs']} vsN {star(r[p]['vsN'])} vsPick {star(r[p]['vsPick'])} KL {r[p]['kl']:.4f}" for p in r)) for n, r in q.items()]
