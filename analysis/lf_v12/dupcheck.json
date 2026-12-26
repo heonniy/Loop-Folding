@@ -1,0 +1,240 @@
+[
+ {
+  "model": "ouro14t",
+  "panel": "nat",
+  "arms": {
+   "Full": {
+    "pairs": 1536,
+    "exact": 1.0,
+    "mean": 0.0,
+    "se": 0.0,
+    "sd_doc": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "over": 0,
+    "docs_rebatched": 0,
+    "same_batch_pairs": 4096,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     2,
+     5,
+     6
+    ]
+   },
+   "base": {
+    "pairs": 256,
+    "exact": 1.0,
+    "mean": 0.0,
+    "se": 0.0,
+    "sd_doc": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "over": 0,
+    "docs_rebatched": 0,
+    "same_batch_pairs": 256,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     6
+    ]
+   }
+  }
+ },
+ {
+  "model": "ouro14t",
+  "panel": "sol",
+  "arms": {
+   "Full": {
+    "pairs": 1536,
+    "exact": 1.0,
+    "mean": 0.0,
+    "se": 0.0,
+    "sd_doc": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "over": 0,
+    "docs_rebatched": 0,
+    "same_batch_pairs": 4096,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     2,
+     5,
+     6
+    ]
+   },
+   "base": {
+    "pairs": 256,
+    "exact": 1.0,
+    "mean": 0.0,
+    "se": 0.0,
+    "sd_doc": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "over": 0,
+    "docs_rebatched": 0,
+    "same_batch_pairs": 256,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     6
+    ]
+   }
+  }
+ },
+ {
+  "model": "ouro26t",
+  "panel": "nat",
+  "arms": {
+   "Full": {
+    "pairs": 2304,
+    "exact": 0.9913194444444444,
+    "mean": -1.6812215976787688e-06,
+    "se": 5.066655067211282e-06,
+    "sd_doc": 0.00024319944322614154,
+    "p99": 0.0,
+    "max": 0.0036524256887275897,
+    "over": 10,
+    "docs_rebatched": 4,
+    "same_batch_pairs": 7876,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     3,
+     4
+    ]
+   },
+   "base": {
+    "pairs": 256,
+    "exact": 0.984375,
+    "mean": 4.5227912958689664e-06,
+    "se": 1.18900768262016e-05,
+    "sd_doc": 0.0001902412292192256,
+    "p99": 0.0004790667378585984,
+    "max": 0.0021695540524433454,
+    "over": 2,
+    "docs_rebatched": 4,
+    "same_batch_pairs": 252,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     4
+    ]
+   }
+  }
+ },
+ {
+  "model": "ouro26t",
+  "panel": "sol",
+  "arms": {
+   "Full": {
+    "pairs": 2304,
+    "exact": 0.9913194444444444,
+    "mean": -3.8183040763357074e-06,
+    "se": 2.4335759186033682e-06,
+    "sd_doc": 0.00011681164409296168,
+    "p99": 0.0,
+    "max": 0.0023025497967896157,
+    "over": 5,
+    "docs_rebatched": 16,
+    "same_batch_pairs": 7696,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     3,
+     4
+    ]
+   },
+   "base": {
+    "pairs": 256,
+    "exact": 0.94921875,
+    "mean": -1.9980831346189994e-05,
+    "se": 2.6793102891549768e-05,
+    "sd_doc": 0.0004286896462647963,
+    "p99": 0.002189415907207895,
+    "max": 0.004906737381437172,
+    "over": 3,
+    "docs_rebatched": 16,
+    "same_batch_pairs": 240,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     4
+    ]
+   }
+  }
+ },
+ {
+  "model": "huginn",
+  "panel": "nat",
+  "arms": {
+   "Full": {
+    "pairs": 3072,
+    "exact": 1.0,
+    "mean": 0.0,
+    "se": 0.0,
+    "sd_doc": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "over": 0,
+    "docs_rebatched": 0,
+    "same_batch_pairs": 13056,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     1,
+     2,
+     3
+    ]
+   },
+   "base": {
+    "pairs": 256,
+    "exact": 1.0,
+    "mean": 0.0,
+    "se": 0.0,
+    "sd_doc": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "over": 0,
+    "docs_rebatched": 0,
+    "same_batch_pairs": 256,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     3
+    ]
+   }
+  }
+ },
+ {
+  "model": "huginn",
+  "panel": "sol",
+  "arms": {
+   "Full": {
+    "pairs": 3072,
+    "exact": 1.0,
+    "mean": 0.0,
+    "se": 0.0,
+    "sd_doc": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "over": 0,
+    "docs_rebatched": 0,
+    "same_batch_pairs": 13056,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     1,
+     2,
+     3
+    ]
+   },
+   "base": {
+    "pairs": 256,
+    "exact": 1.0,
+    "mean": 0.0,
+    "se": 0.0,
+    "sd_doc": 0.0,
+    "p99": 0.0,
+    "max": 0.0,
+    "over": 0,
+    "docs_rebatched": 0,
+    "same_batch_pairs": 256,
+    "same_batch_not_exact": 0,
+    "arms_per_batch": [
+     3
+    ]
+   }
+  }
+ }
+]

@@ -1,0 +1,415 @@
+
+## huginn|1|512
+  mix8       p50   12.84 [12.77,12.89] p95   12.86 tok/s     78 peak 2.7G state 0.7M calls 8 lanes 8 oom 0 n 5 | seq 0.279 nat 0.255 R11 0.480 mix8 1.000 mix13 0.649 mix20 0.436 mix32 0.278
+  off        p50   16.98 [16.07,17.20] p95   17.09 tok/s     59 peak 2.7G state 0.7M calls 8 lanes 56 oom 0 n 5 | seq 0.371 nat 0.338 R11 0.636 mix8 1.330 mix13 0.861 mix20 0.579 mix32 0.370
+  base       p50   19.02 [18.95,19.12] p95   19.08 tok/s     53 peak 2.8G state 2.6M calls 8 lanes 56 oom 0 n 5 | seq 0.414 nat 0.378 R11 0.712 mix8 1.482 mix13 0.963 mix20 0.646 mix32 0.412
+  mix13      p50   19.76 [19.66,19.93] p95   19.78 tok/s     51 peak 2.8G state 0.7M calls 13 lanes 13 oom 0 n 5 | seq 0.430 nat 0.392 R11 0.738 mix8 1.540 mix13 1.000 mix20 0.672 mix32 0.429
+  N_P        p50   21.13 [21.01,21.26] p95   21.20 tok/s     47 peak 2.9G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.459 nat 0.419 R11 0.792 mix8 1.646 mix13 1.069 mix20 0.718 mix32 0.458
+  E11        p50   26.09 [23.77,26.14] p95   26.16 tok/s     38 peak 7.8G state 9.5M calls 8 lanes 56 oom 0 n 5 | seq 0.567 nat 0.517 R11 0.976 mix8 2.029 mix13 1.312 mix20 0.887 mix32 0.564
+  R11        p50   26.73 [26.68,26.79] p95   26.80 tok/s     37 peak 8.8G state 9.5M calls 8 lanes 56 oom 0 n 5 | seq 0.581 nat 0.530 R11 1.000 mix8 2.082 mix13 1.355 mix20 0.907 mix32 0.577
+  N          p50   27.21 [27.11,27.26] p95   27.28 tok/s     37 peak 10.2G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.592 nat 0.539 R11 1.018 mix8 2.119 mix13 1.379 mix20 0.925 mix32 0.588
+  S_ot32     p50   27.79 [27.73,27.82] p95   27.86 tok/s     36 peak 10.9G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.604 nat 0.550 R11 1.040 mix8 2.166 mix13 1.403 mix20 0.943 mix32 0.601
+  I_ne32h    p50   27.92 [25.44,27.97] p95   27.99 tok/s     36 peak 11.2G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.606 nat 0.552 R11 1.042 mix8 2.168 mix13 1.401 mix20 0.945 mix32 0.601
+  C_ne128h   p50   27.96 [27.85,28.01] p95   28.03 tok/s     36 peak 11.5G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.607 nat 0.554 R11 1.045 mix8 2.174 mix13 1.415 mix20 0.950 mix32 0.603
+  mix20      p50   29.43 [29.29,29.61] p95   29.47 tok/s     34 peak 2.7G state 0.7M calls 20 lanes 20 oom 0 n 5 | seq 0.640 nat 0.584 R11 1.103 mix8 2.294 mix13 1.488 mix20 1.000 mix32 0.637
+  seq        p50   46.01 [43.62,46.09] p95   46.06 tok/s     22 peak 2.7G state 0.7M calls 32 lanes 32 oom 0 n 5 | seq 1.000 nat 0.912 R11 1.720 mix8 3.584 mix13 2.327 mix20 1.562 mix32 0.994
+  mix32      p50   46.28 [43.37,46.45] p95   46.34 tok/s     22 peak 2.8G state 0.7M calls 32 lanes 32 oom 0 n 5 | seq 1.006 nat 0.918 R11 1.734 mix8 3.603 mix13 2.330 mix20 1.569 mix32 1.000
+  nat        p50   50.54 [47.69,50.60] p95   50.58 tok/s     20 peak 2.7G state 0.0M calls None lanes None oom 0 n 5 | seq 1.097 nat 1.000 R11 1.887 mix8 3.929 mix13 2.553 mix20 1.713 mix32 1.089
+  [update S - N] ms          +0.61 [+0.47,+0.67]
+  [V11 H: N - N_P] ms        +6.10 [+5.96,+6.13]
+  [P: N_P - off] ms          +4.06 [+4.02,+5.07]
+  [S - R11] ms               +1.08 [+0.94,+1.10]
+  [S - I] ms                 -0.13 [-0.18,+2.34]
+
+## huginn|1|2048
+  mix8       p50   13.45 [13.42,13.52] p95   13.48 tok/s     74 peak 6.8G state 0.7M calls 8 lanes 8 oom 0 n 5 | seq 0.281 nat 0.229 R11 0.456 mix8 1.000 mix13 0.652 mix20 0.439 mix32 0.282
+  off        p50   20.00 [19.87,20.09] p95   20.09 tok/s     50 peak 6.8G state 0.7M calls 8 lanes 56 oom 0 n 5 | seq 0.418 nat 0.339 R11 0.676 mix8 1.482 mix13 0.968 mix20 0.650 mix32 0.419
+  mix13      p50   20.69 [20.52,20.72] p95   20.72 tok/s     48 peak 6.8G state 0.7M calls 13 lanes 13 oom 0 n 5 | seq 0.431 nat 0.350 R11 0.698 mix8 1.533 mix13 1.000 mix20 0.672 mix32 0.432
+  base       p50   21.90 [21.84,21.95] p95   22.00 tok/s     46 peak 6.8G state 2.6M calls 8 lanes 56 oom 0 n 5 | seq 0.457 nat 0.372 R11 0.740 mix8 1.628 mix13 1.060 mix20 0.713 mix32 0.458
+  N_P        p50   24.01 [23.86,24.08] p95   24.11 tok/s     42 peak 6.9G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.500 nat 0.407 R11 0.812 mix8 1.781 mix13 1.161 mix20 0.781 mix32 0.503
+  E11        p50   28.99 [26.60,29.03] p95   29.09 tok/s     34 peak 7.0G state 9.5M calls 8 lanes 56 oom 0 n 5 | seq 0.604 nat 0.489 R11 0.978 mix8 2.147 mix13 1.401 mix20 0.944 mix32 0.605
+  R11        p50   29.61 [27.10,29.67] p95   29.70 tok/s     34 peak 7.0G state 9.5M calls 8 lanes 56 oom 0 n 5 | seq 0.617 nat 0.500 R11 1.000 mix8 2.192 mix13 1.432 mix20 0.963 mix32 0.619
+  N          p50   30.05 [30.01,30.15] p95   30.15 tok/s     33 peak 6.9G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.628 nat 0.512 R11 1.017 mix8 2.233 mix13 1.457 mix20 0.980 mix32 0.630
+  S_ot32     p50   30.70 [30.60,30.72] p95   30.79 tok/s     33 peak 6.9G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.640 nat 0.521 R11 1.037 mix8 2.280 mix13 1.485 mix20 0.999 mix32 0.642
+  mix20      p50   30.74 [30.57,30.78] p95   30.78 tok/s     33 peak 6.8G state 0.7M calls 20 lanes 20 oom 0 n 5 | seq 0.640 nat 0.521 R11 1.038 mix8 2.278 mix13 1.487 mix20 1.000 mix32 0.642
+  I_ne32h    p50   30.75 [28.64,30.79] p95   30.85 tok/s     33 peak 6.9G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.641 nat 0.519 R11 1.038 mix8 2.289 mix13 1.487 mix20 1.002 mix32 0.645
+  C_ne128h   p50   30.83 [30.75,30.85] p95   30.90 tok/s     32 peak 6.9G state 6.3M calls 8 lanes 56 oom 0 n 5 | seq 0.644 nat 0.523 R11 1.041 mix8 2.291 mix13 1.491 mix20 1.003 mix32 0.645
+  mix32      p50   47.64 [45.05,47.94] p95   47.89 tok/s     21 peak 6.8G state 0.7M calls 32 lanes 32 oom 0 n 5 | seq 0.997 nat 0.808 R11 1.616 mix8 3.543 mix13 2.314 mix20 1.556 mix32 1.000
+  seq        p50   47.78 [44.97,48.11] p95   47.84 tok/s     21 peak 6.8G state 0.7M calls 32 lanes 32 oom 0 n 5 | seq 1.000 nat 0.811 R11 1.621 mix8 3.558 mix13 2.320 mix20 1.563 mix32 1.003
+  nat        p50   58.93 [56.47,59.33] p95   59.32 tok/s     17 peak 6.8G state 0.0M calls None lanes None oom 0 n 5 | seq 1.233 nat 1.000 R11 2.000 mix8 4.370 mix13 2.859 mix20 1.919 mix32 1.238
+  [update S - N] ms          +0.60 [+0.57,+0.66]
+  [V11 H: N - N_P] ms        +6.09 [+6.02,+6.15]
+  [P: N_P - off] ms          +4.00 [+3.92,+4.08]
+  [S - R11] ms               +1.08 [+1.03,+3.50]
+  [S - I] ms                 -0.10 [-0.13,+2.08]
+
+## huginn|8|512
+  mix8       p50   15.65 [15.63,15.66] p95   15.70 tok/s    511 peak 21.6G state 5.3M calls 8 lanes 8 oom 0 n 5 | seq 0.283 nat 0.246 R11 0.382 mix8 1.000 mix13 0.655 mix20 0.441 mix32 0.283
+  mix13      p50   23.90 [22.74,23.91] p95   23.99 tok/s    335 peak 21.6G state 5.3M calls 13 lanes 13 oom 0 n 5 | seq 0.432 nat 0.376 R11 0.583 mix8 1.527 mix13 1.000 mix20 0.673 mix32 0.431
+  off        p50   25.10 [25.06,25.11] p95   25.47 tok/s    319 peak 21.7G state 5.3M calls 8 lanes 56 oom 0 n 5 | seq 0.454 nat 0.394 R11 0.612 mix8 1.604 mix13 1.051 mix20 0.707 mix32 0.453
+  base       p50   28.58 [28.58,28.61] p95   28.96 tok/s    280 peak 21.8G state 20.8M calls 8 lanes 56 oom 0 n 5 | seq 0.517 nat 0.449 R11 0.698 mix8 1.828 mix13 1.197 mix20 0.806 mix32 0.517
+  N_P        p50   31.98 [31.95,32.01] p95   32.36 tok/s    250 peak 26.3G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.579 nat 0.503 R11 0.781 mix8 2.044 mix13 1.339 mix20 0.901 mix32 0.578
+  mix20      p50   35.49 [35.48,35.54] p95   35.62 tok/s    225 peak 21.6G state 5.3M calls 20 lanes 20 oom 0 n 5 | seq 0.642 nat 0.557 R11 0.867 mix8 2.269 mix13 1.486 mix20 1.000 mix32 0.641
+  N          p50   39.84 [39.51,41.92] p95   41.93 tok/s    201 peak 24.9G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.720 nat 0.627 R11 0.974 mix8 2.547 mix13 1.667 mix20 1.123 mix32 0.719
+  E11        p50   39.88 [37.82,39.97] p95   40.16 tok/s    201 peak 26.8G state 76.3M calls 8 lanes 56 oom 0 n 5 | seq 0.722 nat 0.602 R11 0.974 mix8 2.551 mix13 1.669 mix20 1.124 mix32 0.721
+  R11        p50   40.96 [40.90,41.01] p95   41.34 tok/s    195 peak 27.9G state 76.3M calls 8 lanes 56 oom 0 n 5 | seq 0.742 nat 0.643 R11 1.000 mix8 2.619 mix13 1.715 mix20 1.154 mix32 0.740
+  S_ot32     p50   44.33 [44.29,44.36] p95   44.66 tok/s    180 peak 29.9G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.802 nat 0.697 R11 1.082 mix8 2.833 mix13 1.855 mix20 1.248 mix32 0.801
+  I_ne32h    p50   45.82 [43.61,45.90] p95   46.19 tok/s    175 peak 25.8G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.828 nat 0.721 R11 1.117 mix8 2.928 mix13 1.920 mix20 1.291 mix32 0.828
+  C_ne128h   p50   45.89 [45.71,45.90] p95   46.22 tok/s    174 peak 30.5G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.829 nat 0.721 R11 1.119 mix8 2.930 mix13 1.919 mix20 1.291 mix32 0.828
+  seq        p50   55.27 [52.83,55.41] p95   55.47 tok/s    145 peak 21.6G state 5.3M calls 32 lanes 32 oom 0 n 5 | seq 1.000 nat 0.870 R11 1.349 mix8 3.534 mix13 2.315 mix20 1.557 mix32 0.998
+  mix32      p50   55.36 [55.32,55.42] p95   55.54 tok/s    145 peak 21.6G state 5.3M calls 32 lanes 32 oom 0 n 5 | seq 1.002 nat 0.869 R11 1.350 mix8 3.538 mix13 2.318 mix20 1.559 mix32 1.000
+  nat        p50   63.65 [63.52,66.36] p95   66.29 tok/s    126 peak 21.6G state 0.0M calls None lanes None oom 0 n 5 | seq 1.149 nat 1.000 R11 1.554 mix8 4.065 mix13 2.662 mix20 1.794 mix32 1.151
+  [update S - N] ms          +4.44 [+2.40,+4.85]
+  [V11 H: N - N_P] ms        +7.90 [+7.50,+9.95]
+  [P: N_P - off] ms          +6.91 [+6.84,+6.93]
+  [S - R11] ms               +3.35 [+3.34,+3.39]
+  [S - I] ms                 -1.47 [-1.61,+0.69]
+
+## huginn|8|2048
+  mix8       p50   18.57 [18.54,18.61] p95   18.71 tok/s    431 peak 53.7G state 5.3M calls 8 lanes 8 oom 0 n 5 | seq 0.285 nat 0.218 R11 0.325 mix8 1.000 mix13 0.679 mix20 0.445 mix32 0.286
+  mix13      p50   27.33 [27.23,28.29] p95   28.29 tok/s    293 peak 53.7G state 5.3M calls 13 lanes 13 oom 0 n 5 | seq 0.432 nat 0.321 R11 0.477 mix8 1.472 mix13 1.000 mix20 0.653 mix32 0.434
+  off        p50   41.33 [40.51,41.39] p95   42.28 tok/s    194 peak 53.7G state 5.3M calls 8 lanes 56 oom 0 n 5 | seq 0.634 nat 0.485 R11 0.722 mix8 2.224 mix13 1.512 mix20 0.990 mix32 0.636
+  mix20      p50   41.79 [41.68,41.84] p95   42.13 tok/s    191 peak 53.7G state 5.3M calls 20 lanes 20 oom 0 n 5 | seq 0.642 nat 0.491 R11 0.729 mix8 2.246 mix13 1.530 mix20 1.000 mix32 0.644
+  base       p50   44.87 [44.00,44.93] p95   45.80 tok/s    178 peak 53.9G state 20.8M calls 8 lanes 56 oom 0 n 5 | seq 0.689 nat 0.527 R11 0.784 mix8 2.413 mix13 1.615 mix20 1.075 mix32 0.692
+  N_P        p50   48.27 [48.19,48.34] p95   49.21 tok/s    166 peak 54.0G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.741 nat 0.567 R11 0.843 mix8 2.599 mix13 1.769 mix20 1.155 mix32 0.744
+  E11        p50   56.16 [55.46,56.35] p95   57.13 tok/s    142 peak 54.0G state 76.3M calls 8 lanes 56 oom 0 n 5 | seq 0.862 nat 0.651 R11 0.981 mix8 3.022 mix13 2.029 mix20 1.345 mix32 0.867
+  R11        p50   57.27 [57.19,57.32] p95   58.22 tok/s    140 peak 54.0G state 76.3M calls 8 lanes 56 oom 0 n 5 | seq 0.878 nat 0.673 R11 1.000 mix8 3.080 mix13 2.095 mix20 1.372 mix32 0.883
+  N          p50   58.24 [57.44,58.26] p95   59.17 tok/s    137 peak 54.0G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.893 nat 0.684 R11 1.017 mix8 3.135 mix13 2.109 mix20 1.392 mix32 0.896
+  S_ot32     p50   60.62 [59.02,60.67] p95   61.57 tok/s    132 peak 54.0G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.930 nat 0.693 R11 1.059 mix8 3.262 mix13 2.160 mix20 1.451 mix32 0.934
+  I_ne32h    p50   62.11 [59.77,62.20] p95   63.05 tok/s    129 peak 54.0G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.953 nat 0.708 R11 1.084 mix8 3.347 mix13 2.220 mix20 1.485 mix32 0.956
+  C_ne128h   p50   62.20 [62.12,62.23] p95   63.13 tok/s    129 peak 54.0G state 50.3M calls 8 lanes 56 oom 0 n 5 | seq 0.954 nat 0.730 R11 1.086 mix8 3.347 mix13 2.276 mix20 1.489 mix32 0.957
+  mix32      p50   64.94 [62.70,65.00] p95   65.51 tok/s    123 peak 53.7G state 5.3M calls 32 lanes 32 oom 0 n 5 | seq 0.997 nat 0.740 R11 1.133 mix8 3.501 mix13 2.303 mix20 1.554 mix32 1.000
+  seq        p50   65.21 [62.98,65.25] p95   65.78 tok/s    123 peak 53.7G state 5.3M calls 32 lanes 32 oom 0 n 5 | seq 1.000 nat 0.766 R11 1.139 mix8 3.505 mix13 2.313 mix20 1.559 mix32 1.003
+  nat        p50   85.15 [85.04,87.75] p95   87.79 tok/s     94 peak 53.6G state 0.0M calls None lanes None oom 0 n 5 | seq 1.306 nat 1.000 R11 1.487 mix8 4.588 mix13 3.116 mix20 2.038 mix32 1.351
+  [update S - N] ms          +2.42 [+0.78,+3.12]
+  [V11 H: N - N_P] ms        +9.96 [+9.24,+9.98]
+  [P: N_P - off] ms          +6.97 [+6.84,+7.71]
+  [S - R11] ms               +3.37 [+1.75,+3.43]
+  [S - I] ms                 -1.49 [-3.12,+0.90]
+
+## huginn|32|512
+  mix8       p50   20.45 [20.43,20.46] p95   20.85 tok/s   1565 peak 86.4G state 21.3M calls 8 lanes 8 oom 0 n 5 | seq 0.294 nat 0.195 R11 0.279 mix8 1.000 mix13 0.667 mix20 0.455 mix32 0.294
+  mix13      p50   30.65 [30.65,30.71] p95   31.33 tok/s   1044 peak 86.3G state 21.3M calls 13 lanes 13 oom 0 n 5 | seq 0.441 nat 0.292 R11 0.418 mix8 1.499 mix13 1.000 mix20 0.682 mix32 0.441
+  mix20      p50   44.99 [44.77,45.02] p95   46.03 tok/s    711 peak 86.4G state 21.3M calls 20 lanes 20 oom 0 n 5 | seq 0.647 nat 0.429 R11 0.611 mix8 2.200 mix13 1.467 mix20 1.000 mix32 0.647
+  off        p50   51.52 [51.22,51.55] p95   54.38 tok/s    621 peak 86.4G state 21.3M calls 8 lanes 56 oom 0 n 5 | seq 0.741 nat 0.491 R11 0.700 mix8 2.518 mix13 1.678 mix20 1.145 mix32 0.740
+  base       p50   56.86 [55.55,57.23] p95   59.72 tok/s    563 peak 87.2G state 83.1M calls 8 lanes 56 oom 0 n 5 | seq 0.823 nat 0.546 R11 0.776 mix8 2.783 mix13 1.855 mix20 1.270 mix32 0.817
+  N_P        p50   61.95 [60.26,61.99] p95   64.85 tok/s    517 peak 92.1G state 201.4M calls 8 lanes 56 oom 0 n 5 | seq 0.891 nat 0.591 R11 0.841 mix8 3.028 mix13 2.017 mix20 1.376 mix32 0.890
+  seq        p50   69.52 [66.91,69.57] p95   71.17 tok/s    460 peak 86.4G state 21.3M calls 32 lanes 32 oom 0 n 5 | seq 1.000 nat 0.663 R11 0.944 mix8 3.400 mix13 2.265 mix20 1.545 mix32 1.000
+  mix32      p50   69.56 [68.02,69.60] p95   71.22 tok/s    460 peak 86.4G state 21.3M calls 32 lanes 32 oom 0 n 5 | seq 1.000 nat 0.662 R11 0.949 mix8 3.400 mix13 2.266 mix20 1.545 mix32 1.000
+  E11        p50   70.14 [69.58,72.39] p95   72.79 tok/s    456 peak 92.6G state 305.1M calls 8 lanes 56 oom 0 n 5 | seq 1.019 nat 0.680 R11 0.953 mix8 3.428 mix13 2.284 mix20 1.558 mix32 1.008
+  R11        p50   73.26 [72.95,73.72] p95   76.22 tok/s    437 peak 93.6G state 305.1M calls 8 lanes 56 oom 0 n 5 | seq 1.060 nat 0.702 R11 1.000 mix8 3.586 mix13 2.390 mix20 1.636 mix32 1.054
+  N          p50   75.08 [74.48,75.56] p95   78.00 tok/s    426 peak 94.9G state 201.4M calls 8 lanes 56 oom 0 n 5 | seq 1.086 nat 0.720 R11 1.024 mix8 3.675 mix13 2.450 mix20 1.676 mix32 1.079
+  I_ne32h    p50   75.82 [73.75,76.21] p95   78.73 tok/s    422 peak 95.9G state 201.4M calls 8 lanes 56 oom 0 n 5 | seq 1.091 nat 0.722 R11 1.035 mix8 3.709 mix13 2.474 mix20 1.686 mix32 1.090
+  S_ot32     p50   75.94 [74.28,76.34] p95   78.89 tok/s    421 peak 91.3G state 201.4M calls 8 lanes 56 oom 0 n 5 | seq 1.096 nat 0.726 R11 1.036 mix8 3.715 mix13 2.478 mix20 1.695 mix32 1.093
+  C_ne128h   p50   77.06 [74.63,77.61] p95   80.07 tok/s    415 peak 91.9G state 201.4M calls 8 lanes 56 oom 0 n 5 | seq 1.114 nat 0.734 R11 1.053 mix8 3.769 mix13 2.514 mix20 1.714 mix32 1.109
+  nat        p50  104.87 [102.32,105.19] p95  105.07 tok/s    305 peak 86.1G state 0.0M calls None lanes None oom 0 n 5 | seq 1.507 nat 1.000 R11 1.424 mix8 5.125 mix13 3.419 mix20 2.329 mix32 1.511
+  [update S - N] ms          +0.83 [-1.28,+1.68]
+  [V11 H: N - N_P] ms        +13.50 [+12.68,+14.22]
+  [P: N_P - off] ms          +10.43 [+9.05,+10.45]
+  [S - R11] ms               +2.61 [+0.64,+3.38]
+  [S - I] ms                 +0.12 [+0.04,+2.30]
+
+## huginn|32|2048
+  C_ne128h   OOM 5/5
+  E11        OOM 5/5
+  I_ne32h    OOM 5/5
+  N          OOM 5/5
+  N_P        OOM 5/5
+  R11        OOM 5/5
+  S_ot32     OOM 5/5
+  base       OOM 5/5
+  mix13      OOM 5/5
+  mix20      OOM 5/5
+  mix32      OOM 5/5
+  mix8       OOM 5/5
+  nat        OOM 5/5
+  off        OOM 5/5
+  seq        OOM 5/5
+
+## ouro14t|1|512
+  p03        p50    7.74 [7.72,7.93] p95    7.76 tok/s    129 peak 0.8G state 0.0M calls 2 lanes 2 oom 0 n 5 | seq 0.503 nat 0.381 R11 0.807 p03 1.000 p013 0.669
+  off        p50    8.86 [7.79,9.04] p95    8.88 tok/s    113 peak 0.8G state 0.0M calls 2 lanes 4 oom 0 n 5 | seq 0.576 nat 0.435 R11 0.922 p03 1.145 p013 0.766
+  base       p50    9.10 [9.08,9.22] p95    9.12 tok/s    110 peak 0.8G state 0.5M calls 2 lanes 4 oom 0 n 5 | seq 0.590 nat 0.447 R11 0.947 p03 1.173 p013 0.785
+  E11        p50    9.52 [8.50,9.53] p95    9.55 tok/s    105 peak 1.1G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.618 nat 0.467 R11 0.990 p03 1.228 p013 0.824
+  R11        p50    9.61 [8.41,9.81] p95    9.62 tok/s    104 peak 0.8G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.624 nat 0.472 R11 1.000 p03 1.239 p013 0.830
+  N_P        p50    9.93 [8.87,9.99] p95    9.95 tok/s    101 peak 0.8G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.646 nat 0.488 R11 1.034 p03 1.284 p013 0.859
+  C_ne128h   p50    9.99 [9.96,10.19] p95   10.01 tok/s    100 peak 0.8G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.649 nat 0.491 R11 1.039 p03 1.289 p013 0.863
+  N          p50   10.00 [9.98,10.20] p95   10.03 tok/s    100 peak 1.6G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.650 nat 0.492 R11 1.040 p03 1.293 p013 0.865
+  I_ne128h   p50   10.02 [9.97,10.14] p95   10.04 tok/s    100 peak 1.6G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.650 nat 0.492 R11 1.038 p03 1.291 p013 0.866
+  S_ne128    p50   10.02 [9.98,10.19] p95   10.04 tok/s    100 peak 1.6G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.650 nat 0.491 R11 1.044 p03 1.291 p013 0.864
+  E11_dxk    p50   10.44 [10.43,10.62] p95   10.47 tok/s     96 peak 1.1G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.678 nat 0.512 R11 1.086 p03 1.348 p013 0.901
+  R11_dxk    p50   10.60 [10.55,10.77] p95   10.63 tok/s     94 peak 1.2G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.689 nat 0.520 R11 1.103 p03 1.370 p013 0.916
+  S_dxk      p50   10.94 [10.93,11.13] p95   10.98 tok/s     91 peak 0.8G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.711 nat 0.537 R11 1.139 p03 1.414 p013 0.946
+  p013       p50   11.57 [10.07,11.82] p95   11.59 tok/s     86 peak 0.8G state 0.0M calls 3 lanes 3 oom 0 n 5 | seq 0.752 nat 0.568 R11 1.205 p03 1.494 p013 1.000
+  seq        p50   15.38 [15.32,15.72] p95   15.41 tok/s     65 peak 0.8G state 0.0M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.757 R11 1.604 p03 1.987 p013 1.330
+  nat        p50   20.38 [20.26,20.75] p95   20.43 tok/s     49 peak 0.8G state 0.0M calls None lanes None oom 0 n 5 | seq 1.322 nat 1.000 R11 2.118 p03 2.627 p013 1.762
+  [update S - N] ms          -0.01 [-0.01,+0.03]
+  [V11 H: N - N_P] ms        +0.07 [+0.06,+1.33]
+  [P: N_P - off] ms          +1.08 [-0.17,+2.13]
+  [delayed KV: S_dxk - S] ms +0.94 [+0.91,+0.95]
+  [S - R11] ms               +0.42 [+0.37,+1.58]
+  [S - I] ms                 +0.05 [-0.04,+0.05]
+
+## ouro14t|1|2048
+  p03        p50    8.02 [8.01,8.19] p95    8.04 tok/s    125 peak 2.0G state 0.0M calls 2 lanes 2 oom 0 n 5 | seq 0.504 nat 0.287 R11 0.788 p03 1.000 p013 0.670
+  off        p50    9.40 [8.35,9.55] p95    9.42 tok/s    106 peak 2.0G state 0.0M calls 2 lanes 4 oom 0 n 5 | seq 0.591 nat 0.337 R11 0.924 p03 1.172 p013 0.786
+  base       p50    9.61 [9.60,9.77] p95    9.63 tok/s    104 peak 2.0G state 0.5M calls 2 lanes 4 oom 0 n 5 | seq 0.604 nat 0.344 R11 0.945 p03 1.199 p013 0.803
+  E11        p50   10.04 [8.85,10.16] p95   10.06 tok/s    100 peak 2.0G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.630 nat 0.360 R11 0.985 p03 1.250 p013 0.837
+  R11        p50   10.17 [10.16,10.32] p95   10.19 tok/s     98 peak 2.0G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.640 nat 0.365 R11 1.000 p03 1.269 p013 0.850
+  N_P        p50   10.48 [9.23,10.64] p95   10.50 tok/s     95 peak 2.0G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.659 nat 0.375 R11 1.030 p03 1.307 p013 0.876
+  I_ne128h   p50   10.54 [9.29,10.70] p95   10.56 tok/s     95 peak 2.0G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.659 nat 0.378 R11 1.036 p03 1.308 p013 0.876
+  C_ne128h   p50   10.54 [10.53,10.70] p95   10.57 tok/s     95 peak 2.0G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.663 nat 0.378 R11 1.036 p03 1.315 p013 0.881
+  S_ne128    p50   10.54 [10.52,10.71] p95   10.56 tok/s     95 peak 2.0G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.663 nat 0.378 R11 1.036 p03 1.314 p013 0.881
+  N          p50   10.55 [10.55,10.73] p95   10.58 tok/s     95 peak 2.0G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.664 nat 0.378 R11 1.038 p03 1.316 p013 0.882
+  E11_dxk    p50   11.09 [11.08,11.22] p95   11.11 tok/s     90 peak 2.0G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.697 nat 0.398 R11 1.091 p03 1.383 p013 0.927
+  R11_dxk    p50   11.24 [11.23,11.38] p95   11.27 tok/s     89 peak 2.0G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.707 nat 0.403 R11 1.105 p03 1.402 p013 0.940
+  S_dxk      p50   11.60 [10.40,11.62] p95   11.64 tok/s     86 peak 2.0G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.730 nat 0.416 R11 1.141 p03 1.448 p013 0.970
+  p013       p50   11.96 [11.95,12.23] p95   11.99 tok/s     84 peak 2.0G state 0.0M calls 3 lanes 3 oom 0 n 5 | seq 0.752 nat 0.429 R11 1.176 p03 1.492 p013 1.000
+  seq        p50   15.90 [15.89,16.26] p95   15.93 tok/s     63 peak 2.0G state 0.0M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.570 R11 1.564 p03 1.985 p013 1.330
+  nat        p50   27.91 [27.85,28.26] p95   27.93 tok/s     36 peak 2.0G state 0.0M calls None lanes None oom 0 n 5 | seq 1.754 nat 1.000 R11 2.743 p03 3.481 p013 2.332
+  [update S - N] ms          -0.02 [-0.02,-0.00]
+  [V11 H: N - N_P] ms        +0.08 [+0.07,+1.33]
+  [P: N_P - off] ms          +1.08 [-0.18,+2.14]
+  [delayed KV: S_dxk - S] ms +1.07 [-0.31,+1.09]
+  [S - R11] ms               +0.37 [+0.36,+0.38]
+  [S - I] ms                 +0.00 [-0.00,+1.26]
+
+## ouro14t|8|512
+  p03        p50    9.37 [8.40,9.42] p95    9.43 tok/s    854 peak 6.2G state 0.3M calls 2 lanes 2 oom 0 n 5 | seq 0.504 nat 0.312 R11 0.800 p03 1.000 p013 0.670
+  off        p50   10.75 [10.73,10.75] p95   10.86 tok/s    744 peak 6.2G state 0.3M calls 2 lanes 4 oom 0 n 5 | seq 0.578 nat 0.358 R11 0.914 p03 1.147 p013 0.769
+  base       p50   10.99 [10.98,11.03] p95   11.10 tok/s    728 peak 6.2G state 4.3M calls 2 lanes 4 oom 0 n 5 | seq 0.591 nat 0.367 R11 0.938 p03 1.173 p013 0.785
+  E11        p50   11.57 [11.55,11.57] p95   11.67 tok/s    692 peak 6.3G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.622 nat 0.386 R11 0.984 p03 1.235 p013 0.827
+  R11        p50   11.75 [10.47,11.76] p95   11.86 tok/s    681 peak 6.6G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.630 nat 0.391 R11 1.000 p03 1.250 p013 0.838
+  N_P        p50   12.22 [12.17,12.23] p95   12.32 tok/s    655 peak 7.0G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.655 nat 0.406 R11 1.040 p03 1.300 p013 0.871
+  I_ne128h   p50   12.23 [12.22,12.29] p95   12.36 tok/s    654 peak 6.3G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.658 nat 0.408 R11 1.045 p03 1.306 p013 0.875
+  S_ne128    p50   12.23 [12.23,12.29] p95   12.35 tok/s    654 peak 7.1G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.658 nat 0.408 R11 1.044 p03 1.306 p013 0.874
+  C_ne128h   p50   12.28 [10.95,12.29] p95   12.39 tok/s    651 peak 6.3G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.658 nat 0.410 R11 1.045 p03 1.309 p013 0.874
+  N          p50   12.31 [12.26,12.34] p95   12.42 tok/s    650 peak 7.0G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.660 nat 0.410 R11 1.047 p03 1.312 p013 0.877
+  E11_dxk    p50   12.51 [12.50,12.55] p95   12.65 tok/s    640 peak 6.6G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.673 nat 0.417 R11 1.064 p03 1.334 p013 0.894
+  R11_dxk    p50   12.66 [11.36,12.72] p95   12.79 tok/s    632 peak 6.6G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.680 nat 0.422 R11 1.081 p03 1.351 p013 0.903
+  S_dxk      p50   13.23 [13.18,13.25] p95   13.37 tok/s    605 peak 6.3G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.710 nat 0.441 R11 1.125 p03 1.410 p013 0.943
+  p013       p50   13.99 [13.97,14.06] p95   14.12 tok/s    572 peak 6.2G state 0.3M calls 3 lanes 3 oom 0 n 5 | seq 0.753 nat 0.466 R11 1.194 p03 1.493 p013 1.000
+  seq        p50   18.59 [18.57,18.69] p95   18.70 tok/s    430 peak 6.3G state 0.3M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.620 R11 1.588 p03 1.985 p013 1.328
+  nat        p50   29.99 [29.97,30.08] p95   30.04 tok/s    267 peak 6.3G state 0.0M calls None lanes None oom 0 n 5 | seq 1.613 nat 1.000 R11 2.559 p03 3.202 p013 2.144
+  [update S - N] ms          -0.04 [-0.10,-0.02]
+  [V11 H: N - N_P] ms        +0.09 [+0.08,+0.15]
+  [P: N_P - off] ms          +1.47 [+1.42,+1.49]
+  [delayed KV: S_dxk - S] ms +0.96 [+0.93,+1.01]
+  [S - R11] ms               +0.52 [+0.47,+1.76]
+  [S - I] ms                 +0.00 [-0.05,+0.05]
+
+## ouro14t|8|2048
+  p03        p50   10.68 [10.67,10.69] p95   10.71 tok/s    749 peak 15.4G state 0.3M calls 2 lanes 2 oom 0 n 5 | seq 0.503 nat 0.228 R11 0.744 p03 1.000 p013 0.670
+  off        p50   13.33 [13.32,13.35] p95   13.37 tok/s    600 peak 15.4G state 0.3M calls 2 lanes 4 oom 0 n 5 | seq 0.628 nat 0.285 R11 0.929 p03 1.249 p013 0.836
+  base       p50   13.62 [13.61,13.65] p95   13.66 tok/s    587 peak 15.4G state 4.3M calls 2 lanes 4 oom 0 n 5 | seq 0.642 nat 0.291 R11 0.949 p03 1.274 p013 0.853
+  E11        p50   14.18 [14.16,14.19] p95   14.21 tok/s    564 peak 15.4G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.668 nat 0.303 R11 0.988 p03 1.327 p013 0.888
+  R11        p50   14.36 [14.33,14.36] p95   14.40 tok/s    557 peak 15.4G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.676 nat 0.306 R11 1.000 p03 1.344 p013 0.900
+  N_P        p50   14.81 [13.57,14.82] p95   14.85 tok/s    540 peak 15.4G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.698 nat 0.316 R11 1.032 p03 1.386 p013 0.928
+  I_ne128h   p50   14.87 [14.83,14.88] p95   14.90 tok/s    538 peak 15.4G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.701 nat 0.317 R11 1.035 p03 1.392 p013 0.932
+  C_ne128h   p50   14.88 [14.86,14.89] p95   14.92 tok/s    538 peak 15.4G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.701 nat 0.318 R11 1.036 p03 1.393 p013 0.932
+  S_ne128    p50   14.88 [14.86,14.89] p95   14.93 tok/s    538 peak 15.4G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.701 nat 0.318 R11 1.037 p03 1.393 p013 0.933
+  N          p50   14.90 [14.88,14.91] p95   14.94 tok/s    537 peak 15.4G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.702 nat 0.318 R11 1.038 p03 1.395 p013 0.934
+  E11_dxk    p50   15.79 [15.78,15.82] p95   15.85 tok/s    507 peak 15.5G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.744 nat 0.338 R11 1.101 p03 1.479 p013 0.991
+  p013       p50   15.96 [15.91,15.96] p95   15.98 tok/s    501 peak 15.4G state 0.3M calls 3 lanes 3 oom 0 n 5 | seq 0.752 nat 0.341 R11 1.111 p03 1.493 p013 1.000
+  R11_dxk    p50   15.98 [14.74,15.98] p95   16.03 tok/s    501 peak 15.5G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.753 nat 0.341 R11 1.113 p03 1.496 p013 1.001
+  S_dxk      p50   16.48 [16.47,16.50] p95   16.53 tok/s    485 peak 15.5G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.777 nat 0.352 R11 1.149 p03 1.544 p013 1.034
+  seq        p50   21.22 [21.19,21.24] p95   21.25 tok/s    377 peak 15.4G state 0.3M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.453 R11 1.478 p03 1.986 p013 1.330
+  nat        p50   46.82 [46.73,46.85] p95   46.87 tok/s    171 peak 15.5G state 0.0M calls None lanes None oom 0 n 5 | seq 2.207 nat 1.000 R11 3.263 p03 4.381 p013 2.936
+  [update S - N] ms          -0.02 [-0.03,-0.01]
+  [V11 H: N - N_P] ms        +0.08 [+0.07,+1.33]
+  [P: N_P - off] ms          +1.48 [+0.25,+1.48]
+  [delayed KV: S_dxk - S] ms +1.61 [+1.59,+1.62]
+  [S - R11] ms               +0.53 [+0.50,+0.56]
+  [S - I] ms                 +0.02 [+0.00,+0.03]
+
+## ouro14t|32|512
+  p03        p50   11.55 [10.56,11.62] p95   11.80 tok/s   2770 peak 24.8G state 1.2M calls 2 lanes 2 oom 0 n 5 | seq 0.506 nat 0.192 R11 0.753 p03 1.000 p013 0.672
+  off        p50   14.19 [14.17,14.26] p95   14.69 tok/s   2255 peak 24.8G state 1.2M calls 2 lanes 4 oom 0 n 5 | seq 0.622 nat 0.237 R11 0.925 p03 1.228 p013 0.826
+  base       p50   14.50 [14.48,14.60] p95   15.00 tok/s   2206 peak 24.8G state 17.3M calls 2 lanes 4 oom 0 n 5 | seq 0.637 nat 0.242 R11 0.945 p03 1.257 p013 0.845
+  E11        p50   15.16 [15.13,15.26] p95   15.66 tok/s   2111 peak 25.2G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.665 nat 0.253 R11 0.988 p03 1.313 p013 0.883
+  R11        p50   15.34 [14.16,15.49] p95   15.85 tok/s   2085 peak 24.9G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.672 nat 0.256 R11 1.000 p03 1.328 p013 0.895
+  N_P        p50   15.97 [15.93,16.03] p95   16.47 tok/s   2004 peak 25.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.700 nat 0.267 R11 1.039 p03 1.381 p013 0.929
+  S_ne128    p50   16.00 [15.18,16.11] p95   16.51 tok/s   2000 peak 25.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.703 nat 0.267 R11 1.043 p03 1.386 p013 0.932
+  I_ne128h   p50   16.00 [16.00,16.10] p95   16.51 tok/s   2000 peak 25.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.702 nat 0.268 R11 1.043 p03 1.386 p013 0.932
+  C_ne128h   p50   16.03 [16.01,16.08] p95   16.53 tok/s   1996 peak 24.9G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.703 nat 0.268 R11 1.045 p03 1.388 p013 0.934
+  N          p50   16.04 [15.75,16.11] p95   16.54 tok/s   1996 peak 25.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.704 nat 0.268 R11 1.044 p03 1.386 p013 0.934
+  E11_dxk    p50   16.75 [16.44,16.85] p95   17.37 tok/s   1911 peak 25.2G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.735 nat 0.280 R11 1.092 p03 1.450 p013 0.975
+  R11_dxk    p50   16.95 [15.70,17.06] p95   17.59 tok/s   1888 peak 25.2G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.744 nat 0.283 R11 1.103 p03 1.469 p013 0.988
+  p013       p50   17.16 [17.11,17.30] p95   17.54 tok/s   1865 peak 24.8G state 1.2M calls 3 lanes 3 oom 0 n 5 | seq 0.753 nat 0.286 R11 1.117 p03 1.489 p013 1.000
+  S_dxk      p50   17.61 [17.60,17.74] p95   18.24 tok/s   1817 peak 25.6G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.773 nat 0.294 R11 1.148 p03 1.526 p013 1.026
+  seq        p50   22.79 [22.72,22.89] p95   23.30 tok/s   1404 peak 24.8G state 1.2M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.381 R11 1.487 p03 1.976 p013 1.328
+  nat        p50   59.92 [57.86,60.02] p95   60.02 tok/s    534 peak 25.0G state 0.0M calls None lanes None oom 0 n 5 | seq 2.622 nat 1.000 R11 3.905 p03 5.196 p013 3.493
+  [update S - N] ms          -0.01 [-0.86,+0.25]
+  [V11 H: N - N_P] ms        +0.07 [-0.19,+0.09]
+  [P: N_P - off] ms          +1.77 [+1.72,+1.80]
+  [delayed KV: S_dxk - S] ms +1.61 [+1.57,+2.45]
+  [S - R11] ms               +0.66 [-0.17,+1.84]
+  [S - I] ms                 -0.00 [-0.82,+0.03]
+
+## ouro14t|32|2048
+  p03        p50   16.11 [16.10,16.14] p95   16.36 tok/s   1986 peak 61.5G state 1.2M calls 2 lanes 2 oom 0 n 5 | seq 0.506 nat 0.135 R11 0.662 p03 1.000 p013 0.671
+  off        p50   23.16 [23.05,23.17] p95   23.63 tok/s   1382 peak 61.5G state 1.2M calls 2 lanes 4 oom 0 n 5 | seq 0.728 nat 0.193 R11 0.951 p03 1.437 p013 0.964
+  base       p50   23.48 [23.46,23.50] p95   23.95 tok/s   1363 peak 61.6G state 17.3M calls 2 lanes 4 oom 0 n 5 | seq 0.738 nat 0.196 R11 0.965 p03 1.457 p013 0.978
+  p013       p50   24.01 [23.98,24.04] p95   24.37 tok/s   1333 peak 61.5G state 1.2M calls 3 lanes 3 oom 0 n 5 | seq 0.755 nat 0.201 R11 0.986 p03 1.490 p013 1.000
+  E11        p50   24.15 [24.14,24.17] p95   24.62 tok/s   1325 peak 61.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.759 nat 0.202 R11 0.992 p03 1.499 p013 1.006
+  R11        p50   24.34 [24.34,24.38] p95   24.82 tok/s   1315 peak 61.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.765 nat 0.204 R11 1.000 p03 1.511 p013 1.014
+  N_P        p50   24.94 [24.92,24.95] p95   25.40 tok/s   1283 peak 61.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.784 nat 0.208 R11 1.024 p03 1.547 p013 1.038
+  S_ne128    p50   25.00 [24.98,25.06] p95   25.47 tok/s   1280 peak 61.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.786 nat 0.209 R11 1.027 p03 1.552 p013 1.041
+  C_ne128h   p50   25.01 [25.01,25.02] p95   25.48 tok/s   1280 peak 61.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.786 nat 0.209 R11 1.027 p03 1.552 p013 1.042
+  I_ne128h   p50   25.01 [24.41,25.02] p95   25.47 tok/s   1279 peak 61.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.785 nat 0.209 R11 1.027 p03 1.551 p013 1.041
+  N          p50   25.03 [25.01,25.05] p95   25.50 tok/s   1279 peak 61.6G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.787 nat 0.209 R11 1.028 p03 1.553 p013 1.042
+  E11_dxk    p50   28.13 [28.07,28.16] p95   28.72 tok/s   1138 peak 61.6G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.884 nat 0.235 R11 1.156 p03 1.745 p013 1.172
+  R11_dxk    p50   28.32 [27.06,28.35] p95   28.90 tok/s   1130 peak 61.6G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.889 nat 0.236 R11 1.163 p03 1.757 p013 1.179
+  S_dxk      p50   28.93 [27.60,28.98] p95   29.53 tok/s   1106 peak 61.6G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.908 nat 0.241 R11 1.188 p03 1.794 p013 1.205
+  seq        p50   31.81 [31.78,31.88] p95   32.26 tok/s   1006 peak 61.5G state 1.2M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.266 R11 1.307 p03 1.974 p013 1.325
+  nat        p50  119.58 [117.63,119.95] p95  119.79 tok/s    268 peak 62.1G state 0.0M calls None lanes None oom 0 n 5 | seq 3.762 nat 1.000 R11 4.912 p03 7.423 p013 4.980
+  [update S - N] ms          -0.02 [-0.04,+0.01]
+  [V11 H: N - N_P] ms        +0.09 [+0.07,+0.10]
+  [P: N_P - off] ms          +1.78 [+1.76,+1.87]
+  [delayed KV: S_dxk - S] ms +3.90 [+2.62,+3.98]
+  [S - R11] ms               +0.66 [+0.64,+0.68]
+  [S - I] ms                 +0.04 [-0.03,+0.60]
+
+## ouro26t|1|512
+  p03        p50   15.32 [15.25,15.61] p95   15.35 tok/s     65 peak 1.6G state 0.0M calls 2 lanes 2 oom 0 n 5 | seq 0.502 nat 0.419 R11 0.761 p03 1.000 p013 0.668
+  off        p50   17.55 [17.48,17.88] p95   17.59 tok/s     57 peak 1.6G state 0.0M calls 2 lanes 4 oom 0 n 5 | seq 0.577 nat 0.482 R11 0.873 p03 1.146 p013 0.767
+  base       p50   19.72 [19.60,19.94] p95   19.75 tok/s     51 peak 1.6G state 0.5M calls 2 lanes 4 oom 0 n 5 | seq 0.648 nat 0.537 R11 0.978 p03 1.286 p013 0.860
+  R11        p50   20.07 [20.06,20.47] p95   20.11 tok/s     50 peak 1.6G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.659 nat 0.549 R11 1.000 p03 1.315 p013 0.878
+  E11        p50   20.08 [19.99,20.40] p95   20.12 tok/s     50 peak 1.9G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.660 nat 0.547 R11 0.997 p03 1.311 p013 0.877
+  N_P        p50   20.38 [20.37,20.77] p95   20.43 tok/s     49 peak 1.6G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.669 nat 0.558 R11 1.015 p03 1.331 p013 0.890
+  C_ne32h    p50   20.44 [17.92,20.45] p95   20.49 tok/s     49 peak 1.7G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.670 nat 0.506 R11 1.015 p03 1.334 p013 0.891
+  S_ne128h   p50   20.54 [20.43,20.81] p95   20.59 tok/s     49 peak 2.5G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.671 nat 0.559 R11 1.019 p03 1.340 p013 0.895
+  N          p50   20.55 [18.03,20.78] p95   20.59 tok/s     49 peak 2.5G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.675 nat 0.508 R11 1.015 p03 1.334 p013 0.892
+  I_ne128h   p50   20.56 [18.01,20.85] p95   20.60 tok/s     49 peak 2.5G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.671 nat 0.560 R11 1.020 p03 1.336 p013 0.893
+  E11_dxk    p50   21.87 [21.84,22.24] p95   21.93 tok/s     46 peak 2.0G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.718 nat 0.598 R11 1.088 p03 1.429 p013 0.956
+  R11_dxk    p50   21.91 [21.87,22.32] p95   21.98 tok/s     46 peak 2.0G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.720 nat 0.601 R11 1.090 p03 1.434 p013 0.958
+  S_dxk      p50   22.35 [22.32,22.61] p95   22.41 tok/s     45 peak 1.7G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.733 nat 0.612 R11 1.112 p03 1.458 p013 0.976
+  p013       p50   22.90 [22.84,23.35] p95   22.93 tok/s     44 peak 1.6G state 0.0M calls 3 lanes 3 oom 0 n 5 | seq 0.751 nat 0.628 R11 1.139 p03 1.497 p013 1.000
+  seq        p50   30.45 [26.65,31.09] p95   30.51 tok/s     33 peak 1.6G state 0.0M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.757 R11 1.518 p03 1.992 p013 1.332
+  nat        p50   36.53 [36.37,41.06] p95   40.56 tok/s     27 peak 1.6G state 0.0M calls None lanes None oom 0 n 5 | seq 1.321 nat 1.000 R11 1.821 p03 2.385 p013 1.593
+  [update S - N] ms          +0.03 [-0.14,+2.40]
+  [V11 H: N - N_P] ms        +0.06 [-2.34,+0.20]
+  [P: N_P - off] ms          +2.82 [+2.76,+3.00]
+  [delayed KV: S_dxk - S] ms +1.81 [+1.79,+1.93]
+  [S - R11] ms               +0.38 [+0.34,+0.47]
+  [S - I] ms                 -0.03 [-0.12,+2.53]
+
+## ouro26t|1|2048
+  p03        p50   15.84 [15.75,16.09] p95   15.87 tok/s     63 peak 3.8G state 0.0M calls 2 lanes 2 oom 0 n 5 | seq 0.502 nat 0.285 R11 0.747 p03 1.000 p013 0.669
+  off        p50   18.58 [18.42,18.92] p95   18.61 tok/s     54 peak 3.8G state 0.0M calls 2 lanes 4 oom 0 n 5 | seq 0.589 nat 0.335 R11 0.877 p03 1.174 p013 0.786
+  base       p50   20.67 [20.66,21.06] p95   20.71 tok/s     48 peak 3.8G state 0.5M calls 2 lanes 4 oom 0 n 5 | seq 0.656 nat 0.373 R11 0.978 p03 1.309 p013 0.874
+  E11        p50   21.10 [21.06,21.35] p95   21.13 tok/s     47 peak 3.9G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.669 nat 0.380 R11 0.994 p03 1.332 p013 0.891
+  R11        p50   21.18 [21.13,21.53] p95   21.22 tok/s     47 peak 3.9G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.672 nat 0.382 R11 1.000 p03 1.338 p013 0.894
+  N_P        p50   21.50 [21.44,21.80] p95   21.53 tok/s     47 peak 3.9G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.681 nat 0.388 R11 1.014 p03 1.356 p013 0.906
+  S_ne128h   p50   21.54 [21.43,21.86] p95   21.60 tok/s     46 peak 3.9G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.683 nat 0.388 R11 1.017 p03 1.360 p013 0.909
+  C_ne32h    p50   21.58 [21.51,21.88] p95   21.61 tok/s     46 peak 3.9G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.684 nat 0.389 R11 1.018 p03 1.360 p013 0.909
+  I_ne128h   p50   21.59 [21.52,21.88] p95   21.61 tok/s     46 peak 3.9G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.684 nat 0.389 R11 1.018 p03 1.361 p013 0.909
+  N          p50   21.59 [21.52,21.86] p95   21.62 tok/s     46 peak 3.9G state 0.8M calls 2 lanes 4 oom 0 n 5 | seq 0.683 nat 0.389 R11 1.019 p03 1.361 p013 0.909
+  E11_dxk    p50   23.10 [20.81,23.20] p95   23.15 tok/s     43 peak 3.9G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.732 nat 0.417 R11 1.093 p03 1.458 p013 0.976
+  R11_dxk    p50   23.25 [23.15,23.52] p95   23.28 tok/s     43 peak 3.9G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.735 nat 0.418 R11 1.096 p03 1.462 p013 0.979
+  S_dxk      p50   23.64 [23.58,23.95] p95   23.71 tok/s     42 peak 3.9G state 0.8M calls 2 lanes 5 oom 0 n 5 | seq 0.748 nat 0.426 R11 1.115 p03 1.490 p013 0.997
+  p013       p50   23.67 [20.80,24.08] p95   23.69 tok/s     42 peak 3.8G state 0.0M calls 3 lanes 3 oom 0 n 5 | seq 0.751 nat 0.427 R11 1.118 p03 1.494 p013 1.000
+  seq        p50   31.55 [31.38,32.01] p95   31.59 tok/s     32 peak 3.8G state 0.0M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.568 R11 1.488 p03 1.991 p013 1.332
+  nat        p50   55.48 [55.33,56.40] p95   55.54 tok/s     18 peak 3.9G state 0.0M calls None lanes None oom 0 n 5 | seq 1.761 nat 1.000 R11 2.619 p03 3.505 p013 2.344
+  [update S - N] ms          -0.01 [-0.16,+0.00]
+  [V11 H: N - N_P] ms        +0.08 [+0.06,+0.09]
+  [P: N_P - off] ms          +2.89 [+2.83,+3.08]
+  [delayed KV: S_dxk - S] ms +2.09 [+2.05,+2.21]
+  [S - R11] ms               +0.36 [+0.23,+0.40]
+  [S - I] ms                 -0.01 [-0.16,+0.00]
+
+## ouro26t|8|512
+  p03        p50   18.62 [16.56,18.64] p95   18.72 tok/s    430 peak 12.3G state 0.3M calls 2 lanes 2 oom 0 n 5 | seq 0.503 nat 0.311 R11 0.764 p03 1.000 p013 0.669
+  off        p50   21.27 [19.09,21.32] p95   21.51 tok/s    376 peak 12.3G state 0.3M calls 2 lanes 4 oom 0 n 5 | seq 0.577 nat 0.357 R11 0.875 p03 1.145 p013 0.766
+  base       p50   23.73 [21.43,23.83] p95   23.94 tok/s    337 peak 12.3G state 4.3M calls 2 lanes 4 oom 0 n 5 | seq 0.642 nat 0.397 R11 0.977 p03 1.279 p013 0.854
+  E11        p50   24.24 [21.68,24.28] p95   24.46 tok/s    330 peak 12.4G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.657 nat 0.406 R11 0.995 p03 1.302 p013 0.874
+  R11        p50   24.33 [21.89,24.38] p95   24.54 tok/s    329 peak 12.8G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.658 nat 0.407 R11 1.000 p03 1.308 p013 0.876
+  N_P        p50   24.81 [24.80,24.83] p95   25.03 tok/s    322 peak 13.1G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.672 nat 0.415 R11 1.020 p03 1.333 p013 0.894
+  C_ne32h    p50   24.87 [24.85,24.95] p95   25.09 tok/s    322 peak 12.5G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.673 nat 0.417 R11 1.024 p03 1.340 p013 0.896
+  I_ne128h   p50   24.88 [24.85,24.92] p95   25.08 tok/s    322 peak 12.5G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.674 nat 0.416 R11 1.023 p03 1.337 p013 0.896
+  N          p50   24.91 [24.83,24.94] p95   25.13 tok/s    321 peak 13.2G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.675 nat 0.417 R11 1.024 p03 1.338 p013 0.898
+  S_ne128h   p50   24.93 [22.33,24.95] p95   25.15 tok/s    321 peak 13.2G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.675 nat 0.417 R11 1.024 p03 1.339 p013 0.899
+  E11_dxk    p50   26.09 [25.97,26.13] p95   26.35 tok/s    307 peak 12.8G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.708 nat 0.437 R11 1.072 p03 1.404 p013 0.940
+  R11_dxk    p50   26.24 [26.14,26.24] p95   26.50 tok/s    305 peak 12.8G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.710 nat 0.439 R11 1.077 p03 1.409 p013 0.945
+  S_dxk      p50   26.69 [24.46,26.80] p95   26.98 tok/s    300 peak 12.5G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.723 nat 0.447 R11 1.096 p03 1.433 p013 0.962
+  p013       p50   27.75 [27.72,27.83] p95   27.90 tok/s    288 peak 12.3G state 0.3M calls 3 lanes 3 oom 0 n 5 | seq 0.753 nat 0.466 R11 1.141 p03 1.495 p013 1.000
+  seq        p50   36.92 [32.82,37.11] p95   37.12 tok/s    217 peak 12.3G state 0.3M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.618 R11 1.519 p03 1.988 p013 1.327
+  nat        p50   59.78 [55.40,59.82] p95   59.86 tok/s    134 peak 12.3G state 0.0M calls None lanes None oom 0 n 5 | seq 1.618 nat 1.000 R11 2.456 p03 3.211 p013 2.148
+  [update S - N] ms          +0.03 [-2.59,+0.09]
+  [V11 H: N - N_P] ms        +0.10 [+0.02,+0.13]
+  [P: N_P - off] ms          +3.54 [+3.49,+5.71]
+  [delayed KV: S_dxk - S] ms +1.75 [-0.49,+4.40]
+  [S - R11] ms               +0.58 [-2.00,+3.03]
+  [S - I] ms                 +0.05 [-2.55,+0.09]
+
+## ouro26t|8|2048
+  p03        p50   21.17 [21.15,21.19] p95   21.21 tok/s    378 peak 30.5G state 0.3M calls 2 lanes 2 oom 0 n 5 | seq 0.502 nat 0.227 R11 0.716 p03 1.000 p013 0.669
+  off        p50   26.46 [26.45,26.51] p95   26.55 tok/s    302 peak 30.5G state 0.3M calls 2 lanes 4 oom 0 n 5 | seq 0.628 nat 0.283 R11 0.895 p03 1.250 p013 0.837
+  base       p50   28.95 [26.53,29.00] p95   29.03 tok/s    276 peak 30.5G state 4.3M calls 2 lanes 4 oom 0 n 5 | seq 0.686 nat 0.310 R11 0.979 p03 1.367 p013 0.916
+  E11        p50   29.47 [29.44,29.51] p95   29.56 tok/s    271 peak 30.6G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.698 nat 0.316 R11 0.996 p03 1.392 p013 0.933
+  R11        p50   29.58 [29.55,29.61] p95   29.68 tok/s    270 peak 30.6G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.701 nat 0.316 R11 1.000 p03 1.397 p013 0.934
+  N_P        p50   30.01 [29.95,30.03] p95   30.09 tok/s    267 peak 30.6G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.711 nat 0.321 R11 1.015 p03 1.417 p013 0.947
+  N          p50   30.11 [30.04,30.15] p95   30.19 tok/s    266 peak 30.6G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.715 nat 0.323 R11 1.018 p03 1.422 p013 0.951
+  I_ne128h   p50   30.12 [30.06,30.14] p95   30.18 tok/s    266 peak 30.6G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.714 nat 0.322 R11 1.018 p03 1.423 p013 0.951
+  S_ne128h   p50   30.12 [30.10,30.13] p95   30.22 tok/s    266 peak 30.6G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.715 nat 0.322 R11 1.018 p03 1.423 p013 0.953
+  C_ne32h    p50   30.14 [30.10,30.15] p95   30.24 tok/s    265 peak 30.6G state 6.4M calls 2 lanes 4 oom 0 n 5 | seq 0.715 nat 0.323 R11 1.019 p03 1.423 p013 0.952
+  p013       p50   31.63 [28.55,31.73] p95   31.70 tok/s    253 peak 30.5G state 0.3M calls 3 lanes 3 oom 0 n 5 | seq 0.751 nat 0.338 R11 1.070 p03 1.495 p013 1.000
+  E11_dxk    p50   32.69 [30.14,32.73] p95   32.80 tok/s    245 peak 30.6G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.776 nat 0.350 R11 1.106 p03 1.545 p013 1.033
+  R11_dxk    p50   32.80 [30.10,32.83] p95   32.87 tok/s    244 peak 30.6G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.778 nat 0.351 R11 1.108 p03 1.548 p013 1.038
+  S_dxk      p50   33.36 [33.31,33.41] p95   33.47 tok/s    240 peak 30.6G state 6.6M calls 2 lanes 5 oom 0 n 5 | seq 0.791 nat 0.357 R11 1.128 p03 1.577 p013 1.055
+  seq        p50   42.16 [38.01,42.29] p95   42.26 tok/s    190 peak 30.5G state 0.3M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.452 R11 1.426 p03 1.991 p013 1.331
+  nat        p50   93.46 [89.16,93.57] p95   93.54 tok/s     86 peak 30.6G state 0.0M calls None lanes None oom 0 n 5 | seq 2.213 nat 1.000 R11 3.160 p03 4.414 p013 2.955
+  [update S - N] ms          +0.01 [-0.02,+0.08]
+  [V11 H: N - N_P] ms        +0.10 [+0.07,+0.20]
+  [P: N_P - off] ms          +3.54 [+3.44,+3.57]
+  [delayed KV: S_dxk - S] ms +3.23 [+3.17,+3.31]
+  [S - R11] ms               +0.53 [+0.51,+0.58]
+  [S - I] ms                 +0.00 [-0.01,+0.07]
+
+## ouro26t|32|512
+  p03        p50   22.89 [21.07,22.92] p95   23.41 tok/s   1398 peak 49.1G state 1.2M calls 2 lanes 2 oom 0 n 5 | seq 0.505 nat 0.198 R11 0.719 p03 1.000 p013 0.670
+  off        p50   28.13 [28.11,28.32] p95   29.15 tok/s   1137 peak 49.0G state 1.2M calls 2 lanes 4 oom 0 n 5 | seq 0.621 nat 0.243 R11 0.886 p03 1.229 p013 0.823
+  base       p50   30.99 [30.96,31.19] p95   31.99 tok/s   1033 peak 49.3G state 17.3M calls 2 lanes 4 oom 0 n 5 | seq 0.683 nat 0.268 R11 0.975 p03 1.353 p013 0.906
+  E11        p50   31.70 [30.60,31.91] p95   32.69 tok/s   1010 peak 49.8G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.699 nat 0.274 R11 0.997 p03 1.385 p013 0.927
+  R11        p50   31.80 [31.77,31.98] p95   32.81 tok/s   1006 peak 49.4G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.701 nat 0.275 R11 1.000 p03 1.391 p013 0.930
+  N          p50   32.27 [30.83,32.46] p95   33.35 tok/s    992 peak 50.0G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.707 nat 0.268 R11 1.009 p03 1.416 p013 0.935
+  N_P        p50   32.38 [30.57,32.54] p95   33.38 tok/s    988 peak 50.0G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.714 nat 0.271 R11 1.018 p03 1.413 p013 0.946
+  C_ne32h    p50   32.49 [30.68,32.53] p95   33.49 tok/s    985 peak 49.5G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.715 nat 0.271 R11 1.022 p03 1.421 p013 0.951
+  I_ne128h   p50   32.51 [32.18,32.69] p95   33.52 tok/s    984 peak 50.1G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.716 nat 0.279 R11 1.021 p03 1.419 p013 0.947
+  S_ne128h   p50   32.53 [32.48,32.70] p95   33.55 tok/s    984 peak 50.1G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.717 nat 0.281 R11 1.023 p03 1.421 p013 0.952
+  p013       p50   34.18 [33.86,34.51] p95   34.97 tok/s    936 peak 49.0G state 1.2M calls 3 lanes 3 oom 0 n 5 | seq 0.754 nat 0.293 R11 1.075 p03 1.493 p013 1.000
+  E11_dxk    p50   34.85 [34.35,35.08] p95   36.09 tok/s    918 peak 49.8G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.769 nat 0.297 R11 1.097 p03 1.522 p013 1.018
+  R11_dxk    p50   35.02 [34.62,35.16] p95   36.24 tok/s    914 peak 49.8G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.771 nat 0.303 R11 1.100 p03 1.529 p013 1.021
+  S_dxk      p50   35.63 [35.45,35.73] p95   36.88 tok/s    898 peak 50.1G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.786 nat 0.307 R11 1.122 p03 1.560 p013 1.043
+  seq        p50   45.36 [45.28,45.68] p95   46.38 tok/s    705 peak 49.0G state 1.2M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.392 R11 1.426 p03 1.981 p013 1.326
+  nat        p50  115.53 [115.43,120.23] p95  119.86 tok/s    277 peak 49.2G state 0.0M calls None lanes None oom 0 n 5 | seq 2.549 nat 1.000 R11 3.634 p03 5.053 p013 3.409
+  [update S - N] ms          +0.43 [+0.05,+1.72]
+  [V11 H: N - N_P] ms        +0.07 [-1.43,+0.26]
+  [P: N_P - off] ms          +4.22 [+2.34,+4.27]
+  [delayed KV: S_dxk - S] ms +3.10 [+2.81,+3.23]
+  [S - R11] ms               +0.74 [+0.64,+0.77]
+  [S - I] ms                 +0.01 [-0.03,+0.38]
+
+## ouro26t|32|2048
+  p03        p50   32.02 [31.94,32.10] p95   32.50 tok/s    999 peak 121.8G state 1.2M calls 2 lanes 2 oom 0 n 5 | seq 0.505 nat 0.136 R11 0.643 p03 1.000 p013 0.671
+  off        p50   46.22 [46.16,46.26] p95   47.18 tok/s    692 peak 121.8G state 1.2M calls 2 lanes 4 oom 0 n 5 | seq 0.730 nat 0.197 R11 0.927 p03 1.443 p013 0.969
+  p013       p50   47.72 [47.65,47.95] p95   48.46 tok/s    671 peak 121.8G state 1.2M calls 3 lanes 3 oom 0 n 5 | seq 0.754 nat 0.203 R11 0.959 p03 1.490 p013 1.000
+  N          p50   48.73 [48.07,50.62] p95   49.90 tok/s    657 peak 122.2G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.796 nat 0.208 R11 0.977 p03 1.522 p013 1.023
+  base       p50   48.94 [47.26,49.12] p95   49.90 tok/s    654 peak 122.0G state 17.3M calls 2 lanes 4 oom 0 n 5 | seq 0.773 nat 0.208 R11 0.982 p03 1.529 p013 1.025
+  E11        p50   49.73 [47.96,49.74] p95   50.65 tok/s    644 peak 122.2G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.784 nat 0.211 R11 0.997 p03 1.553 p013 1.041
+  R11        p50   49.85 [48.22,49.91] p95   50.81 tok/s    642 peak 122.2G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.786 nat 0.212 R11 1.000 p03 1.555 p013 1.043
+  N_P        p50   50.38 [50.32,50.42] p95   51.33 tok/s    635 peak 122.2G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.795 nat 0.214 R11 1.010 p03 1.573 p013 1.055
+  I_ne128h   p50   50.55 [48.17,50.66] p95   51.49 tok/s    633 peak 122.2G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.797 nat 0.215 R11 1.014 p03 1.578 p013 1.058
+  S_ne128h   p50   50.55 [50.48,50.66] p95   51.47 tok/s    633 peak 122.2G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.798 nat 0.215 R11 1.014 p03 1.579 p013 1.058
+  C_ne32h    p50   50.55 [50.49,50.58] p95   51.51 tok/s    633 peak 122.2G state 25.5M calls 2 lanes 4 oom 0 n 5 | seq 0.798 nat 0.215 R11 1.014 p03 1.579 p013 1.059
+  E11_dxk    p50   57.58 [55.78,57.61] p95   58.75 tok/s    556 peak 122.2G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.909 nat 0.240 R11 1.153 p03 1.794 p013 1.201
+  R11_dxk    p50   57.71 [55.80,57.84] p95   58.89 tok/s    555 peak 122.2G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.911 nat 0.241 R11 1.159 p03 1.802 p013 1.206
+  S_dxk      p50   58.40 [57.24,58.51] p95   59.57 tok/s    548 peak 122.2G state 26.3M calls 2 lanes 5 oom 0 n 5 | seq 0.921 nat 0.248 R11 1.173 p03 1.821 p013 1.223
+  seq        p50   63.39 [59.80,63.52] p95   64.36 tok/s    505 peak 121.8G state 1.2M calls 4 lanes 4 oom 0 n 5 | seq 1.000 nat 0.269 R11 1.273 p03 1.979 p013 1.327
+  nat        p50  235.22 [234.69,239.82] p95  239.53 tok/s    136 peak 122.3G state 0.0M calls None lanes None oom 0 n 5 | seq 3.714 nat 1.000 R11 4.725 p03 7.345 p013 4.928
+  [update S - N] ms          +1.85 [+0.04,+2.44]
+  [V11 H: N - N_P] ms        -1.65 [-2.35,+0.25]
+  [P: N_P - off] ms          +4.16 [+4.07,+4.21]
+  [delayed KV: S_dxk - S] ms +7.88 [+6.68,+8.01]
+  [S - R11] ms               +0.72 [+0.63,+2.33]
+  [S - I] ms                 +0.00 [-0.07,+2.39]

@@ -5,7 +5,7 @@ secondary  (own Holm family) the pair that adds one prediction (p2 on Ouro, late
 everything else is descriptive. A CI that covers 0 is not evidence of equality."""
 import json
 import numpy as np
-from lf_v12_agg import load, boot, star
+from lf_v12_agg import load, boot, star, RESIZED
 W = json.load(open("configs/lf_v12/waves/test.json")); MAP = W["map"]; NB = 10000; out, F1, F2 = {}, [], []; _I = {}
 
 
@@ -48,3 +48,4 @@ for t, f in (("PRIMARY", F1), ("SECONDARY", F2)):
     print("\n## " + t); [print(f"{q['model']:8s} {q['claim']:46s} nat {star(q['nat'])} sol {star(q['sol'])} n {q['nat'][4]} p {q['p']:.4f} holm {q['holm']:.4f} " + ("PASS" if q.get("pass") else "")) for q in f]
 for m, o in out.items():
     print("\n##", m, o["map"]); [print(f"  {n:12s} " + " | ".join(f"{p} n{r[p]['docs']} PPL {r[p]['ppl']:.4f} Full {r[p]['full']:.4f} x{r[p]['ratio'][0]:.4f}[{r[p]['ratio'][1]:.4f},{r[p]['ratio'][2]:.4f}] KL {r[p]['kl']:.4f}" for p in r)) for n, r in o["arms"].items()]; [print(f"  [{k:18s}] nat {star(v['nat'])} sol {star(v['sol'])} n {v['nat'][4]}") for k, v in o["contrasts"].items()]
+print("\ndocuments batched with other documents in test2 (kept: test; [batch size test, test2, |dNLL| per token]):", {" ".join(k): {u: [*map(int, x[:2]), round(float(x[2]), 5)] for u, x in v.items()} for k, v in RESIZED.items()})

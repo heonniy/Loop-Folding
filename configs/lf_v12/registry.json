@@ -1147,5 +1147,11 @@
     ]
    }
   }
- }
+ },
+ "post_freeze": {
+  "scripts/lf_v12_verdict.py": "56fc51c8486387f64a0088405a2c8d69fad43f429c0a67d1f110c8f8fa6ffca0",
+  "scripts/lf_v12_long.py": "c732e9b3a9815d95d67e6e53535303943146ab78c5b1a0dabfd5fdbfb3306a09",
+  "scripts/lf_v12_agg.py": "fd54c1e11a8e1e6c99789eb9300e50ee9d950c9c1e91b7f1521a304a45945d5c"
+ },
+ "post_freeze_reason": "long: keep the installed documents (was overwritten before the model ran); agg, verdict: repeats of an arm in different batches are compared only when the batch composition is equal. No arm, no per-document number and no rule changed. See RUN_STATUS_LF_V12.md."
 }

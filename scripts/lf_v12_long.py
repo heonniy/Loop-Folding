@@ -5,7 +5,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import lf_v12_roll as M  # noqa: E402
 from loopfold import lf_v12_docs as LD, policy_v1_docs as PD  # noqa: E402
 S = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../configs/lf_v12/splits/docs.json"))); K = int(os.environ.get("LF_KEEP", 2048)); g0 = M.get_docs
-LD.install(); PD._CACHE["hotpot"] = H = PD.hotpot_docs()
+LD.install(); H = PD._CACHE["hotpot"]
 for u in S["roles"]["nat"]["long"]: H[u] = {"text": "\n\n".join(H[m]["text"] for m in u[5:].split("+")), "titles": []}
 
 

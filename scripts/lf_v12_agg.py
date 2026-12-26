@@ -2,7 +2,7 @@
 Token-weighted NLL, paired document bootstrap (10,000), 95% CI, per panel. Refuses to mix rows whose split, revision or arm definition differ; documents missing in one arm are reported, never dropped silently."""
 import argparse, glob, json, os, sys
 import numpy as np
-ap = argparse.ArgumentParser(); ap.add_argument("waves"); ap.add_argument("--ref", default="base"); ap.add_argument("--pairs", default=""); ap.add_argument("--role", default=""); ap.add_argument("--out", default=""); ap.add_argument("--min_docs", type=int, default=0); ap.add_argument("--loose", action="store_true", help="exploration only: keep the newest row when batches of different size overlap"); a = ap.parse_args() if __name__ == "__main__" else ap.parse_args(["-"]); RAW = os.environ["LF_RAW"] + "/lf_v12"; _I = {}
+ap = argparse.ArgumentParser(); ap.add_argument("waves"); ap.add_argument("--ref", default="base"); ap.add_argument("--pairs", default=""); ap.add_argument("--role", default=""); ap.add_argument("--out", default=""); ap.add_argument("--min_docs", type=int, default=0); ap.add_argument("--loose", action="store_true", help="exploration only: keep the newest row when batches of different size overlap"); a = ap.parse_args() if __name__ == "__main__" else ap.parse_args(["-"]); RAW = os.environ["LF_RAW"] + "/lf_v12"; _I = {}; RESIZED = {}
 
 
 def boot(num, den, f=lambda x: x, n=10000):
@@ -12,16 +12,19 @@ def boot(num, den, f=lambda x: x, n=10000):
 
 
 def load(waves, m, p):
-    out, body, meta = {}, {}, set()
+    out, body, meta, nb = {}, {}, set(), {}
     for w in waves:
         for f in sorted(glob.glob(f"{RAW}/{w}/{m}/{p}_*/*/b*.npz"), key=os.path.getmtime if a.loose else None):
             if a.role and f"/{p}_{a.role}/" not in f: continue
             c = json.load(open(os.path.join(os.path.dirname(f), "config_" + f.rsplit("_", 1)[1][:-4] + ".json"))); meta.add((c["split_sha"], c["revision"], c["role"], c["P"], c["N"], c["dtype"])); z = np.load(f); arms = {s.partition("=")[0]: s.partition("=")[2] for s in c["arms"].split(";")}
             q = {k: z[k] for k in ("nll", "nat_nll", "valid", "uids", "arms", "kl", "bad", "hid", "pchg", "agree")}
+            us_ = tuple(map(str, q["uids"]))
             for i, n in enumerate(map(str, q["arms"])):
                 key = (arms[n], tuple(c["coef"][n])); assert body.setdefault(n, key) == key, ("arm definition or coefficients changed", n); o = out.setdefault(n[:-4], {})
                 for d, u in enumerate(map(str, q["uids"])):
                     v = q["valid"][d]; r = np.array([v.sum(), q["nll"][i, d][v].astype(float).sum(), q["nat_nll"][d][v].astype(float).sum(), q["kl"][i, d][v].astype(float).sum(), q["bad"][i, d][v].sum(), q["hid"][i, d][v][:, -1].astype(float).sum()])
+                    if u in o and not a.loose and nb[n, u] != us_: RESIZED.setdefault((m, p, n[:-4]), {})[u] = (len(nb[n, u]), len(us_), abs(o[u][1] - r[1]) / r[0]); continue      # batched with other documents (cut tail chunk): the row count changes, so BF16 rounds differently: the first wave's row is kept and the case is listed
+                    nb.setdefault((n, u), us_)
                     if u in o and not a.loose: assert abs(o[u][1] - r[1]) < 2e-3 * r[0], ("the same arm gave different numbers", n, u, o[u][1], r[1])
                     if a.loose or u not in o: o[u] = r
     assert len(meta) <= 1, ("mixed protocols", meta); return out
