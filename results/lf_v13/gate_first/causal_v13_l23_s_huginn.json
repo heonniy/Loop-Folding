@@ -1,0 +1,49 @@
+{
+ "model": "huginn",
+ "part": "causal",
+ "sub": "0/1",
+ "fail": [
+  "partial reset clears one request only"
+ ],
+ "checks": {
+  "future tokens: earlier logits identical, later ones differ": [
+   8
+  ],
+  "request 0 alone == in the batch: B=1": 2.562999725341797e-06,
+  "request 0 alone == in the batch: swapped": 0.0,
+  "request 0 alone == in the batch: B=3, other padding": 2.5033950805664062e-06,
+  "reorder moves every carried state": true,
+  "partial reset clears one request only": [
+   [
+    0,
+    10
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ],
+   [
+    0,
+    0
+   ]
+  ],
+  "a reset request has no neighbours": false
+ },
+ "sec": 46.96091604232788
+}

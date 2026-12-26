@@ -150,7 +150,8 @@ def causal():
         for i in range(n): q.step(); e = max(e, mx(torch.log_softmax(q.lg[c], -1).exp(), torch.log_softmax(L[i][0], -1).exp()))
         check(f"request 0 alone == in the batch: {tag}", e, tol=2e-3); q.close()
     p = S(arm).run(10); r = p.r; keep = [t.clone() for t in r.states()]; perm = torch.tensor([1, 0], device="cuda"); r.reorder(perm); ok = all(torch.equal(x, y) if x.numel() == 1 else (torch.equal(x[:, perm], y) if x.shape[0] == D + 1 else torch.equal(x[perm], y)) for x, y in zip(r.states(), keep)); check("reorder moves every carried state", ok, ok)
-    r.reset([0]); v = [m[0].ok.sum(1).tolist() for m in r.mems.values()]; check("partial reset clears one request only", v, all(x[0] == 0 and x[1] > 0 for x in v)); J, k = r.mems[min(r.mems)][0].predict(torch.randn(2, r.H, device="cuda"), torch.randn(2, 64, device="cuda"), r.arm.p9[0]); check("a reset request has no neighbours", k[:, 0].any().item(), not k[:, 0].any()); p.close()
+    v0 = [m[0].ok.sum(1).tolist() for m in r.mems.values()]; r.reset([0]); v = [m[0].ok.sum(1).tolist() for m in r.mems.values()]; check("partial reset clears one request only [before, after] per memory", [v0, v], all(y[0] == 0 and y[1] == x[1] for x, y in zip(v0, v)) and min(v0[0]) > 0);      # a window with off=1 keeps no history, so its counts are 0 before and after
+    J, k = r.mems[min(r.mems)][0].predict(torch.randn(2, r.H, device="cuda"), torch.randn(2, 64, device="cuda"), r.arm.p9[0]); check("a reset request has no neighbours", k[:, 0].any().item(), not k[:, 0].any()); p.close()
 
 
 @torch.no_grad()
