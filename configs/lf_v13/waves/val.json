@@ -58,6 +58,30 @@
     "g3d_4",
     "n10_4"
    ]
+  },
+  "ouro26t": {
+   "arms": {
+    "N": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "N_P": "O13||m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "G1p": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "G1pd": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1pd|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "G1p3": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p3|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "G1pw": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:mw=1:fl=G1p|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "G1pm": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p:fz=1|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "G1pb": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1p:fm=0|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "G1px": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|",
+    "G1": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~md=C2_R11024+1:fl=G1|m:M=32:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25|"
+   },
+   "cand": [
+    "G1p",
+    "G1pd",
+    "G1p3",
+    "G1pw",
+    "G1pm",
+    "G1pb",
+    "G1px",
+    "G1"
+   ]
   }
  }
 }

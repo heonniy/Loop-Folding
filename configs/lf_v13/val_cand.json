@@ -15,5 +15,15 @@
   "l23_s": "nx=l23+0.5:ru=s",
   "g3d_4": "nx=g3d+0.4",
   "n10_4": "nx=n10+0.4"
+ },
+ "ouro26t": {
+  "G1p": "md=C2_R11024+1:fl=G1p",
+  "G1pd": "md=C2_R11024+1:fl=G1pd",
+  "G1p3": "md=C2_R11024+1:fl=G1p3",
+  "G1pw": "md=C2_R11024+1:mw=1:fl=G1p",
+  "G1pm": "md=C2_R11024+1:fl=G1p:fz=1",
+  "G1pb": "md=C2_R11024+1:fl=G1p:fm=0",
+  "G1px": "fl=G1px",
+  "G1": "md=C2_R11024+1:fl=G1"
  }
 }
