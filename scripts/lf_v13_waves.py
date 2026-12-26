@@ -58,6 +58,10 @@ if w == "p1":      # S6: the predictor changed one setting at a time under one f
         h = new(m, H[m]); V = {"P_M64": (r"m:M=32", "m:M=64"), "P_M16": (r"m:M=32", "m:M=16"), "P_c75": (r"cg=1\+1", "cg=.75+.75"), "P_c125": (r"cg=1\+1", "cg=1.25+1.25"), "P_nogate": (r":sg=[^:|]*", ""), "P_tp": (r"tp=9\+[.0-9]*", "tp=9+9"), "P_b1": (r"f=kv:b=\.5", "f=kv:b=1"), "P_n16": ((r":n=8", ":n=16") if ":n=8" in h else (r"m:M=32", "m:M=32:n=8"))}
         M[m] = dict(arms={"N": T[m]["N"], "H": h, **{k: sw(h, *v) for k, v in V.items()}})
     opt.update(role="dev", n_docs=64, chunk=dict(ouro14t=12, ouro26t=12), shard=dict(ouro14t=32, ouro26t=16), bd=dict(ouro14t=8, ouro26t=8))
+if w == "p2":      # S6, 1.4B only, after the freeze and never used for selection: {old P, new P = 64 past tokens + scale .75} x {V11 H, new H fitted under the old P (transplant), new H refitted on states of the new P}
+    nP = lambda q: q.replace("m:M=32", "m:M=64").replace("cg=1+1", "cg=.75+.75"); H = "md=C2_R11024+1:fl="  # noqa
+    A = {"N": T["ouro14t"]["N"], "H": new("ouro14t", H + "G1d")}; A.update({"P2_N": nP(A["N"]), "P2_H": nP(A["H"]), "P2_R": nP(new("ouro14t", H + "GP2"))}); M["ouro14t"] = dict(arms=A)
+    opt.update(role="ext", n_docs=128, chunk=dict(ouro14t=6), shard=dict(ouro14t=64), bd=dict(ouro14t=8))
 if w == "val":      # validation; candidates = every new H with the V12 predictor fixed that passed the exclusion rules of lf_v13_select.py on dev. A model is added (and committed) before its validation documents are run
     G = json.load(open("configs/lf_v13/val_cand.json"))
     for m, c in G.items(): M[m] = dict(arms={"N": T[m]["N"], "N_P": T[m]["N_P"], **{k: new(m, v) for k, v in c.items()}}, cand=list(c))

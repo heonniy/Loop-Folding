@@ -8,7 +8,7 @@ lf_v13_docs.install(); docs, _ = get_docs(tok, "sol", "dev", 2, 0, fam, 256, 128
 n = min(120, min(len(t) for _, _, t in docs) - 1); X = {"Full": W["seq"], "N": W["N"], "new": W[Z["pick"]]}; L = {}
 with torch.no_grad():
     for k, s in X.items():
-        q = S(s); o = []
+        q = S(s, pad=140); o = []
         for _ in range(n): q.step(); o.append(torch.log_softmax(q.lg.float(), -1))
         L[k] = torch.stack(o); q.close(); del q; torch.cuda.empty_cache()      # [token, doc, vocab]
 P = L["Full"].exp(); kl = {k: (P * (L["Full"] - L[k])).sum(-1) for k in ("N", "new")}; t1 = {k: v.argmax(-1) for k, v in L.items()}; gain = (t1["N"] != t1["Full"]) & (t1["new"] == t1["Full"]); lost = (t1["N"] == t1["Full"]) & (t1["new"] != t1["Full"]); d = kl["new"] - kl["N"]

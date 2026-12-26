@@ -1,0 +1,24 @@
+{
+ "role": "ext",
+ "n_docs": 128,
+ "chunk": {
+  "ouro14t": 6
+ },
+ "shard": {
+  "ouro14t": 64
+ },
+ "bd": {
+  "ouro14t": 8
+ },
+ "models": {
+  "ouro14t": {
+   "arms": {
+    "N": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "H": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P2_N": "O13|hx:A=ab:a=0:b=.25/d3|m:M=64:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=.75+.75:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P2_H": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d|m:M=64:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=.75+.75:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "P2_R": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=GP2|m:M=64:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=.75+.75:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||"
+   }
+  }
+ }
+}
