@@ -20,6 +20,7 @@ def times(m, need=5):
 
 
 for m, C in V["models"].items():
+    if mode == "ties" and os.environ.get("LF_ONLY", m) != m: continue      # look at one finished model; freeze always reads all three
     X = {}
     for p in ("nat", "sol"):
         L = load(["val"], m, p); us = sorted(L["N"]); assert len(us) == V["n_docs"] and set(L) == set(C["arms"]) | {"base"} and all(set(o) == set(us) for o in L.values()), (m, p, {n: len(o) for n, o in L.items()})

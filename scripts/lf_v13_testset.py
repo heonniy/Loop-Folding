@@ -1,11 +1,11 @@
 """configs/lf_v13/freeze.json (picks) + configs/lf_v13/controls.json -> waves/test.json, lg512.json, lg2048.json and bench.json, written once and committed before the test split is opened.   python scripts/lf_v13_testset.py
 test   512 documents per panel, own history: base, N, N_P (H off), the lf_v12 S pick, Full on the same engine (seq), the sequential alternatives, the primary arm, and the controls of controls.json
        (state dependence, structure, map, transfer of the corrected middle state, L2 instead of KL, correct-token fit, sign, other token, predictor x corrector cells). Controls are descriptive.
-long   nat, 48 composites, the same 128 scored tokens after 512 / 2048 tokens of prefix.      bench  every arm that carries a quality-time claim."""
+long   nat, 48 composites, the same 128 scored tokens after 512 / 2048 tokens of prefix.      bench  every arm that carries a quality-time claim; off (no P, no H) and N_P give the time of the backbone, of P and of H by difference."""
 import json, os
 Z = json.load(open("configs/lf_v13/freeze.json"))["models"]; C = json.load(open("configs/lf_v13/controls.json")); R = json.load(open("configs/lf_v13/waves/rp.json"))["models"]; W, L, B = {}, {}, {}
 for m, z in Z.items():
-    ref = R[m].get("arms", R[m]); pick = {z["pick"]: z["arms"][z["pick"]]}; assert ref["N"] == z["arms"]["N"] and not set(C.get(m, {})) & (set(ref) | set(pick)), m; W[m] = dict(arms={**ref, **pick, **C.get(m, {})}, pick=z["pick"]); L[m] = {**ref, **pick}; B[m] = dict(arms={**ref, **pick})
+    ref = R[m].get("arms", R[m]); pick = {z["pick"]: z["arms"][z["pick"]]}; assert ref["N"] == z["arms"]["N"] and not set(C.get(m, {})) & (set(ref) | set(pick)), m; W[m] = dict(arms={**ref, **pick, **C.get(m, {})}, pick=z["pick"]); L[m] = {**ref, **pick}; B[m] = dict(arms={**ref, **pick, "off": "w8s4||||mix0.5" if m == "huginn" else "O13||||", **{k: v for k, v in C.get(m, {}).items() if k == "c_x"}})
 CH = dict(ouro14t=13, ouro26t=7, huginn=6)
 def put(f, o): assert not os.path.exists(f), "frozen already"; json.dump(o, open(f, "w"), indent=1)  # noqa
 put("configs/lf_v13/waves/test.json", dict(role="test", n_docs=512, question=__doc__, falsify="see lf_v13_verdict.py", chunk=CH, shard=dict(ouro14t=64, ouro26t=32, huginn=16), bd=dict(ouro14t=8, ouro26t=8, huginn=4), models=W))
