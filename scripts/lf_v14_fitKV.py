@@ -63,13 +63,15 @@ for i in DEP:
         fo = {lo: sh((B1 * gx[lo]).sum(0)[None])[0].sum((-1, -2)) for lo in "nk"}; rep[i]["first_order"] = {lo: dict(K=[round(float(x), 5) for x in v_[0]], V=[round(float(x), 5) for x in v_[1]]) for lo, v_ in fo.items()}; print("   first order d(later NLL, KL)/token: K %.5f V %.5f | K %.5f V %.5f" % (*fo["n"].sum(-1), *fo["k"].sum(-1)), flush=True)
     LB = (torch.linalg.cholesky(A0 + 1e-6 * A0.diagonal().mean() * torch.eye(n1, device="cuda", dtype=torch.float64))).T      # XX = LB' LB
 
+    en = lambda t: sum(u.double().pow(2).sum((0, 2, 3, 4)) for u in t.split(1024))  # noqa   K | V energy, in FP64 without a second full copy
+
     def cut(Bm, W, r, e=1.):
         """rank r of Bm in the metric (XX, W): V [f,r], U [r,2 L kv]"""
         X = LB.float() @ Bm.float(); Y = X if W is None else torch.einsum("fzlhd,zlhde->fzlhe", sh(X), W.float()).flatten(1)
-        if W is not None: y = sh(Y); y0 = sh(X); k_ = (y0.double().pow(2).sum((0, 2, 3, 4)) / y.double().pow(2).sum((0, 2, 3, 4)).clamp_min(1e-30)).sqrt() if e else torch.ones(2, device="cuda", dtype=torch.float64); Y = (y * k_.float()[None, :, None, None, None]).flatten(1)      # K and V keep their share of the plain energy
+        if W is not None: y = sh(Y); y0 = sh(X); k_ = (en(y0) / en(y).clamp_min(1e-30)).sqrt() if e else torch.ones(2, device="cuda", dtype=torch.float64); Y = y.mul_(k_.float()[None, :, None, None, None]).flatten(1); del y, y0      # K and V keep their share of the plain energy
         YY = 0.
         for t in Y.split(16384, 1): YY = YY + t.double() @ t.double().T
-        Q = torch.linalg.eigh(YY)[1][:, -r:].flip(1); return torch.linalg.solve_triangular(LB, Q, upper=True), Q.T @ X.double()
+        Q = torch.linalg.eigh(YY)[1][:, -r:].flip(1); return torch.linalg.solve_triangular(LB, Q, upper=True), torch.cat([Q.T @ t.double() for t in X.split(16384, 1)], 1)
 
     def put(nm, V, U, b):
         sz = 1 / (V.T @ A0 @ V).diagonal().sqrt().clamp_min(1e-20); V, U = V * sz, U / sz[:, None]; U_ = U.view(-1, 2, L, kv).permute(1, 2, 0, 3).float().cpu(); b_ = b.view(2, L, kv).float().cpu(); maps.setdefault(nm, {})[str(i)] = dict(feats=fe, m=mx.view(len(fe), H).float().cpu(), V=V.float().cpu(), UK=U_[0], UV=U_[1], bK=b_[0], bV=b_[1])

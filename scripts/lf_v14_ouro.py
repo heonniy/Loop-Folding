@@ -7,7 +7,7 @@ from loopfold import lf_v14_docs, corrop_v3 as V
 from loopfold.lf_v14_rig import NBMU, coef, neigh
 from loopfold.lf_v13_rig import scalars, SCAL
 from loopfold.lf_v11_rig import low
-ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", default="N"); ap.add_argument("--n", type=int, default=512); ap.add_argument("--parts", default="path,dir,obj,info,state"); ap.add_argument("--save", default=""); [ap.add_argument("--" + k, type=type(d), default=d) for k, d in (("iters", 40), ("rf", 0), ("gate", 0), ("repl", 0), ("direct", 0), ("loss", "kl"), ("eta", 1.), ("mom", .8), ("sub", 2), ("terms", "bm"), ("map", "G1"), ("lam", "1."))]; ap.add_argument("--fe2", default=""); ap.add_argument("--conf", type=int, default=0); ap.add_argument("--feats", default="d+e1+u"); ap.add_argument("--obj", default="nll,64,.1"); ap.add_argument("--out", default=""); a = ap.parse_args(); parts = a.parts.split(",")
+ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", default="N"); ap.add_argument("--n", type=int, default=512); ap.add_argument("--parts", default="path,dir,obj,info,state"); ap.add_argument("--save", default=""); [ap.add_argument("--" + k, type=type(d), default=d) for k, d in (("iters", 40), ("rf", 0), ("gate", 0), ("repl", 0), ("direct", 0), ("loss", "kl"), ("eta", 1.), ("mom", .8), ("sub", 2), ("terms", "bm"), ("map", "G1"), ("lam", "1."))]; ap.add_argument("--fe2", default=""); ap.add_argument("--xfull", default=""); ap.add_argument("--conf", type=int, default=0); ap.add_argument("--feats", default="d+e1+u"); ap.add_argument("--obj", default="nll,64,.1"); ap.add_argument("--out", default=""); a = ap.parse_args(); parts = a.parts.split(",")
 lf_v14_docs.install(); spec, md, tok = setup(a.model, "bf16"); LM = md.lm_head.weight.detach().float(); del md.model.layers; torch.cuda.empty_cache(); SV = "lf_v14" if os.path.isdir(f"{RAW}/lf_v14/prof/{a.model}/{a.tag}") else "lf_v13"; PR = f"{RAW}/{SV}/prof/{a.model}/{a.tag}"; rep = {}; t0 = time.time(); BETA = dict(ouro14t=.25, ouro26t=.5)[a.model]      # lf_v13 traces: same fit / cal documents, frozen lf_v13 split
 KEYS = ["x0", "h1", "p2", "p3", "h2", "y3", "y4", "z4", "hs3", "hs4", "a2", "a3", "m2", "m3", "pm3", "pm4"]
 
@@ -290,6 +290,14 @@ if "klf" in parts:      # z4 = y4 + b(s) BETA orth(z3 - p3) + M phi, b = B [1, s
         if a.loss == "kl": lp -= torch.softmax(F.hs4[s].float() @ LM.T, -1); return lp @ LM
         if a.loss == "nll": lp.scatter_add_(-1, nx, torch.full((len(lp), 1), -1., device="cuda")); return lp @ LM
         q = torch.softmax(F.hs4[s].float() @ LM.T, -1); on = (lp.gather(-1, nx) < q.gather(-1, nx)).float(); G = (on + EX) * lp - EX * q; G.scatter_add_(-1, nx, -on); return G @ LM      # tokens that are already better than Full only feel the KL part
+    if a.xfull:      # repaired fold error or adaptation to the text?  what objective X adds over the KL fit, put on the folded state and on the state of Full (same tokens, nothing refitted)
+        def got(k):
+            w = torch.load(f"{RAW}/lf_v14/coef/{a.model}/{k}.pt", map_location="cuda"); assert torch.allclose(w["sm"], sm, atol=1e-3, rtol=1e-3) and torch.allclose(w["map"]["m"].flatten(), f.m.flatten().float(), atol=1e-2, rtol=1e-2), k; return [w["b"], w["map"]["V"], w["map"]["mu"]]
+        P0 = got(a.xfull.split("+")[0]); full = lambda s: C.hs4[s].float(); n0, nf = nll(C, lambda s: pred(C, s, *P0)), nll(C, full); ny = nll(C, lambda s: yb_(C, s))
+        for k in a.xfull.split("+")[1:]:
+            P1 = got(k); d_ = lambda s: pred(C, s, *P1) - pred(C, s, *P0); x, y = nll(C, lambda s: pred(C, s, *P1)) - n0, nll(C, lambda s: rt(full(s) + d_(s), full(s))) - nf  # noqa
+            rep.setdefault("xfull", {})[k] = dict(fold=ci(C, x), full=ci(C, y), fold_minus_full=ci(C, x - y)); print("xfull", k, rep["xfull"][k], flush=True)
+        a.iters = 0
     P = [b_, M_, mu_]; hist = []; best = (1e9,); eta, V_ = a.eta, None; tr = (~hold).nonzero()[:, 0]; k0 = ev2(F, HS, *P); print("start hold KL, NLL", k0, flush=True)
     for it in range(a.iters):
         gb = torch.zeros_like(b_); gM = torch.zeros_like(M_) if use_m else None; gm = torch.zeros(H, device="cuda"); per = tr[torch.randperm(len(tr), device="cuda", generator=gen)][:len(tr) // a.sub]

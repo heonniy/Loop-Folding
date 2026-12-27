@@ -67,5 +67,17 @@ if w == "h2":      # S2: neighbour response as an observable. md names the C2 th
 if w in ("r1", "r1b"):      # S4 Ouro: corrections of H and of K only where the rule fires. partner = the same maps everywhere (A1). sh / rnd / per spend the same share without the observables; the share is set on fit documents
     m = "ouro14t" if w == "r1" else "ouro26t"; c = key(NX(B13[m]), "kq=kvl21024+1+1"); r = lambda k, v="": key(c, f"rt={k}{v}")  # noqa
     M[m] = dict(arms=dict(B13=B13[m], A1=c, **{k: r(k) for k in ("RHK25", "RHK50", "RHK75", "RK25", "RK50", "RK75", "RH50", "RH75")}, **{f"{k}_{v}": r(k, f":rv={v}") for k in ("RHK50", "RK50") for v in ("sh", "rnd", "per")}))
+if w == "c14":      # second round on 1.4B: the objective of H, the K map and the rule together; rank cut in the gradient metric; descent maps without a K/V target (gn is fitted on correct tokens)
+    m = "ouro14t"; H = lambda l: NX(B13[m]).replace("fl=G1d3", f"fl=O_{l}"); q = lambda b, k, gk=1, gv=1, x="": key(b, f"kq={k}+{gk}+{gv}{x}")  # noqa
+    M[m] = dict(arms=dict(B13=B13[m], K1=q(NX(B13[m]), "kvl21024"), H1=H("ex1"), H01=H("ex0.1"), H1K=q(H("ex1"), "kvl21024"), H01K=q(H("ex0.1"), "kvl21024"), H1K2=q(H("ex1"), "kvl22048"), H1Klo=q(H("ex1"), "kvl22048", 1, 1, ":kl=0-7"), H1K5=q(H("ex1"), "kvl22048", .5, 1),
+                            H1KR=q(H("ex1"), "kvl21024", 1, 1, ":rt=RHK75"), H1KRK=q(H("ex1"), "kvl21024", 1, 1, ":rt=RK75"), H1K_M16=q(H("ex1"), "kvl21024").replace("M=32", "M=16"), H1K_cg75=q(H("ex1"), "kvl21024").replace("cg=1+1", "cg=.75"),
+                            Kwl2=q(NX(B13[m]), "kwl2256"), Kwg=q(NX(B13[m]), "kwg256"), Kgk5=q(NX(B13[m]), "kwgk256", .5, .5), Kgk1=q(NX(B13[m]), "kwgk256"), Kgn5=q(NX(B13[m]), "kwgn256", .5, .5)))
+if w == "k1h":      # S3 on Huginn: the same K/V maps, without and on top of the delta rewrite dl:.5 of B13
+    m = "huginn"; c = NX(B13[m]); q = lambda b, k, gk=1, gv=1, x="": key(b, f"kq={k}+{gk}+{gv}{x}")  # noqa
+    M[m] = dict(arms=dict(B13=B13[m], Kno=c, l2_256=q(c, "kvl2256"), l2_1k=q(c, "kvl21024"), l2_1kh=q(c, "kvl21024", .5, .5), l2_1kV=q(c, "kvl21024", 0, 1), q256=q(c, "kvq256"), l2_256h=q(c, "kvl2256", .5, .5), wg=q(c, "kwg256"), wgk5=q(c, "kwgk256", .5, .5), dl_256h=q(B13[m], "kvl2256", .5, .5)))
+if w == "c26":      # second round on 2.6B: without dl:.25 general text gains and MATH loses, the excess-loss H does the opposite; K maps on depth 2, half gains, on top of dl
+    m = "ouro26t"; H = lambda l: B13[m].replace("fl=G1px", f"fl=O_{l}"); n = NX(H("ex")); q = lambda b, k, gk=1, gv=1, x="": key(b, f"kq={k}+{gk}+{gv}{x}")  # noqa
+    M[m] = dict(arms=dict(B13=B13[m], H=H("ex"), H1=H("ex1"), Hno=n, H1no=NX(H("ex1")), Hdl12=key(H("ex"), "", k="dl:.125"), Hd2=q(n, "kvl21024", x=":kd=2"), Hd2h=q(n, "kvl21024", .5, .5, ":kd=2"), Hh=q(n, "kvl21024", .5, .5), HV=q(n, "kvl21024", 0, 1), HK=q(n, "kvl21024", 1, 0), Hdl_d2h=q(H("ex"), "kvl21024", .5, .5, ":kd=2"),
+                            H1d2=q(NX(H("ex1")), "kvl21024", x=":kd=2"), Hd2_M16=q(n, "kvl21024", x=":kd=2").replace("M=32", "M=16"), Hd2_cg75=q(n, "kvl21024", x=":kd=2").replace("cg=1+1", "cg=.75"), Hlo=q(n, "kvl21024", x=":kl=0-15")))
 assert M, w
 json.dump(dict(opt, models=M), open(f"configs/lf_v14/waves/{w}.json", "w"), indent=1); print(w, {m: len(x["arms"]) for m, x in M.items()})
