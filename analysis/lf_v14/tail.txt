@@ -1,0 +1,116 @@
+
+## ouro14t nat pick lo8
+  base      top1 0.8632 kl 0.1221 p99 1.442 | better 0.321 worse 0.435 | >.5 nat better 0.0216 worse 0.0330 | best/worst 1% -1.051 +1.542 | worst32 +0.3000 | docs worse 0.896
+  N         top1 0.8727 kl 0.1036 p99 1.178 | better 0.302 worse 0.378 | >.5 nat better 0.0031 worse 0.0038 | best/worst 1% -0.490 +0.537 | worst32 +0.2555 | docs worse 0.699
+  N_P       top1 0.8686 kl 0.1097 p99 1.259 | better 0.308 worse 0.404 | >.5 nat better 0.0073 worse 0.0094 | best/worst 1% -0.678 +0.826 | worst32 +0.2681 | docs worse 0.771
+  seq       top1 0.9875 kl 0.0007 p99 0.006 | better 0.464 worse 0.329 | >.5 nat better 0.0912 worse 0.0608 | best/worst 1% -2.759 +2.039 | worst32 +0.0134 | docs worse 0.066
+  p013      top1 0.9356 kl 0.0252 p99 0.273 | better 0.451 worse 0.328 | >.5 nat better 0.0764 worse 0.0492 | best/worst 1% -2.341 +1.741 | worst32 +0.0933 | docs worse 0.074
+  B13       top1 0.8757 kl 0.0978 p99 1.103 | better 0.000 worse 0.000 | >.5 nat better 0.0000 worse 0.0000 | best/worst 1% +0.000 +0.000 | worst32 +0.2441 | docs worse 0.000
+  lo8       top1 0.8774 kl 0.0947 p99 1.065 | better 0.354 worse 0.335 | >.5 nat better 0.0110 worse 0.0104 | best/worst 1% -0.802 +0.769 | worst32 +0.2373 | docs worse 0.410
+  five_zq   top1 0.8908 kl 0.0770 p99 0.905 | better 0.384 worse 0.332 | >.5 nat better 0.0234 worse 0.0152 | best/worst 1% -1.157 +0.899 | worst32 +0.2014 | docs worse 0.161
+  K2k       top1 0.8778 kl 0.0940 p99 1.051 | better 0.354 worse 0.359 | >.5 nat better 0.0179 worse 0.0161 | best/worst 1% -0.982 +0.903 | worst32 +0.2348 | docs worse 0.434
+  no_P      top1 0.8775 kl 0.0953 p99 1.079 | better 0.345 worse 0.329 | >.5 nat better 0.0090 worse 0.0084 | best/worst 1% -0.743 +0.705 | worst32 +0.2386 | docs worse 0.403
+  x1000     top1 0.8760 kl 0.0972 p99 1.092 | better 0.302 worse 0.293 | >.5 nat better 0.0018 worse 0.0016 | best/worst 1% -0.405 +0.401 | worst32 +0.2429 | docs worse 0.470
+  L_ex01    top1 0.8768 kl 0.0955 p99 1.066 | better 0.364 worse 0.358 | >.5 nat better 0.0187 worse 0.0165 | best/worst 1% -0.983 +0.905 | worst32 +0.2348 | docs worse 0.378
+  K1        top1 0.8912 kl 0.0769 p99 0.902 | better 0.386 worse 0.304 | >.5 nat better 0.0174 worse 0.0115 | best/worst 1% -1.084 +0.844 | worst32 +0.1997 | docs worse 0.147
+  K2        top1 0.8911 kl 0.0772 p99 0.917 | better 0.378 worse 0.306 | >.5 nat better 0.0156 worse 0.0090 | best/worst 1% -0.997 +0.737 | worst32 +0.2015 | docs worse 0.116
+  yy        top1 0.8884 kl 0.0814 p99 0.943 | better 0.355 worse 0.355 | >.5 nat better 0.0199 worse 0.0128 | best/worst 1% -1.116 +0.897 | worst32 +0.2080 | docs worse 0.242
+  yz        top1 0.8881 kl 0.0816 p99 0.949 | better 0.347 worse 0.360 | >.5 nat better 0.0182 worse 0.0105 | best/worst 1% -1.046 +0.798 | worst32 +0.2092 | docs worse 0.205
+  lo8-base -0.0266*[-0.0282,-0.0250]  lo8-N -0.0064*[-0.0073,-0.0055]  lo8-N_P -0.0110*[-0.0120,-0.0099]  lo8-seq +0.0507*[+0.0480,+0.0534]  lo8-p013 +0.0425*[+0.0403,+0.0448]  lo8-five_zq +0.0120*[+0.0111,+0.0129]  lo8-K2k -0.0005 [-0.0010,+0.0001]  lo8-no_P -0.0003 [-0.0007,+0.0001]  lo8-x1000 -0.0024*[-0.0032,-0.0017]  lo8-L_ex01 +0.0010*[+0.0004,+0.0016]  lo8-K1 +0.0114*[+0.0104,+0.0125]  lo8-K2 +0.0120*[+0.0110,+0.0130]  lo8-yy +0.0076*[+0.0065,+0.0087]  lo8-yz +0.0082*[+0.0071,+0.0093]
+
+## ouro14t sol pick lo8
+  base      top1 0.9458 kl 0.0509 p99 0.591 | better 0.237 worse 0.252 | >.5 nat better 0.0108 worse 0.0097 | best/worst 1% -0.791 +0.731 | worst32 +0.1139 | docs worse 0.461
+  N         top1 0.9451 kl 0.0521 p99 0.630 | better 0.181 worse 0.258 | >.5 nat better 0.0031 worse 0.0022 | best/worst 1% -0.513 +0.441 | worst32 +0.1185 | docs worse 0.640
+  N_P       top1 0.9420 kl 0.0577 p99 0.695 | better 0.193 worse 0.291 | >.5 nat better 0.0078 worse 0.0065 | best/worst 1% -0.713 +0.648 | worst32 +0.1279 | docs worse 0.708
+  seq       top1 0.9944 kl 0.0008 p99 0.004 | better 0.366 worse 0.197 | >.5 nat better 0.0395 worse 0.0351 | best/worst 1% -1.791 +1.639 | worst32 +0.0096 | docs worse 0.265
+  p013      top1 0.9728 kl 0.0131 p99 0.136 | better 0.348 worse 0.196 | >.5 nat better 0.0352 worse 0.0262 | best/worst 1% -1.574 +1.272 | worst32 +0.0426 | docs worse 0.164
+  B13       top1 0.9490 kl 0.0447 p99 0.548 | better 0.000 worse 0.000 | >.5 nat better 0.0000 worse 0.0000 | best/worst 1% +0.000 +0.000 | worst32 +0.1111 | docs worse 0.000
+  lo8       top1 0.9529 kl 0.0394 p99 0.474 | better 0.251 worse 0.207 | >.5 nat better 0.0076 worse 0.0057 | best/worst 1% -0.721 +0.634 | worst32 +0.0996 | docs worse 0.339
+  five_zq   top1 0.9600 kl 0.0307 p99 0.362 | better 0.286 worse 0.204 | >.5 nat better 0.0147 worse 0.0105 | best/worst 1% -0.973 +0.795 | worst32 +0.0807 | docs worse 0.255
+  K2k       top1 0.9524 kl 0.0393 p99 0.474 | better 0.260 worse 0.225 | >.5 nat better 0.0110 worse 0.0098 | best/worst 1% -0.832 +0.764 | worst32 +0.0998 | docs worse 0.396
+  no_P      top1 0.9509 kl 0.0417 p99 0.514 | better 0.224 worse 0.196 | >.5 nat better 0.0041 worse 0.0034 | best/worst 1% -0.569 +0.517 | worst32 +0.1056 | docs worse 0.438
+  x1000     top1 0.9513 kl 0.0420 p99 0.511 | better 0.225 worse 0.188 | >.5 nat better 0.0029 worse 0.0026 | best/worst 1% -0.500 +0.498 | worst32 +0.1065 | docs worse 0.386
+  L_ex01    top1 0.9520 kl 0.0410 p99 0.485 | better 0.278 worse 0.208 | >.5 nat better 0.0131 worse 0.0092 | best/worst 1% -0.863 +0.734 | worst32 +0.0934 | docs worse 0.190
+  K1        top1 0.9586 kl 0.0321 p99 0.383 | better 0.285 worse 0.174 | >.5 nat better 0.0085 worse 0.0070 | best/worst 1% -0.785 +0.660 | worst32 +0.0871 | docs worse 0.297
+  K2        top1 0.9585 kl 0.0322 p99 0.380 | better 0.274 worse 0.177 | >.5 nat better 0.0075 worse 0.0062 | best/worst 1% -0.738 +0.634 | worst32 +0.0874 | docs worse 0.307
+  yy        top1 0.9562 kl 0.0357 p99 0.426 | better 0.259 worse 0.205 | >.5 nat better 0.0087 worse 0.0072 | best/worst 1% -0.780 +0.713 | worst32 +0.0923 | docs worse 0.355
+  yz        top1 0.9565 kl 0.0360 p99 0.429 | better 0.249 worse 0.209 | >.5 nat better 0.0079 worse 0.0064 | best/worst 1% -0.740 +0.695 | worst32 +0.0931 | docs worse 0.380
+  lo8-base -0.0033*[-0.0044,-0.0022]  lo8-N -0.0073*[-0.0084,-0.0062]  lo8-N_P -0.0105*[-0.0118,-0.0093]  lo8-seq +0.0141*[+0.0121,+0.0161]  lo8-p013 +0.0180*[+0.0165,+0.0195]  lo8-five_zq +0.0053*[+0.0045,+0.0061]  lo8-K2k -0.0006*[-0.0011,-0.0000]  lo8-no_P -0.0027*[-0.0032,-0.0022]  lo8-x1000 -0.0026*[-0.0032,-0.0019]  lo8-L_ex01 +0.0060*[+0.0054,+0.0066]  lo8-K1 +0.0027*[+0.0018,+0.0036]  lo8-K2 +0.0020*[+0.0012,+0.0028]  lo8-yy +0.0004 [-0.0005,+0.0013]  lo8-yz -0.0003 [-0.0012,+0.0006]
+
+## ouro26t nat pick g13
+  base      top1 0.8966 kl 0.0715 p99 0.839 | better 0.338 worse 0.332 | >.5 nat better 0.0067 worse 0.0097 | best/worst 1% -0.688 +0.765 | worst32 +0.1972 | docs worse 0.666
+  N         top1 0.9002 kl 0.0677 p99 0.822 | better 0.341 worse 0.265 | >.5 nat better 0.0005 worse 0.0011 | best/worst 1% -0.283 +0.361 | worst32 +0.1904 | docs worse 0.489
+  N_P       top1 0.8975 kl 0.0731 p99 0.897 | better 0.319 worse 0.322 | >.5 nat better 0.0035 worse 0.0048 | best/worst 1% -0.532 +0.635 | worst32 +0.2020 | docs worse 0.636
+  seq       top1 0.9875 kl 0.0007 p99 0.005 | better 0.465 worse 0.303 | >.5 nat better 0.0645 worse 0.0479 | best/worst 1% -2.295 +1.791 | worst32 +0.0125 | docs worse 0.110
+  p013      top1 0.9488 kl 0.0165 p99 0.192 | better 0.453 worse 0.299 | >.5 nat better 0.0518 worse 0.0373 | best/worst 1% -1.932 +1.444 | worst32 +0.0723 | docs worse 0.100
+  B13       top1 0.9004 kl 0.0682 p99 0.820 | better 0.000 worse 0.000 | >.5 nat better 0.0000 worse 0.0000 | best/worst 1% +0.000 +0.000 | worst32 +0.1893 | docs worse 0.000
+  g13       top1 0.9011 kl 0.0676 p99 0.819 | better 0.311 worse 0.335 | >.5 nat better 0.0065 worse 0.0053 | best/worst 1% -0.668 +0.614 | worst32 +0.1862 | docs worse 0.430
+  five_y    top1 0.9144 kl 0.0509 p99 0.641 | better 0.402 worse 0.287 | >.5 nat better 0.0152 worse 0.0106 | best/worst 1% -0.970 +0.794 | worst32 +0.1509 | docs worse 0.165
+  H_lo15    top1 0.9027 kl 0.0653 p99 0.798 | better 0.362 worse 0.281 | >.5 nat better 0.0033 worse 0.0036 | best/worst 1% -0.523 +0.531 | worst32 +0.1839 | docs worse 0.354
+  x1110     top1 0.9027 kl 0.0651 p99 0.800 | better 0.358 worse 0.287 | >.5 nat better 0.0040 worse 0.0040 | best/worst 1% -0.560 +0.552 | worst32 +0.1829 | docs worse 0.366
+  no_P      top1 0.9011 kl 0.0680 p99 0.824 | better 0.306 worse 0.330 | >.5 nat better 0.0056 worse 0.0046 | best/worst 1% -0.621 +0.578 | worst32 +0.1883 | docs worse 0.434
+  x1000     top1 0.9006 kl 0.0677 p99 0.808 | better 0.271 worse 0.266 | >.5 nat better 0.0011 worse 0.0009 | best/worst 1% -0.358 +0.332 | worst32 +0.1865 | docs worse 0.475
+  x0100     top1 0.9012 kl 0.0666 p99 0.812 | better 0.342 worse 0.251 | >.5 nat better 0.0007 worse 0.0009 | best/worst 1% -0.282 +0.327 | worst32 +0.1872 | docs worse 0.401
+  L_ex      top1 0.9016 kl 0.0667 p99 0.817 | better 0.337 worse 0.307 | >.5 nat better 0.0047 worse 0.0036 | best/worst 1% -0.592 +0.532 | worst32 +0.1828 | docs worse 0.335
+  K1        top1 0.9133 kl 0.0517 p99 0.651 | better 0.395 worse 0.277 | >.5 nat better 0.0117 worse 0.0078 | best/worst 1% -0.859 +0.701 | worst32 +0.1524 | docs worse 0.136
+  K2        top1 0.9134 kl 0.0521 p99 0.659 | better 0.389 worse 0.279 | >.5 nat better 0.0111 worse 0.0070 | best/worst 1% -0.825 +0.661 | worst32 +0.1538 | docs worse 0.134
+  yy        top1 0.9121 kl 0.0538 p99 0.664 | better 0.356 worse 0.301 | >.5 nat better 0.0119 worse 0.0073 | best/worst 1% -0.879 +0.697 | worst32 +0.1563 | docs worse 0.181
+  yz        top1 0.9122 kl 0.0542 p99 0.667 | better 0.349 worse 0.305 | >.5 nat better 0.0114 worse 0.0061 | best/worst 1% -0.841 +0.646 | worst32 +0.1573 | docs worse 0.170
+  g13-base -0.0065*[-0.0074,-0.0055]  g13-N -0.0015*[-0.0023,-0.0008]  g13-N_P -0.0045*[-0.0053,-0.0038]  g13-seq +0.0340*[+0.0317,+0.0363]  g13-p013 +0.0301*[+0.0282,+0.0320]  g13-five_y +0.0113*[+0.0103,+0.0123]  g13-H_lo15 +0.0012*[+0.0007,+0.0016]  g13-x1110 +0.0012*[+0.0008,+0.0016]  g13-no_P -0.0003 [-0.0006,+0.0000]  g13-x1000 -0.0010*[-0.0016,-0.0004]  g13-x0100 -0.0005 [-0.0012,+0.0002]  g13-L_ex +0.0020*[+0.0017,+0.0023]  g13-K1 +0.0107*[+0.0097,+0.0117]  g13-K2 +0.0106*[+0.0097,+0.0116]  g13-yy +0.0089*[+0.0079,+0.0099]  g13-yz +0.0089*[+0.0080,+0.0098]
+
+## ouro26t sol pick g13
+  base      top1 0.9582 kl 0.0360 p99 0.393 | better 0.230 worse 0.196 | >.5 nat better 0.0045 worse 0.0043 | best/worst 1% -0.560 +0.556 | worst32 +0.0814 | docs worse 0.338
+  N         top1 0.9608 kl 0.0329 p99 0.380 | better 0.179 worse 0.149 | >.5 nat better 0.0003 worse 0.0002 | best/worst 1% -0.210 +0.247 | worst32 +0.0820 | docs worse 0.627
+  N_P       top1 0.9589 kl 0.0368 p99 0.408 | better 0.167 worse 0.201 | >.5 nat better 0.0014 worse 0.0011 | best/worst 1% -0.380 +0.360 | worst32 +0.0872 | docs worse 0.723
+  seq       top1 0.9952 kl 0.0009 p99 0.004 | better 0.362 worse 0.175 | >.5 nat better 0.0244 worse 0.0283 | best/worst 1% -1.401 +1.502 | worst32 +0.0092 | docs worse 0.394
+  p013      top1 0.9805 kl 0.0096 p99 0.088 | better 0.336 worse 0.170 | >.5 nat better 0.0204 worse 0.0177 | best/worst 1% -1.220 +1.031 | worst32 +0.0294 | docs worse 0.234
+  B13       top1 0.9610 kl 0.0329 p99 0.376 | better 0.000 worse 0.000 | >.5 nat better 0.0000 worse 0.0000 | best/worst 1% +0.000 +0.000 | worst32 +0.0810 | docs worse 0.000
+  g13       top1 0.9621 kl 0.0313 p99 0.349 | better 0.199 worse 0.198 | >.5 nat better 0.0035 worse 0.0020 | best/worst 1% -0.526 +0.449 | worst32 +0.0750 | docs worse 0.400
+  five_y    top1 0.9692 kl 0.0228 p99 0.255 | better 0.282 worse 0.169 | >.5 nat better 0.0063 worse 0.0066 | best/worst 1% -0.676 +0.665 | worst32 +0.0623 | docs worse 0.361
+  H_lo15    top1 0.9631 kl 0.0292 p99 0.338 | better 0.228 worse 0.160 | >.5 nat better 0.0019 worse 0.0018 | best/worst 1% -0.435 +0.435 | worst32 +0.0744 | docs worse 0.351
+  x1110     top1 0.9632 kl 0.0291 p99 0.341 | better 0.224 worse 0.169 | >.5 nat better 0.0023 worse 0.0021 | best/worst 1% -0.449 +0.459 | worst32 +0.0751 | docs worse 0.380
+  no_P      top1 0.9615 kl 0.0319 p99 0.360 | better 0.184 worse 0.190 | >.5 nat better 0.0024 worse 0.0017 | best/worst 1% -0.450 +0.403 | worst32 +0.0779 | docs worse 0.472
+  x1000     top1 0.9618 kl 0.0316 p99 0.356 | better 0.197 worse 0.160 | >.5 nat better 0.0015 worse 0.0012 | best/worst 1% -0.389 +0.361 | worst32 +0.0769 | docs worse 0.297
+  x0100     top1 0.9617 kl 0.0308 p99 0.363 | better 0.181 worse 0.133 | >.5 nat better 0.0002 worse 0.0004 | best/worst 1% -0.193 +0.269 | worst32 +0.0792 | docs worse 0.458
+  L_ex      top1 0.9621 kl 0.0317 p99 0.350 | better 0.225 worse 0.169 | >.5 nat better 0.0034 worse 0.0015 | best/worst 1% -0.522 +0.395 | worst32 +0.0719 | docs worse 0.184
+  K1        top1 0.9679 kl 0.0242 p99 0.275 | better 0.258 worse 0.167 | >.5 nat better 0.0037 worse 0.0042 | best/worst 1% -0.538 +0.569 | worst32 +0.0669 | docs worse 0.417
+  K2        top1 0.9686 kl 0.0237 p99 0.270 | better 0.255 worse 0.170 | >.5 nat better 0.0037 worse 0.0041 | best/worst 1% -0.538 +0.568 | worst32 +0.0663 | docs worse 0.482
+  yy        top1 0.9670 kl 0.0265 p99 0.296 | better 0.230 worse 0.181 | >.5 nat better 0.0036 worse 0.0036 | best/worst 1% -0.534 +0.553 | worst32 +0.0706 | docs worse 0.491
+  yz        top1 0.9676 kl 0.0261 p99 0.289 | better 0.227 worse 0.185 | >.5 nat better 0.0036 worse 0.0036 | best/worst 1% -0.533 +0.560 | worst32 +0.0703 | docs worse 0.531
+  g13-base +0.0011*[+0.0004,+0.0018]  g13-N -0.0033*[-0.0039,-0.0027]  g13-N_P -0.0050*[-0.0057,-0.0044]  g13-seq +0.0055*[+0.0036,+0.0074]  g13-p013 +0.0121*[+0.0108,+0.0134]  g13-five_y +0.0025*[+0.0017,+0.0033]  g13-H_lo15 +0.0005*[+0.0001,+0.0009]  g13-x1110 -0.0003 [-0.0006,+0.0000]  g13-no_P -0.0016*[-0.0020,-0.0013]  g13-x1000 +0.0005*[+0.0000,+0.0010]  g13-x0100 -0.0022*[-0.0028,-0.0016]  g13-L_ex +0.0046*[+0.0043,+0.0049]  g13-K1 -0.0003 [-0.0012,+0.0005]  g13-K2 -0.0008*[-0.0016,-0.0001]  g13-yy -0.0018*[-0.0026,-0.0009]  g13-yz -0.0024*[-0.0032,-0.0015]
+
+## huginn nat pick M64_nr
+  base      top1 0.9339 kl 0.0254 p99 0.306 | better 0.317 worse 0.358 | >.5 nat better 0.0077 worse 0.0100 | best/worst 1% -0.706 +0.781 | worst32 +0.1070 | docs worse 0.739
+  N         top1 0.9467 kl 0.0183 p99 0.245 | better 0.227 worse 0.223 | >.5 nat better 0.0001 worse 0.0001 | best/worst 1% -0.179 +0.176 | worst32 +0.0871 | docs worse 0.480
+  N_P       top1 0.9465 kl 0.0181 p99 0.238 | better 0.264 worse 0.274 | >.5 nat better 0.0005 worse 0.0004 | best/worst 1% -0.284 +0.270 | worst32 +0.0867 | docs worse 0.554
+  seq       top1 0.9908 kl 0.0004 p99 0.002 | better 0.357 worse 0.314 | >.5 nat better 0.0182 worse 0.0141 | best/worst 1% -1.162 +1.056 | worst32 +0.0088 | docs worse 0.287
+  mix13     top1 0.9612 kl 0.0098 p99 0.129 | better 0.349 worse 0.323 | >.5 nat better 0.0135 worse 0.0101 | best/worst 1% -0.933 +0.834 | worst32 +0.0580 | docs worse 0.315
+  mix20     top1 0.9828 kl 0.0026 p99 0.023 | better 0.357 worse 0.313 | >.5 nat better 0.0168 worse 0.0126 | best/worst 1% -1.105 +0.975 | worst32 +0.0231 | docs worse 0.260
+  B13       top1 0.9465 kl 0.0183 p99 0.245 | better 0.000 worse 0.000 | >.5 nat better 0.0000 worse 0.0000 | best/worst 1% +0.000 +0.000 | worst32 +0.0871 | docs worse 0.000
+  M64_nr    top1 0.9480 kl 0.0176 p99 0.237 | better 0.264 worse 0.259 | >.5 nat better 0.0004 worse 0.0004 | best/worst 1% -0.271 +0.262 | worst32 +0.0851 | docs worse 0.459
+  hm1       top1 0.9471 kl 0.0179 p99 0.240 | better 0.267 worse 0.262 | >.5 nat better 0.0004 worse 0.0004 | best/worst 1% -0.274 +0.269 | worst32 +0.0858 | docs worse 0.479
+  x1100     top1 0.9479 kl 0.0177 p99 0.237 | better 0.264 worse 0.258 | >.5 nat better 0.0003 worse 0.0003 | best/worst 1% -0.265 +0.256 | worst32 +0.0851 | docs worse 0.456
+  no_P      top1 0.9468 kl 0.0181 p99 0.244 | better 0.232 worse 0.229 | >.5 nat better 0.0000 worse 0.0001 | best/worst 1% -0.181 +0.181 | worst32 +0.0865 | docs worse 0.456
+  no_H      top1 0.9474 kl 0.0178 p99 0.239 | better 0.254 worse 0.249 | >.5 nat better 0.0003 worse 0.0003 | best/worst 1% -0.248 +0.240 | worst32 +0.0859 | docs worse 0.477
+  x0100     top1 0.9473 kl 0.0181 p99 0.244 | better 0.229 worse 0.226 | >.5 nat better 0.0001 worse 0.0001 | best/worst 1% -0.179 +0.179 | worst32 +0.0865 | docs worse 0.492
+  M64_nr-base -0.0071*[-0.0079,-0.0063]  M64_nr-N -0.0003 [-0.0007,+0.0002]  M64_nr-N_P -0.0009*[-0.0014,-0.0005]  M64_nr-seq +0.0088*[+0.0074,+0.0102]  M64_nr-mix13 +0.0060*[+0.0050,+0.0069]  M64_nr-mix20 +0.0092*[+0.0081,+0.0103]  M64_nr-hm1 -0.0001 [-0.0004,+0.0001]  M64_nr-x1100 +0.0000 [-0.0002,+0.0002]  M64_nr-no_P -0.0003 [-0.0006,+0.0000]  M64_nr-no_H -0.0001 [-0.0003,+0.0001]  M64_nr-x0100 -0.0003*[-0.0006,-0.0000]
+
+## huginn sol pick M64_nr
+  base      top1 0.9565 kl 0.0225 p99 0.305 | better 0.208 worse 0.276 | >.5 nat better 0.0075 worse 0.0107 | best/worst 1% -0.684 +0.790 | worst32 +0.0893 | docs worse 0.733
+  N         top1 0.9637 kl 0.0165 p99 0.230 | better 0.159 worse 0.185 | >.5 nat better 0.0003 worse 0.0005 | best/worst 1% -0.245 +0.293 | worst32 +0.0735 | docs worse 0.671
+  N_P       top1 0.9632 kl 0.0170 p99 0.234 | better 0.173 worse 0.216 | >.5 nat better 0.0008 worse 0.0011 | best/worst 1% -0.334 +0.358 | worst32 +0.0738 | docs worse 0.630
+  seq       top1 0.9961 kl 0.0003 p99 0.002 | better 0.272 worse 0.207 | >.5 nat better 0.0171 worse 0.0097 | best/worst 1% -1.069 +0.831 | worst32 +0.0061 | docs worse 0.191
+  mix13     top1 0.9729 kl 0.0103 p99 0.150 | better 0.249 worse 0.226 | >.5 nat better 0.0113 worse 0.0086 | best/worst 1% -0.823 +0.732 | worst32 +0.0515 | docs worse 0.296
+  mix20     top1 0.9897 kl 0.0018 p99 0.021 | better 0.270 worse 0.207 | >.5 nat better 0.0157 worse 0.0088 | best/worst 1% -1.008 +0.778 | worst32 +0.0165 | docs worse 0.174
+  B13       top1 0.9655 kl 0.0145 p99 0.201 | better 0.000 worse 0.000 | >.5 nat better 0.0000 worse 0.0000 | best/worst 1% +0.000 +0.000 | worst32 +0.0680 | docs worse 0.000
+  M64_nr    top1 0.9718 kl 0.0102 p99 0.142 | better 0.234 worse 0.186 | >.5 nat better 0.0037 worse 0.0021 | best/worst 1% -0.520 +0.426 | worst32 +0.0526 | docs worse 0.223
+  hm1       top1 0.9712 kl 0.0108 p99 0.151 | better 0.232 worse 0.189 | >.5 nat better 0.0036 worse 0.0020 | best/worst 1% -0.514 +0.425 | worst32 +0.0545 | docs worse 0.258
+  x1100     top1 0.9718 kl 0.0103 p99 0.143 | better 0.234 worse 0.185 | >.5 nat better 0.0037 worse 0.0019 | best/worst 1% -0.516 +0.421 | worst32 +0.0528 | docs worse 0.219
+  no_P      top1 0.9672 kl 0.0132 p99 0.183 | better 0.168 worse 0.151 | >.5 nat better 0.0002 worse 0.0001 | best/worst 1% -0.230 +0.201 | worst32 +0.0638 | docs worse 0.302
+  no_H      top1 0.9712 kl 0.0108 p99 0.150 | better 0.230 worse 0.182 | >.5 nat better 0.0031 worse 0.0018 | best/worst 1% -0.491 +0.408 | worst32 +0.0543 | docs worse 0.234
+  x0100     top1 0.9672 kl 0.0133 p99 0.184 | better 0.166 worse 0.147 | >.5 nat better 0.0001 worse 0.0001 | best/worst 1% -0.219 +0.194 | worst32 +0.0643 | docs worse 0.321
+  M64_nr-base -0.0144*[-0.0155,-0.0134]  M64_nr-N -0.0087*[-0.0095,-0.0079]  M64_nr-N_P -0.0086*[-0.0094,-0.0078]  M64_nr-seq +0.0082*[+0.0073,+0.0092]  M64_nr-mix13 -0.0001 [-0.0010,+0.0008]  M64_nr-mix20 +0.0076*[+0.0067,+0.0085]  M64_nr-hm1 -0.0005*[-0.0007,-0.0002]  M64_nr-x1100 +0.0000 [-0.0002,+0.0002]  M64_nr-no_P -0.0045*[-0.0050,-0.0040]  M64_nr-no_H -0.0005*[-0.0007,-0.0003]  M64_nr-x0100 -0.0046*[-0.0051,-0.0041]
+
+real	0m15.037s
+user	0m16.427s
+sys	0m4.236s
