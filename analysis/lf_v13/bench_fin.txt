@@ -1,0 +1,210 @@
+
+## huginn B=1 ctx=512
+  off              p50 17.050 [16.023,17.144] p95 17.124  xFull 0.336  tok/s 59  KV 2.60G state 1M peak 2.8G  calls 8 lanes 56  n=5
+  base             p50 18.891 [17.677,19.062] p95 18.963  xFull 0.375  tok/s 53  KV 2.60G state 3M peak 2.8G  calls 8 lanes 56  n=5
+  mix13            p50 19.777 [19.639,19.873] p95 19.810  xFull 0.390  tok/s 51  KV 2.60G state 1M peak 2.7G  calls 13 lanes 13  n=5
+  N_P              p50 21.007 [19.660,21.171] p95 21.069  xFull 0.416  tok/s 48  KV 2.60G state 6M peak 7.3G  calls 8 lanes 56  n=5
+  N                p50 27.045 [24.775,27.173] p95 27.115  xFull 0.533  tok/s 37  KV 2.60G state 6M peak 10.2G  calls 8 lanes 56  n=5
+  S_ot32           p50 27.777 [27.728,27.825] p95 27.845  xFull 0.549  tok/s 36  KV 2.60G state 6M peak 10.9G  calls 8 lanes 56  n=5
+  mix20            p50 29.476 [29.241,29.678] p95 29.526  xFull 0.582  tok/s 34  KV 2.60G state 1M peak 2.7G  calls 20 lanes 20  n=5
+  l23_s            p50 31.720 [31.686,31.871] p95 31.793  xFull 0.626  tok/s 32  KV 2.60G state 6M peak 6.1G  calls 8 lanes 56  n=5
+  seq              p50 46.056 [42.871,46.373] p95 46.122  xFull 0.907  tok/s 22  KV 2.60G state 1M peak 2.7G  calls 32 lanes 32  n=5
+  nat              p50 50.655 [49.898,51.133] p95 50.697  xFull 1.000  tok/s 20  KV 2.60G state 0M peak 2.7G  calls None lanes None  n=5
+
+## huginn B=1 ctx=2048
+  off              p50 19.973 [19.839,20.078] p95 20.065  xFull 0.340  tok/s 50  KV 6.47G state 1M peak 6.8G  calls 8 lanes 56  n=5
+  mix13            p50 20.613 [20.370,20.705] p95 20.640  xFull 0.350  tok/s 49  KV 6.47G state 1M peak 6.8G  calls 13 lanes 13  n=5
+  base             p50 21.854 [21.729,21.962] p95 21.942  xFull 0.371  tok/s 46  KV 6.47G state 3M peak 6.8G  calls 8 lanes 56  n=5
+  N_P              p50 23.914 [23.764,24.052] p95 24.002  xFull 0.406  tok/s 42  KV 6.47G state 6M peak 6.9G  calls 8 lanes 56  n=5
+  N                p50 30.051 [29.988,30.070] p95 30.143  xFull 0.508  tok/s 33  KV 6.47G state 6M peak 6.9G  calls 8 lanes 56  n=5
+  mix20            p50 30.594 [28.534,30.709] p95 30.626  xFull 0.518  tok/s 33  KV 6.47G state 1M peak 6.8G  calls 20 lanes 20  n=5
+  S_ot32           p50 30.632 [30.552,30.682] p95 30.738  xFull 0.519  tok/s 33  KV 6.47G state 6M peak 6.9G  calls 8 lanes 56  n=5
+  l23_s            p50 34.595 [31.528,34.634] p95 34.678  xFull 0.584  tok/s 29  KV 6.47G state 6M peak 6.9G  calls 8 lanes 56  n=5
+  seq              p50 45.238 [44.857,48.026] p95 47.783  xFull 0.767  tok/s 22  KV 6.47G state 1M peak 6.8G  calls 32 lanes 32  n=5
+  nat              p50 59.125 [58.266,59.262] p95 59.167  xFull 1.000  tok/s 17  KV 6.47G state 0M peak 6.8G  calls None lanes None  n=5
+
+## huginn B=8 ctx=512
+  mix13            p50 23.912 [23.641,23.968] p95 24.007  xFull 0.364  tok/s 335  KV 20.79G state 5M peak 21.6G  calls 13 lanes 13  n=5
+  off              p50 25.084 [25.033,25.162] p95 25.463  xFull 0.387  tok/s 319  KV 20.79G state 5M peak 21.7G  calls 8 lanes 56  n=5
+  base             p50 28.594 [27.476,28.659] p95 28.848  xFull 0.435  tok/s 280  KV 20.79G state 21M peak 21.9G  calls 8 lanes 56  n=5
+  N_P              p50 31.987 [30.745,32.117] p95 32.319  xFull 0.486  tok/s 250  KV 20.79G state 50M peak 26.3G  calls 8 lanes 56  n=5
+  mix20            p50 35.449 [33.875,35.557] p95 35.593  xFull 0.539  tok/s 226  KV 20.79G state 5M peak 21.6G  calls 20 lanes 20  n=5
+  N                p50 41.905 [39.902,41.959] p95 42.271  xFull 0.645  tok/s 191  KV 20.79G state 50M peak 29.2G  calls 8 lanes 56  n=5
+  S_ot32           p50 44.268 [42.059,44.417] p95 44.509  xFull 0.669  tok/s 181  KV 20.79G state 50M peak 29.9G  calls 8 lanes 56  n=5
+  l23_s            p50 47.528 [44.419,47.703] p95 47.698  xFull 0.722  tok/s 168  KV 20.79G state 50M peak 25.1G  calls 8 lanes 56  n=5
+  seq              p50 52.601 [52.354,55.675] p95 55.034  xFull 0.827  tok/s 152  KV 20.79G state 5M peak 21.6G  calls 32 lanes 32  n=5
+  nat              p50 65.022 [63.203,66.257] p95 66.032  xFull 1.000  tok/s 123  KV 20.79G state 0M peak 21.6G  calls None lanes None  n=5
+
+## huginn B=8 ctx=2048
+  mix13            p50 28.227 [28.094,28.246] p95 28.461  xFull 0.321  tok/s 283  KV 51.72G state 5M peak 53.7G  calls 13 lanes 13  n=5
+  off              p50 41.450 [41.329,41.653] p95 42.380  xFull 0.471  tok/s 193  KV 51.72G state 5M peak 53.7G  calls 8 lanes 56  n=5
+  mix20            p50 41.509 [40.333,41.824] p95 41.849  xFull 0.475  tok/s 193  KV 51.72G state 5M peak 53.7G  calls 20 lanes 20  n=5
+  base             p50 44.870 [43.878,44.930] p95 45.818  xFull 0.511  tok/s 178  KV 51.72G state 21M peak 53.9G  calls 8 lanes 56  n=5
+  N_P              p50 48.276 [48.097,48.545] p95 49.218  xFull 0.550  tok/s 166  KV 51.72G state 50M peak 54.0G  calls 8 lanes 56  n=5
+  N                p50 58.232 [55.856,58.419] p95 59.177  xFull 0.663  tok/s 137  KV 51.72G state 50M peak 54.0G  calls 8 lanes 56  n=5
+  S_ot32           p50 60.680 [58.191,61.025] p95 61.621  xFull 0.691  tok/s 132  KV 51.72G state 50M peak 54.0G  calls 8 lanes 56  n=5
+  l23_s            p50 61.499 [60.627,63.983] p95 63.172  xFull 0.700  tok/s 130  KV 51.72G state 50M peak 54.0G  calls 8 lanes 56  n=5
+  seq              p50 64.777 [64.730,65.328] p95 65.386  xFull 0.741  tok/s 123  KV 51.72G state 5M peak 53.7G  calls 32 lanes 32  n=5
+  nat              p50 87.864 [87.351,88.062] p95 87.939  xFull 1.000  tok/s 91  KV 51.72G state 0M peak 53.6G  calls None lanes None  n=5
+
+## huginn B=32 ctx=512
+  mix13            p50 30.669 [29.863,30.673] p95 31.352  xFull 0.291  tok/s 1043  KV 83.14G state 21M peak 86.4G  calls 13 lanes 13  n=5
+  mix20            p50 44.981 [44.068,45.030] p95 46.052  xFull 0.427  tok/s 711  KV 83.14G state 21M peak 86.4G  calls 20 lanes 20  n=5
+  off              p50 51.222 [50.159,51.432] p95 54.181  xFull 0.487  tok/s 625  KV 83.14G state 21M peak 86.4G  calls 8 lanes 56  n=5
+  base             p50 56.796 [56.009,56.869] p95 59.806  xFull 0.540  tok/s 563  KV 83.14G state 83M peak 87.3G  calls 8 lanes 56  n=5
+  N_P              p50 61.530 [60.208,61.613] p95 64.474  xFull 0.585  tok/s 520  KV 83.14G state 201M peak 92.0G  calls 8 lanes 56  n=5
+  seq              p50 68.008 [66.717,69.532] p95 69.217  xFull 0.660  tok/s 471  KV 83.14G state 21M peak 86.4G  calls 32 lanes 32  n=5
+  N                p50 74.994 [74.690,75.182] p95 78.020  xFull 0.712  tok/s 427  KV 83.14G state 201M peak 95.0G  calls 8 lanes 56  n=5
+  S_ot32           p50 75.617 [73.816,75.963] p95 77.555  xFull 0.721  tok/s 423  KV 83.14G state 201M peak 91.3G  calls 8 lanes 56  n=5
+  l23_s            p50 81.514 [79.943,81.627] p95 84.510  xFull 0.773  tok/s 393  KV 83.14G state 201M peak 95.2G  calls 8 lanes 56  n=5
+  nat              p50 105.305 [102.380,105.666] p95 105.460  xFull 1.000  tok/s 304  KV 83.14G state 0M peak 86.1G  calls None lanes None  n=5
+
+## huginn B=32 ctx=2048
+  mix13            OOM (5 processes)
+  seq              OOM (5 processes)
+  l23_s            OOM (5 processes)
+  mix20            OOM (5 processes)
+  N_P              OOM (5 processes)
+  S_ot32           OOM (5 processes)
+  base             OOM (5 processes)
+  nat              OOM (5 processes)
+  N                OOM (5 processes)
+  off              OOM (5 processes)
+
+## ouro14t B=1 ctx=512
+  off              p50 8.992 [8.871,9.032] p95 9.014  xFull 0.436  tok/s 111  KV 0.76G state 0M peak 0.8G  calls 2 lanes 4  n=5
+  base             p50 9.204 [9.065,9.261] p95 9.221  xFull 0.447  tok/s 109  KV 0.76G state 1M peak 0.8G  calls 2 lanes 4  n=5
+  N_P              p50 10.071 [9.916,10.119] p95 10.093  xFull 0.488  tok/s 99  KV 0.76G state 1M peak 0.8G  calls 2 lanes 4  n=5
+  S_ne128          p50 10.128 [9.970,10.176] p95 10.151  xFull 0.491  tok/s 99  KV 0.76G state 1M peak 1.6G  calls 2 lanes 4  n=5
+  N                p50 10.133 [9.985,10.194] p95 10.152  xFull 0.492  tok/s 99  KV 0.76G state 1M peak 1.6G  calls 2 lanes 4  n=5
+  c_x              p50 10.696 [10.512,10.744] p95 10.722  xFull 0.518  tok/s 93  KV 0.76G state 1M peak 1.7G  calls 2 lanes 4  n=5
+  G1d3             p50 11.057 [10.937,11.108] p95 11.079  xFull 0.537  tok/s 90  KV 0.76G state 1M peak 1.0G  calls 2 lanes 4  n=5
+  p013             p50 11.793 [11.548,11.808] p95 11.816  xFull 0.570  tok/s 85  KV 0.76G state 0M peak 0.8G  calls 3 lanes 3  n=5
+  seq              p50 15.684 [15.364,15.720] p95 15.713  xFull 0.758  tok/s 64  KV 0.76G state 0M peak 0.8G  calls 4 lanes 4  n=5
+  nat              p50 20.580 [20.293,20.724] p95 20.610  xFull 1.000  tok/s 49  KV 0.76G state 0M peak 0.8G  calls None lanes None  n=5
+
+## ouro14t B=1 ctx=2048
+  off              p50 9.526 [9.396,9.556] p95 9.547  xFull 0.338  tok/s 105  KV 1.88G state 0M peak 2.0G  calls 2 lanes 4  n=5
+  base             p50 9.750 [9.598,9.770] p95 9.786  xFull 0.345  tok/s 103  KV 1.88G state 1M peak 2.0G  calls 2 lanes 4  n=5
+  N_P              p50 10.610 [10.475,10.646] p95 10.632  xFull 0.376  tok/s 94  KV 1.88G state 1M peak 2.0G  calls 2 lanes 4  n=5
+  S_ne128          p50 10.680 [10.533,10.705] p95 10.701  xFull 0.379  tok/s 94  KV 1.88G state 1M peak 2.0G  calls 2 lanes 4  n=5
+  N                p50 10.691 [10.545,10.725] p95 10.723  xFull 0.379  tok/s 94  KV 1.88G state 1M peak 2.0G  calls 2 lanes 4  n=5
+  c_x              p50 11.239 [11.070,11.261] p95 11.274  xFull 0.398  tok/s 89  KV 1.88G state 1M peak 2.0G  calls 2 lanes 4  n=5
+  G1d3             p50 11.616 [11.437,11.640] p95 11.648  xFull 0.411  tok/s 86  KV 1.88G state 1M peak 2.0G  calls 2 lanes 4  n=5
+  p013             p50 11.957 [10.745,12.231] p95 12.177  xFull 0.431  tok/s 84  KV 1.88G state 0M peak 2.0G  calls 3 lanes 3  n=5
+  seq              p50 15.890 [14.238,16.257] p95 16.198  xFull 0.575  tok/s 63  KV 1.88G state 0M peak 2.0G  calls 4 lanes 4  n=5
+  nat              p50 28.245 [25.856,28.280] p95 28.278  xFull 1.000  tok/s 35  KV 1.88G state 0M peak 2.0G  calls None lanes None  n=5
+
+## ouro14t B=8 ctx=512
+  off              p50 10.749 [10.743,10.873] p95 10.856  xFull 0.357  tok/s 744  KV 6.05G state 0M peak 6.2G  calls 2 lanes 4  n=5
+  base             p50 10.995 [10.977,11.121] p95 11.099  xFull 0.366  tok/s 728  KV 6.05G state 4M peak 6.3G  calls 2 lanes 4  n=5
+  N_P              p50 12.220 [12.172,12.289] p95 12.323  xFull 0.407  tok/s 655  KV 6.05G state 6M peak 7.0G  calls 2 lanes 4  n=5
+  N                p50 12.259 [12.245,12.365] p95 12.369  xFull 0.408  tok/s 653  KV 6.05G state 6M peak 7.0G  calls 2 lanes 4  n=5
+  S_ne128          p50 12.280 [12.221,12.336] p95 12.388  xFull 0.408  tok/s 651  KV 6.05G state 6M peak 6.3G  calls 2 lanes 4  n=5
+  c_x              p50 12.965 [12.913,13.042] p95 13.072  xFull 0.431  tok/s 617  KV 6.05G state 6M peak 7.1G  calls 2 lanes 4  n=5
+  G1d3             p50 13.419 [13.403,13.527] p95 13.545  xFull 0.446  tok/s 596  KV 6.05G state 6M peak 6.4G  calls 2 lanes 4  n=5
+  p013             p50 14.038 [13.985,14.133] p95 14.117  xFull 0.466  tok/s 570  KV 6.05G state 0M peak 6.2G  calls 3 lanes 3  n=5
+  seq              p50 18.673 [18.623,18.800] p95 18.787  xFull 0.621  tok/s 428  KV 6.05G state 0M peak 6.2G  calls 4 lanes 4  n=5
+  nat              p50 30.104 [30.045,30.122] p95 30.139  xFull 1.000  tok/s 266  KV 6.05G state 0M peak 6.3G  calls None lanes None  n=5
+
+## ouro14t B=8 ctx=2048
+  off              p50 13.348 [12.255,13.457] p95 13.389  xFull 0.286  tok/s 599  KV 15.05G state 0M peak 15.4G  calls 2 lanes 4  n=5
+  base             p50 13.623 [13.614,13.728] p95 13.666  xFull 0.292  tok/s 587  KV 15.05G state 4M peak 15.4G  calls 2 lanes 4  n=5
+  N_P              p50 14.828 [14.788,14.897] p95 14.878  xFull 0.317  tok/s 540  KV 15.05G state 6M peak 15.4G  calls 2 lanes 4  n=5
+  S_ne128          p50 14.879 [14.852,14.962] p95 14.919  xFull 0.318  tok/s 538  KV 15.05G state 6M peak 15.4G  calls 2 lanes 4  n=5
+  N                p50 14.879 [13.599,14.979] p95 14.909  xFull 0.318  tok/s 538  KV 15.05G state 6M peak 15.4G  calls 2 lanes 4  n=5
+  c_x              p50 15.556 [15.544,15.620] p95 15.597  xFull 0.332  tok/s 514  KV 15.05G state 6M peak 15.4G  calls 2 lanes 4  n=5
+  p013             p50 15.960 [15.944,16.045] p95 15.991  xFull 0.341  tok/s 501  KV 15.05G state 0M peak 15.4G  calls 3 lanes 3  n=5
+  G1d3             p50 16.059 [16.036,16.130] p95 16.097  xFull 0.343  tok/s 498  KV 15.05G state 6M peak 15.4G  calls 2 lanes 4  n=5
+  seq              p50 21.226 [21.195,21.343] p95 21.262  xFull 0.454  tok/s 377  KV 15.05G state 0M peak 15.4G  calls 4 lanes 4  n=5
+  nat              p50 46.789 [44.634,46.984] p95 46.840  xFull 1.000  tok/s 171  KV 15.05G state 0M peak 15.5G  calls None lanes None  n=5
+
+## ouro14t B=32 ctx=512
+  off              p50 14.220 [13.616,14.301] p95 14.731  xFull 0.237  tok/s 2250  KV 24.19G state 1M peak 24.8G  calls 2 lanes 4  n=5
+  base             p50 14.507 [14.493,14.586] p95 15.005  xFull 0.242  tok/s 2206  KV 24.19G state 17M peak 24.8G  calls 2 lanes 4  n=5
+  N_P              p50 15.967 [14.737,16.078] p95 16.469  xFull 0.266  tok/s 2004  KV 24.19G state 26M peak 25.6G  calls 2 lanes 4  n=5
+  N                p50 16.021 [16.007,16.152] p95 16.532  xFull 0.267  tok/s 1997  KV 24.19G state 26M peak 25.6G  calls 2 lanes 4  n=5
+  S_ne128          p50 16.047 [16.010,16.128] p95 16.548  xFull 0.267  tok/s 1994  KV 24.19G state 26M peak 24.9G  calls 2 lanes 4  n=5
+  c_x              p50 16.600 [15.903,16.818] p95 17.193  xFull 0.280  tok/s 1928  KV 24.19G state 26M peak 25.7G  calls 2 lanes 4  n=5
+  p013             p50 17.250 [16.943,17.382] p95 17.609  xFull 0.288  tok/s 1855  KV 24.19G state 1M peak 24.8G  calls 3 lanes 3  n=5
+  G1d3             p50 17.351 [17.331,17.513] p95 17.854  xFull 0.289  tok/s 1844  KV 24.19G state 26M peak 25.8G  calls 2 lanes 4  n=5
+  seq              p50 22.881 [22.808,22.990] p95 23.394  xFull 0.382  tok/s 1399  KV 24.19G state 1M peak 24.8G  calls 4 lanes 4  n=5
+  nat              p50 60.019 [57.878,60.179] p95 60.062  xFull 1.000  tok/s 533  KV 24.19G state 0M peak 25.0G  calls None lanes None  n=5
+
+## ouro14t B=32 ctx=2048
+  off              p50 23.200 [23.167,23.260] p95 23.669  xFull 0.197  tok/s 1379  KV 60.19G state 1M peak 61.5G  calls 2 lanes 4  n=5
+  base             p50 23.499 [22.357,23.568] p95 23.972  xFull 0.196  tok/s 1362  KV 60.19G state 17M peak 61.6G  calls 2 lanes 4  n=5
+  p013             p50 23.983 [22.459,24.003] p95 24.355  xFull 0.200  tok/s 1334  KV 60.19G state 1M peak 61.5G  calls 3 lanes 3  n=5
+  N_P              p50 24.937 [24.872,24.977] p95 25.417  xFull 0.212  tok/s 1283  KV 60.19G state 26M peak 61.6G  calls 2 lanes 4  n=5
+  S_ne128          p50 25.009 [24.992,25.055] p95 25.467  xFull 0.212  tok/s 1280  KV 60.19G state 26M peak 61.6G  calls 2 lanes 4  n=5
+  N                p50 25.016 [23.822,25.047] p95 25.488  xFull 0.209  tok/s 1279  KV 60.19G state 26M peak 61.6G  calls 2 lanes 4  n=5
+  c_x              p50 25.815 [25.794,25.860] p95 26.282  xFull 0.219  tok/s 1240  KV 60.19G state 26M peak 61.6G  calls 2 lanes 4  n=5
+  G1d3             p50 26.219 [25.219,26.345] p95 26.670  xFull 0.218  tok/s 1220  KV 60.19G state 26M peak 61.6G  calls 2 lanes 4  n=5
+  seq              p50 31.883 [29.765,32.018] p95 32.353  xFull 0.267  tok/s 1004  KV 60.19G state 1M peak 61.5G  calls 4 lanes 4  n=5
+  nat              p50 117.938 [117.721,120.133] p95 119.991  xFull 1.000  tok/s 271  KV 60.19G state 0M peak 62.1G  calls None lanes None  n=5
+
+## ouro26t B=1 ctx=512
+  off              p50 17.566 [17.518,17.578] p95 17.600  xFull 0.432  tok/s 57  KV 1.51G state 0M peak 1.6G  calls 2 lanes 4  n=5
+  base             p50 19.679 [17.229,19.716] p95 19.726  xFull 0.485  tok/s 51  KV 1.51G state 1M peak 1.6G  calls 2 lanes 4  n=5
+  S_ne128h         p50 20.436 [18.021,20.536] p95 20.528  xFull 0.504  tok/s 49  KV 1.51G state 1M peak 2.5G  calls 2 lanes 4  n=5
+  N_P              p50 20.471 [17.948,20.546] p95 20.523  xFull 0.504  tok/s 49  KV 1.51G state 1M peak 2.4G  calls 2 lanes 4  n=5
+  N                p50 20.568 [20.433,20.620] p95 20.610  xFull 0.507  tok/s 49  KV 1.51G state 1M peak 2.5G  calls 2 lanes 4  n=5
+  G1px             p50 21.194 [21.064,21.255] p95 21.241  xFull 0.522  tok/s 47  KV 1.51G state 1M peak 1.7G  calls 2 lanes 4  n=5
+  p013             p50 22.880 [22.813,22.960] p95 22.908  xFull 0.563  tok/s 44  KV 1.51G state 0M peak 1.6G  calls 3 lanes 3  n=5
+  seq              p50 30.421 [26.656,30.537] p95 30.503  xFull 0.750  tok/s 33  KV 1.51G state 0M peak 1.6G  calls 4 lanes 4  n=5
+  nat              p50 40.587 [36.493,40.637] p95 40.632  xFull 1.000  tok/s 25  KV 1.51G state 0M peak 1.6G  calls None lanes None  n=5
+
+## ouro26t B=1 ctx=2048
+  off              p50 18.594 [18.585,18.678] p95 18.630  xFull 0.336  tok/s 54  KV 3.76G state 0M peak 3.8G  calls 2 lanes 4  n=5
+  base             p50 20.749 [20.723,20.795] p95 20.776  xFull 0.374  tok/s 48  KV 3.76G state 1M peak 3.8G  calls 2 lanes 4  n=5
+  N_P              p50 21.503 [21.501,21.525] p95 21.540  xFull 0.388  tok/s 47  KV 3.76G state 1M peak 3.9G  calls 2 lanes 4  n=5
+  N                p50 21.590 [19.034,21.606] p95 21.622  xFull 0.389  tok/s 46  KV 3.76G state 1M peak 3.9G  calls 2 lanes 4  n=5
+  S_ne128h         p50 21.594 [21.567,21.596] p95 21.629  xFull 0.389  tok/s 46  KV 3.76G state 1M peak 3.9G  calls 2 lanes 4  n=5
+  G1px             p50 22.236 [22.206,22.241] p95 22.268  xFull 0.401  tok/s 45  KV 3.76G state 1M peak 3.9G  calls 2 lanes 4  n=5
+  p013             p50 23.666 [20.814,23.705] p95 23.703  xFull 0.426  tok/s 42  KV 3.76G state 0M peak 3.8G  calls 3 lanes 3  n=5
+  seq              p50 31.526 [27.710,31.600] p95 31.596  xFull 0.569  tok/s 32  KV 3.76G state 0M peak 3.8G  calls 4 lanes 4  n=5
+  nat              p50 55.390 [51.376,55.661] p95 55.622  xFull 1.000  tok/s 18  KV 3.76G state 0M peak 3.9G  calls None lanes None  n=5
+
+## ouro26t B=8 ctx=512
+  off              p50 21.276 [21.273,21.299] p95 21.507  xFull 0.356  tok/s 376  KV 12.09G state 0M peak 12.3G  calls 2 lanes 4  n=5
+  base             p50 23.727 [21.231,23.816] p95 23.927  xFull 0.397  tok/s 337  KV 12.09G state 4M peak 12.4G  calls 2 lanes 4  n=5
+  N_P              p50 24.824 [24.075,24.850] p95 25.047  xFull 0.415  tok/s 322  KV 12.09G state 6M peak 13.1G  calls 2 lanes 4  n=5
+  N                p50 24.845 [22.581,24.926] p95 25.070  xFull 0.415  tok/s 322  KV 12.09G state 6M peak 13.2G  calls 2 lanes 4  n=5
+  S_ne128h         p50 24.871 [22.349,24.928] p95 25.102  xFull 0.416  tok/s 322  KV 12.09G state 6M peak 13.2G  calls 2 lanes 4  n=5
+  G1px             p50 25.715 [23.118,25.751] p95 25.919  xFull 0.430  tok/s 311  KV 12.09G state 6M peak 13.2G  calls 2 lanes 4  n=5
+  p013             p50 27.743 [24.730,27.888] p95 27.894  xFull 0.464  tok/s 288  KV 12.09G state 0M peak 12.3G  calls 3 lanes 3  n=5
+  seq              p50 36.933 [36.877,37.089] p95 37.143  xFull 0.617  tok/s 217  KV 12.09G state 0M peak 12.3G  calls 4 lanes 4  n=5
+  nat              p50 59.802 [59.792,59.845] p95 59.891  xFull 1.000  tok/s 134  KV 12.09G state 0M peak 12.3G  calls None lanes None  n=5
+
+## ouro26t B=8 ctx=2048
+  off              p50 26.506 [26.497,26.531] p95 26.580  xFull 0.297  tok/s 302  KV 30.09G state 0M peak 30.5G  calls 2 lanes 4  n=5
+  base             p50 29.013 [28.963,29.062] p95 29.106  xFull 0.325  tok/s 276  KV 30.09G state 4M peak 30.5G  calls 2 lanes 4  n=5
+  N_P              p50 30.000 [27.404,30.034] p95 30.081  xFull 0.321  tok/s 267  KV 30.09G state 6M peak 30.6G  calls 2 lanes 4  n=5
+  N                p50 30.073 [27.503,30.123] p95 30.132  xFull 0.322  tok/s 266  KV 30.09G state 6M peak 30.6G  calls 2 lanes 4  n=5
+  S_ne128h         p50 30.151 [30.129,30.182] p95 30.240  xFull 0.338  tok/s 265  KV 30.09G state 6M peak 30.6G  calls 2 lanes 4  n=5
+  G1px             p50 30.903 [30.885,30.931] p95 31.008  xFull 0.347  tok/s 259  KV 30.09G state 6M peak 30.6G  calls 2 lanes 4  n=5
+  p013             p50 31.631 [28.586,31.652] p95 31.693  xFull 0.338  tok/s 253  KV 30.09G state 0M peak 30.5G  calls 3 lanes 3  n=5
+  seq              p50 42.151 [42.088,42.182] p95 42.214  xFull 0.473  tok/s 190  KV 30.09G state 0M peak 30.5G  calls 4 lanes 4  n=5
+  nat              p50 89.187 [89.056,93.551] p95 93.544  xFull 1.000  tok/s 90  KV 30.09G state 0M peak 30.6G  calls None lanes None  n=5
+
+## ouro26t B=32 ctx=512
+  off              p50 28.210 [28.101,28.340] p95 29.203  xFull 0.243  tok/s 1134  KV 48.38G state 1M peak 49.1G  calls 2 lanes 4  n=5
+  base             p50 31.002 [30.677,31.200] p95 31.994  xFull 0.268  tok/s 1032  KV 48.38G state 17M peak 49.3G  calls 2 lanes 4  n=5
+  N_P              p50 32.339 [32.030,32.378] p95 33.345  xFull 0.277  tok/s 990  KV 48.38G state 26M peak 50.1G  calls 2 lanes 4  n=5
+  N                p50 32.500 [32.435,32.754] p95 33.484  xFull 0.281  tok/s 985  KV 48.38G state 26M peak 50.1G  calls 2 lanes 4  n=5
+  S_ne128h         p50 32.504 [30.928,32.561] p95 33.508  xFull 0.281  tok/s 984  KV 48.38G state 26M peak 49.5G  calls 2 lanes 4  n=5
+  G1px             p50 33.415 [33.388,33.593] p95 34.409  xFull 0.289  tok/s 958  KV 48.38G state 26M peak 50.1G  calls 2 lanes 4  n=5
+  p013             p50 34.068 [31.698,34.200] p95 34.802  xFull 0.292  tok/s 939  KV 48.38G state 1M peak 49.1G  calls 3 lanes 3  n=5
+  seq              p50 41.883 [41.332,45.442] p95 44.820  xFull 0.358  tok/s 764  KV 48.38G state 1M peak 49.0G  calls 4 lanes 4  n=5
+  nat              p50 115.512 [115.452,120.150] p95 119.781  xFull 1.000  tok/s 277  KV 48.38G state 0M peak 49.2G  calls None lanes None  n=5
+
+## ouro26t B=32 ctx=2048
+  off              p50 46.213 [44.767,46.227] p95 47.129  xFull 0.193  tok/s 692  KV 120.38G state 1M peak 121.8G  calls 2 lanes 4  n=5
+  p013             p50 47.629 [45.179,47.911] p95 48.351  xFull 0.202  tok/s 672  KV 120.38G state 1M peak 121.8G  calls 3 lanes 3  n=5
+  base             p50 48.926 [46.631,49.092] p95 49.824  xFull 0.205  tok/s 654  KV 120.38G state 17M peak 122.0G  calls 2 lanes 4  n=5
+  N_P              p50 50.362 [48.005,50.380] p95 51.290  xFull 0.211  tok/s 635  KV 120.38G state 26M peak 122.2G  calls 2 lanes 4  n=5
+  N                p50 50.466 [50.407,50.499] p95 51.405  xFull 0.214  tok/s 634  KV 120.38G state 26M peak 122.2G  calls 2 lanes 4  n=5
+  S_ne128h         p50 50.514 [48.775,50.557] p95 51.457  xFull 0.214  tok/s 633  KV 120.38G state 26M peak 122.2G  calls 2 lanes 4  n=5
+  G1px             p50 51.404 [51.193,51.449] p95 52.316  xFull 0.218  tok/s 623  KV 120.38G state 26M peak 122.2G  calls 2 lanes 4  n=5
+  seq              p50 59.323 [59.154,63.477] p95 62.347  xFull 0.251  tok/s 539  KV 120.38G state 1M peak 121.8G  calls 4 lanes 4  n=5
+  nat              p50 235.746 [235.107,239.159] p95 239.145  xFull 1.000  tok/s 136  KV 120.38G state 0M peak 122.3G  calls None lanes None  n=5
