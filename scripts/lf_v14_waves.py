@@ -79,5 +79,23 @@ if w == "c26":      # second round on 2.6B: without dl:.25 general text gains an
     m = "ouro26t"; H = lambda l: B13[m].replace("fl=G1px", f"fl=O_{l}"); n = NX(H("ex")); q = lambda b, k, gk=1, gv=1, x="": key(b, f"kq={k}+{gk}+{gv}{x}")  # noqa
     M[m] = dict(arms=dict(B13=B13[m], H=H("ex"), H1=H("ex1"), Hno=n, H1no=NX(H("ex1")), Hdl12=key(H("ex"), "", k="dl:.125"), Hd2=q(n, "kvl21024", x=":kd=2"), Hd2h=q(n, "kvl21024", .5, .5, ":kd=2"), Hh=q(n, "kvl21024", .5, .5), HV=q(n, "kvl21024", 0, 1), HK=q(n, "kvl21024", 1, 0), Hdl_d2h=q(H("ex"), "kvl21024", .5, .5, ":kd=2"),
                             H1d2=q(NX(H("ex1")), "kvl21024", x=":kd=2"), Hd2_M16=q(n, "kvl21024", x=":kd=2").replace("M=32", "M=16"), Hd2_cg75=q(n, "kvl21024", x=":kd=2").replace("cg=1+1", "cg=.75"), Hlo=q(n, "kvl21024", x=":kl=0-15")))
+if w in ("s6", "s6r"):      # S6: every on/off combination of the new P, H, K and the selection rule R around B13 on ext. configs/lf_v14/picks.json: model -> {P: [[old, new]..], H: [..], K: {field, add}, R: {add}, extra: {name: string}}
+    J = json.load(open("configs/lf_v14/picks.json")); opt.update(role="ext", n_docs=128)
+
+    def combo(m, bits):
+        b, c = B13[m], J[m]
+        for on, k in zip(bits[:2], "PH"):
+            for o, n in c[k] if on == "1" else []: assert o in b, (m, k, o); b = b.replace(o, n)
+        if bits[2] == "1": b = key(b, c["K"].get("add", ""), k=c["K"].get("field"))
+        return key(b, c["R"]["add"]) if bits[3] == "1" else b
+    for m in J:
+        A = {"B13" if i == 0 else f"x{i:04b}": combo(m, f"{i:04b}") for i in range(16)} if w == "s6" else dict(B13=B13[m])      # bits P H K R
+        A.update(J[m].get("extra", {}) if w == "s6r" else {k: W13[m]["arms"][k] for k in ("seq", "p013", "mix20", "mix13") if k in W13[m]["arms"]}); M[m] = dict(arms=A); d = [k for k in A if list(A.values()).count(A[k]) > 1]; assert not d, (m, "same string twice", d)
+if w == "d26":      # 2.6B with the label-free H of B13 (the extra gain of the excess-loss H is adaptation to the text: it appears on Full as well): which part of dl:.25 protects MATH, and the depth-2 map next to it
+    m = "ouro26t"; k_ = lambda f: key(B13[m], "", k=f); q = lambda b, gk=1, gv=1, x=":kd=2": key(b, f"kq=kvl21024+{gk}+{gv}{x}")  # noqa
+    d3 = k_("dl:.25/d3"); M[m] = dict(arms=dict(B13=B13[m], dl3=d3, dl2=k_("dl:.25/d2"), dlV=k_("dl:.25/V"), dlK=k_("dl:.25/K"), dl3_d2=q(d3), dl3_d2h=q(d3, .5, .5), dl3_d2V=q(d3, 0, 1), dl_d2h=q(B13[m], .5, .5), dl_d2q=q(B13[m], .25, .25), dl_d2V=q(B13[m], 0, .5), dl_h=q(B13[m], .5, .5, ""), dl3_d2lo=q(d3, 1, 1, ":kd=2:kl=0-15"), dl3_d2_M16=q(d3).replace("M=32", "M=16"), Hex_dl3_d2=q(d3).replace("fl=G1px", "fl=O_ex")))
+if w == "d14":      # 1.4B, label-free H of B13: K map x rule x history length
+    m = "ouro14t"; q = lambda k, gk=1, gv=1, x="": key(NX(B13[m]), f"kq={k}+{gk}+{gv}{x}"); S16 = lambda b: b.replace("M=32", "M=16")  # noqa
+    M[m] = dict(arms=dict(B13=B13[m], K1=q("kvl21024"), K1_M16=S16(q("kvl21024")), K1_cg75=q("kvl21024").replace("cg=1+1", "cg=.75"), K1R=q("kvl21024", x=":rt=RHK75"), K1R_M16=S16(q("kvl21024", x=":rt=RHK75")), K2R=q("kvl22048", x=":rt=RHK75"), lo1k=q("kvl21024", x=":kl=0-7"), loR=q("kvl22048", x=":kl=0-7:rt=RHK75"), lo13=q("kvl22048", 1.3, 1.3, ":kl=0-7"), lo11=q("kvl22048", x=":kl=0-11"), K1RK_M16=S16(q("kvl21024", x=":rt=RK75"))))
 assert M, w
 json.dump(dict(opt, models=M), open(f"configs/lf_v14/waves/{w}.json", "w"), indent=1); print(w, {m: len(x["arms"]) for m, x in M.items()})

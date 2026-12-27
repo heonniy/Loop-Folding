@@ -297,7 +297,7 @@ if "klf" in parts:      # z4 = y4 + b(s) BETA orth(z3 - p3) + M phi, b = B [1, s
         for k in a.xfull.split("+")[1:]:
             P1 = got(k); d_ = lambda s: pred(C, s, *P1) - pred(C, s, *P0); x, y = nll(C, lambda s: pred(C, s, *P1)) - n0, nll(C, lambda s: rt(full(s) + d_(s), full(s))) - nf  # noqa
             rep.setdefault("xfull", {})[k] = dict(fold=ci(C, x), full=ci(C, y), fold_minus_full=ci(C, x - y)); print("xfull", k, rep["xfull"][k], flush=True)
-        a.iters = 0
+        os.makedirs("analysis/lf_v14/ouro", exist_ok=True); json.dump(rep, open(f"analysis/lf_v14/ouro/{a.model}{a.out}.json", "w"), indent=0); print("ALLDONE", round(time.time() - t0)); raise SystemExit
     P = [b_, M_, mu_]; hist = []; best = (1e9,); eta, V_ = a.eta, None; tr = (~hold).nonzero()[:, 0]; k0 = ev2(F, HS, *P); print("start hold KL, NLL", k0, flush=True)
     for it in range(a.iters):
         gb = torch.zeros_like(b_); gM = torch.zeros_like(M_) if use_m else None; gm = torch.zeros(H, device="cuda"); per = tr[torch.randperm(len(tr), device="cuda", generator=gen)][:len(tr) // a.sub]
