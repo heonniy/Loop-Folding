@@ -1,0 +1,86 @@
+{
+ "model": "ouro14t",
+ "part": "route",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "route: sk=y:sp=y == the frozen string": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "route: sk alone without any K rewrite changes nothing": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "route: sk moves the projection rewrite dl (first token equal)": [
+   0.0,
+   0.040505,
+   0.070039,
+   0.06487,
+   0.038535,
+   0.041815
+  ],
+  "route: sp alone changes P only (current logits of token 0 equal)": [
+   0.0,
+   0.029011,
+   0.041701,
+   0.041927,
+   0.030862,
+   0.025583
+  ],
+  "route: sk with the delayed lane: token 0 and 1 inputs equal, later logits differ": [
+   0.0,
+   0.089956,
+   0.109706,
+   0.141119,
+   0.160938,
+   0.143142
+  ],
+  "route: lk=0 changes the current output": [
+   0.302757,
+   0.363795,
+   0.325719,
+   0.18716,
+   0.276032,
+   0.407843
+  ],
+  "route: the pending input is s_K=y": 0.0,
+  "route: delayed bank 3 == F_3(s_K=y) alone": 3.461359483480919e-07,
+  "route: the pending input is s_K=z": 0.0,
+  "route: delayed bank 3 == F_3(s_K=z) alone": 3.830683681371738e-07,
+  "route: delayed rewrite == immediate rewrite of the same input (probabilities)": [
+   4.291534423828125e-06,
+   1.8343329429626465e-05,
+   5.1081180572509766e-05,
+   1.4081597328186035e-05,
+   3.084540367126465e-06,
+   4.842877388000488e-06,
+   5.364418029785156e-06,
+   1.7344951629638672e-05
+  ],
+  "route: computed and dropped lane leaves P inputs and logits": 9.245335240848362e-05,
+  "kq: the map has an entry for a depth that needs none": [
+   [
+    2,
+    3
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "kq: current logits untouched": 0.0,
+  "kq: other depths and layers untouched": 0.0,
+  "nb: neighbour response == per request least squares": 5.157266971229336e-06,
+  "kq: K, V == dense recomputation": 2.815193056449061e-07
+ },
+ "sec": 33.98370361328125
+}

@@ -4,7 +4,8 @@ import argparse, glob, json, os, sys, time
 import numpy as np, torch
 from lf_v7_roll import setup, get_docs, RAW
 from loopfold import lf_v14_docs, corrop_v3 as V
-from loopfold.lf_v14_rig import NBMU, coef, neigh, scalars, SCAL
+from loopfold.lf_v14_rig import NBMU, coef, neigh
+from loopfold.lf_v13_rig import scalars, SCAL
 from loopfold.lf_v11_rig import low
 ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", default="N"); ap.add_argument("--n", type=int, default=512); ap.add_argument("--parts", default="path,dir,obj,info,state"); ap.add_argument("--save", default=""); [ap.add_argument("--" + k, type=type(d), default=d) for k, d in (("iters", 40), ("rf", 0), ("gate", 0), ("repl", 0), ("direct", 0), ("loss", "kl"), ("eta", 1.), ("mom", .8), ("sub", 2), ("terms", "bm"), ("map", "G1"), ("lam", "1."))]; ap.add_argument("--fe2", default=""); ap.add_argument("--conf", type=int, default=0); ap.add_argument("--feats", default="d+e1+u"); ap.add_argument("--obj", default="nll,64,.1"); ap.add_argument("--out", default=""); a = ap.parse_args(); parts = a.parts.split(",")
 lf_v14_docs.install(); spec, md, tok = setup(a.model, "bf16"); LM = md.lm_head.weight.detach().float(); del md.model.layers; torch.cuda.empty_cache(); SV = "lf_v14" if os.path.isdir(f"{RAW}/lf_v14/prof/{a.model}/{a.tag}") else "lf_v13"; PR = f"{RAW}/{SV}/prof/{a.model}/{a.tag}"; rep = {}; t0 = time.time(); BETA = dict(ouro14t=.25, ouro26t=.5)[a.model]      # lf_v13 traces: same fit / cal documents, frozen lf_v13 split
@@ -446,7 +447,7 @@ if "state" in parts:      # S5: one state, every action's REAL loss; what can be
     # state dependent coefficients of the same directions: tau_k = -g . U_k regressed on p_k [1, s~]
     V_, U_ = w["V"], w["U"]; X2 = torch.zeros(r, 1 + len(SCAL), 1 + len(SCAL), device="cuda", dtype=torch.float64); XY = torch.zeros(r, 1 + len(SCAL), device="cuda", dtype=torch.float64)
     for s in ch(F.N): p_ = (f.phi(F, s)) @ V_; b_ = basis["ridge"](sca(F, s, None, f, 0.)); q = p_[:, :, None] * b_[:, None]; t_ = (-grad(F, lambda c: z4(F, c), s, on) - w["mu"]) @ U_; X2 += torch.einsum("n,nki,nkj->kij", F.w[s], q, q).double(); XY += torch.einsum("n,nki,nk->ki", F.w[s], q, t_).double()
-    tr_ = X2.diagonal(dim1=1, dim2=2).mean(-1); co = torch.linalg.solve(X2 + .1 * tr_[:, None, None] * torch.eye(1 + len(SCAL), device="cuda", dtype=torch.float64), XY).float(); wS = dict(w, S=(co[:, 1:] / co[:, :1]).clamp(-1, 1), sm=sm, ss=ss); from loopfold.lf_v14_rig import apply_map
+    tr_ = X2.diagonal(dim1=1, dim2=2).mean(-1); co = torch.linalg.solve(X2 + .1 * tr_[:, None, None] * torch.eye(1 + len(SCAL), device="cuda", dtype=torch.float64), XY).float(); wS = dict(w, S=(co[:, 1:] / co[:, :1]).clamp(-1, 1), sm=sm, ss=ss); from loopfold.lf_v13_rig import apply_map
     dS = lambda o, s: apply_map(wS, [feat(o, k, s) for k in f.fe], sca(o, s, None, f, 0.)); show("state", "fixed coefficients", lambda s: rt(z4(C, s) + gk * ev(f, w, C, s), z4(C, s))); g2, _ = line(z4, dS, mult=mult, neg=False, G=(0, .125, .25, .5, 1., 2., 4.)); show("state", "coefficients x (1 + S s)", lambda s: rt(z4(C, s) + g2 * mult * dS(C, s), z4(C, s)), dict(gain=g2))
     if a.save: sv = lambda q, k: {**{n: (v.cpu() if torch.is_tensor(v) else v) for n, v in q.items()}, "U": (q["U"] * k).cpu(), "mu": (q["mu"] * k).cpu()}; torch.save({"N": {"1.2": sv(w, gk)}}, f"{RAW}/lf_v14/coef/{a.model}/{a.save}.pt"); torch.save({"N": {"1.2": sv(wS, g2 * mult)}}, f"{RAW}/lf_v14/coef/{a.model}/{a.save}S.pt"); print("saved", a.save)  # noqa
 os.makedirs("analysis/lf_v14/ouro", exist_ok=True); json.dump(rep, open(f"analysis/lf_v14/ouro/{a.model}{a.out}.json", "w"), indent=0)

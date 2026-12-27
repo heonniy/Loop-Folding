@@ -64,5 +64,8 @@ if w == "h2":      # S2: neighbour response as an observable. md names the C2 th
     c = B13["ouro14t"]; g = N["ouro26t"]; n2 = "md=C2_R11024nb2+1"
     M["ouro14t"] = dict(arms=dict(B13=c, G2n=c.replace("fl=G1d3", "fl=G2n"), G2m=c.replace("md=C2_R11024+1", n2).replace("fl=G1d3", "fl=G2m"), G2mn=c.replace("md=C2_R11024+1", n2).replace("fl=G1d3", "fl=G2mn"), G2x=c.replace("md=C2_R11024+1:", "").replace("fl=G1d3", "fl=G2x")))
     c = B13["ouro26t"]; M["ouro26t"] = dict(arms=dict(B13=c, G1p=c.replace("fl=G1px", "md=C2_R11024+1:fl=G1p"), G2xn=c.replace("fl=G1px", "fl=G2xn"), G2pn=c.replace("fl=G1px", n2 + ":fl=G2pn"), G2pm=c.replace("fl=G1px", n2 + ":fl=G2pm")))
+if w in ("r1", "r1b"):      # S4 Ouro: corrections of H and of K only where the rule fires. partner = the same maps everywhere (A1). sh / rnd / per spend the same share without the observables; the share is set on fit documents
+    m = "ouro14t" if w == "r1" else "ouro26t"; c = key(NX(B13[m]), "kq=kvl21024+1+1"); r = lambda k, v="": key(c, f"rt={k}{v}")  # noqa
+    M[m] = dict(arms=dict(B13=B13[m], A1=c, **{k: r(k) for k in ("RHK25", "RHK50", "RHK75", "RK25", "RK50", "RK75", "RH50", "RH75")}, **{f"{k}_{v}": r(k, f":rv={v}") for k in ("RHK50", "RK50") for v in ("sh", "rnd", "per")}))
 assert M, w
 json.dump(dict(opt, models=M), open(f"configs/lf_v14/waves/{w}.json", "w"), indent=1); print(w, {m: len(x["arms"]) for m, x in M.items()})

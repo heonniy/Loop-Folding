@@ -1,0 +1,1 @@
+SKIPPED ouro26t: B13 missing in ['nat', 'sol']
