@@ -37,15 +37,17 @@ while True:
     for k, r in list(run.items()):
         rc = r["p"].poll()
         if rc is not None: s = get(*k); s.update(status="done" if rc == 0 else "failed", rc=rc, ended=time.time()); put(*k, s); log(k[0], f"{k[1]} -> {s['status']} rc={rc}"); del run[k]
-    W = sorted(glob.glob(f"{Q}/*/go"), key=os.path.getmtime); U, o = used(), held(); M = {k: sum(o.get(q, 0) for q in tree(r["p"].pid)) for k, r in run.items()}; free = {g: 139 - U[g] - sum(max(0, r["mem"] - M[k]) for k, r in run.items() if r["g"] == g) for g in G}; nj = {g: sum(r["g"] == g for r in run.values()) for g in G}; solo = {r["g"] for r in run.values() if r["solo"]}
+    try: TXT = {g: open(g).read().split("\n") for g in sorted(glob.glob(f"{Q}/*/go"), key=os.path.getmtime)}      # one consistent copy per round: a list withdrawn meanwhile must not stop the scheduler
+    except FileNotFoundError: time.sleep(1); continue
+    W = list(TXT); U, o = used(), held(); M = {k: sum(o.get(q, 0) for q in tree(r["p"].pid)) for k, r in run.items()}; free = {g: 139 - U[g] - sum(max(0, r["mem"] - M[k]) for k, r in run.items() if r["g"] == g) for g in G}; nj = {g: sum(r["g"] == g for r in run.values()) for g in G}; solo = {r["g"] for r in run.values() if r["solo"]}
     for go in W:      # jobs left by an earlier scheduler keep their reservation
-        for j in map(json.loads, filter(str.strip, open(go))):
+        for j in map(json.loads, filter(str.strip, TXT[go])):
             q = get(go.split("/")[-2], j["name"])
             if q["status"] == "orphan" and q["gpu"] in free: free[q["gpu"]] -= max(0, j.get("mem", 60) - sum(o.get(x, 0) for x in tree(q["pid"]))); nj[q["gpu"]] += 1
     held_ = {}      # GPUs kept free for a job of an earlier wave that does not fit yet (at most 1)
     for wi, go in enumerate(W):
-        w = go.split("/")[-2]; J = [json.loads(l) for l in open(go) if l.strip()]; S = {j["name"]: get(w, j["name"]) for j in J}; left = [j for j in J if S[j["name"]]["status"] not in ("done", "orphan") and (w, j["name"]) not in run and S[j["name"]].get("attempts", 0) < 3]
-        if not left and not any(k[0] == w for k in run) and not any(s["status"] == "orphan" for s in S.values()): bad = [n for n, s in S.items() if s["status"] != "done"]; log(w, f"queue finished; not done: {bad}"); os.replace(go, go + ".fin"); continue
+        w = go.split("/")[-2]; J = [json.loads(l) for l in TXT[go] if l.strip()]; S = {j["name"]: get(w, j["name"]) for j in J}; left = [j for j in J if S[j["name"]]["status"] not in ("done", "orphan") and (w, j["name"]) not in run and S[j["name"]].get("attempts", 0) < 3]
+        if not left and not any(k[0] == w for k in run) and not any(s["status"] == "orphan" for s in S.values()): bad = [n for n, s in S.items() if s["status"] != "done"]; log(w, f"queue finished; not done: {bad}"); os.path.exists(go) and os.replace(go, go + ".fin"); continue
         for j in left:
             m = j.get("mem", 60); so = bool(j.get("solo")); c = [g for g in G if g not in solo and held_.get(g, wi) >= wi and nj[g] < a.per and free[g] >= m and (not so or (nj[g] == 0 and U[g] < 1))]
             if not c:
