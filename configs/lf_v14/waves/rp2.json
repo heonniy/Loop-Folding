@@ -1,0 +1,25 @@
+{
+ "role": "test",
+ "n_docs": 64,
+ "split": "lf_v13",
+ "bd": {
+  "ouro14t": 8,
+  "ouro26t": 8,
+  "huginn": 4
+ },
+ "shard": {
+  "ouro14t": 64,
+  "ouro26t": 32,
+  "huginn": 16
+ },
+ "models": {
+  "ouro14t": {
+   "arms": {
+    "N": "O13|hx:A=ab:a=0:b=.25/d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "N_P": "O13||m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "seq": "path:0,1,2,3||||",
+    "G1d3": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3|m:M=32:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Qrxg:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||"
+   }
+  }
+ }
+}

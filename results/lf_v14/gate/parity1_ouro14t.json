@@ -1,0 +1,10 @@
+{
+ "model": "ouro14t",
+ "part": "parity",
+ "sub": "1/3",
+ "fail": [],
+ "checks": {
+  "lf_v13 == lf_v14 N_P": 0.0
+ },
+ "sec": 19.20348620414734
+}

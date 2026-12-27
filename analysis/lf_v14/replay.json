@@ -1,0 +1,212 @@
+{
+ "ouro14t|nat|G1d3_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|nat|N_P_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|nat|N_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|nat|base_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|nat|seq_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|sol|G1d3_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|sol|N_P_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|sol|N_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|sol|base_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro14t|sol|seq_own": {
+  "docs": 64,
+  "compared": 64,
+  "other_batch": 0,
+  "bit_equal": 64,
+  "max_abs": 0.0
+ },
+ "ouro26t|nat|G1px_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|nat|N_P_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|nat|N_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|nat|base_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|nat|seq_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|sol|G1px_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|sol|N_P_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|sol|N_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|sol|base_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "ouro26t|sol|seq_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|nat|N_P_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|nat|N_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|nat|base_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|nat|l23_s_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|nat|seq_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|sol|N_P_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|sol|N_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|sol|base_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|sol|l23_s_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ },
+ "huginn|sol|seq_own": {
+  "docs": 32,
+  "compared": 32,
+  "other_batch": 0,
+  "bit_equal": 32,
+  "max_abs": 0.0
+ }
+}

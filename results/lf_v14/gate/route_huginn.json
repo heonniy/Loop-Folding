@@ -1,0 +1,27 @@
+{
+ "model": "huginn",
+ "part": "route",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "kq: the map has an entry for a depth that needs none": [
+   [
+    2,
+    18,
+    31,
+    9
+   ],
+   [
+    2,
+    18,
+    31
+   ]
+  ],
+  "kq: current logits untouched": 0.0,
+  "kq: other depths and layers untouched": 0.0,
+  "kq: K, V == dense recomputation": 1.1029060686951198e-07,
+  "hm=none == no map": 0.0,
+  "hm = all lanes == the frozen string": 0.0
+ },
+ "sec": 42.64707326889038
+}
