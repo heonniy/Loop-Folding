@@ -1,6 +1,7 @@
 """lf_v14 dependencies. python scripts/lf_v14_when.py '<wave>:<regex>[,<wave>:<regex>..]' <wave to submit> [HH:MM queue place]
 waits until every job of the listed waves whose name matches has status 'done' (exit 0), then submits the next wave. A job that failed three times stops the chain and is written to when.log; nothing is submitted on partial data."""
 import json, os, re, subprocess, sys, time
+from lf_v14_heal import can  # memory failures are requeued there
 Q = os.environ["LF_RAW"] + "/lf_v14/queue"; dep = [d.split(":", 1) for d in sys.argv[1].split(",")]; w = sys.argv[2]; say = lambda t: open(f"{Q}/when.log", "a").write(time.strftime("%H:%M:%S ") + f"{w}: {t}\n")  # noqa
 
 
@@ -17,7 +18,7 @@ while True:
         for n in J:
             s = st(v, n)
             if s.get("status") != "done": left.append(n)
-            if s.get("status") == "failed" and s.get("attempts", 0) >= 3: bad.append(n)
+            if s.get("status") == "failed" and s.get("attempts", 0) >= 3 and not can(v, n): bad.append(n)
     if bad: say(f"STOPPED, failed: {bad}"); raise SystemExit(1)
     if not left: break
     time.sleep(10)
