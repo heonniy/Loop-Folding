@@ -97,5 +97,8 @@ if w == "d26":      # 2.6B with the label-free H of B13 (the extra gain of the e
 if w == "d14":      # 1.4B, label-free H of B13: K map x rule x history length
     m = "ouro14t"; q = lambda k, gk=1, gv=1, x="": key(NX(B13[m]), f"kq={k}+{gk}+{gv}{x}"); S16 = lambda b: b.replace("M=32", "M=16")  # noqa
     M[m] = dict(arms=dict(B13=B13[m], K1=q("kvl21024"), K1_M16=S16(q("kvl21024")), K1_cg75=q("kvl21024").replace("cg=1+1", "cg=.75"), K1R=q("kvl21024", x=":rt=RHK75"), K1R_M16=S16(q("kvl21024", x=":rt=RHK75")), K2R=q("kvl22048", x=":rt=RHK75"), lo1k=q("kvl21024", x=":kl=0-7"), loR=q("kvl22048", x=":kl=0-7:rt=RHK75"), lo13=q("kvl22048", 1.3, 1.3, ":kl=0-7"), lo11=q("kvl22048", x=":kl=0-11"), K1RK_M16=S16(q("kvl21024", x=":rt=RK75"))))
+if w == "r26":      # S4 on 2.6B behind the K policy of d26 (dl:.25 on depth 3, map on depth 2): the rule against the same maps everywhere, controls of the same share, size and rank of the map
+    m = "ouro26t"; d3 = key(B13[m], "", k="dl:.25/d3"); q = lambda k="kvl21024", g=1, x="": key(d3, f"kq={k}+{g}+{g}:kd=2{x}")  # noqa
+    M[m] = dict(arms=dict(B13=B13[m], A1=q(), **{k: q(x=f":rt={k}") for k in ("RHK50", "RHK75", "RK50", "RK75", "RH75")}, **{f"RK50_{v}": q(x=f":rt=RK50:rv={v}") for v in ("sh", "rnd", "per")}, g13=q(g=1.3), g16=q(g=1.6), r256=q("kvl2256"), q1k=q("kvq1024"), RHK75_M16=q(x=":rt=RHK75").replace("M=32", "M=16")))
 assert M, w
 json.dump(dict(opt, models=M), open(f"configs/lf_v14/waves/{w}.json", "w"), indent=1); print(w, {m: len(x["arms"]) for m, x in M.items()})

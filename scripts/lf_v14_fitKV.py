@@ -82,6 +82,6 @@ for i in DEP:
         for lo in "nk":
             X = gx[lo][:n1] - gm.float()[:, None] * gx[lo][n1][None]; iM = torch.stack([torch.linalg.inv(M @ M) for M in M_["g"]]).float(); Y = torch.einsum("fzlhd,zlhde->fzlhe", sh(X), iM).flatten(1); Ag = g_["XX"][:n1, :n1] - gm[:, None] * gm[None]; Ag = Ag * sc[:, None] * sc[None]; Ag.diagonal().add_(max(lam, .1)); D = -solve(torch.linalg.cholesky(Ag), Y, sc); D *= e2 / float((D * (A0.float() @ D)).double().sum()) ** .5
             for r in map(int, a.ranks.split(",")): V, U = cut(D, M_["g"], r); put(f"g{lo}{r}", V, U, torch.zeros_like(mt))
-    del A, A0, B, Lc, LB, c, q, best, g_; torch.cuda.empty_cache()
+    del A, A0, B, Lc, LB, c, q, best, g_; [globals().pop(n, None) for n in ("gx", "X", "Y", "D", "Ag", "iM", "M_", "B1", "Bl", "TT", "gm")]; torch.cuda.empty_cache()      # the next depth needs the same peak again
 for nm, K in maps.items(): torch.save({"K": K, "meta": dict(vars(a), cfg=m["cfg"], lam={i: rep[i]["lam"] for i in rep})}, f"{COEF14}/{a.model}/{a.save}{nm}.pt")
 os.makedirs("analysis/lf_v14/fit", exist_ok=True); json.dump(rep, open(f"analysis/lf_v14/fit/KV_{a.model}{a.out}.json", "w"), indent=1); print("ALLDONE", sorted(maps), f"mem {torch.cuda.max_memory_allocated() / 2 ** 30:.0f}G")
