@@ -1,0 +1,72 @@
+{
+ "model": "ouro14t",
+ "doc": 1,
+ "step": 67,
+ "p_next": 0.31337815523147583,
+ "p_next_example": 0.31337815523147583,
+ "calls": [
+  {
+   "first_depth": 1,
+   "lanes": 1
+  },
+  {
+   "first_depth": 2,
+   "lanes": 3
+  }
+ ],
+ "pred_err": {
+  "p2": 0.9391124098595944,
+  "p3": 0.8769545822304067
+ },
+ "cos_step": {
+  "p2": 0.35887742042541504
+ },
+ "z3_change": 0.15851080614041493,
+ "z4_change": 0.24347452917853127,
+ "z3_change_abs": 0.10197113841124003,
+ "z4_change_abs": 0.14753689344025214,
+ "K_bank0": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "K_bank1": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "K_bank2": {
+  "layers": [
+   0,
+   7
+  ],
+  "mean_rel": 0.20139054686448268
+ },
+ "K_bank3": {
+  "layers": [
+   0,
+   7
+  ],
+  "mean_rel": 0.19237703622671348
+ },
+ "V_bank0": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "V_bank1": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "V_bank2": {
+  "layers": [
+   0,
+   7
+  ],
+  "mean_rel": 0.41766511522150945
+ },
+ "V_bank3": {
+  "layers": [
+   0,
+   7
+  ],
+  "mean_rel": 0.3964753147520065
+ }
+}

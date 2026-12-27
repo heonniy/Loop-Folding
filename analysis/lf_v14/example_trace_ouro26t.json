@@ -1,0 +1,66 @@
+{
+ "model": "ouro26t",
+ "doc": 1,
+ "step": 1,
+ "p_next": 0.013968735933303833,
+ "p_next_example": 0.013968735933303833,
+ "calls": [
+  {
+   "first_depth": 1,
+   "lanes": 1
+  },
+  {
+   "first_depth": 2,
+   "lanes": 3
+  }
+ ],
+ "pred_err": {
+  "p2": 0.9921802463692817,
+  "p3": 0.8930697580429121
+ },
+ "cos_step": {
+  "p2": 0.15985992550849915
+ },
+ "z3_change": 0.0,
+ "z4_change": 0.23617711511024264,
+ "z3_change_abs": 0.0,
+ "z4_change_abs": 0.18229158644147997,
+ "K_bank0": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "K_bank1": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "K_bank2": {
+  "layers": [
+   0,
+   47
+  ],
+  "mean_rel": 0.22436194141170432
+ },
+ "K_bank3": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "V_bank0": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "V_bank1": {
+  "layers": null,
+  "mean_rel": 0.0
+ },
+ "V_bank2": {
+  "layers": [
+   0,
+   47
+  ],
+  "mean_rel": 0.3976447038236875
+ },
+ "V_bank3": {
+  "layers": null,
+  "mean_rel": 0.0
+ }
+}
