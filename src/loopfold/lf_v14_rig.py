@@ -53,7 +53,12 @@ def neigh(X, Y, d, mu):
     G = torch.einsum("ibh,jbh->bij", DX, DX)
     m = G.shape[-1]
     G = G + mu * G.diagonal(dim1=1, dim2=2).mean(-1)[:, None, None] * torch.eye(m, device=G.device, dtype=G.dtype)
-    c = torch.linalg.solve(G, torch.einsum("ibh,bh->bi", DX, d)[..., None])[..., 0]
+    q = torch.einsum("ibh,bh->bi", DX, d)
+    if m == 2:                                                     # Ouro: written out, because linalg.solve reads its status on the host and cannot be captured into a CUDA graph
+        det = (G[:, 0, 0] * G[:, 1, 1] - G[:, 0, 1] * G[:, 1, 0]).clamp_min(torch.finfo(G.dtype).tiny)
+        c = torch.stack([G[:, 1, 1] * q[:, 0] - G[:, 0, 1] * q[:, 1], G[:, 0, 0] * q[:, 1] - G[:, 1, 0] * q[:, 0]], 1) / det[:, None]
+    else:
+        c = torch.linalg.solve(G, q[..., None])[..., 0]
     return torch.einsum("bi,ibh->bh", c, DY)
 
 

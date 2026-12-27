@@ -16,7 +16,7 @@ for m, z in Z.items():
     assert not set(first) & set(A), m; W[m] = dict(arms=A, pick=z["pick"], pick5=z["pick5"], r_pick=z["r_pick"], r_partner=z["r_partner"], roles=C[m].get("roles", {})); W2[m] = dict(arms=first); L[m] = {**ref, **fr, **full}
     B[m] = dict(arms={**ref, **fr, **full, "off": "w8s4||||mix0.5" if m == "huginn" else "O13||||"})
 def put(f, o): assert not __import__("os").path.exists(f), "frozen already"; json.dump(o, open(f, "w"), indent=1)  # noqa
-SH, BD = dict(ouro14t=32, ouro26t=32, huginn=16), dict(ouro14t=16, ouro26t=8, huginn=8); CH = dict(ouro14t=6, ouro26t=5, huginn=4)
+SH, BD = dict(ouro14t=32, ouro26t=32, huginn=16), dict(ouro14t=32, ouro26t=16, huginn=8); CH = dict(ouro14t=3, ouro26t=3, huginn=4)      # larger batches, fewer arms per process: 1.8x / 1.3x faster at the same memory
 put("configs/lf_v14/waves/test.json", dict(role="test", n_docs=n, question=__doc__, falsify="see lf_v14_verdict.py", chunk=CH, shard=SH, bd=BD, models=W))
 put("configs/lf_v14/waves/test2.json", dict(role="test", n_docs=256, question=__doc__, falsify="descriptive", chunk=CH, shard=SH, bd=BD, models=W2))
 for k in (512, 2048): put(f"configs/lf_v14/waves/lg{k}.json", dict(role="long", n_docs=48, P=2048, N=128, script="lf_v14_long.py", env="LF_KEEP=512 " if k == 512 else "", chunk=dict(ouro14t=4, ouro26t=2, huginn=2), bd=dict(ouro14t=4, ouro26t=4, huginn=2), shard=dict(ouro14t=24, ouro26t=16, huginn=16), question=__doc__, models=L))
