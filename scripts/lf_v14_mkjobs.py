@@ -54,11 +54,15 @@ if w == "obj":      # S2: one structure, features, rank, documents and search bu
         for l in ("l2", "kl", "nll", "ex", "ex0.01", "ex0.1", "ex1"): out.append(dict(name=f"obj_{m}_{l}", mem=g, cmd=E_ + f"{PY} scripts/lf_v14_ouro.py --model {m} --parts klf --tag R1 --n 1024 --mom .5 --eta .25 {x} --loss {l} --out _obj_{l} --save O_{l}"))
 if w in ("kv14", "kg14", "kz14"):      # S3 moments under the history of the arm the corrector is for (K operator off)
     A = {m: x["arms"] for m, x in json.load(open("configs/lf_v14/waves/s1.json"))["models"].items()}
-    for m, (bd, g, ev, gg, gk) in dict(ouro14t=(32, 42, 1, 70, 2), ouro26t=(24, 80, 1, 75, 2), huginn=(8, 100, 4, 100, 8)).items():
+    for m, (bd, g, ev, gg, gk) in dict(ouro14t=(32, 42, 1, 70, 2), ouro26t=(24, 80, 1, 75, 2), huginn=(8, 122, 4, 122, 8)).items():
         if w == "kz14" and m == "huginn": continue
         for p in ("nat", "sol"):
             for role, n, sh in ((("fit", 512, 256), ("cal", 128, 128)) if w != "kg14" else (("fit", 256, 128), ("cal", 64, 64))):
                 for s in range(0, n, sh): out.append(dict(name=f"{w}_{m}_{p}_{role}_{s}", mem=g if w != "kg14" else gg, cmd=E_ + f"{PY} scripts/lf_v14_gram.py --model {m} --panel {p} --role {role} --tag {dict(kv14='K', kg14='G', kz14='Kz')[w]} --n_docs {sh} --skip_docs {s} --bd {bd if w != 'kg14' else max(2, bd // 4) if m == 'huginn' else bd // 2} --{f'kv 1 --every {ev}' if w != 'kg14' else f'kg {gk}'} --arm '{nk(A[m]['K0']) if w != 'kz14' else nk(A[m]['K2'].rsplit('|', 1)[0] + '|')}'"))
+if w == "hnb":      # S2: the response read from the neighbouring lanes as an extra observable of C2 (nb2), of the last map (nb) or both; same loss, rank and documents as B13's fit
+    for n, m, x, g in (("G2n", "ouro14t", "--feats d+nb --lam 3", 70), ("G2m", "ouro14t", "--feats d --lam 3 --fe2 nb2", 90), ("G2mn", "ouro14t", "--feats d+nb --lam 3 --fe2 nb2", 90), ("G2x", "ouro14t", "--repl 1 --feats d+e1+u+nb+nb2 --lam 10 --direct 1", 90),
+                       ("G2xn", "ouro26t", "--repl 1 --feats d+e1+u+nb+nb2 --lam 10 --direct 1", 90), ("G2pn", "ouro26t", "--repl 1 --feats d+e1+u+nb --lam 10 --fe2 nb2", 90), ("G2pm", "ouro26t", "--repl 1 --feats d+e1+u --lam 10 --fe2 nb2", 90)):
+        out.append(dict(name=f"hnb_{m}_{n}", mem=g, cmd=E_ + f"{PY} scripts/lf_v14_ouro.py --model {m} --parts klf --tag R1 --n 1024 --mom .5 --eta .25 --iters 60 {x} --out _{n} --save {n}"))
 if w == "fork":      # S1: one position / 32 consecutive positions replaced, then the baseline continues (losses now and over the next 1 / 8 / 32 tokens)
     for m, g in (("ouro14t", 50), ("ouro26t", 85)):
         A = {k: v for k, v in json.load(open("configs/lf_v14/waves/s1.json"))["models"][m]["arms"].items()}

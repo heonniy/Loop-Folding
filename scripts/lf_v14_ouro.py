@@ -4,10 +4,10 @@ import argparse, glob, json, os, sys, time
 import numpy as np, torch
 from lf_v7_roll import setup, get_docs, RAW
 from loopfold import lf_v14_docs, corrop_v3 as V
-from loopfold.lf_v14_rig import coef, scalars, SCAL
+from loopfold.lf_v14_rig import NBMU, coef, neigh, scalars, SCAL
 from loopfold.lf_v11_rig import low
-ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", default="N"); ap.add_argument("--n", type=int, default=512); ap.add_argument("--parts", default="path,dir,obj,info,state"); ap.add_argument("--save", default=""); [ap.add_argument("--" + k, type=type(d), default=d) for k, d in (("iters", 40), ("rf", 0), ("gate", 0), ("repl", 0), ("direct", 0), ("loss", "kl"), ("eta", 1.), ("mom", .8), ("sub", 2), ("terms", "bm"), ("map", "G1"), ("lam", "1."))]; ap.add_argument("--conf", type=int, default=0); ap.add_argument("--feats", default="d+e1+u"); ap.add_argument("--obj", default="nll,64,.1"); ap.add_argument("--out", default=""); a = ap.parse_args(); parts = a.parts.split(",")
-lf_v14_docs.install(); spec, md, tok = setup(a.model, "bf16"); LM = md.lm_head.weight.detach().float(); del md.model.layers; torch.cuda.empty_cache(); SV = "lf_v14" if os.path.isdir(f"{RAW}/lf_v14/prof/{a.model}/{a.tag}") else "lf_v13"; PR = f"{RAW}/{SV}/prof/{a.model}/{a.tag}"; rep = {}      # lf_v13 traces: same fit / cal documents, frozen lf_v13 split; t0 = time.time(); BETA = dict(ouro14t=.25, ouro26t=.5)[a.model]
+ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True); ap.add_argument("--tag", default="N"); ap.add_argument("--n", type=int, default=512); ap.add_argument("--parts", default="path,dir,obj,info,state"); ap.add_argument("--save", default=""); [ap.add_argument("--" + k, type=type(d), default=d) for k, d in (("iters", 40), ("rf", 0), ("gate", 0), ("repl", 0), ("direct", 0), ("loss", "kl"), ("eta", 1.), ("mom", .8), ("sub", 2), ("terms", "bm"), ("map", "G1"), ("lam", "1."))]; ap.add_argument("--fe2", default=""); ap.add_argument("--conf", type=int, default=0); ap.add_argument("--feats", default="d+e1+u"); ap.add_argument("--obj", default="nll,64,.1"); ap.add_argument("--out", default=""); a = ap.parse_args(); parts = a.parts.split(",")
+lf_v14_docs.install(); spec, md, tok = setup(a.model, "bf16"); LM = md.lm_head.weight.detach().float(); del md.model.layers; torch.cuda.empty_cache(); SV = "lf_v14" if os.path.isdir(f"{RAW}/lf_v14/prof/{a.model}/{a.tag}") else "lf_v13"; PR = f"{RAW}/{SV}/prof/{a.model}/{a.tag}"; rep = {}; t0 = time.time(); BETA = dict(ouro14t=.25, ouro26t=.5)[a.model]      # lf_v13 traces: same fit / cal documents, frozen lf_v13 split
 KEYS = ["x0", "h1", "p2", "p3", "h2", "y3", "y4", "z4", "hs3", "hs4", "a2", "a3", "m2", "m3", "pm3", "pm4"]
 
 
@@ -35,7 +35,8 @@ ch = lambda N, b=4096: [slice(i, min(N, i + b)) for i in range(0, N, b)]  # noqa
 
 def feat(o, k, s, mid=None):
     g = lambda n: getattr(o, n)[s].float()  # noqa
-    return {"d": lambda: (mid[s].float() if mid is not None else g("y3")) - g("p3"), "dr": lambda: g("y3") - g("p3"), "e1": lambda: g("h2") - g("p2"), "u": lambda: g("y4") - g("p3"), "u1": lambda: g("y3") - g("p2"), "x": lambda: g("p3"), "y": lambda: g("y4"), "v": lambda: g("h1") - g("x0"), "b": lambda: g("h1"), "a": lambda: g("a3"), "ml": lambda: g("m3"), "pm3": lambda: g("pm3"), "pm4": lambda: g("pm4"), "y3": lambda: g("y3"), "h2": lambda: g("h2"), "p2": lambda: g("p2"), "a2": lambda: g("a2"), "m2": lambda: g("m2"), "e1o": lambda: orth(g("h2") - g("p2"), g("y3") - g("p2")), "p3p2": lambda: g("p3") - g("p2"), "h": lambda: g("z4") - g("y4")}[k]()
+    XY = lambda: (torch.stack([g("h1"), g("p2"), g("p3")]), torch.stack([g("h2"), g("y3"), g("y4")]))  # noqa
+    return {"nb": lambda: neigh(*XY(), (mid[s].float() if mid is not None else g("y3")) - g("p3"), NBMU), "nb2": lambda: neigh(*XY(), g("h2") - g("p2"), NBMU), "d": lambda: (mid[s].float() if mid is not None else g("y3")) - g("p3"), "dr": lambda: g("y3") - g("p3"), "e1": lambda: g("h2") - g("p2"), "u": lambda: g("y4") - g("p3"), "u1": lambda: g("y3") - g("p2"), "x": lambda: g("p3"), "y": lambda: g("y4"), "v": lambda: g("h1") - g("x0"), "b": lambda: g("h1"), "a": lambda: g("a3"), "ml": lambda: g("m3"), "pm3": lambda: g("pm3"), "pm4": lambda: g("pm4"), "y3": lambda: g("y3"), "h2": lambda: g("h2"), "p2": lambda: g("p2"), "a2": lambda: g("a2"), "m2": lambda: g("m2"), "e1o": lambda: orth(g("h2") - g("p2"), g("y3") - g("p2")), "p3p2": lambda: g("p3") - g("p2"), "h": lambda: g("z4") - g("y4")}[k]()
 
 
 def rt(z, y): return V.retract(z, y)
@@ -223,7 +224,7 @@ class C2map:
         return z
 
 
-FE2 = ["e1", "u1", "p2", "a2", "m2", "u", "p3p2"]
+FE2 = ["e1", "u1", "p2", "a2", "m2", "u", "p3p2"] + ([a.fe2] if a.fe2 else [])
 if "c2b" in parts:      # state dependent C2 and more data-efficient variants
     r2c = lambda est: (lambda q, t: [round(float(1 - (q[C.P == p] - t[C.P == p]).pow(2).sum() / t[C.P == p].pow(2).sum()), 4) for p in (0, 1)])(torch.cat([est(C, q) for q in ch(C.N)]), torch.cat([C.hs3[q].float() - C.y3[q].float() for q in ch(C.N)]))  # noqa
 
@@ -246,7 +247,7 @@ def exmap(w, k=1., **e): return {**{n: (v.cpu() if torch.is_tensor(v) else v) fo
 def store(key, lane, m): os.makedirs(f"{RAW}/lf_v14/coef/{a.model}", exist_ok=True); torch.save({"N": {lane: m}}, f"{RAW}/lf_v14/coef/{a.model}/{key}.pt"); print("saved", key, flush=True)  # noqa
 
 
-def oofz3(kw=dict(lam=.3), sfx=""):      # out-of-fold z3 for fit, z3 of the stored C2 for cal; cached per (model, tag, n)
+def oofz3(kw=dict(lam=.3), sfx=a.fe2):      # out-of-fold z3 for fit, z3 of the stored C2 for cal; cached per (model, tag, n)
     fn = f"{RAW}/lf_v14/tmp/{a.model}_{a.tag}_{a.n}_z3{sfx}.pt"
     if os.path.exists(fn): q = torch.load(fn, map_location="cuda"); assert len(q[0]) == F.N; return q
     half = F.U % 2 == 0; w0_ = F.wf.clone(); zo = torch.empty_like(F.y3); idx = torch.arange(F.N, device="cuda")

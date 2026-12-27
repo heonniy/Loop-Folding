@@ -15,6 +15,7 @@ from loopfold.lf_v11_rig import Arm11, Rig11  # noqa
 from loopfold import lf_v12_rig as R12  # noqa
 from loopfold.lf_v12_rig import ALLOW, Arm12, Eng10, Rig12  # noqa
 from loopfold.lf_v13_rig import Arm13, Rig13  # noqa
+from loopfold import lf_v14_rig as R14
 from loopfold.lf_v14_rig import Arm14, Rig14  # noqa
 ap = argparse.ArgumentParser(); ap.add_argument("--model", required=True, choices=ALLOW); ap.add_argument("--part", required=True); ap.add_argument("--tag", default=""); ap.add_argument("--sub", default="0/1"); ap.add_argument("--arms", default=""); a = ap.parse_args(); T0 = time.time()
 G = a.part == "graph"; spec, model, tok = setup(a.model, "bf16" if G else "fp32"); D, fam = spec.d_ref, spec.family; O = fam == "ouro"; ret, _ = load_prior(a.model, fam)
@@ -302,6 +303,13 @@ def route():
         w = {k: (v.cuda() if torch.is_tensor(v) else v) for k, v in M[str(i)].items()}; z = r.com[i]; X_ = r.evin[i]; ph = (torch.cat([z - X_, X_] + ([sum(t[:, 0].float() for t in [r.pick(q, l, [i]) for l in range(L)]) for q in "am"] if O else []), -1) - w["m"].flatten()) @ w["V"]
         for l in (0, 1):
             dK = .5 * (ph @ w["UK"][l] + w["bK"][l]).view(-1, r.E.nkv, r.E.hd); dV = (ph @ w["UV"][l] + w["bV"][l]).view(-1, r.E.nkv, r.E.hd); r.rope10(c1.pos); e = max(e, rl(c0.Ks[l, i].float() + r.rotk(dK[None])[0], c1.Ks[l, i]), rl(c0.Vs[l, i].float() + dV, c1.Vs[l, i]))
+    if O:      # response read from the neighbouring lanes: executor feature == least squares written out per request in FP64
+        X, Y = r.xy_[1]; Zc = torch.stack([X[0], Y[0], r.z3_]); e2 = 0.
+        for f_, j, d in (("nb", 2, r.z3_ - X[2]), ("nb2", 2, Y[0] - X[1]), ("nb2", 1, Y[0] - X[1])):
+            v = r.ft13(f_, X, Y, Zc, j, 1, None)
+            for b_ in range(X.shape[1]):
+                D_ = torch.stack([X[1, b_] - X[0, b_], X[2, b_] - X[1, b_]], 1).double(); mu = R14.NBMU * float((D_ * D_).sum() / 2); c = torch.linalg.solve(D_.T @ D_ + mu * torch.eye(2, device=D_.device, dtype=torch.float64), D_.T @ d[b_].double()); w_ = torch.stack([Y[1, b_] - Y[0, b_], Y[2, b_] - Y[1, b_]], 1).double() @ c; e2 = max(e2, float((v[b_].double() - w_).norm() / w_.norm()))
+        check("nb: neighbour response == per request least squares", e2, tol=1e-4)
     check("kq: K, V == dense recomputation", e, tol=5e-3); [t.close() for t in (s, q, c0, c1)]
     if not O:
         n0 = S(key(CH, "hm=none")); n1 = S(CH.replace("nx=l23+0.5:", "").replace(":nx=l23+0.5", "")); n0.step(), n1.step(); check("hm=none == no map", mx(n0.lg, n1.lg), mx(n0.lg, n1.lg) == 0); n0.close(); n1.close(); m0 = S(key(CH, "hm=last9")); m1 = S(CH); m0.step(), m1.step(); check("hm = all lanes == the frozen string", mx(m0.lg, m1.lg), mx(m0.lg, m1.lg) == 0); m0.close(); m1.close()

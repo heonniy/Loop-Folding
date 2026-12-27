@@ -38,5 +38,31 @@ if w in ("p1", "p1h"):      # S5: P refitted on lf_v14 documents (same formula),
             t = (lambda x: x.replace("cal=Qrxg", f"cal=W{c}")) if m[0] == "o" else (lambda x: x.replace("cal=Qax", f"cal=W{c}").replace("cal=QLx", f"cal=WL{c}"))
             A[f"P{c}"] = t(B13[m]); A[f"P{c}_0"] = t(W13[m]["arms"]["N_P"])
         M[m] = dict(arms=A)
+if w == "m1":      # S4 Huginn: which lanes of which windows need the correction. The same mask on both maps of B13; counts matched controls (random, first lanes)
+    import random
+    m = "huginn"; b = B13[m]; W = {i: 8 for i in range(1, 7)}; W[7] = 7; al = [(i, j) for i in W for j in range(1, W[i])]; S = lambda q: "+".join(f"{i}.{j}" for i, j in q)  # noqa
+    K = lambda q: key(b, f"hm={q}:bm={q}")  # noqa
+    L2 = [(i, j) for i, j in al if j >= W[i] - 2]; A = dict(B13=b, seq=W13[m]["arms"]["seq"], N_P=W13[m]["arms"]["N_P"], last1=K("last1"), last2=K("last2"), last4=K("last4"), first2=K(S([(i, j) for i, j in al if j <= 2])), w67=K(S([q for q in al if q[0] >= 6])), w567=K(S([q for q in al if q[0] >= 5])), w7=K(S([q for q in al if q[0] == 7])), w1_5=K(S([q for q in al if q[0] <= 5])), w1_3=K(S([q for q in al if q[0] <= 3])))
+    for sd in (0, 1): A[f"rnd{sd}"] = K(S(sorted(random.Random(sd).sample(al, len(L2)))))
+    A["last2_w7"] = K(S(sorted(set(L2) | {q for q in al if q[0] == 7}))); A["hm_last2"] = key(b, "hm=last2"); A["noru"] = b.replace(":ru=s", "").replace("~ru=s:", "~"); A["last2_noru"] = K("last2").replace(":ru=s", "").replace("~ru=s:", "~"); assert A["noru"] != b
+    M[m] = dict(arms=A)
+if w == "p2":      # S5: direction source, history length, projection length; the corrector of B13 on (name) and off (name_0). B13's own P = online trajectory + calibrated map
+    import re
+    for m in O2 + ("huginn",):
+        A = dict(B13=B13[m], N_P=W13[m]["arms"]["N_P"])
+        def P_(b, f): q = b.split("|"); q[2] = f(q[2]); return "|".join(q)      # noqa
+        V = dict(copy=lambda p: "", M16=lambda p: p.replace("M=32", "M=16"), M64=lambda p: p.replace("M=32", "M=64"), fh1=lambda p: p.replace("f=kv", "f=h1"), nocal=lambda p: re.sub(r":(cal|cg|sg|cp|tp)=[^:&|]*", "", p.split("&")[0]), nosg=lambda p: re.sub(r":sg=[^:&|]*", "", p), cg75=lambda p: re.sub(r"cg=[^:&|]*", "cg=.75" if m[0] == "o" else "cg=.5", p))
+        for n, f in V.items():
+            for t, b in (("", B13[m]), ("_0", W13[m]["arms"]["N_P"])):
+                x = P_(b, f)
+                if x not in A.values(): A[n + t] = x
+        M[m] = dict(arms=A)
+if w == "k2":      # S3, second round on 1.4B: rank 2048, separate gains, layer thirds, features
+    m = "ouro14t"; c = NX(B13[m]); q = lambda k, gk=1, gv=1, x="": key(c, f"kq={k}+{gk}+{gv}{x}")  # noqa
+    M[m] = dict(arms=dict(B13=B13[m], l2_1k=q("kvl21024"), l2_2k=q("kvl22048"), l2_2kV=q("kvl22048", 0, 1), K5V1=q("kvl22048", .5, 1), K5V13=q("kvl22048", .5, 1.3), K25V1=q("kvl22048", .25, 1), V75=q("kvl22048", 0, .75), lo=q("kvl22048", 1, 1, ":kl=0-7"), mid=q("kvl22048", 1, 1, ":kl=8-15"), hi=q("kvl22048", 1, 1, ":kl=16-23"), fd=q("kfdl21024"), fdud=q("kfal21024"), k0=q("kvl22048", 1, 1, ":k0=1")))
+if w == "h2":      # S2: neighbour response as an observable. md names the C2 the map was fitted behind
+    c = B13["ouro14t"]; g = N["ouro26t"]; n2 = "md=C2_R11024nb2+1"
+    M["ouro14t"] = dict(arms=dict(B13=c, G2n=c.replace("fl=G1d3", "fl=G2n"), G2m=c.replace("md=C2_R11024+1", n2).replace("fl=G1d3", "fl=G2m"), G2mn=c.replace("md=C2_R11024+1", n2).replace("fl=G1d3", "fl=G2mn"), G2x=c.replace("md=C2_R11024+1:", "").replace("fl=G1d3", "fl=G2x")))
+    c = B13["ouro26t"]; M["ouro26t"] = dict(arms=dict(B13=c, G1p=c.replace("fl=G1px", "md=C2_R11024+1:fl=G1p"), G2xn=c.replace("fl=G1px", "fl=G2xn"), G2pn=c.replace("fl=G1px", n2 + ":fl=G2pn"), G2pm=c.replace("fl=G1px", n2 + ":fl=G2pm")))
 assert M, w
 json.dump(dict(opt, models=M), open(f"configs/lf_v14/waves/{w}.json", "w"), indent=1); print(w, {m: len(x["arms"]) for m, x in M.items()})

@@ -28,6 +28,7 @@ from .lf_v13_rig import ALLOW, Arm13, Rig13, arm_id13, scal_last  # noqa: F401
 
 COEF14 = os.path.join(os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw")), "lf_v14/coef")
 _coef13 = R13.coef
+NBMU = 0.1                                                         # ridge of neigh, relative to the mean diagonal (analysis/lf_v14/neigh_*.json)
 NEW = ("sk", "sp", "kq", "kl", "kd", "k0", "hm", "bm", "rt", "rv")
 
 
@@ -43,6 +44,17 @@ def coef(model, key):
 
 
 R11.coef = R12.coef = R13.coef = coef
+
+
+def neigh(X, Y, d, mu):
+    """response of a lane to d read from the lanes of the same call: c = ridge(d on input differences), result = output differences @ c.  X, Y [W,B,H], d [B,H]"""
+    X = X[:Y.shape[0]]                                             # the executor may carry one more input than the call had lanes
+    DX, DY = X[1:] - X[:-1], Y[1:] - Y[:-1]
+    G = torch.einsum("ibh,jbh->bij", DX, DX)
+    m = G.shape[-1]
+    G = G + mu * G.diagonal(dim1=1, dim2=2).mean(-1)[:, None, None] * torch.eye(m, device=G.device, dtype=G.dtype)
+    c = torch.linalg.solve(G, torch.einsum("ibh,bh->bi", DX, d)[..., None])[..., 0]
+    return torch.einsum("bi,ibh->bh", c, DY)
 
 
 def layers(s, L):
@@ -125,6 +137,12 @@ class Rig14(Rig13):
         if self.arm.hmask is not None and self.arm.nx and (si, j) not in self.arm.hmask:
             return None
         return super().pickc(c, si, j)
+
+    def ft13(self, f, X, Y, Zc, j, si, e):
+        if f in ("nb", "nb2"):                                     # nb the lane that asks, nb2 always lane 1 (Ouro: the middle one)
+            i = 1 if f == "nb2" else j
+            return neigh(X, Y, (Zc[j] if i == j and f == "nb" else Y[0]) - X[i], NBMU)
+        return super().ft13(f, X, Y, Zc, j, si, e)
 
     def corr10(self, X, Y, a, W, S, si, e, pos, kmax):
         y = self.arm.y4
