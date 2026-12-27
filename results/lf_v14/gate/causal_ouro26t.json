@@ -7,9 +7,9 @@
   "future tokens: earlier logits identical, later ones differ": [
    8
   ],
-  "request 0 alone == in the batch: B=1": 0.00018168985843658447,
+  "request 0 alone == in the batch: B=1": 0.0007775723934173584,
   "request 0 alone == in the batch: swapped": 0.0,
-  "request 0 alone == in the batch: B=3, other padding": 0.00018040835857391357,
+  "request 0 alone == in the batch: B=3, other padding": 0.0009657740592956543,
   "reorder moves every carried state": true,
   "partial reset clears one request only [before, after] per memory": [
    [
@@ -27,5 +27,5 @@
   ],
   "a reset request has no neighbours": false
  },
- "sec": 26.40623450279236
+ "sec": 33.787747621536255
 }

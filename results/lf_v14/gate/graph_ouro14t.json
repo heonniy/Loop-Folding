@@ -1,0 +1,16 @@
+{
+ "model": "ouro14t",
+ "part": "graph",
+ "sub": "0/1",
+ "fail": [],
+ "checks": {
+  "graph == eager, 64 tokens x 2: O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:kq=kvl22048+1+1:kl=0-7|m:M=16:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "sec": 28.16726517677307
+}

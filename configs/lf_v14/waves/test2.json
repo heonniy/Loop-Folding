@@ -1,0 +1,52 @@
+{
+ "role": "test",
+ "n_docs": 256,
+ "question": "configs/lf_v14/freeze.json (picks) + configs/lf_v14/controls.json -> waves/test.json, test2.json, lg512.json, lg2048.json and bench.json, written once and committed before the test split is opened.\npython scripts/lf_v14_testset.py --n 800\ntest   n documents per panel (n fixed here from analysis/lf_v14/power.json), own history: base (lf_v9), N, N_P (H off), B13, Full on the same engine (seq), the sequential alternatives, the primary arm, its one-element\n       reversions and the best single improvement (controls.json -> full), the 5-lane choice, the R choice with its everywhere-corrected partner, and on Ouro the fixed chained K1 K2 yy yz of S1 (secondary tests).\ntest2  the first 256 of them: controls.json -> first (shuffled / constant / delayed selection, objective, sign, other token ..). Descriptive.\nlong   both panels, 48 composites, the same 128 scored tokens after 512 / 2048 tokens of prefix.      bench  every arm that carries a quality-time claim; off (no P, no H, no K) and N_P give the parts by difference.",
+ "falsify": "descriptive",
+ "chunk": {
+  "ouro14t": 3,
+  "ouro26t": 3,
+  "huginn": 4
+ },
+ "shard": {
+  "ouro14t": 32,
+  "ouro26t": 32,
+  "huginn": 16
+ },
+ "bd": {
+  "ouro14t": 32,
+  "ouro26t": 16,
+  "huginn": 8
+ },
+ "models": {
+  "ouro14t": {
+   "arms": {
+    "c_Pold": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:kq=kvl22048+1+1:kl=0-7|m:M=16:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wold:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_neg": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:kq=kvl22048+1+1:kl=0-7:ct=neg|m:M=16:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_tok": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:kq=kvl22048+1+1:kl=0-7:ct=tok|m:M=16:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_fz": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:kq=kvl22048+1+1:kl=0-7:fz=1|m:M=16:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_Kneg": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:kq=kvl22048+-1+-1:kl=0-7|m:M=16:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||",
+    "c_Kr": "O13|hx:A=ab:a=0:b=.25/d3~md=C2_R11024+1:fl=G1d3:kq=kvl2256+1+1:kl=0-7|m:M=16:n=8:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.45+.1_.55+.1+.6:cp=9+.3:tp=9+.45||"
+   }
+  },
+  "ouro26t": {
+   "arms": {
+    "c_Pold": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:kq=kvl21024+1.3+1.3:kd=2|m:M=16:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wold:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25/d3|",
+    "c_neg": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:kq=kvl21024+1.3+1.3:kd=2:ct=neg|m:M=16:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25/d3|",
+    "c_tok": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:kq=kvl21024+1.3+1.3:kd=2:ct=tok|m:M=16:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25/d3|",
+    "c_fz": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:kq=kvl21024+1.3+1.3:kd=2:fz=1|m:M=16:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25/d3|",
+    "c_Kneg": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:kq=kvl21024+-1.3+-1.3:kd=2|m:M=16:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25/d3|",
+    "c_Kr": "O13|hx:A=ab:a=0:b=.5:cal=O5d_w/d3~fl=G1px:kq=kvl2256+1.3+1.3:kd=2|m:M=16:g=e:t=tr:f=kv:b=.5:nr=1:cal=Wmix:cg=1+1:sg=.5+.1_1:cp=9+.2:tp=9+.3|dl:.25/d3|"
+   }
+  },
+  "huginn": {
+   "arms": {
+    "c_Pold": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=hl256+0.5|m:M=64:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Wold:cg=.75&m:M=1:off=1:cal=WLold:cg=.5|dl:.5|mix0.5",
+    "c_neg": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=hl256+-0.5|m:M=64:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Wmix:cg=.75&m:M=1:off=1:cal=WLmix:cg=.5|dl:.5|mix0.5",
+    "c_last2": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=hl256+0.5:hm=last2|m:M=64:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Wmix:cg=.75&m:M=1:off=1:cal=WLmix:cg=.5|dl:.5|mix0.5",
+    "c_first": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=hl256+0.5:hm=1.1+1.2+2.1+2.2+3.1+3.2+4.1+4.2+5.1+5.2+6.1+6.2+7.1+7.2|m:M=64:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Wmix:cg=.75&m:M=1:off=1:cal=WLmix:cg=.5|dl:.5|mix0.5",
+    "c_noK": "w8s4|hx:u=la:gm=.1:cal=Uu:cg=.25~nx=hl256+0.5|m:M=64:n=8:g=e:t=tr:f=kv:b=.25:nr=1:cal=Wmix:cg=.75&m:M=1:off=1:cal=WLmix:cg=.5||mix0.5"
+   }
+  }
+ }
+}
