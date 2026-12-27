@@ -1,6 +1,6 @@
 # LF V13 · S1 입력 변화가 출력으로 전달되는 과정
 
-상태: 진행 중(dev 자료). 자료: `analysis/lf_v13/resp.{json,txt}`(한 token 진단), `o2`, `o3`, `s1h`(개발용 64문서). 값은 `nat / sol`, `*`는 문서 단위 bootstrap 95% CI가 0을 제외.
+상태: 완료(dev 자료). 자료: `analysis/lf_v13/resp.{json,txt}`(한 token 진단), `o2`, `o3`, `s1h`(개발용 64문서). 값은 `nat / sol`, `*`는 문서 단위 bootstrap 95% CI가 0을 제외.
 
 용어: **d** = 이미 계산한 lane의 입력을 실행 뒤 고친 양. **T** = 같은 과거 KV에서 그 입력으로 다시 계산했을 때 출력이 바뀌는 양. **N** = V12 Predictor + V11 Corrector(이번 비교의 기준).
 
