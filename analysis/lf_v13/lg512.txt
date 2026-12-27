@@ -1,0 +1,28 @@
+
+## ouro14t  documents {'nat': 48}  tokens {'nat': 6144}   dNLL vs N: nat | sol, PPL / Full PPL, KL, final-state error, fallback
+seq              -0.0429*[-0.0573,-0.0292]  max -0.0429  PPLx 1.0004  KL 0.0006  err 0.019
+p013             -0.0368*[-0.0490,-0.0255]  max -0.0368  PPLx 1.0066  KL 0.0215  err 0.150
+G1d3             -0.0012 [-0.0044,+0.0019]  max -0.0012  PPLx 1.0430  KL 0.0899  err 0.263  fb 0.02
+N                +0.0000 [+0.0000,+0.0000]  max +0.0000  PPLx 1.0443  KL 0.0936  err 0.266  fb 0.02
+S_ne128          +0.0003 [-0.0010,+0.0016]  max +0.0003  PPLx 1.0446  KL 0.0933  err 0.266  fb 0.02
+N_P              +0.0028*[+0.0011,+0.0046]  max +0.0028  PPLx 1.0472  KL 0.0987  err 0.265  fb 0.02
+base             +0.0231*[+0.0145,+0.0321]  max +0.0231  PPLx 1.0687  KL 0.1140  err 0.298  fb 0.01
+
+## ouro26t  documents {'nat': 48}  tokens {'nat': 6144}   dNLL vs N: nat | sol, PPL / Full PPL, KL, final-state error, fallback
+seq              -0.0410*[-0.0534,-0.0294]  max -0.0410  PPLx 0.9999  KL 0.0006  err 0.021
+p013             -0.0339*[-0.0434,-0.0254]  max -0.0339  PPLx 1.0069  KL 0.0161  err 0.123
+G1px             -0.0018 [-0.0037,+0.0000]  max -0.0018  PPLx 1.0398  KL 0.0671  err 0.231  fb 0.02
+N_P              -0.0006 [-0.0037,+0.0025]  max -0.0006  PPLx 1.0410  KL 0.0704  err 0.230  fb 0.02
+N                +0.0000 [+0.0000,+0.0000]  max +0.0000  PPLx 1.0417  KL 0.0667  err 0.232  fb 0.02
+S_ne128h         +0.0002 [-0.0006,+0.0009]  max +0.0002  PPLx 1.0418  KL 0.0666  err 0.232  fb 0.02
+base             +0.0073*[+0.0037,+0.0111]  max +0.0073  PPLx 1.0493  KL 0.0713  err 0.249  fb 0.01
+
+## huginn  documents {'nat': 48}  tokens {'nat': 6144}   dNLL vs N: nat | sol, PPL / Full PPL, KL, final-state error, fallback
+seq              -0.0095*[-0.0163,-0.0031]  max -0.0095  PPLx 0.9999  KL 0.0004  err 0.015
+mix20            -0.0083*[-0.0149,-0.0015]  max -0.0083  PPLx 1.0011  KL 0.0033  err 0.032
+mix13            -0.0046 [-0.0091,+0.0001]  max -0.0046  PPLx 1.0047  KL 0.0120  err 0.087
+N_P              -0.0002 [-0.0016,+0.0012]  max -0.0002  PPLx 1.0092  KL 0.0205  err 0.130  fb 0.06
+N                +0.0000 [+0.0000,+0.0000]  max +0.0000  PPLx 1.0094  KL 0.0204  err 0.126  fb 0.06
+S_ot32           +0.0003 [-0.0005,+0.0011]  max +0.0003  PPLx 1.0097  KL 0.0204  err 0.126  fb 0.06
+l23_s            +0.0005 [-0.0006,+0.0017]  max +0.0005  PPLx 1.0100  KL 0.0206  err 0.125  fb 0.06
+base             +0.0057*[+0.0026,+0.0089]  max +0.0057  PPLx 1.0152  KL 0.0272  err 0.169  fb 0.13

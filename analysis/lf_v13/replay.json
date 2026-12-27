@@ -154,17 +154,115 @@
   "max_abs": 0.0
  },
  "ouro26t|sol|p013_own": {
-  "docs": 24,
-  "compared": 24,
+  "docs": 96,
+  "compared": 96,
   "other_batch": 0,
-  "bit_equal": 24,
+  "bit_equal": 96,
   "max_abs": 0.0
  },
  "ouro26t|sol|seq_own": {
-  "docs": 24,
-  "compared": 24,
+  "docs": 96,
+  "compared": 96,
   "other_batch": 0,
-  "bit_equal": 24,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|nat|N_P_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|nat|N_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|nat|S_ot32_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|nat|base_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|nat|mix13_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|nat|mix20_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|nat|seq_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|sol|N_P_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|sol|N_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|sol|S_ot32_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|sol|base_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|sol|mix13_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|sol|mix20_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
+  "max_abs": 0.0
+ },
+ "huginn|sol|seq_own": {
+  "docs": 96,
+  "compared": 96,
+  "other_batch": 0,
+  "bit_equal": 96,
   "max_abs": 0.0
  }
 }
