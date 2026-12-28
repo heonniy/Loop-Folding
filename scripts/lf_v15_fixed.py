@@ -12,8 +12,8 @@ for k, d in (("model", None), ("arms", None), ("Bs", "1,2,4,8,16"), ("ctxs", "51
 ap.add_argument("--rep", type=int, default=0); ap.add_argument("--N", type=int, default=128); a = ap.parse_args(); spec, model, tok = setup(a.model, "bf16"); D, fam = spec.d_ref, spec.family; C = arms(a.model)
 if a.extra: C.update(json.load(open(a.extra)))
 rows = []
-for f in sorted(glob.glob(f"{RAW}/lf_v15/gen/dev/{a.model}/*_dev_a/full/B*.json")):
-    d = json.load(open(f)); I = T.load(f.split("/")[-3][:-6])
+for f in sorted(glob.glob(f"{RAW}/lf_v15/gen/{'cal' if fam == 'huginn' else 'dev'}/{a.model}/*_{'cal' if fam == 'huginn' else 'dev_a'}/full/B*.json")):
+    d = json.load(open(f)); I = T.load(f.split("/")[-3].split("_")[0])
     rows += [T.prompt(tok, I[r["uid"]], fam) + r["tokens"] for r in d["rec"]]
 stream = [t for r in rows for t in r]; need = max(map(int, a.ctxs.split(","))) + a.N + 4; long = [r for r in rows if len(r) >= need]
 while len(long) < 16: k = len(long) * need; long.append(stream[k:k + need])

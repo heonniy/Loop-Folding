@@ -21,6 +21,7 @@ import torch
 
 COEF = os.path.join(os.environ.get("LF_RAW", os.path.expanduser("~/lf_raw")), "lf_v15/coef")
 _C = {}
+SRC = b"".join(open(os.path.join(os.path.dirname(__file__), f), "rb").read() for f in ("lf_v15_fold.py", "lf_v15_engine.py", "kernels/lf_v15_kernels.py"))  # the code this process runs
 
 
 def coef(model, key):
@@ -56,8 +57,7 @@ class Arm15:
         self.sha = [coef(model, k)[1] for k in (self.P, self.H) if (model, k) in _C]
 
     def id(self):
-        return hashlib.sha256((json.dumps([self.path, self.wins, self.delay, self.ver, self.P, self.H, self.K, self.mix, self.sha]) + self.model).encode() + b"".join(open(os.path.join(os.path.dirname(__file__), f), "rb").read()
-                              for f in ("lf_v15_fold.py", "lf_v15_engine.py", "kernels/lf_v15_kernels.py"))).hexdigest()[:12]
+        return hashlib.sha256((json.dumps([self.path, self.wins, self.delay, self.ver, self.P, self.H, self.K, self.mix, self.sha]) + self.model).encode() + SRC).hexdigest()[:12]
 
     def banks(self, D):
         """bank map: only depths on the path keep a bank"""

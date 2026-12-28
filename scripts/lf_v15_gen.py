@@ -1,7 +1,7 @@
 """lf_v15 free generation: greedy, every arm through the same loop. A closed set of requests, B slots; a slot is refilled as soon as its request ends (own prefill, own positions, no padding).
 B = 1 is one request after the other. Per request: token ids, reason, prompt / output length, submit-to-ids wall time, time to first token; per run: wall time of the set, steps.
 python scripts/lf_v15_gen.py --model ouro14t --arm p013 --task mathdev --role dev_a --B 16 [--n 64 --shard 0/2] --tag t"""
-import argparse, gc, json, os, sys, time
+import argparse, gc, glob, json, os, sys, time
 import torch
 from lf_v7_roll import ROOT, RAW, setup
 from loopfold import lf_v15_tasks as T
@@ -14,8 +14,17 @@ from loopfold.lf_v15_fold import Arm15, Dec15
 def arms(model): return json.load(open(f"{ROOT}/configs/lf_v15/arms.json"))["models"][model]
 
 
-def items(tok, fam, task, role, n, shard):
-    S = json.load(open(f"{ROOT}/configs/lf_v15/tasks.json")); us = S["test"][task] if role == "test" else S["dev"][task][role]; I = T.load(task); i, k = map(int, shard.split("/")); us = us[:n or None][i::k]
+def sample(us, I, n):
+    """fixed stratified sample: proportional over the strata of the task (subject x level / domain / none), order by hash"""
+    import hashlib
+    h = lambda u: hashlib.sha256(f"v15s|{u}".encode()).hexdigest(); G = {}  # noqa: E731
+    for u in us: G.setdefault(str(I[u].get("stratum", "")), []).append(u)
+    r = sorted(((k + .5) / len(g), h(u), u) for g in G.values() for k, u in enumerate(sorted(g, key=h))); keep = {u for *_, u in r[:n]}
+    return [u for u in us if u in keep]
+
+
+def items(tok, fam, task, role, n, shard, smp=0):
+    S = json.load(open(f"{ROOT}/configs/lf_v15/tasks.json")); us = S["test"][task] if role == "test" else S["dev"][task][role]; I = T.load(task); us = sample(us, I, smp) if smp else us; i, k = map(int, shard.split("/")); us = us[:n or None][i::k]
     return [(u, T.prompt(tok, I[u], fam)) for u in us]
 
 
@@ -47,14 +56,14 @@ def run(E, dec, G, jobs, cap, ctx, poll=4, on=None, warm=True):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for k, d in (("model", None), ("arm", None), ("task", None), ("role", "dev_a"), ("shard", "0/1"), ("tag", "g")): ap.add_argument("--" + k, default=d)
-    for k, d in (("B", 1), ("n", 0), ("cap", 8192), ("rep", 0)): ap.add_argument("--" + k, type=int, default=d)
+    for k, d in (("B", 1), ("n", 0), ("cap", 8192), ("rep", 0), ("sample", 0)): ap.add_argument("--" + k, type=int, default=d)
     a = ap.parse_args(); spec, model, tok = setup(a.model, "bf16"); fam, D = spec.family, spec.d_ref; ctx = 4096 if fam == "huginn" else 1 << 20; st = stop_ids(tok); C = arms(a.model)
     for task in a.task.split(","):
-        J = items(tok, fam, task, a.role, a.n, a.shard); T_ = min(ctx, max(len(p) for _, p in J) + a.cap) + 8
+        J = items(tok, fam, task, a.role, a.n, a.shard, a.sample); T_ = min(ctx, max(len(p) for _, p in J) + a.cap) + 8
         if fam == "huginn": T_ = min(T_, model.freqs_cis.shape[1], ctx)          # positions 0 .. ctx - 1
         for nm in a.arm.split(","):
-            arm = Arm15(nm, C[nm], a.model, D); OUT = f"{RAW}/lf_v15/gen/{a.tag}/{a.model}/{task}_{a.role}/{nm}"; os.makedirs(OUT, exist_ok=True); fn = f"{OUT}/B{a.B}_n{a.n}_s{a.shard.replace('/', 'of')}_r{a.rep}_{arm.id()}.json"
-            if os.path.exists(fn): print("have", fn); continue
+            arm = Arm15(nm, C[nm], a.model, D); OUT = f"{RAW}/lf_v15/gen/{a.tag}/{a.model}/{task}_{a.role}/{nm}"; os.makedirs(OUT, exist_ok=True); fn = f"{OUT}/B{a.B}_n{a.sample or a.n}_s{a.shard.replace('/', 'of')}_r{a.rep}_{arm.id()}.json"
+            if os.path.exists(fn) or a.tag in ("dev", "cal") and glob.glob(fn.replace(arm.id(), "*")): print("have", fn); continue            # development: any code version counts
             with torch.no_grad():
                 E = Eng15(spec, model, B=a.B, T=T_, D=D, bank_map=arm.banks(D)); dec = Dec15(E, arm); dec.stops(st)
                 dec.begin(0, J[0][1], 64); G = dec.capture(); run(E, dec, G, J[:1], 48, ctx); torch.cuda.reset_peak_memory_stats(); part = open(fn + ".part", "w")

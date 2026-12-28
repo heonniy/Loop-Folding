@@ -41,14 +41,14 @@ def main():
         with ThreadPoolExecutor(24) as X:
             r = list(X.map(lambda t: he(t[0] + t[1], t), H.values())); w = list(X.map(lambda t: he(t[0] + "\n    return None\n", t), H.values()))
         net = sandbox("import socket\nsocket.create_connection(('1.1.1.1', 53), 3)", 10); print("reference solutions pass", r.count("pass"), "of", len(r), [(k, q) for k, q in zip(H, r) if q != "pass"][:5], "| empty solutions pass", w.count("pass"), "| network inside:", net); return
-    from transformers import AutoTokenizer; toks = {}
+    from transformers import AutoTokenizer; from loopfold.generate import stop_ids; toks = {}
     for f in sorted(glob.glob(f"{RAW}/lf_v15/gen/{a.tag}/*/*/*/*.json")):
         if a.match not in f: continue
         o = f.replace("/gen/", "/grade/"); 
         if os.path.exists(o): continue
         d = json.load(open(f)); m, task = d["model"], f.split("/")[-3].rsplit("_", 1)[0] if not f.split("/")[-3].endswith(("dev_a", "dev_b")) else f.split("/")[-3][:-6]
         if m not in toks: toks[m] = AutoTokenizer.from_pretrained(MODELS[m].path(), trust_remote_code=True)
-        I, tk, st = T.load(task), toks[m], set(d["stops"]); out = []; codes = []
+        I, tk, st = T.load(task), toks[m], set(d.get("stops") or stop_ids(toks[m])); out = []; codes = []
         for r in d["rec"]:
             it = I[r["uid"]]; tx = tk.decode([t for t in r["tokens"] if t not in st], skip_special_tokens=False); trunc = r["reason"] != "stop"; g = dict(uid=r["uid"], n=len(r["tokens"]), trunc=trunc, sec=r["sec"], ttft=r["ttft"], at=r["at"], steps=r.get("steps"), miss=r.get("miss"))
             if it["kind"] == "code": g["code"] = T.pick_code(tx, it.get("entry")); codes.append(g)
@@ -62,7 +62,7 @@ def main():
             with ThreadPoolExecutor(16) as X:
                 for g, r in zip(codes, X.map(lambda g: he(g["code"], H[g["uid"]]), codes)): g.update(loose=r == "pass", how=r)
         for g in out: g.pop("code", None); g["ok"] = bool(g["loose"] and not g["trunc"])
-        os.makedirs(os.path.dirname(o), exist_ok=True); json.dump(dict({k: d[k] for k in ("model", "arm", "arm_id", "B", "n", "wall", "graph_steps", "peak", "cap", "rep")}, task=task, rec=out), open(o, "w")); n = len(out); k = sum(g["n"] for g in out)
+        os.makedirs(os.path.dirname(o), exist_ok=True); json.dump(dict({k: d.get(k) for k in ("model", "arm", "arm_id", "B", "n", "wall", "graph_steps", "peak", "cap", "rep")}, task=task, rec=out), open(o, "w")); n = len(out); k = sum(g["n"] for g in out)
         print(f"{m:8s} {task:9s} {d['arm']:8s} B{d['B']:<2d} n={n} acc {100 * sum(g['ok'] for g in out) / n:5.1f} loose {100 * sum(g['loose'] for g in out) / n:5.1f} trunc {100 * sum(g['trunc'] for g in out) / n:5.1f} len {k / n:6.0f} wall {d['wall']:7.1f} ms/tok {d['wall'] / k * 1e3:.3f}", flush=True)
 
 

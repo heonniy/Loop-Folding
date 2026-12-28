@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1180" height="430" viewBox="0 0 1180 430" font-family="Helvetica, Arial, sans-serif"><rect width="1180" height="430" fill="#ffffff"/>
+<text x="70" y="26" font-size="16" font-weight="600" fill="#191919">Dory: how much of an injected state error is left</text>
+<circle cx="75" cy="47" r="4.5" fill="#257de0"/><text x="85" y="51" font-size="12.5" fill="#191919">Dory 1.0 4B (D4), coordinates 1239 and 1939 left out</text>
+<text x="36" y="76" font-size="13" font-weight="600" fill="#191919">(a) One loop later, middle depth</text>
+<line x1="70" x2="360" y1="328.5" y2="328.5" stroke="#e4e4e4"/><text x="63" y="332.5" font-size="11" text-anchor="end" fill="#666666">0.05</text>
+<line x1="70" x2="360" y1="277.5" y2="277.5" stroke="#e4e4e4"/><text x="63" y="281.5" font-size="11" text-anchor="end" fill="#666666">0.1</text>
+<line x1="70" x2="360" y1="226.6" y2="226.6" stroke="#e4e4e4"/><text x="63" y="230.6" font-size="11" text-anchor="end" fill="#666666">0.2</text>
+<line x1="70" x2="360" y1="159.3" y2="159.3" stroke="#e4e4e4"/><text x="63" y="163.3" font-size="11" text-anchor="end" fill="#666666">0.5</text>
+<line x1="70" x2="360" y1="108.4" y2="108.4" stroke="#e4e4e4"/><text x="63" y="112.4" font-size="11" text-anchor="end" fill="#666666">1</text>
+<line x1="70" x2="360" y1="108.4" y2="108.4" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/><text x="72" y="123.4" font-size="11" text-anchor="start" fill="#666666">1 = no recovery</text>
+<text x="82.0" y="360" font-size="11" text-anchor="middle" fill="#666666">0.1</text>
+<text x="124.3" y="360" font-size="11" text-anchor="middle" fill="#666666">0.3</text>
+<text x="170.7" y="360" font-size="11" text-anchor="middle" fill="#666666">1</text>
+<text x="213.0" y="360" font-size="11" text-anchor="middle" fill="#666666">3</text>
+<text x="259.3" y="360" font-size="11" text-anchor="middle" fill="#666666">10</text>
+<text x="301.6" y="360" font-size="11" text-anchor="middle" fill="#666666">30</text>
+<text x="348.0" y="360" font-size="11" text-anchor="middle" fill="#666666">100</text>
+<text x="215.0" y="380" font-size="12" text-anchor="middle" fill="#666666">injected error, % of the state norm</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="82.0,320.9 124.3,320.9 170.7,320.8 213.0,320.8 259.3,320.8 301.6,320.9 348.0,322.3"/>
+<line x1="82.0" x2="82.0" y1="322.9" y2="318.7" stroke="#257de0" stroke-width="2"/><circle cx="82.0" cy="320.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="124.3" x2="124.3" y1="322.8" y2="318.9" stroke="#257de0" stroke-width="2"/><circle cx="124.3" cy="320.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="170.7" x2="170.7" y1="323.0" y2="318.8" stroke="#257de0" stroke-width="2"/><circle cx="170.7" cy="320.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="213.0" x2="213.0" y1="322.8" y2="318.9" stroke="#257de0" stroke-width="2"/><circle cx="213.0" cy="320.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="259.3" x2="259.3" y1="322.7" y2="319.0" stroke="#257de0" stroke-width="2"/><circle cx="259.3" cy="320.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="301.6" x2="301.6" y1="322.8" y2="319.1" stroke="#257de0" stroke-width="2"/><circle cx="301.6" cy="320.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="348.0" x2="348.0" y1="325.6" y2="317.1" stroke="#257de0" stroke-width="2"/><circle cx="348.0" cy="322.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="414" y="76" font-size="13" font-weight="600" fill="#191919">(b) Same position and size, two directions</text>
+<line x1="448" x2="738" y1="331.4" y2="331.4" stroke="#e4e4e4"/><text x="441" y="335.4" font-size="11" text-anchor="end" fill="#666666">0.05</text>
+<line x1="448" x2="738" y1="279.9" y2="279.9" stroke="#e4e4e4"/><text x="441" y="283.9" font-size="11" text-anchor="end" fill="#666666">0.1</text>
+<line x1="448" x2="738" y1="228.3" y2="228.3" stroke="#e4e4e4"/><text x="441" y="232.3" font-size="11" text-anchor="end" fill="#666666">0.2</text>
+<line x1="448" x2="738" y1="160.2" y2="160.2" stroke="#e4e4e4"/><text x="441" y="164.2" font-size="11" text-anchor="end" fill="#666666">0.5</text>
+<line x1="448" x2="738" y1="108.6" y2="108.6" stroke="#e4e4e4"/><text x="441" y="112.6" font-size="11" text-anchor="end" fill="#666666">1</text>
+<line x1="448" x2="738" y1="108.6" y2="108.6" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/><text x="450" y="102.6" font-size="11" text-anchor="start" fill="#666666">1 = no recovery</text>
+<text x="526.3" y="360" font-size="11" text-anchor="middle" fill="#666666">copy prediction error</text>
+<text x="659.7" y="360" font-size="11" text-anchor="middle" fill="#666666">random, same norm</text>
+<text x="593.0" y="380" font-size="12" text-anchor="middle" fill="#666666">direction of the error</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="526.3,291.3 659.7,322.9"/>
+<line x1="526.3" x2="526.3" y1="294.2" y2="288.8" stroke="#257de0" stroke-width="2"/><circle cx="526.3" cy="291.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="659.7" x2="659.7" y1="325.4" y2="320.8" stroke="#257de0" stroke-width="2"/><circle cx="659.7" cy="322.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<text x="792" y="76" font-size="13" font-weight="600" fill="#191919">(c) 10 % random error, last state</text>
+<line x1="826" x2="1116" y1="342.0" y2="342.0" stroke="#e4e4e4"/><text x="819" y="346.0" font-size="11" text-anchor="end" fill="#666666">1e-05</text>
+<line x1="826" x2="1116" y1="294.0" y2="294.0" stroke="#e4e4e4"/><text x="819" y="298.0" font-size="11" text-anchor="end" fill="#666666">0.0001</text>
+<line x1="826" x2="1116" y1="245.9" y2="245.9" stroke="#e4e4e4"/><text x="819" y="249.9" font-size="11" text-anchor="end" fill="#666666">0.001</text>
+<line x1="826" x2="1116" y1="197.9" y2="197.9" stroke="#e4e4e4"/><text x="819" y="201.9" font-size="11" text-anchor="end" fill="#666666">0.01</text>
+<line x1="826" x2="1116" y1="149.8" y2="149.8" stroke="#e4e4e4"/><text x="819" y="153.8" font-size="11" text-anchor="end" fill="#666666">0.1</text>
+<line x1="826" x2="1116" y1="101.8" y2="101.8" stroke="#e4e4e4"/><text x="819" y="105.8" font-size="11" text-anchor="end" fill="#666666">1</text>
+<line x1="826" x2="1116" y1="101.8" y2="101.8" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/><text x="1116" y="95.8" font-size="11" text-anchor="end" fill="#666666">1 = no recovery</text>
+<text x="838.0" y="360" font-size="11" text-anchor="middle" fill="#666666">1</text>
+<text x="971.0" y="360" font-size="11" text-anchor="middle" fill="#666666">2</text>
+<text x="1104.0" y="360" font-size="11" text-anchor="middle" fill="#666666">4</text>
+<text x="1048.8" y="360" font-size="11" text-anchor="middle" fill="#666666">3</text>
+<text x="971.0" y="380" font-size="12" text-anchor="middle" fill="#666666">loops left after the injection</text>
+<polyline fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" points="838.0,162.1 971.0,208.9 1048.8,251.0 1104.0,293.8"/>
+<line x1="838.0" x2="838.0" y1="162.6" y2="161.4" stroke="#257de0" stroke-width="2"/><circle cx="838.0" cy="162.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="971.0" x2="971.0" y1="210.1" y2="207.6" stroke="#257de0" stroke-width="2"/><circle cx="971.0" cy="208.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="1048.8" x2="1048.8" y1="252.9" y2="249.2" stroke="#257de0" stroke-width="2"/><circle cx="1048.8" cy="251.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="2"/>
+<line x1="1104.0" x2="1104.0" y1="295.5" y2="291.6" stroke="#257de0" stroke-width="2"/><circle cx="1104.0" cy="293.8" r="4.5" fill="#ffffff" stroke="#257de0" stroke-width="2"/>
+<text x="70" y="416" font-size="11.5" fill="#666666">y: size of the remaining error / size of the injected error (log scale). Medians, 95 % intervals over 200 problems, FP32, fixed prefix and K/V. Open circle: injected into the initial state.</text></svg>

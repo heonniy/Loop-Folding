@@ -30,7 +30,7 @@ def load(ds):
         import csv
         for r in csv.DictReader(open(f"{D15}/gpqa_diamond.csv", encoding="utf-8")):
             u = f"gpqa/{r['Record ID']}"; o = [r["Correct Answer"], r["Incorrect Answer 1"], r["Incorrect Answer 2"], r["Incorrect Answer 3"]]; o = [x.strip() for x in o]; ix = list(range(4)); random.Random(f"15|{u}").shuffle(ix)
-            out[u] = dict(uid=u, ds=ds, kind="mcq", question=r["Question"].strip(), options=[o[i] for i in ix], answer="ABCD"[ix.index(0)])
+            out[u] = dict(uid=u, ds=ds, kind="mcq", question=r["Question"].strip(), options=[o[i] for i in ix], answer="ABCD"[ix.index(0)], stratum=r.get("High-level domain", ""))
         assert len(out) == 198, len(out)
     elif ds == "humaneval":
         for r in _pq("humanevalplus.parquet").itertuples(): out[r.task_id] = dict(uid=r.task_id, ds=ds, kind="code", question=r.prompt, entry=r.entry_point)

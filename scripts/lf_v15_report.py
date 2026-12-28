@@ -1,0 +1,44 @@
+"""main tables of lf_v15 from graded runs: per checkpoint x task x batch, every arm against Full and against the strong sequential paths of configs/lf_v15/frozen.json.
+time = sum of request times (submit to ids) over the same items; ratio CI = paired item bootstrap (10,000). p of the confirmatory test = the largest one-sided bootstrap p over its conditions, Holm over checkpoints x tasks.
+python scripts/lf_v15_report.py --tag test --out ../analysis/lf_v15/main.json"""
+import argparse, glob, json, os
+from collections import defaultdict
+import numpy as np
+ap = argparse.ArgumentParser(); ap.add_argument("--tag", default="test"); ap.add_argument("--out", default=""); ap.add_argument("--n", type=int, default=0); ap.add_argument("--boot", type=int, default=10000); a = ap.parse_args()
+Z = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../configs/lf_v15/frozen.json"))); RAW = os.environ["LF_RAW"]; Q = defaultdict(lambda: defaultdict(list)); wall = defaultdict(float); ids = defaultdict(set)
+for f in sorted(glob.glob(f"{RAW}/lf_v15/grade/{a.tag}/*/*/*/*.json")):
+    d = json.load(open(f)); k = (d["model"], d["task"], d["B"], d["arm"]); wall[k] += d["wall"] if not d.get("rep") else 0; ids[k].add(d["arm_id"])
+    for r in d["rec"]: Q[k][r["uid"]].append((d.get("rep") or 0, r))
+rng = np.random.default_rng(15); rows, P = [], {}
+
+
+def cmp(X, Y, us, margin=.85):
+    """X against Y on items us"""
+    c = lambda D, k: np.array([D[u][k] for u in us], float); tx, ty = c(X, "sec"), c(Y, "sec"); n = len(us); I = rng.integers(0, n, (a.boot, n)); rb = tx[I].sum(1) / ty[I].sum(1); da, dt = c(X, "ok") - c(Y, "ok"), c(X, "trunc") - c(Y, "trunc"); ab, tb = da[I].mean(1), dt[I].mean(1)  # noqa: E731
+    p = lambda v: float((v.sum() + 1) / (a.boot + 1)); q = lambda v: [float(x) for x in np.quantile(v, [.025, .975])]  # noqa: E731
+    return dict(n=n, ratio=float(tx.sum() / ty.sum()), ratio_ci=q(rb), ratio_u95=float(np.quantile(rb, .95)), dacc=float(100 * da.mean()), dacc_ci=[100 * x for x in q(ab)], dacc_l95=float(100 * np.quantile(ab, .05)), dtrunc=float(100 * dt.mean()), dtrunc_ci=[100 * x for x in q(tb)], dtrunc_u95=float(100 * np.quantile(tb, .95)), p_time=p(rb >= margin), p_acc=p(ab <= -.01), p_trunc=p(tb >= .01))
+
+
+for m, A in Z["arms"].items():
+    for t in Z["tasks"]:
+        for B in (1, 2, 4, 8, 16):
+            G = {n: {u: v[0][1] for u, v in Q[(m, t, B, n)].items() if v[0][0] == 0} for n in A if (m, t, B, n) in Q}
+            if "full" not in G: continue
+            us = sorted(set.intersection(*(set(g) for g in G.values())));                                     # items every arm has finished
+            if a.n: us = us[:a.n]
+            if not us: continue
+            seq = [s for s in Z["sequential"][m][str(B) if str(B) in Z["sequential"][m] else "8"] if s in G]; tot = {n: sum(G[n][u]["sec"] for u in us) for n in G}; strong = min(seq, key=lambda s: tot[s]) if seq else None
+            for n, g in G.items():
+                mean = lambda k: float(np.mean([g[u][k] for u in us])); k = sum(g[u]["n"] for u in us); st = [(g[u].get("steps") or 0, g[u].get("miss") or 0) for u in us]  # noqa: E731
+                r = dict(model=m, task=t, B=B, arm=n, arm_ids=sorted(ids[(m, t, B, n)]), n=len(us), acc=100 * mean("ok"), loose=100 * mean("loose"), trunc=100 * mean("trunc"), length=mean("n"), ttft=1e3 * mean("ttft"), e2e=mean("sec"), tpot=1e3 * sum(g[u]["sec"] - g[u]["ttft"] for u in us) / max(1, k - len(us)), wall=wall[(m, t, B, n)], miss=sum(x[1] for x in st) / max(1, sum(x[0] for x in st)), strong=strong)
+                if n != "full": r["vs_full"] = cmp(g, G["full"], us)
+                if n in Z["candidates"][m] and strong: r["vs_seq"] = {s: cmp(g, G[s], us) for s in seq}
+                rows.append(r)
+                if "vs_seq" in r:
+                    vf, vs = r["vs_full"], r["vs_seq"].values(); sv = 1 - max([vf["ratio"]] + [v["ratio"] for v in vs]); r["saving"] = sv; r["point"] = dict(time15=sv >= .15, time20=sv >= .20, acc=vf["dacc"] >= -1, trunc=vf["dtrunc"] <= 1); r["p"] = max([vf["p_time"], vf["p_acc"], vf["p_trunc"]] + [v["p_time"] for v in vs])
+                    if B == 1 and n == Z["main"][m]: P[(m, t)] = r
+o = sorted(P.values(), key=lambda r: r["p"]); N, c = 4 * 3, 0.
+for i, r in enumerate(o): c = max(c, min(1., (N - i) * r["p"])); r["p_holm"] = c
+for r in rows:
+    print(f"{r['model']:8s} {r['task']:9s} B{r['B']:<2d} {r['arm']:7s} n{r['n']} acc {r['acc']:.1f} trunc {r['trunc']:.1f} len {r['length']:.0f} TTFT {r['ttft']:.0f} TPOT {r['tpot']:.3f} E2E {r['e2e']:.2f}s" + (f" | full {r['vs_full']['ratio']:.3f} dAcc {r['vs_full']['dacc']:+.1f} dTr {r['vs_full']['dtrunc']:+.1f}" if "vs_full" in r else "") + (" | " + " ".join(f"{s} {v['ratio']:.3f} [{v['ratio_ci'][0]:.3f},{v['ratio_ci'][1]:.3f}]" for s, v in r["vs_seq"].items()) + f" | saving {100 * r['saving']:.1f}% {r['point']}" + (f" Holm p {r['p_holm']:.4f}" if "p_holm" in r else "") if "vs_seq" in r else ""))
+if a.out: os.makedirs(os.path.dirname(a.out), exist_ok=True); json.dump(rows, open(a.out, "w"), indent=1)

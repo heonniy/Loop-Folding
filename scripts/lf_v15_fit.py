@@ -28,8 +28,14 @@ seqs.sort(key=lambda r: len(r[2])); print("documents", len(seqs), "tokens", sum(
 
 class Mom:
     def __init__(s, p, q): s.n, s.x, s.y = 0., torch.zeros(p, dtype=torch.float64, device="cuda"), torch.zeros(q, dtype=torch.float64, device="cuda"); s.G, s.C, s.yy = torch.zeros(p, p, dtype=torch.float64, device="cuda"), torch.zeros(p, q, dtype=torch.float64, device="cuda"), 0.
-    def add(s, X, Y): s.n += len(X); s.x += X.double().sum(0); s.y += Y.double().sum(0); s.G += (X.T @ X).double(); s.C += (X.T @ Y).double(); s.yy += float(Y.double().pow(2).sum())
+    def add(s, X, Y):                                           # rows wait on the GPU until a block is worth one product
+        s.q = getattr(s, "q", []) + [(X, Y)]
+        if sum(len(x) for x, _ in s.q) >= 1024: s.flush()
+    def flush(s):
+        if not getattr(s, "q", None): return
+        X, Y = torch.cat([x for x, _ in s.q]), torch.cat([y for _, y in s.q]); s.q = []; s.n += len(X); s.x += X.double().sum(0); s.y += Y.double().sum(0); s.G += (X.T @ X).double(); s.C += (X.T @ Y).double(); s.yy += float(Y.double().pow(2).sum())
     def fit(s, lam, r, center=True):
+        s.flush()
         mx, my = (s.x / s.n, s.y / s.n) if center else (0 * s.x, 0 * s.y); G = s.G / s.n - mx[:, None] * mx[None]; C = s.C / s.n - mx[:, None] * my[None]; tr = G.diagonal().mean(); L = torch.linalg.cholesky(G + (lam * tr + 1e-12) * torch.eye(len(G), dtype=G.dtype, device=G.device)); A = torch.cholesky_solve(C, L)
         ev = float((2 * (A * C).sum() - (A * (G @ A)).sum()) / (s.yy / s.n)); M = L.T @ A; U, S, Vh = torch.linalg.svd(M, full_matrices=False); r = min(r, len(S)); V = torch.linalg.solve_triangular(L.T, U[:, :r] * S[:r], upper=True)        # reduced rank: best in fitted output energy
         return dict(m=mx.float() if center else None, mu=my.float() if center else None, V=V.float(), U=Vh[:r].float()), ev + float((my ** 2).sum() / (s.yy / s.n))
@@ -75,7 +81,7 @@ def feats(w, j0, av, W, arm):
 with torch.no_grad():
     cur = dict(c0)
     for it in range(a.it + bool(a.H)):
-        FD._C.clear(); arm = Arm15(a.arm, cur, a.model, D); last = it == a.it; P, HM, err = collect(arm, feats, a.H, bool(a.H) and last); AV, pre = {}, 0
+        FD._C.clear(); P = HM = m = None; torch.cuda.empty_cache(); arm = Arm15(a.arm, cur, a.model, D); last = it == a.it; P, HM, err = collect(arm, feats, a.H, bool(a.H) and last); AV, pre = {}, 0
         for w, (j0, W, S) in enumerate(arm.wins): AV[w] = max(j0, pre); pre = j0 + W          # deepest state known before window w
         print(f"it{it} {round(time.time() - t0)}s relative state error along the path", [round(x, 3) for x in err], flush=True)
         if not last:
