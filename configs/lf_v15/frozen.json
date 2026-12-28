@@ -1,0 +1,184 @@
+{
+ "arms": {
+  "ouro14t": [
+   "full",
+   "p013",
+   "p023",
+   "w0123",
+   "w013",
+   "d013a"
+  ],
+  "ouro26t": [
+   "full",
+   "p013",
+   "w0123",
+   "w013",
+   "d013a"
+  ],
+  "huginn": [
+   "full",
+   "mix20",
+   "mix13",
+   "i10",
+   "w3"
+  ],
+  "dory": [
+   "full",
+   "p03",
+   "v03a",
+   "d03a"
+  ]
+ },
+ "sequential": {
+  "ouro14t": {
+   "1": [
+    "p013",
+    "p023"
+   ],
+   "8": [
+    "p013",
+    "p023"
+   ]
+  },
+  "ouro26t": {
+   "1": [
+    "p013"
+   ],
+   "8": [
+    "p013"
+   ]
+  },
+  "huginn": {
+   "1": [
+    "mix20",
+    "mix13"
+   ],
+   "8": [
+    "mix20",
+    "mix13"
+   ]
+  },
+  "dory": {
+   "1": [
+    "p03"
+   ],
+   "8": [
+    "p03"
+   ]
+  }
+ },
+ "candidates": {
+  "ouro14t": [
+   "w0123",
+   "w013",
+   "d013a"
+  ],
+  "ouro26t": [
+   "w0123",
+   "w013",
+   "d013a"
+  ],
+  "huginn": [
+   "i10",
+   "w3"
+  ],
+  "dory": [
+   "v03a",
+   "d03a"
+  ]
+ },
+ "main": {
+  "ouro14t": "w0123",
+  "ouro26t": "w0123",
+  "huginn": "i10",
+  "dory": "v03a"
+ },
+ "ppl_extra": {
+  "ouro14t": [
+   "p012",
+   "p03",
+   "f013",
+   "v013a"
+  ],
+  "ouro26t": [
+   "p012",
+   "p023",
+   "p03",
+   "f013",
+   "v013a"
+  ],
+  "huginn": [
+   "first16",
+   "g12",
+   "e13",
+   "R0"
+  ],
+  "dory": [
+   "p013",
+   "p023",
+   "d013a",
+   "f03"
+  ]
+ },
+ "fix_extra": {},
+ "tasks": [
+  "math500",
+  "humaneval"
+ ],
+ "pending": [
+  "gpqa: file not received; the same arms run when it arrives"
+ ],
+ "rules": {
+  "main": "checkpoint x data set, B = 1 free generation, sum of request times over all items; saving = 1 - max(ratio to Full, ratio to every path in `sequential`); 15 % and 20 % before rounding",
+  "quality": "accuracy or pass@1 >= Full - 1 point, truncation <= Full + 1 point, WikiText-2 PPL ratio <= 1.02",
+  "test": "paired item bootstrap 10,000, seed 15; p = largest one-sided p of the cell's conditions, Holm over 4 x 3 cells",
+  "sequential": "designated path of the plan + the fastest path that passed development (three tasks, equal weight); none passed = Full",
+  "choice": "main candidate = the fastest fold whose development quality passes; a verified fold is judged by its own path at 192 items per task: w013 follows p013, which failed on both Ouro models, so w0123 (the Full path) is the main one. Huginn w3 failed at 192 items and stays as a secondary row",
+  "after": "no candidate is changed after this file is committed",
+  "verified": "w0123, w013, v03a, v013a repeat exact lanes and take back a wrong draft (speculative decoding inside the loop); d013a, d03a never take a token back"
+ },
+ "select": {
+  "ouro14t": {
+   "1": "p023",
+   "8": "p023"
+  },
+  "ouro26t": {
+   "1": "full",
+   "8": "full"
+  },
+  "huginn": {
+   "1": "mix13",
+   "8": "mix13"
+  },
+  "dory": {
+   "1": "p03",
+   "8": "p03"
+  }
+ },
+ "revisions": {
+  "ouro14t": "3aaa2224253a92ca45cf2e3d427c360e1ef9c93d",
+  "ouro26t": "f1edd81e7ac41355db670500ceaf204e0f73af68",
+  "huginn": "bb6621b65e90b6a4b9b29ef88dc83866d450470c",
+  "dory": "ee517dd388a9b348890ae1e00dacc5eb4d0c750d"
+ },
+ "coef_sha256": {
+  "ouro14t/P_w0123b": "257a0a050f3cf2bec0c184e834a6f4bda0dbebbcc925872e9e5f96e83e776488",
+  "ouro14t/P_w013b": "3bc71c4325ea255611611700cce7581dd7a11bfa85d0bc9b5e43520b60c97df1",
+  "ouro26t/P_w0123b": "6a28a5000b8c8a02653336ea748bffcc40d31e005c73a3c62e304508fe872631",
+  "ouro26t/P_w013b": "a2ae06922dc20bf650f58b6e3220a5b2d4d1b058a08893604165d5ec02d43cc5"
+ },
+ "sha256": {
+  "src/loopfold/lf_v15_fold.py": "a7e049b1100cf79bbc3057ac27d9fff0443d6a0f03fcdcd26266ea4048a1ec1d",
+  "src/loopfold/lf_v15_engine.py": "9a60ae128c904ccaec3b5ffcab3cc8ff2588beae07fae6cf1b6fa99ca0bce4ee",
+  "src/loopfold/kernels/lf_v15_kernels.py": "1005334858f235eefe6f1408e71c21c9eef8efdc5a2f617c6a1166dc3b8af7b6",
+  "src/loopfold/lf_v15_tasks.py": "65cec1aec464ef7ac7596b3f3ebf50956118540e6dc393c042070a7d0eaa1141",
+  "scripts/lf_v15_gen.py": "013935c2f40cfe39a0f5abc447b187ee2812605df820a2bebfe61cf151395207",
+  "scripts/lf_v15_grade.py": "f867581c46fb426c28ec04f21456f60ddb2e11ea6030d2c884af9b9bbe786c5f",
+  "scripts/lf_v15_ppl.py": "e451a4efdaa2c0e3943f2c95cdb307b27f0a5007b1f557aa61edf852230f002a",
+  "scripts/lf_v15_fixed.py": "b67f8f07a02a1e1defb5672f585ae8375073fbb83867891649eaeba03d241786",
+  "scripts/lf_v15_report.py": "04f8bc96d6751fa24429c7d3b9d1f1faf726eff1749cdfa07a75c03f107b1a81",
+  "scripts/lf_v15_jobs.py": "a88631db9dff0eda766c9511fb0a442b82ba10901729e63eb5a275831a8b17d5",
+  "configs/lf_v15/tasks.json": "6dacb0fde318cd06a79c4899320c672334428d41116803f36be044f9a2c53701",
+  "configs/lf_v15/arms.json": "968244bc9a011502242788c0cd660eb1f3921a4998b9c931d9622d9637f37c49"
+ }
+}

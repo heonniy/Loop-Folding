@@ -13,8 +13,8 @@ for m in a.models.split(","):
         for t in T:
             for s in range(SH[m][t]): r = A[s % len(A):] + A[:s % len(A)]; jobs.append((f"{a.what}_{s}_{m}_{t}", f"{g} --task {t} --arm {','.join(r)} --B 1 --shard {s}/{SH[m][t]}"))
     if a.what == "c2":
-        jobs.append((f"c2_a_{m}_ppl", f"{PY(m)} lf_v15_ppl.py --model {m} --arms {','.join(A)} --B 64 --tag test"))
-        for r in range(5): jobs.append((f"c2_b{r}_{m}_fix", f"{PY(m)} lf_v15_fixed.py --model {m} --arms {','.join(A)} --rep {r} --tag fix"))
+        jobs.append((f"c2_a_{m}_ppl", f"{PY(m)} lf_v15_ppl.py --model {m} --arms {','.join(A + Z.get('ppl_extra', {}).get(m, []))} --B {32 if m == 'huginn' else 64} --tag test"))
+        for r in range(5): jobs.append((f"c2_b{r}_{m}_fix", f"{PY(m)} lf_v15_fixed.py --model {m} --arms {','.join(A + Z.get('fix_extra', {}).get(m, []))} --rep {r} --tag fix"))
     if a.what in ("c3", "c4"):
         for B in ((8,) if a.what == "c3" else (16, 4, 2)):
             if B > MB[m]: continue
