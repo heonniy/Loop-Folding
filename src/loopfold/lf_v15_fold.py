@@ -243,7 +243,7 @@ class Dec15:
             full = pos - self.plen + 1 >= self.lim
             self.fin.copy_(torch.where(go & self.stop[tok], 1, torch.where(go & full, 2, self.fin)))
             self.tok.copy_(torch.where(go, cand, torch.where(self.act, right, tok)))
-            self.pos += go
+            self.pos += go & (self.fin == 0)                       # a finished request stays at its last token: the draft after it was never emitted
             g = go[:, None]
             self.hp.copy_(torch.where(g, last_in.to(E.dtype), self.hp))
             self.mem.copy_(torch.where(g[None], new, self.mem))
