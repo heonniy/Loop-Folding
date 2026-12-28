@@ -1,0 +1,105 @@
+{
+ "note": "GPQA Diamond added after the freeze commit 9f4a6f9, exactly as its `pending` entry says: same arms, baselines, rules and coefficients; only the item list is new. Development and calibration lists are unchanged; exact and near overlap with GPQA is 0 of 1152 items.",
+ "tasks": [
+  "gpqa"
+ ],
+ "arms": {
+  "ouro14t": [
+   "full",
+   "p013",
+   "p023",
+   "w0123",
+   "w013",
+   "d013a"
+  ],
+  "ouro26t": [
+   "full",
+   "p013",
+   "w0123",
+   "w013",
+   "d013a"
+  ],
+  "huginn": [
+   "full",
+   "mix20",
+   "mix13",
+   "i10",
+   "w3"
+  ],
+  "dory": [
+   "full",
+   "p03",
+   "v03a",
+   "d03a"
+  ]
+ },
+ "sequential": {
+  "ouro14t": {
+   "1": [
+    "p013",
+    "p023"
+   ],
+   "8": [
+    "p013",
+    "p023"
+   ]
+  },
+  "ouro26t": {
+   "1": [
+    "p013"
+   ],
+   "8": [
+    "p013"
+   ]
+  },
+  "huginn": {
+   "1": [
+    "mix20",
+    "mix13"
+   ],
+   "8": [
+    "mix20",
+    "mix13"
+   ]
+  },
+  "dory": {
+   "1": [
+    "p03"
+   ],
+   "8": [
+    "p03"
+   ]
+  }
+ },
+ "candidates": {
+  "ouro14t": [
+   "w0123",
+   "w013",
+   "d013a"
+  ],
+  "ouro26t": [
+   "w0123",
+   "w013",
+   "d013a"
+  ],
+  "huginn": [
+   "i10",
+   "w3"
+  ],
+  "dory": [
+   "v03a",
+   "d03a"
+  ]
+ },
+ "main": {
+  "ouro14t": "w0123",
+  "ouro26t": "w0123",
+  "huginn": "i10",
+  "dory": "v03a"
+ },
+ "file_sha256": "41d1213cd7a4998605a26c2798500652572007161b3a92817ba46b35befcd305",
+ "tasks_json": {
+  "before": "6dacb0fde318cd06a79c4899320c672334428d41116803f36be044f9a2c53701",
+  "after": "1fba752988a237cc2f2e46e9b272510769cf0769860d6a189a3bd9200eb2b560"
+ }
+}
