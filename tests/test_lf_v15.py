@@ -47,8 +47,9 @@ def test_paths():
     d = json.load(open(os.path.join(os.path.dirname(__file__), "../configs/lf_v15/arms.json")))["models"]
     for m, A in d.items():
         for n, c in A.items():
-            a = Arm15(n, c, m, 32 if m == "huginn" else 4); assert a.lanes >= a.calls and sum(w[2] for w in a.wins) == a.n
-            if a.ver: assert a.wins[-1][1] == 2 and a.delay
+            a = Arm15(n, {k: v for k, v in c.items() if k not in "PH"}, m, 32 if m == "huginn" else 4); assert a.lanes >= a.calls and sum(w[2] for w in a.wins) == a.n
+            if a.pipe: assert (a.calls, a.lanes, a.lag) == (1, a.n + 1, a.n - 1)
+            elif a.ver: assert a.wins[-1][1] == 2 and a.delay
 
 
 def test_graders():

@@ -48,11 +48,11 @@ def collect(arm, feats, hf, do_h):
         for d, (u, p, t) in enumerate(bt): tg[d, :len(t)] = torch.tensor(t); dc.begin(d, p, 10 ** 6, stable_int(u) % (2 ** 31))
         dc.act.fill_(True); dc.fin.zero_(); dc.tok.copy_(tg[:, 0]); box = {}; dc.teach = lambda q: box.update(q=q)
         for k in range(n):
-            v = ln > k; dc.force = tg[:, k + 1]; dc.log = []; mem = dc.mem.clone(); dc.step(); q = box["q"]
+            v = ln > k; dc.force = tg[:, k + 1]; dc.log = []; mem = dc.mem.clone(); dc.step(); q = box["q"]; mem = dc.mem if arm.pipe else mem
             for w, j0, W, nk, known, xs, ys, z in dc.log:
                 av = j0 + nk - 1
                 if nk < W:
-                    phi = torch.cat([known[av] if f == "b" else known[int(f[1:])] if f[0] == "s" else mem[int(f[2:])] if f[:2] == "pm" else dc.e.float() for f in feats(w, j0, av, W, arm)], -1)[v]; Y = torch.cat([q[j0 + i] - known[av] for i in range(nk, W)], -1)[v]
+                    phi = torch.cat([known[av] if f == "b" else known[int(f[1:])] if f[0] == "s" else mem[int(f[2:])] if f[:2] == "pm" else dc.e.float() for f in feats(w, j0, av, W, arm)], -1)[v]; Y = (q[arm.n - 1] - known[0] if arm.pipe else torch.cat([q[j0 + i] - known[av] for i in range(nk, W)], -1))[v]
                     if w not in P: P[w] = Mom(phi.shape[1], Y.shape[1])
                     P[w].add(phi, Y)
                 if do_h:

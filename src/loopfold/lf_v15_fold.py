@@ -8,6 +8,9 @@ An arm is a dict (configs/lf_v15/arms.json):
          3: like 1, for a first call that also holds the current token's last depth: the extra lane writes its K/V before the reads (more memory traffic than 2, fewer kernels: faster at small batch)
   ver    1: that lane's output is the exact output of the sequential path for the previous token. If its greedy token differs from the emitted one, the step is discarded and
             repeated with the right token (only legal when every input except the last lane's is exact: last window W = 2, all others 1). Output = greedy output of the sequential path
+  pipe   1: one call per token. Lanes: path[0] of the current token t, path[j] of token t - j on its exact input (j = 1 .. n - 1), and a draft lane: path[-1] of token t on a predicted input.
+         The exact last lane gives the path's own greedy token for position t - n + 2; it is final. If the draft fed there was another one, decoding goes back to that position (n - 1 steps lost).
+         Output = greedy output of the sequential path; P only changes how often drafts are right. n = 2 is ver + delay 3
   P      copy | ex:<g> (damped extrapolation b + sum g^t v) | <coefficient key>   inputs of lanes whose predecessor has not finished       H  0 | id:<g> | <coefficient key>   output += A(z - x), z the adopted, x the used input
   K      0 | <g>  one-lane K/V delta for stale lanes (projection of g (z - x))               mix  Huginn: h0 = mix s0 + (1 - mix) previous token's final state
 Nothing here reads a reference trajectory; coefficients are closed-form ridge fits on other documents (scripts/lf_v15_fit.py)."""
@@ -40,6 +43,7 @@ class Arm15:
         n = self.n = len(self.path)
         self.wins = [tuple(w) for w in c.pop("wins", [[j, 1, 1] for j in range(n)])]
         self.delay, self.ver = int(c.pop("delay", 0)), bool(c.pop("ver", 0))
+        self.pipe = bool(c.pop("pipe", 0))
         self.P, self.H, self.K, self.mix, self.keep = c.pop("P", "copy"), c.pop("H", "0"), float(c.pop("K", 0)), c.pop("mix", None), c.pop("keep", None)
         assert not c, c
         cur = 0
@@ -51,13 +55,17 @@ class Arm15:
             assert self.delay and self.wins[-1][1] == 2 and all(w[1] == 1 for w in self.wins[:-1]), name
         assert not (self.delay and self.mix is not None), "the next token's start needs the finished previous token"
         self.calls, self.lanes = len(self.wins), sum(w[1] for w in self.wins) + bool(self.delay)
+        self.lag = int(self.ver)                                   # steps after which the exact distribution of a position is known
+        if self.pipe:
+            assert n >= 2 and not (self.delay or self.ver or self.mix is not None or self.K) and self.H == "0", name
+            self.wins, self.calls, self.lanes, self.ver, self.lag = [(0, n, n)], 1, n + 1, True, n - 1
         self.ex = float(self.P[3:]) if self.P.startswith("ex:") else 0.0
         self.cp = None if self.P == "copy" or self.ex else coef(model, self.P)[0]
         self.ch = None if self.H == "0" or self.H.startswith("id") else coef(model, self.H)[0]
         self.sha = [coef(model, k)[1] for k in (self.P, self.H) if (model, k) in _C]
 
     def id(self):
-        return hashlib.sha256((json.dumps([self.path, self.wins, self.delay, self.ver, self.P, self.H, self.K, self.mix, self.sha]) + self.model).encode() + SRC).hexdigest()[:12]
+        return hashlib.sha256((json.dumps([self.path, self.wins, self.delay, self.ver, self.P, self.H, self.K, self.mix, self.sha, self.pipe]) + self.model).encode() + SRC).hexdigest()[:12]
 
     def banks(self, D):
         """bank map: only depths on the path keep a bank"""
@@ -87,6 +95,10 @@ class Dec15:
             self.ep = z(B, H, t=E.dtype)                           # injected stream of the previous token
         ids = E.m.config.vocab_size
         self.stop = torch.zeros(ids + 1, dtype=torch.bool, device=E.dev)
+        if arm.pipe:
+            assert E.fam == "ouro", "pipe: Ouro only"
+            self.X = z(arm.n + 1, B, E.T, H, t=E.dtype)            # by position: 0 embedding, j input of path[j], n output of the draft lane
+            self.vf = z(B)                                         # last position whose token is final
 
     def stops(self, s):
         self.stop[torch.tensor(s, device=self.E.dev)] = True
@@ -95,8 +107,11 @@ class Dec15:
         """Full prefill of row b, first token from it"""
         E, a, L = self.E, self.a, len(ids)
         E.set_s0(b, seed)
-        r = E.prefill(b, torch.tensor(ids), depth=E.D, capture_pos=[L - 1])
-        st, t = r["states"][:, 0], r["logits_last"].argmax()
+        cp = list(range(max(0, L - a.n), L)) if a.pipe else [L - 1]
+        r = E.prefill(b, torch.tensor(ids), depth=E.D, capture_pos=cp)
+        st, t = r["states"][:, -1], r["logits_last"].argmax()
+        if a.pipe:
+            self.X[:-1, b, cp[0]:L], self.X[-1, b, cp[0]:L], self.vf[b] = r["states"][a.path], r["states"][-1], L
         self.mem[:-1, b], self.mem[-1, b] = st[a.path].float(), st[-1].float()
         self.hp[b] = st[a.path[-1]]
         if E.fam != "ouro":
@@ -160,7 +175,55 @@ class Dec15:
         return y + (r + c["mu"] if c.get("mu") is not None else r)
 
     # ---------------------------------------------------------------- one token
+    def step_pipe(self):
+        E, a, B, n, pos, ar, X = self.E, self.a, self.E.B, self.a.n, self.pos, self.ar, self.X
+        p32 = pos.to(torch.int32)
+        at = lambda k: (pos - k).clamp_min(0)  # noqa: E731
+        h, _ = E.head_call(self.tok, p32)
+        ex = [X[j][ar, at(j)] for j in range(1, n)]                # exact inputs of the older tokens
+        self.mem.copy_(torch.stack([X[0][ar, at(1)]] + ex + [X[n][ar, at(1)]]).float())   # newest states known when token t starts
+        if self.teach is not None:
+            q = [h.float()]
+            for d in a.path:
+                q.append(E.lanes_call((d,), q[-1].to(E.dtype), p32).float())
+            self.teach(q)
+        known = {0: h.float()}
+        xd = self.predict(0, known, 0, 0, 1)[0]
+        ys = E.lanes_call(tuple(a.path) + (a.path[-1],), torch.cat([h.to(E.dtype)] + ex + [xd.to(E.dtype)]), torch.cat([p32] + [at(j).to(torch.int32) for j in range(1, n)] + [p32]), put=(n - 1, n)).view(n + 1, B, E.H)
+        if self.log is not None:
+            self.log.append((0, 0, 2, 1, known, [known[0], xd], None, None))
+        X[0][ar, pos] = h.to(E.dtype)
+        for j in range(n - 1):
+            X[j + 1][ar, at(j)] = torch.where((pos - j >= self.plen)[:, None], ys[j], X[j + 1][ar, at(j)])   # prompt positions keep the Full prefill's inputs
+        X[n][ar, pos] = ys[n]
+        self.lg = lg = E.m.lm_head(ys[n])
+        if self.tap is not None:
+            self.tap(dict(xl=ys[n - 1], lg=lg))
+        self.steps += self.act
+        if self.force is not None:
+            self.pos += self.act
+            self.tok.copy_(self.force)
+            return
+        cand, right, q = lg.argmax(-1), E.m.lm_head(ys[n - 1]).argmax(-1), at(n - 2)
+        new = self.act & (q > self.vf)                             # after a repair the lanes first pass tokens that are final already
+        old = self.out[ar, q]
+        ok = ~new | (right == old)
+        self.out[ar, q] = torch.where(new, right, old)
+        self.vf.copy_(torch.where(new, q, self.vf))
+        self.fin.copy_(torch.where(new & self.stop[right], 1, torch.where(new & (q - self.plen + 1 >= self.lim), 2, self.fin)))
+        go, back = self.act & ok & (self.fin == 0), self.act & ~(ok & (self.fin == 0))
+        nx = (pos + 1).clamp(max=E.T - 1)
+        self.out[ar, nx] = torch.where(go, cand, self.out[ar, nx])
+        self.miss += self.act & ~ok
+        self.tok.copy_(torch.where(go, cand, torch.where(back, right, self.tok)))
+        self.pos.copy_(torch.where(go, nx, torch.where(back, q, pos)))
+        if self.ref is not None:
+            self.tok.copy_(self.ref[ar, self.pos])
+        self.act.copy_(self.fin == 0)
+
     def step(self):
+        if self.a.pipe:
+            return self.step_pipe()
         E, a, B, pos, tok = self.E, self.a, self.E.B, self.pos, self.tok
         p32 = pos.to(torch.int32)
         prev = (p32 - 1).clamp_min(0)
@@ -282,7 +345,7 @@ class Dec15:
         return G
 
     def state(self):
-        return [self.tok, self.pos, self.act, self.fin, self.out, self.hp, self.mem, self.miss, self.steps, self.dc] + ([self.ep] if hasattr(self, "ep") else [])
+        return [self.tok, self.pos, self.act, self.fin, self.out, self.hp, self.mem, self.miss, self.steps, self.dc] + ([self.ep] if hasattr(self, "ep") else []) + ([self.vf] if self.a.pipe else [])
 
     def kv_delta(self, deps, xs, zs, pos, e):
         """K, V of the stale lanes += projection of the input change at every layer (all layers see the change that enters the loop)"""

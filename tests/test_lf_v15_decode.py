@@ -6,6 +6,7 @@ import torch
 
 M = os.environ.get("LF_TEST_MODEL", "ouro14t")
 SEQ, FOLD = dict(ouro14t=("p013", "v013a"), ouro26t=("p013", "v013a"), dory=("p03", "v03a"), huginn=("mix13", "w3"))[M]
+if os.environ.get("LF_TEST_PAIR"): SEQ, FOLD = os.environ["LF_TEST_PAIR"].split(":")
 pytestmark = pytest.mark.skipif(not torch.cuda.is_available(), reason="needs a GPU")
 N = 48
 
@@ -23,6 +24,11 @@ def mk(W, nm, B, stops=()):
     spec, m, C, J = W; arm = Arm15(nm, C[nm], M, spec.d_ref); E = Eng15(spec, m, B=B, T=max(len(p) for _, p in J) + 160, D=spec.d_ref, bank_map=arm.banks(spec.d_ref)); d = Dec15(E, arm)
     if stops: d.stops(list(stops))
     return E, d
+
+
+def lag(W, nm):
+    from loopfold.lf_v15_fold import Arm15
+    return max(1, Arm15(nm, W[2][nm], M, W[0].d_ref).lag)
 
 
 def forced(W, nm, B, ids, t, row=0, spoil=False):
@@ -44,7 +50,8 @@ def T0(W):
 
 @pytest.mark.parametrize("nm", [SEQ, FOLD])
 def test_future_positions_are_not_read(W, T0, nm):
-    a, b = forced(W, nm, 1, *T0), forced(W, nm, 1, *T0, spoil=True); assert torch.isfinite(a[0]).all() and all(torch.equal(x, y) for x, y in zip(a, b))
+    a, b = forced(W, nm, 1, *T0), forced(W, nm, 1, *T0, spoil=True); assert torch.isfinite(a[0]).all() and torch.equal(a[0], b[0])
+    k = a[1].shape[3] - lag(W, nm) + 1; assert all(torch.equal(x[:, :, :, :k], y[:, :, :, :k]) for x, y in zip(a[1:], b[1:]))     # later positions of a one-call fold are still open
 
 
 @pytest.mark.parametrize("nm", [SEQ, FOLD])
@@ -63,9 +70,9 @@ def test_graph_equals_eager_over_many_tokens(W, nm):
 
 def test_k_and_v_history(W, T0):
     """K and V of the whole history, each on its own. A verified fold must stay within the noise that the batch size alone makes; the last position is still open"""
-    a, n, f = forced(W, SEQ, 1, *T0), forced(W, SEQ, 4, *T0), forced(W, FOLD, 1, *T0); e = lambda x, y: float((x - y).norm() / y.norm())  # noqa: E731
+    LAG = lag(W, FOLD); a, n, f = forced(W, SEQ, 1, *T0), forced(W, SEQ, 4, *T0), forced(W, FOLD, 1, *T0); e = lambda x, y: float((x - y).norm() / y.norm())  # noqa: E731
     for i, nm in ((1, "K"), (2, "V")):
-        k = a[i].shape[3] - 1; z = [x[i][:, :, :, :k] for x in (a, n, f)]; print(M, nm, "batch-size noise", e(z[1], z[0]), FOLD, e(z[2], z[0]))
+        k = a[i].shape[3] - LAG; z = [x[i][:, :, :, :k] for x in (a, n, f)]; print(M, nm, "batch-size noise", e(z[1], z[0]), FOLD, e(z[2], z[0]))
         if M != "huginn": assert e(z[2], z[0]) < 2 * e(z[1], z[0]) + 1e-3
 
 

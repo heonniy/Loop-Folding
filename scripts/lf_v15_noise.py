@@ -18,7 +18,7 @@ def lp(nm, B, p, t):
     dc.act.fill_(True); dc.fin.zero_(); dc.tok.fill_(t[0])
     for k in range(a.N - 1):
         dc.force = torch.full((B,), t[k + 1], device="cuda"); dc.step(); f.append(dc.lg[0].float().clone())
-        if arm.ver and k: x.append(E.m.lm_head(box["xl"])[0].float().clone())
+        if arm.ver and k >= arm.lag: x.append(E.m.lm_head(box["xl"])[0].float().clone())
     E.close(); return torch.stack(f), (torch.stack(x) if x else None)
 
 

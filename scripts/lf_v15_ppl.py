@@ -25,9 +25,9 @@ with torch.no_grad():
             E = Eng15(spec, model, B=B, T=256 + n + 8, D=D, bank_map=arm.banks(D)); dc = Dec15(E, arm); ls = torch.stack([dc.begin(b, p, 10 ** 6, s).view(-1) for b, (s, p, _) in enumerate(bt)]).float()
             nl, dr, box = torch.zeros(B, n + 1, device="cuda"), torch.zeros(B, n + 1, device="cuda"), {}; dc.tap = lambda q: box.update(q); ce = lambda lg, j: -lg.float().log_softmax(-1).gather(1, tg[:, j:j + 1])[:, 0]  # noqa: E731
             nl[:, 0] = dr[:, 0] = ce(ls, 0); dc.act.fill_(True); dc.fin.zero_(); dc.tok.copy_(tg[:, 0])
-            for j in range(n - 1 + arm.ver):                         # the exact lane reports one step later
-                dc.force = tg[:, j + 1]; dc.step()
-                if arm.ver and j: nl[:, j] = ce(E.m.lm_head(box["xl"]), j)
+            for j in range(n - 1 + arm.lag):                         # the exact lane reports one step later
+                dc.force = tg[:, min(j + 1, n)]; dc.step()
+                if arm.ver and j >= arm.lag: nl[:, j - arm.lag + 1] = ce(E.m.lm_head(box["xl"]), j - arm.lag + 1)
                 if j + 1 < n: dr[:, j + 1] = ce(dc.lg, j + 1)
             nl = nl if arm.ver else dr; m = torch.arange(n + 1, device="cuda")[None] < ln[:, None]
             for b, (s, _, t) in enumerate(bt): rec[s] = (float((nl[b] * m[b]).sum()), float((dr[b] * m[b]).sum()), len(t))
