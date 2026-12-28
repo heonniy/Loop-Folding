@@ -70,7 +70,8 @@ def test_graph_equals_eager_over_many_tokens(W, nm):
 
 def test_k_and_v_history(W, T0):
     """K and V of the whole history, each on its own. A verified fold must stay within the noise that the batch size alone makes; the last position is still open"""
-    LAG = lag(W, FOLD); a, n, f = forced(W, SEQ, 1, *T0), forced(W, SEQ, 4, *T0), forced(W, FOLD, 1, *T0); e = lambda x, y: float((x - y).norm() / y.norm())  # noqa: E731
+    LAG = lag(W, FOLD); r = SEQ if M != "huginn" else FOLD; a, n, f = forced(W, r, 1, *T0), forced(W, r, 4, *T0), forced(W, FOLD, 1, *T0);   # Huginn's fold follows no sequential path: batch size only
+    e = lambda x, y: float((x - y).norm() / y.norm())  # noqa: E731
     for i, nm in ((1, "K"), (2, "V")):
         k = a[i].shape[3] - LAG; z = [x[i][:, :, :, :k] for x in (a, n, f)]; print(M, nm, "batch-size noise", e(z[1], z[0]), FOLD, e(z[2], z[0]))
         if M != "huginn": assert e(z[2], z[0]) < 2 * e(z[1], z[0]) + 1e-3
