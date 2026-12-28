@@ -1,0 +1,36 @@
+{
+ "note": "evaluation settings and baselines fixed before the fold candidates (plan, section 0, step 1). Test outputs are neither graded nor read until configs/lf_v15/frozen.json is committed.",
+ "arms": {
+  "ouro14t": [
+   "full",
+   "p013",
+   "p023"
+  ],
+  "ouro26t": [
+   "full",
+   "p013"
+  ],
+  "huginn": [
+   "full",
+   "mix20",
+   "first16"
+  ],
+  "dory": [
+   "full",
+   "p03"
+  ]
+ },
+ "tasks": [
+  "math500",
+  "humaneval"
+ ],
+ "sha256": {
+  "src/loopfold/lf_v15_fold.py": "a7e049b1100cf79bbc3057ac27d9fff0443d6a0f03fcdcd26266ea4048a1ec1d",
+  "src/loopfold/lf_v15_engine.py": "9a60ae128c904ccaec3b5ffcab3cc8ff2588beae07fae6cf1b6fa99ca0bce4ee",
+  "src/loopfold/kernels/lf_v15_kernels.py": "1005334858f235eefe6f1408e71c21c9eef8efdc5a2f617c6a1166dc3b8af7b6",
+  "src/loopfold/lf_v15_tasks.py": "65cec1aec464ef7ac7596b3f3ebf50956118540e6dc393c042070a7d0eaa1141",
+  "scripts/lf_v15_gen.py": "013935c2f40cfe39a0f5abc447b187ee2812605df820a2bebfe61cf151395207",
+  "scripts/lf_v15_grade.py": "f867581c46fb426c28ec04f21456f60ddb2e11ea6030d2c884af9b9bbe786c5f",
+  "configs/lf_v15/tasks.json": "6dacb0fde318cd06a79c4899320c672334428d41116803f36be044f9a2c53701"
+ }
+}
