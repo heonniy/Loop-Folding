@@ -50,7 +50,7 @@ def main():
         if m not in toks: toks[m] = AutoTokenizer.from_pretrained(MODELS[m].path(), trust_remote_code=True)
         I, tk, st = T.load(task), toks[m], set(d.get("stops") or stop_ids(toks[m])); out = []; codes = []
         for r in d["rec"]:
-            it = I[r["uid"]]; tx = tk.decode([t for t in r["tokens"] if t not in st], skip_special_tokens=False); trunc = r["reason"] != "stop"; g = dict(uid=r["uid"], n=len(r["tokens"]), trunc=trunc, sec=r["sec"], ttft=r["ttft"], at=r["at"], steps=r.get("steps"), miss=r.get("miss"))
+            it = I[r["uid"]]; tx = tk.decode([t for t in r["tokens"] if t not in st], skip_special_tokens=False); trunc = r["reason"] != "stop"; g = dict(uid=r["uid"], n=len(r["tokens"]), trunc=trunc, sec=r["sec"], ttft=r["ttft"], at=r.get("at"), steps=r.get("steps"), miss=r.get("miss"))
             if it["kind"] == "code": g["code"] = T.pick_code(tx, it.get("entry")); codes.append(g)
             else: z = T.grade_text(it, tx); g.update(loose=z["status"] == "correct", pred=z["pred"], how=z["how"])
             out.append(g)

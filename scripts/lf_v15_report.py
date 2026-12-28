@@ -4,9 +4,9 @@ python scripts/lf_v15_report.py --tag test --out ../analysis/lf_v15/main.json"""
 import argparse, glob, json, os
 from collections import defaultdict
 import numpy as np
-ap = argparse.ArgumentParser(); ap.add_argument("--tag", default="test"); ap.add_argument("--out", default=""); ap.add_argument("--n", type=int, default=0); ap.add_argument("--boot", type=int, default=10000); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--tag", default="test"); ap.add_argument("--out", default=""); ap.add_argument("--n", type=int, default=0); ap.add_argument("--boot", type=int, default=10000); ap.add_argument("--tasks", default="math500,gpqa,humaneval"); a = ap.parse_args()
 Z = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../configs/lf_v15/frozen.json"))); RAW = os.environ["LF_RAW"]; Q = defaultdict(lambda: defaultdict(list)); wall = defaultdict(float); ids = defaultdict(set)
-for f in sorted(glob.glob(f"{RAW}/lf_v15/grade/{a.tag}/*/*/*/*.json")):
+for f in sorted(x for g in a.tag.split(",") for x in glob.glob(f"{RAW}/lf_v15/grade/{g}/*/*/*/*.json")):
     d = json.load(open(f)); k = (d["model"], d["task"], d["B"], d["arm"]); wall[k] += d["wall"] if not d.get("rep") else 0; ids[k].add(d["arm_id"])
     for r in d["rec"]: Q[k][r["uid"]].append((d.get("rep") or 0, r))
 rng = np.random.default_rng(15); rows, P = [], {}
@@ -20,7 +20,7 @@ def cmp(X, Y, us, margin=.85):
 
 
 for m, A in Z["arms"].items():
-    for t in Z["tasks"]:
+    for t in a.tasks.split(","):
         for B in (1, 2, 4, 8, 16):
             G = {n: {u: v[0][1] for u, v in Q[(m, t, B, n)].items() if v[0][0] == 0} for n in A if (m, t, B, n) in Q}
             if "full" not in G: continue
@@ -41,4 +41,17 @@ o = sorted(P.values(), key=lambda r: r["p"]); N, c = 4 * 3, 0.
 for i, r in enumerate(o): c = max(c, min(1., (N - i) * r["p"])); r["p_holm"] = c
 for r in rows:
     print(f"{r['model']:8s} {r['task']:9s} B{r['B']:<2d} {r['arm']:7s} n{r['n']} acc {r['acc']:.1f} trunc {r['trunc']:.1f} len {r['length']:.0f} TTFT {r['ttft']:.0f} TPOT {r['tpot']:.3f} E2E {r['e2e']:.2f}s" + (f" | full {r['vs_full']['ratio']:.3f} dAcc {r['vs_full']['dacc']:+.1f} dTr {r['vs_full']['dtrunc']:+.1f}" if "vs_full" in r else "") + (" | " + " ".join(f"{s} {v['ratio']:.3f} [{v['ratio_ci'][0]:.3f},{v['ratio_ci'][1]:.3f}]" for s, v in r["vs_seq"].items()) + f" | saving {100 * r['saving']:.1f}% {r['point']}" + (f" Holm p {r['p_holm']:.4f}" if "p_holm" in r else "") if "vs_seq" in r else ""))
-if a.out: os.makedirs(os.path.dirname(a.out), exist_ok=True); json.dump(rows, open(a.out, "w"), indent=1)
+LS = []                                                                                                              # LoopSpec: each method against the autoregressive run of its own engine, on the items all of them finished
+for m in Z["main"]:
+    for t in a.tasks.split(","):
+        G = {n: {u: v[0][1] for u, v in g.items() if v[0][0] == 0} for (mm, tt, B, n), g in list(Q.items()) if (mm, tt, B) == (m, t, 1) and (n.startswith("LS") or n in ("full", Z["main"][m], "w013", "d013a"))}
+        if "LSbase" not in G or "full" not in G: continue
+        for sp in [n for n in G if n.startswith("LS") and n != "LSbase"]:
+            H = {n: G[n] for n in G if not n.startswith("LS") or n in ("LSbase", sp)}; us = sorted(set.intersection(*(set(g) for g in H.values())))
+            if not us: continue
+            tpot = lambda g: 1e3 * sum(g[u]["sec"] for u in us) / sum(g[u]["n"] for u in us); r = dict(model=m, task=t, mode=sp, n=len(us), ms_per_token={n: tpot(g) for n, g in H.items()}, acc={n: 100 * float(np.mean([g[u]["ok"] for u in us])) for n, g in H.items()})  # noqa: E731
+            r[sp + "/LSbase"] = cmp(H[sp], H["LSbase"], us); r["LSbase/full"] = cmp(H["LSbase"], H["full"], us)
+            for n in H:
+                if n != "full" and not n.startswith("LS"): r[n + "/full"] = cmp(H[n], H["full"], us); r[n + "/" + sp] = cmp(H[n], H[sp], us)
+            LS.append(r); print(f"LoopSpec {m} {t} {sp} n{len(us)} " + " ".join(f"{k} {v['ratio']:.3f} [{v['ratio_ci'][0]:.3f},{v['ratio_ci'][1]:.3f}]" for k, v in r.items() if isinstance(v, dict) and "ratio" in v) + " | ms/token " + " ".join(f"{k} {v:.2f}" for k, v in r["ms_per_token"].items()))
+if a.out: os.makedirs(os.path.dirname(a.out), exist_ok=True); json.dump(dict(rows=rows, loopspec=LS), open(a.out, "w"), indent=1)

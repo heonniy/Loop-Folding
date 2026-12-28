@@ -1,0 +1,24 @@
+{
+ "note": "changes to files hashed in frozen.json, made before any test output was graded or read (2026-12-29 02:00 KST)",
+ "changes": [
+  {
+   "file": "scripts/lf_v15_grade.py",
+   "before": "f867581c46fb426c28ec04f21456f60ddb2e11ea6030d2c884af9b9bbe786c5f",
+   "after": "6efaa87669925caf7e6e79e292b99ce0bcd0458e33e994db14dd8731357c56a3",
+   "what": "a missing per-token time field (LoopSpec records have none) no longer stops the grader; no grading rule changed"
+  },
+  {
+   "file": "scripts/lf_v15_report.py",
+   "before": "04f8bc96d6751fa24429c7d3b9d1f1faf726eff1749cdfa07a75c03f107b1a81",
+   "after": "099ef5ff480bb51ce22e9c18ed776d6371d388cc0bec0fc76b3ed2d1564d6f5b",
+   "what": "GPQA added to the task list; LoopSpec section added; rules, bootstrap, margins and Holm family (12) unchanged"
+  },
+  {
+   "file": "configs/lf_v15/tasks.json",
+   "before": "6dacb0fde318cd06a79c4899320c672334428d41116803f36be044f9a2c53701",
+   "after": "1fba752988a237cc2f2e46e9b272510769cf0769860d6a189a3bd9200eb2b560",
+   "what": "GPQA item ids added; every other list unchanged (see frozen_gpqa.json)"
+  }
+ ],
+ "repeats": "the 60-item repeats (c5) run Full, the sequential paths and the main candidate only, to fit the deadline"
+}
