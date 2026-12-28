@@ -27,6 +27,20 @@ def test_shared_pass_equals_separate_lanes(model, arm):
     r = torch.cat([a, b_]); assert ((y - r).norm(dim=-1) / r.norm(dim=-1)).max() < .03
 
 
+@gpu
+@pytest.mark.parametrize("geo", [(16, 16, 128, False, False), (16, 4, 256, False, True), (55, 55, 96, True, False)])
+@pytest.mark.parametrize("B,extra", [(1, 0), (3, 0), (2, 1)])
+def test_pair_kernel(geo, B, extra):
+    """pair = two lanes with the write in between, and nothing outside the buffers is read (they sit between NaN rows)"""
+    from loopfold.kernels import lf_v15_kernels as K
+    nh, nkv, hd, il, nm = geo; T, L = 300, 2 + extra; N, F = B * L, (nh + 2 * nkv) * hd; g = torch.Generator("cuda").manual_seed(1); dt = torch.bfloat16
+    big = torch.full((3 * N, F), float("nan"), device="cuda", dtype=dt); q = big[N:2 * N]; q.copy_(torch.randn(N, F, generator=g, device="cuda") * .3); th = torch.randn(T, hd // 2, generator=g, device="cuda"); c, s = (torch.repeat_interleave(f(th), 2, -1) if il else torch.cat([f(th)] * 2, -1) for f in (torch.cos, torch.sin))
+    c, s = (x.float() if il else x.to(dt) for x in (c, s)); bank = [torch.randn(1 + extra, B, nkv, T, hd, generator=g, device="cuda").to(dt) for _ in range(2)]; dep = torch.tensor([0] * extra + [extra, extra], dtype=torch.int32, device="cuda"); p = torch.arange(200, 200 + B, dtype=torch.int32, device="cuda"); pos = torch.cat([p] * extra + [p - 1, p]); out = []
+    for kw in (dict(pair=True), dict(put=(L - 2, L - 1))):
+        KB, VB = (x.clone() for x in bank); KB[..., 204:, :] = float("nan"); y = torch.empty(N, nh * hd, device="cuda", dtype=dt); K.attention(q, KB, VB, None, None, dep, None, pos, c, s, B, nh, nkv, hd, hd ** -.5, None, y, il=il, norm=nm, **kw); out.append((y.float(), KB[extra, torch.arange(B), :, p.long()].float()))
+    assert all(torch.isfinite(x).all() for o in out for x in o); (a, ka), (b, kb) = out; assert ((a - b).norm(dim=-1) / b.norm(dim=-1)).max() < .02 and torch.equal(ka, kb)
+
+
 def test_paths():
     import json, os
     from loopfold.lf_v15_fold import Arm15

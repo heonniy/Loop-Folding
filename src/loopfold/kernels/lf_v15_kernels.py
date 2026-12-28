@@ -195,9 +195,11 @@ def _merge(QKV, OUT, KS, VS, WDEP, POS, C, S, BIAS, SC, ACC, ML, NQ, B, NKV, NH,
     e = tl.arange(0, G)
     m = z
     if PEER:
-        k1 = _q(QKV, R - B * NQ + k0, C, S, p - 1, o, od, sg, BIAS, k0, SC, k0, HD, NORM, IL, HASB, False)
-        v1 = tl.load(QKV + R - B * NQ + (NH + NKV + h) * HD + o, mask=o < HD, other=0.0)
-        z1 = tl.where(r >= r0 + B, tl.sum(q * k1, 1) * scale, float("-inf"))      # only the newer token sees the older one's new key
+        new = r >= r0 + B                                         # the older lane has no peer: it reads its own row and drops it (never an address before the buffer)
+        Rp = tl.where(new, r - B, r).to(tl.int64) * NQ
+        k1 = _q(QKV, Rp + k0, C, S, p - 1, o, od, sg, BIAS, k0, SC, k0, HD, NORM, IL, HASB, False)
+        v1 = tl.load(QKV + Rp + (NH + NKV + h) * HD + o, mask=o < HD, other=0.0)
+        z1 = tl.where(new, tl.sum(q * k1, 1) * scale, float("-inf"))      # only the newer token sees the older one's new key
         m = tl.maximum(m, z1)
     for s in tl.static_range(NS):
         m = tl.maximum(m, tl.load(ML + ((pid * NS + s) * G + e) * 2))
