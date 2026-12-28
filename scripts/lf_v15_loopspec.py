@@ -12,7 +12,7 @@ for k, d in (("n", 0), ("cap", 8192), ("rep", 0)): ap.add_argument("--" + k, typ
 a = ap.parse_args(); spec = MODELS[a.model]; path = spec.path(); tok = AutoTokenizer.from_pretrained(path, trust_remote_code=True); ids = stop_ids(tok); port = 31000 + int(os.environ.get("CUDA_VISIBLE_DEVICES", "0").split(",")[0]) * 17
 nm = "LS" + a.mode.replace(":", "_"); OUT = lambda t: f"{RAW}/lf_v15/gen/{a.tag}/{a.model}/{t}_{a.role}/{nm}"; sha = subprocess.run(["git", "-C", a.home, "rev-parse", "HEAD"], capture_output=True, text=True).stdout.strip(); log = f"{RAW}/lf_v15/logs/ls_{a.model}_{nm}_{a.tag}_{port}.log"
 cmd = [f"{a.home}/.venv/bin/python", "-m", "sglang_recurrent.server", "--model", path, "--host", "127.0.0.1", "--port", str(port)] + ([] if a.mode == "base" else ["--loopspec", "--first", a.mode.split(":")[0]] + (["--second", a.mode.split(":")[1]] if ":" in a.mode else []))
-env = dict(os.environ, LD_LIBRARY_PATH="/opt/conda/lib:" + os.environ.get("LD_LIBRARY_PATH", ""), CUDA_HOME=os.environ.get("CUDA_HOME", "/opt/conda"), SGLANG_ENABLE_JIT_DEEPGEMM="0");          # no CUDA toolkit here; that package only serves FP8 kernels
+env = dict(os.environ, LD_LIBRARY_PATH="/opt/conda/lib:" + os.environ.get("LD_LIBRARY_PATH", ""), PATH=f"{a.home}/.venv/bin:" + (os.path.dirname(os.environ["CC"]) + ":" if os.environ.get("CC") else "") + os.environ["PATH"], CXX=os.environ.get("CC", "gcc")[:-3] + "g++", CUDA_HOME=os.environ.get("CUDA_HOME", "/opt/conda"), SGLANG_ENABLE_JIT_DEEPGEMM="0");          # no CUDA toolkit here; that package only serves FP8 kernels
 env.pop("PYTHONPATH", None); t0 = time.time(); srv = subprocess.Popen(cmd, cwd=a.home, env=env, stdout=open(log, "w"), stderr=subprocess.STDOUT, start_new_session=True)
 
 
@@ -38,5 +38,5 @@ try:
         k = sum(len(r["tokens"]) for r in R); w = time.perf_counter() - t1; json.dump(dict(vars(a), arm=nm, arm_id=sha[:12], loopspec_commit=sha, cmd=cmd[1:3] + cmd[5:], B=1, wall=w, rec=R, revision=spec.revision), open(f"{OUT(task)}/B1_n{a.n}_s{a.shard.replace('/', 'of')}_r{a.rep}_{sha[:12]}.json", "w"))
         print(f"{a.model} {task} {nm} B1 n={len(R)} wall {w:.1f}s tokens {k} mean {k / len(R):.0f} trunc {sum(r['reason'] == 'len' for r in R)} ms/tok {w / k * 1e3:.3f} | {R[-1]['metrics']}", flush=True)
 finally:
-    os.killpg(srv.pid, signal.SIGTERM); srv.wait(60)
+    if srv.poll() is None: os.killpg(srv.pid, signal.SIGTERM); srv.wait(60)
 print("ALLDONE")

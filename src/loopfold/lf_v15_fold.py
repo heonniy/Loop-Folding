@@ -5,6 +5,7 @@ An arm is a dict (configs/lf_v15/arms.json):
   wins   calls: [[j0, W, S], ..]  lanes = path[j0 : j0+W], the first S outputs are committed, the others are carried to the next call. Default: one lane per call (sequential)
   delay  1: the first call also carries the LAST depth of the PREVIOUS token at that token's last adopted input; its K/V replace the ones made from a predicted input before anyone reads them
          2: the same lane sits in the last call, next to the current token's last-depth lane: both tokens of that bank share one pass over its keys
+         3: like 1, for a first call that also holds the current token's last depth: the extra lane writes its K/V before the reads (more memory traffic than 2, fewer kernels: faster at small batch)
   ver    1: that lane's output is the exact output of the sequential path for the previous token. If its greedy token differs from the emitted one, the step is discarded and
             repeated with the right token (only legal when every input except the last lane's is exact: last window W = 2, all others 1). Output = greedy output of the sequential path
   P      copy | ex:<g> (damped extrapolation b + sum g^t v) | <coefficient key>   inputs of lanes whose predecessor has not finished       H  0 | id:<g> | <coefficient key>   output += A(z - x), z the adopted, x the used input
@@ -182,13 +183,14 @@ class Dec15:
             K = W - len(xs)
             if K:
                 xs += self.predict(w, known, j0, j0 + len(xs) - 1, K)
-            dl, pair = a.delay == 1 and w == 0, a.delay == 2 and j0 + W == a.n
+            dl, pair = a.delay in (1, 3) and w == 0, a.delay == 2 and j0 + W == a.n
             dep, XX, P, ee = list(a.path[j0:j0 + W]), [x.to(E.dtype) for x in xs], [p32] * W, [e] * W
             if dl or pair:                                         # pair: right before the current token's last lane
                 i = W if dl else W - 1
                 dep.insert(i, a.path[-1]), XX.insert(i, self.hp), P.insert(i, prev), ee.insert(i, None if e is None else self.ep)
-            assert not dl or a.path[-1] not in a.path[j0:j0 + W], "use delay 2"
-            ys = E.lanes_call(tuple(dep), torch.cat(XX), torch.cat(P), None if e is None else torch.cat(ee), pair=pair).float().view(-1, B, E.H)
+            assert a.delay != 1 or not dl or a.path[-1] not in a.path[j0:j0 + W], "use delay 2 or 3"
+            put = (W, W + 1) if dl and a.delay == 3 else None
+            ys = E.lanes_call(tuple(dep), torch.cat(XX), torch.cat(P), None if e is None else torch.cat(ee), put=put, pair=pair).float().view(-1, B, E.H)
             if dl or pair:
                 zl, ys = ys[i], [ys[k] for k in range(len(dep)) if k != i]
             z = [xs[0], ys[0]]

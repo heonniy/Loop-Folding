@@ -197,7 +197,7 @@ def _merge(QKV, OUT, KS, VS, WDEP, POS, C, S, BIAS, SC, ACC, ML, NQ, B, NKV, NH,
     if PEER:
         k1 = _q(QKV, R - B * NQ + k0, C, S, p - 1, o, od, sg, BIAS, k0, SC, k0, HD, NORM, IL, HASB, False)
         v1 = tl.load(QKV + R - B * NQ + (NH + NKV + h) * HD + o, mask=o < HD, other=0.0)
-        z1 = tl.sum(q * k1, 1) * scale
+        z1 = tl.where(r >= r0 + B, tl.sum(q * k1, 1) * scale, float("-inf"))      # only the newer token sees the older one's new key
         m = tl.maximum(m, z1)
     for s in tl.static_range(NS):
         m = tl.maximum(m, tl.load(ML + ((pid * NS + s) * G + e) * 2))
@@ -312,29 +312,33 @@ def attention(qkv, Kb, Vb, Ks, Vs, dep, wdep, pos, cos, sin, B, nh, nkv, hd, sca
     Own keys / values go to scratch Ks, Vs [D',B,nkv,hd] slot wdep[w];  Ks None: into bank dep[w] at pos (after the reads).  put = w0: lanes w0.. write their bank before the reads.
     pair: the last two lanes are tokens t - 1 and t of the same depth: one pass over the shared history serves both, token t also sees the key / value lane t - 1 has just made"""
     N, G = qkv.shape[0], nh // nkv
-    ns = ns or splits(N, nkv)
-    acc = torch.empty(N * nkv * ns * G * p2(hd), dtype=torch.float32, device=qkv.device)
-    ml = torch.empty(N * nkv * ns * G * 2, dtype=torch.float32, device=qkv.device)
+    n1 = N - 2 * B if pair else N
+    n2 = ns or splits(B, nkv)                                       # a pair is one program group per head and split
+    ns = ns or splits(max(n1, 1), nkv)
+    n2 = max(ns, n2) if pair else ns
+    acc = torch.empty(N * nkv * n2 * G * p2(hd), dtype=torch.float32, device=qkv.device)
+    ml = torch.empty(N * nkv * n2 * G * 2, dtype=torch.float32, device=qkv.device)
     b, s = qkv if bias is None else bias, qkv if sc is None else sc
     kw = dict(G=G, HD=hd, BD=p2(hd), NORM=norm, IL=il, HASB=bias is not None, SCALE=sc is not None)
     st = (Kb.stride(0), Kb.stride(1), Kb.stride(2)) if Kb.dim() == 5 else (0, Kb.stride(0), Kb.stride(1))
     if put is not None:
         w0, w1 = put
         _put[((w1 - w0) * B * nkv,)](qkv, Kb, Vb, dep, pos, cos, sin, b, qkv.shape[1], B, nkv, nh, w0 * B, *st, num_warps=1, **{k: kw[k] for k in ("HD", "BD", "NORM", "IL", "HASB")})
-    n1, W = N - 2 * B if pair else N, dict(num_warps=nw or (2 if G > 1 and N <= 4 else 1))
-    ar = (qkv, Kb, Vb, dep, pos, cos, sin, b, s, acc, ml, qkv.shape[1], B, nkv, *st, ns, int(win or 0), float(scale))
+    W = dict(num_warps=nw or (2 if G > 1 and N <= 4 else 1))
+    ar = lambda k: (qkv, Kb, Vb, dep, pos, cos, sin, b, s, acc, ml, qkv.shape[1], B, nkv, *st, k, int(win or 0), float(scale))  # noqa: E731
     if n1:
-        _attn[(n1 * nkv, ns)](*ar, 0, PAIR=0, BN=bn or 8, **W, **kw)
+        _attn[(n1 * nkv, ns)](*ar(ns), 0, PAIR=0, BN=bn or 8, **W, **kw)
     if pair:
-        _attn[(B * nkv, ns)](*ar, n1, PAIR=1, BN=bn or 8, **W, **kw)
+        _attn[(B * nkv, n2)](*ar(n2), n1, PAIR=1, BN=bn or 8, **W, **kw)
     if Ks is None:
         Ks, Vs, wdep, wt = Kb, Vb, dep, (*st, hd)
     else:
         wt = (B * nkv * hd, nkv * hd, hd, 0)
-    ar, W = (qkv, out, Ks, Vs, wdep, pos, cos, sin, b, s, acc, ml, qkv.shape[1], B, nkv, nh, float(scale), *wt), dict(NS=ns, num_warps=2 if G == 1 else 4)
-    _merge[((N - B if pair else N) * nkv,)](*ar, 0, PEER=0, **W, **kw)
+    ar = (qkv, out, Ks, Vs, wdep, pos, cos, sin, b, s, acc, ml, qkv.shape[1], B, nkv, nh, float(scale), *wt)
+    if n1:
+        _merge[(n1 * nkv,)](*ar, 0, PEER=0, NS=ns, num_warps=2 if G == 1 else 4, **kw)
     if pair:
-        _merge[(B * nkv,)](*ar, N - B, PEER=1, **W, **kw)
+        _merge[(2 * B * nkv,)](*ar, n1, PEER=1, NS=n2, num_warps=2 if G == 1 else 4, **kw)
 
 
 def commit(Ks, Vs, Kb, Vb, src, pos):

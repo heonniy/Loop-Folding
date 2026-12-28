@@ -1,5 +1,5 @@
 """S0: (1) verified fold against its sequential path and Full against the native engine, free generation: identical tokens or, at the first difference, the margin between the two candidates in the sequential run;
-(2) teacher forced on one sequence: state / K / V / logit error of the fold's verified lane and of the native engine's repeat. python scripts/lf_v15_same.py --model ouro14t --pairs v013:p013"""
+(2) teacher forced on one sequence: state / K / V / logit error of the fold's verified lane and of the native engine's repeat. python scripts/lf_v15_same.py --model ouro14t --pairs v013:p013,p013@1:p013@4"""
 import argparse, json
 import torch
 from lf_v15_gen import arms, items, run
@@ -25,7 +25,8 @@ def margin(nm, u, ref, i):
 
 with torch.no_grad():
     for p in a.pairs.split(","):
-        x, y = p.split(":"); X, sx = gen(x, a.B); Y, sy = gen(y, a.B); same = 0
+        # name@B: the same rule at another batch size = floating-point noise floor
+        (x, bx), (y, by) = [(q.split("@") + [a.B])[:2] for q in p.split(":")]; X, sx = gen(x, int(bx)); Y, sy = gen(y, int(by)); same = 0
         for u in X:
             A, B_ = X[u], Y[u]; k = next((i for i, (s, t) in enumerate(zip(A, B_)) if s != t), None)
             if k is None: same += A[:len(B_)] == B_[:len(A)]; continue
