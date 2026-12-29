@@ -1,7 +1,23 @@
 # LF V15 진행 기록
 
 계획: [docs/LF_V15_RECOVERY_AWARE_MAIN_EVALUATION.md](docs/LF_V15_RECOVERY_AWARE_MAIN_EVALUATION.md) (커밋 792692e). 마감: 2026-12-30 23:59 KST, 검증된 메인 표 초안 우선.
-이 파일의 수는 모두 **개발 자료** 값이다. 본 평가 자료의 출력은 후보 동결 커밋 전에는 열지 않는다.
+아래 '12-29 00:15' 절부터의 수는 모두 **개발 자료** 값이다. 본 평가 자료의 출력은 후보 동결 커밋 전에는 열지 않는다.
+
+## 상태 (12-29 19:45 KST)
+
+| 단계 | 상태 |
+|---|---|
+| 배치 1 전수 (메인 구성) | 끝남, 채점함. `RESULTS_LF_V15.md` 초안 |
+| WikiText-2, 고정 길이 5회 | 끝남. `analysis/lf_v15/{ppl,fixed}.json` |
+| GPQA Diamond | 사용자가 전달. 198문항, ID와 해시만 커밋 |
+| LoopSpec (41aa710) | 동작함. 60문항 비교가 도는 중, 전체 문항은 뒤에 |
+| Huginn 생성 반복문 검사 | 9개 통과 |
+| 배치 8 → 배치 16, 배치 2·4 표본 → 반복 1회 | 대기 |
+| 보조 구성의 남은 문항, LoopSpec 전체, 반복 2–4회, 배치 2·4 전체 문항 | 대기 (맨 뒤) |
+
+재개: 큐 worker는 `python scripts/lf_v15_q.py`(GPU마다 하나)이고, 남은 작업은 `$LF_RAW/lf_v15/queue/*.job`이다. 채점과 표는 `lf_v15_grade.py --tag test` → `lf_v15_report.py --tag test --out ../analysis/lf_v15/main.json` → `lf_v15_tables.py`.
+
+아래는 동결 직후의 기록이다.
 
 ## 상태 (12-29 00:15 KST)
 

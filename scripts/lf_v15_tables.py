@@ -1,5 +1,5 @@
 """markdown tables of lf_v15 from analysis/lf_v15/main.json (written by lf_v15_report.py). One table per task at B1, then the other batch sizes.
-python scripts/lf_v15_tables.py ../analysis/lf_v15/main.json > tables.md"""
+python scripts/lf_v15_tables.py ../analysis/lf_v15/main.json [main|side] [B,B] > tables.md   (main: Full, sequential, main candidate; side: the other arms)"""
 import json, os, sys
 D = json.load(open(sys.argv[1])); H = os.path.dirname(os.path.abspath(__file__)); Z = json.load(open(H + "/../configs/lf_v15/frozen.json")); N = {t: len(u) for t, u in json.load(open(H + "/../configs/lf_v15/tasks.json"))["test"].items()}
 NM = dict(ouro14t="Ouro 1.4B", ouro26t="Ouro 2.6B", huginn="Huginn", dory="Dory"); TN = dict(math500="MATH-500", gpqa="GPQA Diamond", humaneval="HumanEval+"); SPEC = {"w0123", "w013", "v03a", "v013a"}
@@ -27,8 +27,9 @@ def table(rows, t):
     print()
 
 
-for B in sorted({r["B"] for r in D["rows"]}):
+KIND = sys.argv[2] if len(sys.argv) > 2 else ""; BS = [int(x) for x in sys.argv[3].split(",")] if len(sys.argv) > 3 else sorted({r["B"] for r in D["rows"]})
+for B in BS:
     for t in TN:
-        R = [r for r in D["rows"] if r["B"] == B and r["task"] == t]
+        R = [r for r in D["rows"] if r["B"] == B and r["task"] == t and (not KIND or (role(r["model"], r["arm"]) == "보조") == (KIND == "side"))]
         if R: print(f"### {TN[t]}, 배치 {B}\n"); table(R, t)
-print("† 틀린 초안을 되돌리는 방식(loop 안 speculative decoding).")
+if KIND != "side": print("† 틀린 초안을 되돌리는 방식(loop 안 speculative decoding).")
