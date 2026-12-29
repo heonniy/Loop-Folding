@@ -20,5 +20,13 @@
    "what": "GPQA item ids added; every other list unchanged (see frozen_gpqa.json)"
   }
  ],
- "repeats": "the 60-item repeats (c5) run Full, the sequential paths and the main candidate only, to fit the deadline"
+ "repeats": "the 60-item repeats (c5) run Full, the sequential paths and the main candidate only, to fit the deadline",
+ "after_first_grading": {
+  "when": "2026-12-29 14:00 KST, after partial B1 results had been graded and read",
+  "queue": "order only: pending jobs run Full, the sequential paths and the main candidate first (roles from frozen.json); the other arms (c8_), LoopSpec on all items (c8z), repeats 2-4 (c9_) and full-set B2/B4 (c9z_) run last. B2/B4 first run on the fixed 60-item sample. No arm, item or rule was dropped, but arms of one item set no longer run back to back in one job.",
+  "file": "scripts/lf_v15_report.py",
+  "before": "099ef5ff480bb51ce22e9c18ed776d6371d388cc0bec0fc76b3ed2d1564d6f5b",
+  "after": "ee9b0d96d48fef71aff2edf224e6a4bc782f574bf1a594470f95fa8f0c63172c",
+  "what": "items = those finished by the core arms, so unfinished secondary arms do not shrink the main table; the 60-item sample and the full set are never mixed at B > 1; margins, bootstrap, comparison and Holm family unchanged"
+ }
 }

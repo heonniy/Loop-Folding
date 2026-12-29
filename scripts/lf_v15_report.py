@@ -5,10 +5,16 @@ import argparse, glob, json, os
 from collections import defaultdict
 import numpy as np
 ap = argparse.ArgumentParser(); ap.add_argument("--tag", default="test"); ap.add_argument("--out", default=""); ap.add_argument("--n", type=int, default=0); ap.add_argument("--boot", type=int, default=10000); ap.add_argument("--tasks", default="math500,gpqa,humaneval"); a = ap.parse_args()
-Z = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../configs/lf_v15/frozen.json"))); RAW = os.environ["LF_RAW"]; Q = defaultdict(lambda: defaultdict(list)); wall = defaultdict(float); ids = defaultdict(set)
+Z = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../configs/lf_v15/frozen.json"))); RAW = os.environ["LF_RAW"]; Q = defaultdict(lambda: defaultdict(list)); wall = defaultdict(float); ids = defaultdict(set); W = defaultdict(list)
 for f in sorted(x for g in a.tag.split(",") for x in glob.glob(f"{RAW}/lf_v15/grade/{g}/*/*/*/*.json")):
-    d = json.load(open(f)); k = (d["model"], d["task"], d["B"], d["arm"]); wall[k] += d["wall"] if not d.get("rep") else 0; ids[k].add(d["arm_id"])
-    for r in d["rec"]: Q[k][r["uid"]].append((d.get("rep") or 0, r))
+    d = json.load(open(f)); W[(d["model"], d["task"], d["B"])].append((os.path.basename(f).split("_")[1], d))         # n0 = all items, n60 = the fixed stratified sample
+core = lambda m, B: ["full"] + Z["sequential"][m][str(B) if str(B) in Z["sequential"][m] else "8"] + [Z["main"][m]]; TEST = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "../configs/lf_v15/tasks.json")))["test"]  # noqa: E731
+for (m, t, B), L in W.items():
+    if B > 1:                                                                                                        # batches differ between the sample and the full set: never mix them; the full set counts once every core arm has finished it
+        done = lambda n: len({r["uid"] for s, d in L if s == "n0" and d["arm"] == n and not d.get("rep") for r in d["rec"]}); full = all(done(n) == len(TEST[t]) for n in core(m, B)); L = [x for x in L if (x[0] == "n0") == (full or not any(s != "n0" for s, _ in L))]  # noqa: E731
+    for _, d in L:
+        k = (m, t, B, d["arm"]); wall[k] += d["wall"] if not d.get("rep") else 0; ids[k].add(d["arm_id"])
+        for r in d["rec"]: Q[k][r["uid"]].append((d.get("rep") or 0, r))
 rng = np.random.default_rng(15); rows, P = [], {}
 
 
@@ -24,11 +30,14 @@ for m, A in Z["arms"].items():
         for B in (1, 2, 4, 8, 16):
             G = {n: {u: v[0][1] for u, v in Q[(m, t, B, n)].items() if v[0][0] == 0} for n in A if (m, t, B, n) in Q}
             if "full" not in G: continue
-            us = sorted(set.intersection(*(set(g) for g in G.values())));                                     # items every arm has finished
+            us = sorted(set.intersection(*(set(G[n]) for n in core(m, B) if n in G)))                        # items Full, the sequential paths and the main candidate have all finished
             if a.n: us = us[:a.n]
             if not us: continue
-            seq = [s for s in Z["sequential"][m][str(B) if str(B) in Z["sequential"][m] else "8"] if s in G]; tot = {n: sum(G[n][u]["sec"] for u in us) for n in G}; strong = min(seq, key=lambda s: tot[s]) if seq else None
+            seq = [s for s in Z["sequential"][m][str(B) if str(B) in Z["sequential"][m] else "8"] if s in G]; tot = {n: sum(G[n][u]["sec"] for u in us) for n in seq}; strong = min(seq, key=lambda s: tot[s]) if seq else None
+            every = us
             for n, g in G.items():
+                us = [u for u in every if u in g]                                                                    # an arm still running is compared on its own finished items
+                if not us: continue
                 mean = lambda k: float(np.mean([g[u][k] for u in us])); k = sum(g[u]["n"] for u in us); st = [(g[u].get("steps") or 0, g[u].get("miss") or 0) for u in us]  # noqa: E731
                 r = dict(model=m, task=t, B=B, arm=n, arm_ids=sorted(ids[(m, t, B, n)]), n=len(us), acc=100 * mean("ok"), loose=100 * mean("loose"), trunc=100 * mean("trunc"), length=mean("n"), ttft=1e3 * mean("ttft"), e2e=mean("sec"), tpot=1e3 * sum(g[u]["sec"] - g[u]["ttft"] for u in us) / max(1, k - len(us)), wall=wall[(m, t, B, n)], miss=sum(x[1] for x in st) / max(1, sum(x[0] for x in st)), strong=strong)
                 if n != "full": r["vs_full"] = cmp(g, G["full"], us)
