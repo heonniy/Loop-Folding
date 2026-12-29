@@ -35,5 +35,6 @@
   "before": "013935c2f40cfe39a0f5abc447b187ee2812605df820a2bebfe61cf151395207",
   "after": "18fafc842195853cb9c97f54cf0aaa0dc32416f43c3a24bcf55085470ba974d8",
   "what": "one GPQA item has a 2973-token prompt (all others <= 930); at B8 the KV of Ouro 2.6B then needs 131 GiB and does not fit one H200. That item is left out for every arm of this one cell (197 of 198); chosen by prompt length only, no output was seen. New option --maxprompt, default off, so all other runs are unchanged"
- }
+ },
+ "ouro14t_gpqa_B16": "same limit, same reason, set before the run: 16 slots of Ouro 1.4B need the same 131 GiB"
 }
