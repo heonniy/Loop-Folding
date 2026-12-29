@@ -56,7 +56,7 @@ for m in Z["main"]:
         G = {n: {u: v[0][1] for u, v in g.items() if v[0][0] == 0} for (mm, tt, B, n), g in list(Q.items()) if (mm, tt, B) == (m, t, 1) and (n.startswith("LS") or n in ("full", Z["main"][m], "w013", "d013a"))}
         if "LSbase" not in G or "full" not in G: continue
         for sp in [n for n in G if n.startswith("LS") and n != "LSbase"]:
-            H = {n: G[n] for n in G if not n.startswith("LS") or n in ("LSbase", sp)}; us = sorted(set.intersection(*(set(g) for g in H.values())))
+            H = {n: G[n] for n in G if not n.startswith("LS") or n in ("LSbase", sp)}; us = sorted(set.intersection(*(set(H[n]) for n in ("full", Z["main"][m], "LSbase", sp)))); H = {n: g for n, g in H.items() if set(us) <= set(g)}   # an arm still running is left out, it does not shrink the item set
             if not us: continue
             tpot = lambda g: 1e3 * sum(g[u]["sec"] for u in us) / sum(g[u]["n"] for u in us); r = dict(model=m, task=t, mode=sp, n=len(us), ms_per_token={n: tpot(g) for n, g in H.items()}, acc={n: 100 * float(np.mean([g[u]["ok"] for u in us])) for n, g in H.items()})  # noqa: E731
             r[sp + "/LSbase"] = cmp(H[sp], H["LSbase"], us); r["LSbase/full"] = cmp(H["LSbase"], H["full"], us)
