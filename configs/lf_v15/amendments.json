@@ -28,5 +28,12 @@
   "before": "099ef5ff480bb51ce22e9c18ed776d6371d388cc0bec0fc76b3ed2d1564d6f5b",
   "after": "ee9b0d96d48fef71aff2edf224e6a4bc782f574bf1a594470f95fa8f0c63172c",
   "what": "items = those finished by the core arms, so unfinished secondary arms do not shrink the main table; the 60-item sample and the full set are never mixed at B > 1; margins, bootstrap, comparison and Holm family unchanged"
+ },
+ "ouro26t_gpqa_B8": {
+  "when": "2026-12-29 22:30 KST",
+  "file": "scripts/lf_v15_gen.py",
+  "before": "013935c2f40cfe39a0f5abc447b187ee2812605df820a2bebfe61cf151395207",
+  "after": "18fafc842195853cb9c97f54cf0aaa0dc32416f43c3a24bcf55085470ba974d8",
+  "what": "one GPQA item has a 2973-token prompt (all others <= 930); at B8 the KV of Ouro 2.6B then needs 131 GiB and does not fit one H200. That item is left out for every arm of this one cell (197 of 198); chosen by prompt length only, no output was seen. New option --maxprompt, default off, so all other runs are unchanged"
  }
 }

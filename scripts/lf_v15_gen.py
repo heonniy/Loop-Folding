@@ -56,10 +56,10 @@ def run(E, dec, G, jobs, cap, ctx, poll=4, on=None, warm=True):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     for k, d in (("model", None), ("arm", None), ("task", None), ("role", "dev_a"), ("shard", "0/1"), ("tag", "g")): ap.add_argument("--" + k, default=d)
-    for k, d in (("B", 1), ("n", 0), ("cap", 8192), ("rep", 0), ("sample", 0)): ap.add_argument("--" + k, type=int, default=d)
+    for k, d in (("B", 1), ("n", 0), ("cap", 8192), ("rep", 0), ("sample", 0), ("maxprompt", 0)): ap.add_argument("--" + k, type=int, default=d)
     a = ap.parse_args(); spec, model, tok = setup(a.model, "bf16"); fam, D = spec.family, spec.d_ref; ctx = 4096 if fam == "huginn" else 1 << 20; st = stop_ids(tok); C = arms(a.model)
     for task in a.task.split(","):
-        J = items(tok, fam, task, a.role, a.n, a.shard, a.sample); T_ = min(ctx, max(len(p) for _, p in J) + a.cap) + 8
+        J = items(tok, fam, task, a.role, a.n, a.shard, a.sample); J = [j for j in J if not a.maxprompt or len(j[1]) <= a.maxprompt]; T_ = min(ctx, max(len(p) for _, p in J) + a.cap) + 8
         if fam == "huginn": T_ = min(T_, model.freqs_cis.shape[1], ctx)          # positions 0 .. ctx - 1
         for nm in a.arm.split(","):
             arm = Arm15(nm, C[nm], a.model, D); OUT = f"{RAW}/lf_v15/gen/{a.tag}/{a.model}/{task}_{a.role}/{nm}"; os.makedirs(OUT, exist_ok=True); fn = f"{OUT}/B{a.B}_n{a.sample or a.n}_s{a.shard.replace('/', 'of')}_r{a.rep}_{arm.id()}.json"
