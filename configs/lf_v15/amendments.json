@@ -36,5 +36,10 @@
   "after": "18fafc842195853cb9c97f54cf0aaa0dc32416f43c3a24bcf55085470ba974d8",
   "what": "one GPQA item has a 2973-token prompt (all others <= 930); at B8 the KV of Ouro 2.6B then needs 131 GiB and does not fit one H200. That item is left out for every arm of this one cell (197 of 198); chosen by prompt length only, no output was seen. New option --maxprompt, default off, so all other runs are unchanged"
  },
- "ouro14t_gpqa_B16": "same limit, same reason, set before the run: 16 slots of Ouro 1.4B need the same 131 GiB"
+ "ouro14t_gpqa_B16": "same limit, same reason, set before the run: 16 slots of Ouro 1.4B need the same 131 GiB",
+ "queue_order_2": {
+  "when": "2026-12-30 06:30 KST",
+  "file": "scripts/lf_v15_reorder2.py",
+  "what": "order only, nothing dropped; made after the B1-B16 main results were seen. About 225 GPU-hours were left and about 105 fit before the deadline. First: remaining B1 items of the secondary arms, LoopSpec 1:2 on all items, all items of Ouro 2.6B GPQA B4 (its 60-item accuracy was 13.3 points below Full, so it is re-measured on the full set whatever it shows), repeats 2-4 of the fixed 60. Then secondary arms at B8/B16, LoopSpec vanilla on all items, all items at B2/B4. The last groups may not finish by the deadline"
+ }
 }
