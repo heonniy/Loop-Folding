@@ -2,8 +2,8 @@
 pick.json: {"profiles": {family: allowed overrides}, "arms": {model: ours}}.  Writes configs/lf_v16/frozen.json (same schema as plan.json) and frozen_detail.json (arms, coefficient and source hashes, versions).  Refuses to run once a test file exists."""
 import argparse, glob, hashlib, json, os, platform, subprocess, sys
 ap = argparse.ArgumentParser(); ap.add_argument("--pick"); a = ap.parse_args(); R = os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."); RAW = os.environ["LF_RAW"]; sys.path.insert(0, R + "/scripts"); import lf_v16_check as K  # noqa: E401,E402
-assert not glob.glob(f"{RAW}/lf_v16/gen/*/*/test/*.json"), "MATH-500 has been opened"; p = json.load(open(a.pick)); P = json.load(open(R + "/configs/lf_v16/plan.json")); ok = {"memory", "topk", "kv_rule"}
-for f, o in p["profiles"].items(): assert set(o) <= ok, o; P["profiles"][f].update(o)
+assert not glob.glob(f"{RAW}/lf_v16/gen/*/*/test/*.json"), "MATH-500 has been opened"; p = json.load(open(a.pick)); P = json.load(open(R + "/configs/lf_v16/plan.json")); ok = {"memory", "topk", "kv_rule"}; user = {("huginn", "hidden_gain"): 1.0}      # user: changes to the plan that the user approved before the freeze (12-30)
+for f, o in p["profiles"].items(): assert all(k in ok or user.get((f, k)) == v for k, v in o.items()), o; P["profiles"][f].update(o)
 K.matrix(P); sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()  # noqa: E731
 for m, c in p["arms"].items():
     q = P["profiles"][P["models"][m]]; assert c["wins"] == q["windows"] and c["P"]["M"] == q["memory"] and c["P"]["k"] == q["topk"] and c["P"]["lam"] == q["ridge"] and c["H"] and c["K"], m
