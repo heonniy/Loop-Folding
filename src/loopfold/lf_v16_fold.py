@@ -103,6 +103,12 @@ class Eng16(Eng15):
     """lanes_call of the shared engine + read-only observation of lane 0's residual stream and an optional log of the inputs that really enter the backbone"""
     seen = None
 
+    def ix(self, t, mk=None):
+        """constant index / gain tensors, made once outside of any graph"""
+        if t not in self._ix and mk is not None:
+            self._ix[t] = mk(t)
+        return super().ix(t)
+
     def lanes_call(self, depths, X, pos, e=None, acc=None, tap=None):
         if self.seen is not None:
             self.seen.append((tuple(depths), X.detach().float().clone()))
@@ -464,6 +470,7 @@ class Dec16:
         lg = self.lg = E.m.lm_head(E.tail_call(fin.to(E.dtype), p32))
         if self.tap is not None:
             self.tap(dict(st=st, lg=lg))
+        self.flush()
         if self.hist:                                              # written after the output of this token is fixed
             self.remember(obs)
         if self.pm:
@@ -478,6 +485,9 @@ class Dec16:
         self.tok.copy_(torch.where(self.act, cand, self.tok))
         if self.force is None:
             self.act.copy_(self.fin == 0)
+
+    def flush(self):
+        """K, V corrections that were put off to the end of the token (lf_v16_fast); here they were made at once"""
 
     def kv_sum(self):
         """fixed random projection of the previous token's V difference between depths 2 and 1"""

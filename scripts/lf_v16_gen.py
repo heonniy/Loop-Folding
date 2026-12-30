@@ -8,7 +8,8 @@ from lf_v7_roll import ROOT, RAW, setup
 from loopfold import lf_v15_tasks as T
 from loopfold.data import stable_int
 from loopfold.generate import stop_ids
-from loopfold.lf_v16_fold import Arm16, Dec16, Eng16, baselines
+from loopfold.lf_v16_fast import make
+from loopfold.lf_v16_fold import Arm16, Eng16, baselines
 ap = argparse.ArgumentParser(); A = ap.add_argument
 for k, d in (("model", None), ("cfg", ""), ("arms", "full_depth,depth_reduction,naive_parallel"), ("role", "dev_a"), ("shard", "0/1"), ("tag", "g"), ("frozen", "")): A("--" + k, default=d)
 for k, d in (("B", 1), ("n", 0), ("cap", 8192), ("rep", 0), ("trace", 0), ("poll", 4)): A("--" + k, type=int, default=d)
@@ -21,7 +22,7 @@ OUT = f"{RAW}/lf_v16/gen/{a.tag}/{a.model}/{a.role}"; os.makedirs(OUT, exist_ok=
 for nm in names:
     arm = Arm16(nm, C[nm], a.model, D); fn = f"{OUT}/{nm}_B{a.B}_n{a.n}_s{a.shard.replace('/', 'of')}_r{a.rep}_{arm.id()}.json"
     if os.path.exists(fn): print("have", fn); continue
-    d = Dec16(E, arm); d.stops(st); [d.begin(b, x, 64) for b, x in enumerate(w)]; X[nm] = (arm, d, d.capture(), fn, [])
+    d = make(E, arm); d.stops(st); [d.begin(b, x, 64) for b, x in enumerate(w)]; X[nm] = (arm, d, d.capture(), fn, [])
 
 
 def run(nm, g, graph=True, cap=None):
