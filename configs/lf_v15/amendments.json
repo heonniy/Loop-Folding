@@ -50,5 +50,9 @@
  "queue_order_4": {
   "when": "2026-12-30 13:15 KST",
   "what": "order only, nothing dropped: the B2/B4 full-set jobs of Ouro and Dory run longest first, so that they fit before the deadline; Huginn B2/B4 follow"
+ },
+ "history_cleanup": {
+  "when": "2026-12-30 13:35 KST",
+  "what": "before the first push, 80 V14 job lists that held server paths and had been added by mistake were removed from the unpushed local commits. Commit hashes after 792692e changed; messages, dates and every other file are identical. The freeze commit was 9f4a6f9 and is now abc1e3b"
  }
 }

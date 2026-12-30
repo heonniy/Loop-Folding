@@ -1,6 +1,6 @@
 # RESULTS — LF V15: 회복 특성을 쓰는 접기의 본 평가 (Ouro 1.4B·2.6B, Huginn, Dory)
 
-상태: **초안 (2026-12-30 오후).** 배치 1 전수, WikiText-2, 고정 길이 5회는 끝났다. LoopSpec `1:2`는 전체 문항, 나머지 LoopSpec 설정은 60문항이 끝났다. 배치 8·16은 전체 문항, 배치 2·4는 60문항이 끝났다. 60문항 반복은 2회까지 끝났다. 배치 2·4 전체 문항은 아직 돌고 있다. 계획 `docs/LF_V15_RECOVERY_AWARE_MAIN_EVALUATION.md`(792692e), 후보 동결 `9f4a6f9`(test를 채점하기 전), 동결 뒤 바뀐 것 `configs/lf_v15/amendments.json`.
+상태: **초안 (2026-12-30 오후).** 배치 1 전수, WikiText-2, 고정 길이 5회는 끝났다. LoopSpec `1:2`는 전체 문항, 나머지 LoopSpec 설정은 60문항이 끝났다. 배치 8·16은 전체 문항, 배치 2·4는 60문항이 끝났다. 60문항 반복은 2회까지 끝났다. 배치 2·4 전체 문항은 아직 돌고 있다. 계획 `docs/LF_V15_RECOVERY_AWARE_MAIN_EVALUATION.md`(792692e), 후보 동결 `abc1e3b`(test를 채점하기 전), 동결 뒤 바뀐 것 `configs/lf_v15/amendments.json`.
 
 메인 표만 모은 파일: [results/lf_v15/MAIN_TABLE.md](results/lf_v15/MAIN_TABLE.md)
 

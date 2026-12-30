@@ -1,5 +1,5 @@
 {
- "note": "GPQA Diamond added after the freeze commit 9f4a6f9, exactly as its `pending` entry says: same arms, baselines, rules and coefficients; only the item list is new. Development and calibration lists are unchanged; exact and near overlap with GPQA is 0 of 1152 items.",
+ "note": "GPQA Diamond added after the freeze commit abc1e3b, exactly as its `pending` entry says: same arms, baselines, rules and coefficients; only the item list is new. Development and calibration lists are unchanged; exact and near overlap with GPQA is 0 of 1152 items.",
  "tasks": [
   "gpqa"
  ],
