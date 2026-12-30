@@ -1,0 +1,3 @@
+{"ouro14t": {"P0": {"method":"ours","wins":[[1,1],[3,3]]}, "Plin": {"method":"ours","wins":[[1,1],[3,3]],"P":{"int":"lin:.5","nr":1}}, "Phist": {"method":"ours","wins":[[1,1],[3,3]],"P":{"int":"copy","hist":1,"M":16,"k":4,"nr":1}}},
+ "ouro26t": {"P0": {"method":"ours","wins":[[1,1],[3,3]]}, "Plin": {"method":"ours","wins":[[1,1],[3,3]],"P":{"int":"lin:.5","nr":1}}, "Phist": {"method":"ours","wins":[[1,1],[3,3]],"P":{"int":"copy","hist":1,"M":16,"k":4,"nr":1}}},
+ "dory": {"P0": {"method":"ours","wins":[[1,1],[3,3]]}, "Plin": {"method":"ours","wins":[[1,1],[3,3]],"P":{"int":"lin:.5","nr":1}}, "Phist": {"method":"ours","wins":[[1,1],[3,3]],"P":{"int":"copy","hist":1,"M":16,"k":4,"nr":1}}}}
