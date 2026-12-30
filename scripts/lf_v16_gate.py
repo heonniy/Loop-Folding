@@ -7,7 +7,7 @@ from lf_v7_roll import ROOT, RAW, setup
 from loopfold import lf_v16_fold as F, corrop_v3 as V
 from loopfold.engine import Engine
 from loopfold.lf_v16_fold import Arm16, Dec16, Eng16, baselines
-ap = argparse.ArgumentParser(); ap.add_argument("--model"); ap.add_argument("--arms", default="full_depth,depth_reduction,naive_parallel"); ap.add_argument("--cfg", default=""); ap.add_argument("--steps", type=int, default=24); ap.add_argument("--part", default="ref"); ap.add_argument("--out", default=""); a = ap.parse_args()
+ap = argparse.ArgumentParser(); ap.add_argument("--model"); ap.add_argument("--arms", default="full_depth,depth_reduction,naive_parallel"); ap.add_argument("--cfg", default=""); ap.add_argument("--steps", type=int, default=24); ap.add_argument("--show", type=int, default=0); ap.add_argument("--sync", type=int, default=0); ap.add_argument("--part", default="ref"); ap.add_argument("--out", default=""); a = ap.parse_args()
 PLAN = json.load(open(f"{ROOT}/configs/lf_v16/plan.json")); fam_ = PLAN["models"][a.model]; prof = PLAN["profiles"][fam_]; CF = baselines(prof)
 if a.cfg: CF.update(json.load(open(a.cfg))[a.model])
 W0 = prof["windows"]; CF.setdefault("copy", dict(method="ours", wins=W0)); CF.setdefault("lin", dict(method="ours", wins=W0, P=dict(int="lin:.5", hist=1, M=16, k=4, beta=.5, cap=[1.5, 2.], nr=1), H=dict(key="id:.5"), K={"*": ["proj", .5]}))
@@ -67,17 +67,26 @@ class Ref:
         if a.method == "ours" and a.first is not None and a.P.get("hist"): s.HV.append(new[0]), s.HW.append(new[1])
         return lg, rec
     def feat(s, f, kn, av): return dict(b=lambda: kn[av], v=lambda: kn[av] - kn[av - 1], v2=lambda: kn[av - 1] - kn[av - 2] if av > 1 else 0 * kn[av], s0=lambda: kn[0], e=lambda: s.e[0, 0].float(), nv=lambda: (kn[av] - kn[av - 1]).norm() / kn[av].norm() * kn[av])[f]()
+    def own(s, l, h):
+        """K, V (before RoPE) that core layer l makes of a loop input h arriving at it unchanged, by the model's own modules"""
+        h = h.to(E_DT)[None, None]; n = torch.nn.functional.normalize
+        if fam == "ouro": y = model.model.layers[l]; u = y.input_layernorm(h); k, v = y.self_attn.k_proj(u), y.self_attn.v_proj(u)
+        if fam == "huginn": y = model.transformer.core_block[l]; t = y.attn; _, k, v = t.Wqkv(y.norm_1(model.transformer.adapter(torch.cat([h, s.e], -1)))).split(t.chunks, dim=2)
+        if fam == "dory": y = model.model.layers[G15.n_pre + l]; u = n(n(h.float(), dim=-1) + s.e.float(), dim=-1).to(E_DT); k, v = y.self_attn.k_proj(u), y.self_attn.v_proj(u)
+        k, v = (t.float().view(G15.nkv, G15.hd) for t in (k, v))
+        if fam == "huginn": k = k + y.attn.qk_bias.split(1, dim=0)[1].float().view(-1, G15.hd)
+        return (n(k, dim=-1) if fam == "dory" else k), v
     def kv(s, dep, d, pos, z, x):
-        """projection of the input change at every layer, rotated to the position with the model's own rotary table"""
+        """layer 0: exactly what the adopted input gives; later layers: g x (own(z) - own(x)); rotated with the model's own table"""
         r = s.a.krule(dep)[1]
         if r is None or r[0] != "proj": return
-        E, g = s.E, float(r[1]); q = G15.W[G15.n_pre:G15.n_pre + G15.L]
-        if fam == "huginn": d = d @ model.transformer.adapter.weight.float()[:, :E.H].T
-        if fam == "dory": d = z / z.norm() - x / x.norm()
+        E, g, n = s.E, float(r[1]), G15.hd // 2
         for l in range(E.L):
-            t = g * (d.float() @ q[l]["qkv"].float()[:, G15.nh * G15.hd:(G15.nh + 2 * G15.nkv) * G15.hd]); k, v = t.view(2, G15.nkv, G15.hd); cs = G15.cs[None] if None in G15.cs else next(iter(G15.cs.values())); c, sn = cs[0][pos].float(), cs[1][pos].float()
-            kr = torch.stack([k[:, ::2] * c[::2] - k[:, 1::2] * sn[::2], k[:, 1::2] * c[::2] + k[:, ::2] * sn[::2]], -1).flatten(-2) if fam == "huginn" else torch.cat([k[:, :G15.hd // 2] * c[:G15.hd // 2] - k[:, G15.hd // 2:] * sn[:G15.hd // 2], k[:, G15.hd // 2:] * c[:G15.hd // 2] + k[:, :G15.hd // 2] * sn[:G15.hd // 2]], -1)
-            E.Kcore[l, dep, 0, :, pos] += kr.to(E_DT) * (fam != "dory"); E.Vcore[l, dep, 0, :, pos] += v.to(E_DT)
+            (k, v), (k0, v0) = s.own(l, z), s.own(l, x)
+            if l: k, v = g * (k - k0), g * (v - v0)
+            c, sn = (t[pos].float() for t in G15.cs[G15.W[G15.n_pre + l].get("type")])
+            kr = torch.stack([k[:, ::2] * c[::2] - k[:, 1::2] * sn[::2], k[:, 1::2] * c[::2] + k[:, ::2] * sn[::2]], -1).flatten(-2) if fam == "huginn" else torch.cat([k[:, :n] * c[:n] - k[:, n:] * sn[:n], k[:, n:] * c[:n] + k[:, :n] * sn[:n]], -1)
+            for bank, t in ((E.Kcore, kr), (E.Vcore, v)): bank[l, dep, 0, :, pos] = (t + (bank[l, dep, 0, :, pos].float() if l else 0.)).to(E_DT)
 
 
 rel = lambda p, q: float((p - q).norm() / q.norm().clamp_min(1e-9))  # noqa
@@ -94,6 +103,11 @@ for nm in a.arms.split(","):
                 l2, rec = refs[b].token(int(FT[b, t]), int(p0[b])); p = l2.float().log_softmax(-1); R["kl"].append(float((p.exp() * (p - lg[b].log_softmax(-1))).sum())); R["top"].append(float(p.argmax() == lg[b].argmax()))
                 for (xs, ys, z), q in zip(rec, dec.log): R["x"] += [rel(q["xs"][k][b], xs[k]) for k in range(len(xs))]; R["y"] += [rel(q["ys"][k][b], ys[k]) for k in range(len(ys))]; R["z"] += [rel(q["z"][k][b], z[k]) for k in range(1, len(z))]
                 e = refs[b].E; ds = sorted({j + k for j, (W, _) in zip(arm.starts, arm.wins) for k in range(W)}); ds = ds if D <= 4 else ds[::5]; R["K"].append(max(rel(torch.cat([E.Kb[:, d, b, :, p0[b]], E.Vb[:, d, b, :, p0[b]]]).float(), torch.cat([e.Kcore[:, d, 0, :, p0[b]], e.Vcore[:, d, 0, :, p0[b]]]).float()) for d in ds))
+                if a.sync:                                     # each token starts from the same K, V: rounding does not travel through the banks
+                    for u, q in ((E.Kb, e.Kcore), (E.Vb, e.Vcore)): q[:, :D, 0, :, p0[b]] = u[:, :D, b, :, p0[b]].to(q.dtype)
+                    if dec.hist: w_ = dec.wh[0]; h_ = int(dec.hptr[b] - 1) % dec.M; refs[b].HV[-1] = dec.HV[w_][b, h_].float().clone(); refs[b].HW[-1] = dec.HW[w_][b, h_].float().clone()
+        n_ = lambda k: len(R[k]) // len(R["kl"])  # noqa: E731
+        for i in sorted(range(len(R["kl"])), key=lambda i: -R["kl"][i])[:a.show]: print(f"   token {i // B} row {i % B} kl {R['kl'][i]:.4f} top {R['top'][i]:.0f} " + " ".join(f"{k} {[round(v, 3) for v in R[k][i * n_(k):(i + 1) * n_(k)]]}" for k in ("x", "y", "z", "K")), flush=True)
         res[nm] = {k: [round(sum(v) / len(v), 5), round((min if k == "top" else max)(v), 5)] for k, v in R.items()}; print(a.model, nm, "calls", arm.calls, "lanes", arm.lanes, "[mean, worst]", res[nm], flush=True)
     del E, dec, refs, G15; torch.cuda.empty_cache()
 if a.out: json.dump(res, open(a.out, "w"), indent=1)

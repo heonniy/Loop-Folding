@@ -43,7 +43,7 @@ if arm.K:
     ok["K: this token's logits stay"] = eq(e["lg"], r0["lg"]); ok["K: the next token reads it"] = not eq(e1["lg"], r1["lg"]); ar = torch.arange(B, device="cuda"); at = lambda t, x: t[:, E.bidx[x]][:, ar, :, e["p"]]  # noqa: E731
     ok["K: every corrected depth is rewritten"] = all(not eq(at(u, x), at(v, x)) for u, v in zip(k1, kv0) for x in fin); ok["K: the other depths stay"] = all(eq(u[:, other], v[:, other]) for u, v in zip(k1, kv0)); m = torch.ones(B, E.T, dtype=torch.bool, device="cuda"); m[ar, e["p"]] = False; ok["K: older and later positions stay"] = all(eq(u.movedim(4, 3)[:, :, m], v.movedim(4, 3)[:, :, m]) for u, v in zip(k1, kv0)); print("K corrects depths", fin, flush=True)
 if d.hist:
-    HW, HV = d.HW[d.w0], d.HV[d.w0]
+    w0 = d.wh[0]; HW, HV = d.HW[w0], d.HV[w0]
     fresh(); HW[0] = HW[0].roll(1, 0); e = tk(N0); ok["history: shuffled steps change the prediction"] = not eq(e["log"][wm]["xs"][-1][0], c[wm]["xs"][-1][0]); ok["history: another request's memory is not read"] = eq(e["lg"][1], r0["lg"][1])
     fresh(); d.hok[:] = False; e = tk(N0); ok["history: an empty memory is allowed and differs"] = bool(e["lg"].isfinite().all()) and not eq(e["log"][wm]["xs"][-1], c[wm]["xs"][-1])
     fresh(); n = d.hptr.clone(); e = tk(N0); ok["history: one entry per token, written after use"] = eq(d.hptr, n + 1)
