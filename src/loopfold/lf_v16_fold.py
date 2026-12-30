@@ -15,7 +15,9 @@ arm = dict(method, wins, P, H, K)   (P, H, K only for ours)
      hwin   "first" | "all" windows that search
   H  key    None | "id:<g>" | coefficient key: z = y + g [ b(s) q + U V'(phi - m) + mu ],  q = d orthogonal to y - x, d = (adopted - used) input, b(s) = B [1, s~]
      gain ; chain 1: d uses the corrected previous output, 0: the raw one ; nr
-  K  {depth or "*": ["ridge", key, gK, gV] | ["proj", g]} ; carryfix is not needed: a carried depth is evaluated again
+     simw weight of cos(v) next to the V sketch (sim "v+V") ; med 1 = |rebuilt displacement| <= lower median of the neighbours' ; conf 1 = times the explained share of v
+  K  {depth or "*": ["ridge", key, gK, gV] | ["proj", g]} ; a carried depth is evaluated again, so only final depths are corrected
+     proj: K_l, V_l += g [P_l(adopted) - P_l(used)], P_l = the layer's own input norm + projection of the state that enters the loop (Dory: + key norm); layer 0 is exact: P_0(adopted)
 """
 from __future__ import annotations
 
@@ -216,7 +218,7 @@ class Dec16:
         s = (U @ u[..., None])[..., 0]
         if self.HF is not None:
             F = self.HF[w]
-            s = .75 * s + .25 * ((F / F.norm(dim=-1, keepdim=True).clamp_min(EPS)) @ (self.kvf / self.kvf.norm(dim=-1, keepdim=True).clamp_min(EPS))[..., None])[..., 0]
+            s = float(P.get("simw", .75)) * s + (1 - float(P.get("simw", .75))) * ((F / F.norm(dim=-1, keepdim=True).clamp_min(EPS)) @ (self.kvf / self.kvf.norm(dim=-1, keepdim=True).clamp_min(EPS))[..., None])[..., 0]
         s, ix = s.masked_fill(~ok, -1.0).topk(min(int(P.get("k", 4)), self.M), dim=1)
         keep = (s > 0).float()
         g = lambda t, i: t.gather(1, i.view(*i.shape, *[1] * (t.dim() - 2)).expand(-1, -1, *t.shape[2:]))  # noqa: E731
@@ -229,7 +231,12 @@ class Dec16:
             c = keep if cb == "mean" else s.clamp_min(0)
             c = c / c.sum(1, keepdim=True).clamp_min(EPS)
         self.fr = (1 - ((X * c[..., None]).sum(1) - u).pow(2).sum(-1)).clamp(0, 1)
-        return (D * (c * nv[:, None])[..., None, None]).sum(1)
+        J = (D * (c * nv[:, None])[..., None, None]).sum(1)
+        if P.get("med"):
+            nw, c0 = (g(HW, jx) * keep[..., None, None]).norm(dim=-1), keep.sum(1).long()      # [B,k,K]
+            md = nw.sort(1, descending=True).values.gather(1, ((c0 - 1).clamp_min(0) // 2)[:, None, None].expand(-1, 1, nw.shape[2]))[:, 0]
+            J = J * (md / J.norm(dim=-1).clamp_min(EPS)).clamp(max=1)[..., None]
+        return J * self.fr[:, None, None] if P.get("conf") else J
 
     def predict(self, w, st, av, n):
         """n new inputs of window w from the deepest known state st[av]"""
@@ -353,6 +360,38 @@ class Dec16:
             if t is not None:
                 bank[:, b][:, self.ar, :, self.pos] += t.transpose(0, 1).to(E.dtype)
 
+    def pre_kv(self, h, e):
+        """K, V [L,N,nkv,hd] (before RoPE) that every core layer makes of a loop input h [N,H] arriving at it unchanged: norm + projection only, no attention, no MLP"""
+        E = self.E
+        if not hasattr(self, "kvw"):
+            o, n = slice(E.nh * E.hd, (E.nh + 2 * E.nkv) * E.hd), slice(E.n_pre, E.n_pre + E.L)
+            self.kvw = torch.stack([m["qkv"][:, o] if m["n1"] is None else m["qkv"][:, o] * m["n1"][:, None] for m in E.W[n]])
+            b = [m.get("bias") for m in E.W[n]]
+            self.kvb = None if b[0] is None else torch.stack([t.view(2, -1)[1] for t in b]).view(E.L, 1, E.nkv, E.hd).float()
+        h = h.to(E.dtype)
+        if E.fam == "huginn":
+            h = torch.cat([h, e], -1) @ E.adapt_w()
+        if E.fam == "dory":
+            x = E.l2(E.l2(h) + e)
+        else:
+            x = h.float()
+            x = (x * torch.rsqrt(x.pow(2).mean(-1, keepdim=True) + 1e-6)).to(E.dtype)
+        k, v = (x[None] @ self.kvw).float().view(E.L, -1, 2, E.nkv, E.hd).unbind(2)
+        if self.kvb is not None:
+            k = k + self.kvb
+        return (k / k.norm(dim=-1, keepdim=True).clamp_min(1e-12) if E.fam == "dory" else k), v
+
+    def proj_fix(self, dep, z, x, g, first=True):
+        E, B = self.E, self.E.B
+        k, v = self.pre_kv(torch.cat([z, x]), None if self.e is None else self.e.repeat(2, 1))
+        dK, dV = g * (k[:, :B] - k[:, B:]), g * (v[:, :B] - v[:, B:])
+        if first:                                                  # exact at the first core layer
+            b = E.bidx[dep]
+            for bank, t in ((E.Kb, self.rot(k[:, :B], self.pos)), (E.Vb, v[:, :B])):
+                bank[0, b][self.ar, :, self.pos] = t[0].to(E.dtype)
+            dK[0], dV[0] = 0, 0
+        self.add_kv(dep, self.rot(dK, self.pos), dV)
+
     def fix_kv(self, w, k, dep, xs, ys, z, st, av):
         """K, V of depth dep were made from xs[k]; the adopted input is z[k]"""
         nm, r = self.a.krule(dep)
@@ -360,13 +399,7 @@ class Dec16:
             return
         E, B, d = self.E, self.E.B, z[k] - xs[k]
         if r[0] == "proj":
-            t = d * float(r[1])
-            if E.fam == "huginn":
-                t = t @ E.adapt_w()[:E.H].float()
-            elif E.fam == "dory":                                  # the state is normalised before it enters
-                t = float(r[1]) * (E.l2(z[k].to(E.dtype)) - E.l2(xs[k].to(E.dtype))).float()
-            q = torch.stack([(t.to(E.dtype) @ m["qkv"][:, E.nh * E.hd:(E.nh + 2 * E.nkv) * E.hd]).float() for m in E.W[E.n_pre:E.n_pre + E.L]]).view(E.L, B, 2, E.nkv, E.hd)
-            return self.add_kv(dep, None if E.fam == "dory" else self.rot(q[:, :, 0], self.pos), q[:, :, 1])      # Dory stores normalised keys: a raw projection has no meaning there
+            return self.proj_fix(dep, z[k], xs[k], float(r[1]))
         c = self.a.kc[nm]
         m = c[str(dep)] if str(dep) in c else c[f"{w}.{k}"]
         p, n = 0., E.H

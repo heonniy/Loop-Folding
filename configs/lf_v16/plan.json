@@ -2,7 +2,7 @@
   "version": 16,
   "dataset": "math500",
   "n": 500,
-  "batches": [1, 4],
+  "batches": [1],
   "methods": ["full_depth", "depth_reduction", "naive_parallel", "ours"],
   "models": {"ouro14t": "ouro", "ouro26t": "ouro", "huginn": "huginn", "dory": "dory"},
   "precision": "bf16",

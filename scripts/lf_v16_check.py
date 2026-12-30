@@ -30,12 +30,12 @@ def canonical(x):
 
 
 def matrix(plan):
-    scope = dict(version=16, dataset="math500", n=500, batches=[1, 4],
+    scope = dict(version=16, dataset="math500", n=500, batches=[1],
                  methods=METHODS, models=MODELS, decoding="greedy",
                  precision="bf16", max_new_tokens=8192,
                  **{k: False for k in FORBIDDEN})
     require(canonical({k: v for k, v in plan.items() if k != "profiles"}) == canonical(scope),
-            "expected only MATH-500, B1/B4, four checkpoints, four methods, no SD/delay")
+            "expected only MATH-500, B1, four checkpoints, four methods, no SD/delay")
     profiles = plan["profiles"]
     require(set(profiles) == set(MODELS.values()), "one shared Ouro profile required")
     tasks = json.loads(TASKS.read_text(encoding="utf8"))["test"]["math500"]
@@ -92,7 +92,7 @@ def matrix(plan):
                 rows.append(dict(dataset="math500", model=model, batch=batch, method=method,
                                  calls=calls, strides=[s for _, s in ws], output_depth=output_depth,
                                  ops=ops, **{k: False for k in FORBIDDEN}))
-    require(len(rows) == 32, "expected 32 cells")
+    require(len(rows) == 16, "expected 16 cells")
     return rows
 
 
@@ -138,6 +138,6 @@ if __name__ == "__main__":
         self_test(expected)
     elif args.observed:
         check(json.loads(args.observed.read_text(encoding="utf8")), expected)
-        print("PASS: 32 observed main trace summaries match the plan")
+        print("PASS: 16 observed main trace summaries match the plan")
     else:
-        print("PASS: MATH-500 IDs and 32 planned cells checked. No GPU execution verified.")
+        print("PASS: MATH-500 IDs and 16 planned cells checked. No GPU execution verified.")
