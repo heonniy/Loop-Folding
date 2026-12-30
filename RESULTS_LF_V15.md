@@ -2,6 +2,8 @@
 
 상태: **초안 (2026-12-30 오후).** 배치 1 전수, WikiText-2, 고정 길이 5회는 끝났다. LoopSpec `1:2`는 전체 문항, 나머지 LoopSpec 설정은 60문항이 끝났다. 배치 8·16은 전체 문항, 배치 2·4는 60문항이 끝났다. 60문항 반복은 2회까지 끝났다. 배치 2·4 전체 문항은 아직 돌고 있다. 계획 `docs/LF_V15_RECOVERY_AWARE_MAIN_EVALUATION.md`(792692e), 후보 동결 `9f4a6f9`(test를 채점하기 전), 동결 뒤 바뀐 것 `configs/lf_v15/amendments.json`.
 
+메인 표만 모은 파일: [results/lf_v15/MAIN_TABLE.md](results/lf_v15/MAIN_TABLE.md)
+
 ## 결론
 
 질문: 배치 1의 실제 생성에서, 접기가 Full과 강한 순차 대안 모두보다 총 시간을 15% 이상 줄이면서 품질을 지키는가?
