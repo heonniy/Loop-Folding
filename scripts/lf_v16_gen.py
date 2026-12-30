@@ -72,6 +72,7 @@ def save(nm):
 
 for nm in X: save(nm)          # the timed answers are safe before anything is replayed
 def trace(nm):
+    global did
     arm, d, G, fn, R = X[nm]
     if a.trace:
         sch, same = set(), 0; did = {k_: set() for k_ in ("P", "copy", "H", "raw", "history", "K")}
