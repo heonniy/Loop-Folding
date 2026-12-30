@@ -41,5 +41,10 @@
   "when": "2026-12-30 06:30 KST",
   "file": "scripts/lf_v15_reorder2.py",
   "what": "order only, nothing dropped; made after the B1-B16 main results were seen. About 225 GPU-hours were left and about 105 fit before the deadline. First: remaining B1 items of the secondary arms, LoopSpec 1:2 on all items, all items of Ouro 2.6B GPQA B4 (its 60-item accuracy was 13.3 points below Full, so it is re-measured on the full set whatever it shows), repeats 2-4 of the fixed 60. Then secondary arms at B8/B16, LoopSpec vanilla on all items, all items at B2/B4. The last groups may not finish by the deadline"
+ },
+ "queue_order_3": {
+  "when": "2026-12-30 09:35 KST",
+  "file": "scripts/lf_v15_reorder3.py",
+  "what": "order only, nothing dropped. Run 1 of the fixed 60 items gave the same output length and verdict as run 0 on every item for every arm finished so far, and total times within 3 percent (scripts/lf_v15_repeat.py). Repeats 2-4 (about 56 GPU-hours) therefore move behind B2/B4 on all items, whose core arms (Full, sequential, main) now run first. The pre-specified 5 repeats will probably not be complete by the deadline"
  }
 }
