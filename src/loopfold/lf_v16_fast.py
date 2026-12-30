@@ -14,7 +14,7 @@ CS = [None, None, None, (0, 1), (2, 0), (2, 1), (0, 6), None, (1, 8), None, (3, 
 
 def fit_for(arm):
     P, H = arm.P, arm.H
-    return arm.method == "ours" and bool(arm.pc) and not (set(P) - {"int", "hist", "M", "k", "lam", "nr", "beta", "gain", "carry"}) and P.get("carry", 1) and (not H or arm.hc is not None and not (set(H) - {"key", "gain", "chain", "nr"}) and all(
+    return arm.method == "ours" and (bool(arm.pc) or not P and bool(arm.H or arm.K)) and not (set(P) - {"int", "hist", "M", "k", "lam", "nr", "beta", "gain", "carry"}) and P.get("carry", 1) and (not H or arm.hc is not None and not (set(H) - {"key", "gain", "chain", "nr"}) and all(
         m.get("feats", [])[:3] == ["d", "u", "e1"] and m["feats"][3:] in ([], ["la", "lm"]) for m in arm.hc.values()))
 
 
@@ -33,7 +33,7 @@ class Fast16(Dec16):
         self.ig = 1 / V._gain(torch.zeros(1, H, device=dev)).reshape(-1).float() ** 2 if V.NORM["on"] else torch.ones(H, device=dev)
         new, self.pw = self.newk(), {}
         for w, n in new.items():
-            if n:
+            if n and arm.pc:
                 h = self.hist and w in self.wh
                 ms = [arm.pc[f"{w}.{k + 1}"] for k in range(n)]
                 assert all(m["feats"] == ms[0]["feats"] for m in ms)
@@ -77,6 +77,8 @@ class Fast16(Dec16):
         return p * ((b * b) @ self.ig / ((p * p) @ self.ig).clamp_min(1e-30)).sqrt()[..., None]
 
     def predict(self, w, st, av, n):
+        if not self.pw:                                             # P off: the reference code copies the deepest known state
+            return super().predict(w, st, av, n)
         q, b, B, H = self.pw[w], st[av], self.E.B, self.E.H
         x = torch.addmm(q["o"], torch.cat([self.feat(f, st, av) for f in q["f"]], -1), q["V"])
         if q["h"]:
