@@ -55,7 +55,7 @@ GPU는 NVIDIA H200(드라이버 580)에서 썼다. 시간 수치는 GPU가 다�
 ## 4. 지금까지의 결론
 [RESULTS_LF_V16.md](../RESULTS_LF_V16.md), [본 표](../results/lf_v16/MAIN_TABLE.md), [RUN_STATUS_LF_V16.md](../RUN_STATUS_LF_V16.md)를 먼저 읽는다. 이전 버전은 `RESULTS_LF_V*.md`와 [RESEARCH_HISTORY.md](../RESEARCH_HISTORY.md)에 있다.
 
-- Ours는 Full보다 31–53% 빠르지만 Ouro에서 정확도가 3.6–8.4%p 떨어진다.
+- Ours는 Full보다 31–53% 빠르지만 Ouro에서 정확도가 3.6–8.4%p 떨어진다. 네 모델 모두 품질 조건(정확도 하락과 길이 초과율 증가가 각각 1%p 이내)에 못 미쳤다.
 - Naive Parallel보다 확실히 낫다는 근거는 아직 없다. 가장 나은 2.6B(+3.0%p)도 p = .053이고, 1.4B·Huginn·Dory에서는 Naive보다 느리다.
 - 1.4B에서 요소를 하나씩 정확한 값으로 바꾼 진단에서는 입력 예측(P)의 오차가 가장 컸다.
 
