@@ -46,5 +46,9 @@
   "when": "2026-12-30 09:35 KST",
   "file": "scripts/lf_v15_reorder3.py",
   "what": "order only, nothing dropped. Run 1 of the fixed 60 items gave the same output length and verdict as run 0 on every item for every arm finished so far, and total times within 3 percent (scripts/lf_v15_repeat.py). Repeats 2-4 (about 56 GPU-hours) therefore move behind B2/B4 on all items, whose core arms (Full, sequential, main) now run first. The pre-specified 5 repeats will probably not be complete by the deadline"
+ },
+ "queue_order_4": {
+  "when": "2026-12-30 13:15 KST",
+  "what": "order only, nothing dropped: the B2/B4 full-set jobs of Ouro and Dory run longest first, so that they fit before the deadline; Huginn B2/B4 follow"
  }
 }
