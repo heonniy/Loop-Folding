@@ -59,7 +59,8 @@ class Fast16(Dec16):
         self.dg = ix([i * 10 for i in range(9)])
         for w in self.hw.values():
             if w["b"] is not None:
-                w["bs"], w["sm"], w["is"] = w["b"][1:][self.od], w["m"]["sm"][self.od], 1 / w["m"]["ss"][self.od]
+                w["bs"], w["sm"], w["is"] = w["b"][1:][self.od], w["m"]["sm"][self.od].contiguous().float(), (1 / w["m"]["ss"][self.od]).contiguous().float()
+                w["bw"] = torch.cat([w["b"][:1], w["bs"]]).contiguous().float()
         self.kw = {}
         for nm, c in arm.kc.items():
             r = arm.K[nm]
@@ -86,15 +87,14 @@ class Fast16(Dec16):
             self.s = s = torch.bmm(self.HV[w], self.u[:, :, None])[..., 0]
             c = KN.pick(s, self.hok, self.GM, self.a.P.get("lam", .01), int(self.a.P.get("k", 4)))
             J = torch.bmm((c * nv)[:, None], self.HW[w]).view(B, n, H)
+            be = q["be"].reshape(-1)
             x = x.view(B, 2, n, -1) * torch.stack([torch.ones_like(nv[:, 0]), self.hok.any(1).float()], 1)[:, :, None, None]
             x = x.permute(2, 0, 1, 3).reshape(n, B, -1)
-            p = torch.bmm(x, q["U"]).transpose(0, 1) + b[:, None] + q["be"] * J
+            r, Jn = torch.bmm(x, q["U"]), J.transpose(0, 1)
             self.J = J
         else:
-            p = torch.bmm(x.view(B, n, -1).transpose(0, 1), q["U"]).transpose(0, 1) + b[:, None]
-        if self.a.P.get("nr"):
-            p = self.keep(p, b[:, None])
-        return list(p.unbind(1))
+            r, Jn, be = torch.bmm(x.view(B, n, -1).transpose(0, 1), q["U"]), None, None
+        return list(KN.pout(r.contiguous(), b.contiguous(), None if Jn is None else Jn.contiguous(), be, self.ig, bool(self.a.P.get("nr"))).unbind(0))
 
     def correct(self, w, k, xs, ys, zprev, st, av):
         m = self.hw.get(f"{w}.{k}")
@@ -102,6 +102,13 @@ class Fast16(Dec16):
         if m is None:
             return y
         B, H, j0 = self.E.B, self.E.H, self.a.starts[w]
+        if m["b"] is not None:                                     # observables, gain and features in one kernel, then two products and the gain term
+            la, lm = (t[k * B:(k + 1) * B] for t in self.acc)
+            phi, c = KN.hobs(zprev, x, y, ys[0], xs[1], la, lm, st[j0 - 1], st[j0], m["sm"], m["is"], m["bw"], m["F"] == 5)
+            self.bs = c[:, 0]
+            z = torch.addmm(y, torch.addmm(m["o"], phi, m["V"]), m["U"])
+            z = torch.baddbmm(z[:, None], c[:, None], phi.view(B, m["F"], H)[:, :2])[:, 0]
+            return self.keep(z, y) if self.a.H.get("nr") else z
         if k == 1 or self.e1 is None:
             self.e1 = ys[0] - xs[1]
             self.v1 = st[j0] - st[j0 - 1] if m["b"] is not None else None
