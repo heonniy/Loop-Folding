@@ -9,11 +9,14 @@
 | 백업 `results/` | V1–V15 결과(생성한 답, 측정값, 로그)와 V13 MATH train, V15 데이터. 폴더마다 `<폴더>_results.tar.gz` |
 | 백업 `arrays/` | V2–V14의 문제별 측정 배열(`.npz`) 약 16GB. 옛 버전을 다시 분석할 때만 필요하고, `$LF_RAW`에 푼다 |
 | 백업 `v16/` | V16 결과와 고정 구성의 계수 `lf_v16_coef.tar` |
+| 백업 `old_coef/` | V2–V15의 최종 방법이 읽는 계수와 프로파일 182개, 약 63GB. `$LF_RAW`와 같은 폴더 구조이고, 체크섬은 `old_coef.sha256` |
 | 백업 `setup/` | `datasets.tar.gz`(MATH-500 등), 두 환경의 패키지 목록, 서버의 작업 폴더 사본, 참고 코드 |
 
 백업은 저장소에 없다. 생성한 답, 문제 원문, 계수는 공개 저장소에 올리지 않는다. 파일마다 `.sha256`이 있다.
 
-**옮기지 않은 것**: V11–V14의 적률(gram), 계수, 중간 텐서 약 6.2TB. 이름과 크기는 `results/<폴더>_not_kept.list`에 있다. V11–V14 계수가 필요하면 해당 버전의 적합 스크립트로 처음부터 다시 맞춘다. V16의 S0 재현(`lf_v16_s0.py`)은 V11–V14 계수를 읽으므로 이 백업만으로는 돌지 않는다.
+**옛 버전 재현**: V11–V15의 최종 시험과 속도 측정에 쓴 구성, V2–V6의 최종 후보가 읽는 파일은 `old_coef/`에 있어 계수를 다시 맞추지 않아도 된다. V11, V13, V14는 시험 전에 고정한 sha256과 같다. V16의 S0 재현(`lf_v16_s0.py`)이 읽는 V14 계수도 들어 있다. 필요한 파일은 설정에서 이름을 찾아 골랐고, 새 서버에서 옛 버전을 실제로 돌려 보지는 않았다.
+
+**옮기지 않은 것**: 적률(gram), 개발 중 탈락한 후보의 계수, 중간 텐서 약 6TB. 이름과 크기는 `results/<폴더>_not_kept.list`에 있다(`old_coef/`에 있는 것도 이 목록에는 남아 있다). 이 후보들을 다시 돌리려면 해당 버전의 적합 스크립트로 계수를 새로 맞춘다. 후보들의 결과 숫자는 `results/`에 있다.
 
 ## 2. 설치
 GPU는 NVIDIA H200(드라이버 580)에서 썼다. 시간 수치는 GPU가 다르면 비교할 수 없다.
@@ -38,6 +41,8 @@ GPU는 NVIDIA H200(드라이버 580)에서 썼다. 시간 수치는 GPU가 다�
    tar -xzf setup/datasets.tar.gz -C $HOME
    for f in results/*_results.tar.gz v16/lf_v16_results.tar.gz; do tar -xzf $f -C $LF_RAW; done
    tar -xf v16/lf_v16_coef.tar -C $LF_RAW/lf_v16
+   # 옛 버전(V2–V15)을 다시 돌릴 때만
+   (cd old_coef && shasum -a 256 -c ../old_coef.sha256) && cp -R old_coef/* $LF_RAW/
    ```
    V16만 이어서 할 때 꼭 필요한 것은 데이터셋, `lf_v13_results`(MATH train), V16 결과와 계수다.
 
